@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<meta name="description" content="ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device."/>
+<link rel="icon" href="data:,"/>
+<title>ToolForgeHub — Free Online PDF & Image Tools, No Signup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--surface2:#eef4f1;--ink:#13201c;--muted:#5b6b66;--line:#dce6e1;--teal:#0b6b57;--teal2:#0a5445;--amber:#e8930c;--amberBg:#fff4e0;--radius:18px;--shadow:0 10px 30px rgba(11,107,87,.10)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1513;--surface:#16211e;--surface2:#1c2b27;--ink:#e8f0ed;--muted:#9db3ab;--line:#2a3d37;--teal:#2ec4a6;--teal2:#2ec4a6;--amber:#f5a623;--amberBg:#2e2410;--shadow:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:var(--teal);text-decoration:none}button,input,select{font:inherit;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+.logoMark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:20px}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}.navlinks a{color:var(--ink);font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px}.navlinks a:hover{background:var(--surface2)}
+.notice{background:var(--amberBg);border-bottom:1px solid var(--line);font-size:13.5px;padding:9px 0}.notice b{color:var(--ink)}
+.hero{padding:44px 0 10px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-.03em;max-width:760px}.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{font-size:18px;color:var(--muted);max-width:680px;margin:0 0 22px}
+.searchBox{display:flex;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px;box-shadow:var(--shadow);max-width:680px}
+.searchBox input{flex:1;border:0;background:transparent;padding:0 12px;color:var(--ink);min-width:0}.searchBox input:focus{outline:none}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer}.btn:hover{background:var(--teal2)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.ghost{background:var(--surface2);color:var(--ink)}.btn.amber{background:var(--amber);color:#1a1200}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 6px;font-size:14px;font-weight:600}.trust span::before{content:"✓ ";color:var(--teal)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-height:40px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card .ic{width:48px;height:48px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:24px}
+.card h3{margin:0;font-size:17px;line-height:1.35}.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:4px 9px;border-radius:999px;background:#e3f4ee;color:#075e4b}.badge.partial{background:var(--amberBg);color:#8a5a00}.badge.new{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.badge{background:#123c33;color:#7fe3c8}.badge.partial{color:#ffd27a}.badge.new{background:var(--teal);color:#0d1513}}
+.slug{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);word-break:break-all}
+section.block{padding:34px 0}.block h2{font-size:26px;margin:0 0 8px;letter-spacing:-.02em}.block .sub{color:var(--muted);margin:0 0 18px;max-width:720px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.step b{display:block;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:14.5px}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:22px}
+.archCard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.archCard .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;color:var(--teal);display:block;margin-bottom:6px;word-break:break-word}
+.archCard b{display:block;margin-bottom:6px;font-size:16px}
+.archCard p{margin:0;color:var(--muted);font-size:14.5px}
+.regTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table.reg{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+table.reg th,table.reg td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.reg tr:last-child td{border-bottom:0}
+table.reg th{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
+table.reg td code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;word-break:break-all}
+table.reg td .kw{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;color:var(--muted);font-size:14px}.footerGrid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* tool view */
+.view{display:none}.view.on{display:block}
+.crumb{font-size:13.5px;margin:22px 0 8px;color:var(--muted)}
+.toolHead h1{font-size:clamp(26px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-transform:capitalize}
+.toolHead p{color:var(--muted);max-width:720px;margin:0 0 6px}
+.kwLine{font-size:13.5px;color:var(--muted);margin:2px 0 4px}.kwLine code{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.drop{border:2px dashed color-mix(in srgb,var(--teal) 45%,var(--line));background:var(--surface);border-radius:var(--radius);padding:34px 20px;text-align:center;margin:22px 0 16px;cursor:pointer}.drop.over{border-color:var(--teal);background:var(--surface2)}.drop strong{display:block;font-size:18px;margin-bottom:6px}.drop span{color:var(--muted);font-size:14px}
+.fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;align-items:center}.fileRow button{min-height:36px;border:0;background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:700;color:var(--ink)}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;display:grid;gap:14px}.controls label{font-weight:700;font-size:14.5px;display:grid;gap:6px}.controls input,.controls select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
+.progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;display:none}.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.result{display:none;background:var(--surface);border:1.5px solid var(--teal);border-radius:var(--radius);padding:20px;margin:16px 0}.result.show{display:block}
+.note{background:var(--amberBg);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:14px 0}
+.ok{background:#e3f4ee;border-radius:12px;padding:14px 16px;font-size:14.5px;margin:14px 0;color:#075e4b}@media(prefers-color-scheme:dark){.ok{background:#123c33;color:#a9ecd9}}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}details p{color:var(--muted);margin:0 0 14px}
+.prose{max-width:760px}.prose p{color:var(--muted)}
+.hiddenFile{display:none}
+@media(max-width:640px){.navlinks a{padding:8px}.hero{padding-top:28px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<!-- ============================================================
+     SHARED SHELL — one header, notice and footer for every page.
+     Edit here once and the change applies to all tools at once.
+     Tool modules never touch this markup.
+     ============================================================ -->
+<header><div class="wrap nav">
+<a class="logo" href="#/"><span class="logoMark">⚒</span><span>ToolForgeHub<small>FREE PDF &amp; IMAGE TOOLS</small></span></a>
+<nav class="navlinks"><a href="#/">All tools</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/developers">For builders</a></nav>
+</div></header>
+<div class="notice"><div class="wrap">⚠️ <b>Working name only:</b> “toolforgehub.com” is a working brand name — the domain has <b>not</b> been bought or registered yet. This is a preview build for review.</div></div>
+
+<!-- HOME — the tool grid, search and filters are rendered entirely
+     from the central tool registry (TOOL_REGISTRY in the script).
+     Adding a registry entry adds a card here automatically. -->
+<main id="view-home" class="view on"><div class="wrap">
+<div class="hero">
+<h1>Free online tools that <em>actually finish the job</em> — no signup, no upload.</h1>
+<p>Compress a PDF for email, fix a photo for a job form, merge files for an application. Pick a tool, drop your file, download the result. Your files are processed in your browser and never leave your device.</p>
+<div class="searchBox"><input id="search" type="search" placeholder="Search tools — try “100kb”, “passport”, “merge”…" aria-label="Search tools"/><button class="btn" onclick="document.getElementById('toolsGrid').scrollIntoView({behavior:'smooth'})">Find tool</button></div>
+<div class="trust"><span>100% free</span><span>No signup</span><span>Files stay on your device</span><span>Works on mobile</span></div>
+</div>
+<div class="chips" id="chips">
+<button class="chip on" data-f="all">All tools</button><button class="chip" data-f="pdf">PDF tools</button><button class="chip" data-f="image">Image tools</button><button class="chip" data-f="convert">Converters</button>
+</div>
+<div class="grid" id="toolsGrid"></div>
+<p id="noResults" style="display:none;color:var(--muted)">No tool matches that search yet. Try “pdf”, “image”, “100kb” or “photo”.</p>
+
+<section class="block"><h2>How ToolForgeHub works</h2><p class="sub">Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.</p>
+<div class="steps">
+<div class="step"><b>1 · Pick &amp; drop</b><p>Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.</p></div>
+<div class="step"><b>2 · Processed on your device</b><p>The tool runs right in your browser using standard libraries. Watch the progress bar.</p></div>
+<div class="step"><b>3 · Download &amp; done</b><p>Save the finished file. Close the tab and nothing of yours remains anywhere.</p></div>
+</div></section>
+
+<section class="block"><h2>Built around real searches, not head keywords</h2><p class="sub">Each tool below targets one exact job people search for — a specific size, a specific form, a specific deadline — instead of competing with giant brands on generic terms. That list comes from our Keyword Agent’s daily low-competition, long-tail research. Keywords have not yet been verified in a paid keyword tool, so treat the ranking order as a starting hypothesis, not proven search volume.</p></section>
+
+<section class="block"><h2>Built to grow: one module per tool</h2><p class="sub">Every tool on this site is an independent module plugged into one shared shell. New tools are added daily or weekly by dropping in a single new module — the existing pages are never edited, so a new tool can’t break an old one. The newest tool, <a href="#/reduce-pdf-size-below-500kb">Reduce PDF Size Below 500KB</a>, was added exactly that way. <a href="#/developers">See how we add new tools →</a></p></section>
+</div></main>
+
+<!-- TOOL VIEW — one shared template. The registry entry + the tool's
+     own module fill in the title, description, options and logic. -->
+<main id="view-tool" class="view"><div class="wrap">
+<p class="crumb"><a href="#/">← All tools</a> &nbsp;·&nbsp; <span class="slug" id="tSlug"></span></p>
+<div class="toolHead"><span class="badge" id="tBadge"></span><h1 id="tTitle"></h1><p id="tDesc"></p><p class="kwLine">Built for the search: <code id="tKeyword"></code></p></div>
+<div id="tNote"></div>
+<div class="drop" id="drop"><strong>📂 Drag &amp; drop your file here</strong><span id="dropHint">or tap to choose a file — it stays on your device</span><input type="file" id="fileInput" class="hiddenFile"/></div>
+<div class="fileList" id="fileList"></div>
+<div class="controls" id="tControls"></div>
+<button class="btn" id="runBtn" style="width:100%;font-size:17px;padding:16px">Process file</button>
+<div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
+<p id="status" style="font-weight:600"></p>
+<div class="result" id="resultBox"><h3 style="margin:0 0 8px">✅ Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>⬇ Download result</a> <span id="extraDl"></span> <button class="btn ghost" onclick="resetTool()">Process another file</button></div>
+
+<section class="block"><h2>How to use this tool</h2><div class="steps" id="tSteps"></div></section>
+<section class="block"><h2>Frequently asked questions</h2><div id="tFaq"></div></section>
+<section class="block"><h2>Related tools</h2><div class="grid" id="tRelated"></div></section>
+</div></main>
+
+<!-- ABOUT -->
+<main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
+<h1>About ToolForgeHub</h1>
+<p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
+<p>We started with 10 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now grows one independent tool module at a time — the 11th tool was added without editing any of the first 10. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p><strong>Honest status:</strong> ToolForgeHub is a working brand name. The domain toolforgehub.com has not been bought or registered yet, and this site is a preview build. Some advanced conversions (full OCR of scanned documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending.</p>
+<p><a href="#/">← Browse all tools</a></p></div></main>
+
+<!-- CONTACT -->
+<main id="view-contact" class="view"><div class="wrap prose" style="padding:30px 18px">
+<h1>Contact</h1>
+<p>Questions, a tool that failed on your file, or a tool you wish existed? Email us — this opens your own email app, nothing is sent through this page.</p>
+<p><a class="btn" style="display:inline-block" href="mailto:xain.rehman181818@gmail.com?subject=ToolForgeHub%20feedback">✉ Email ToolForgeHub</a></p>
+<p>Please don’t email us your personal documents (bank statements, ID photos, locked PDFs). Describe the problem and the file type instead — for your own safety, those files should stay on your device, which is exactly how our tools are designed to work.</p>
+<p><a href="#/">← Browse all tools</a></p></div></main>
+
+<!-- PRIVACY -->
+<main id="view-privacy" class="view"><div class="wrap prose" style="padding:30px 18px">
+<h1>Privacy Policy</h1>
+<p><strong>Your files:</strong> Tools on this site process files locally in your web browser wherever possible. Your files are not uploaded to, stored on, or seen by any server operated by ToolForgeHub, and they are gone when you close the tab.</p>
+<p><strong>Accounts:</strong> There are no accounts and no signup. We do not ask for your name, email, or password to use a tool.</p>
+<p><strong>Tools that need a server later:</strong> If a future tool genuinely needs server processing (for example advanced OCR), its page will say so before you use it, and this policy will be updated first.</p>
+<p><strong>Advertising:</strong> This site may show ads (for example Google AdSense) in the future to keep the tools free. Ad providers may use cookies as described in their own policies. No advertising is active in this preview build.</p>
+<p><strong>Contact:</strong> xain.rehman181818@gmail.com</p>
+<p><a href="#/">← Browse all tools</a></p></div></main>
+
+<!-- DEVELOPERS — the modular architecture + add-a-tool process.
+     This page is part of the shared shell; tool modules never edit it. -->
+<main id="view-developers" class="view"><div class="wrap" style="padding-bottom:10px">
+<p class="crumb"><a href="#/">← All tools</a> &nbsp;·&nbsp; <span class="slug">/developers</span></p>
+<div class="toolHead"><h1 style="text-transform:none">How we add new tools</h1><p>ToolForgeHub is built modularly, so the Keyword Agent and SEO Agent can hand over a new long-tail keyword and the Website Building Agent can ship it as a new standalone page in minutes — daily or weekly — without touching any existing tool.</p></div>
+
+<section class="block"><h2>The four building blocks</h2><p class="sub">Everything on the site lives in exactly one of these four places. A change in one block never requires editing another tool’s module.</p>
+<div class="arch">
+<div class="archCard"><span class="tag">1 · SHELL</span><b>Shared layout</b><p>Header, search, footer and the About / Contact / Privacy / For builders pages, plus the one shared tool-page template. Edit it once and every page updates together.</p></div>
+<div class="archCard"><span class="tag">2 · TOOL_REGISTRY</span><b>Central tool list</b><p>One entry per tool: id, slug, exact long-tail keyword, title, description, category, accepted file types. The homepage grid, search, filters and related-tools sections all render from this list — nothing is hand-coded per tool.</p></div>
+<div class="archCard"><span class="tag">3 · TOOL MODULES</span><b>One module per tool</b><p>Each tool is a self-contained module holding only its own option controls, its own how-to steps, its own FAQs and its own processing function. Modules never reference each other.</p></div>
+<div class="archCard"><span class="tag">4 · SharedUtils</span><b>Shared utilities</b><p>Drag-and-drop upload, file list, progress bar, download, and the PDF / image helpers (pdf-lib, PDF.js, canvas) live in one place. Every module reuses them instead of duplicating code.</p></div>
+</div></section>
+
+<section class="block"><h2>Add a new tool in 6 steps</h2><p class="sub">This is the exact handover process between the agents. Steps 3 and 4 are the only code changes, and both are pure additions — no existing line of another tool is edited.</p>
+<div class="steps">
+<div class="step"><b>1 · Keyword Agent hands over the keyword</b><p>One exact low-competition, long-tail keyword, e.g. “reduce pdf size below 500kb online free”, with the job it describes in one sentence.</p></div>
+<div class="step"><b>2 · SEO Agent fixes the slug &amp; metadata</b><p>The slug is the keyword in URL form (<span class="slug">/reduce-pdf-size-below-500kb</span>). SEO Agent confirms the primary keyword, a secondary keyword, the H1 title and a one-line description.</p></div>
+<div class="step"><b>3 · Add ONE registry entry</b><p>Append a single entry to <span class="slug">TOOL_REGISTRY</span> with the id, slug, keyword, title, description, category, icon and accepted file types. The homepage card, search and filters pick it up automatically.</p></div>
+<div class="step"><b>4 · Add ONE tool module</b><p>Write one new module in the modules section: its option controls (if any), how-to steps, FAQs and a <span class="slug">run()</span> function that uses SharedUtils for upload, progress, PDF/image work and download. Reuse an existing module as the template — don’t edit it.</p></div>
+<div class="step"><b>5 · Be honest about limits</b><p>If part of the job needs a server step that doesn’t exist yet, mark the entry <span class="slug">partial: true</span> and say exactly what works and what doesn’t on the page. Never fake a conversion.</p></div>
+<div class="step"><b>6 · Quick test, then ship</b><p>Open the homepage (new card appears), open the new page, run one real file, check search and filters still work and there is no sideways scroll on mobile. Done — the other tools were never opened.</p></div>
+</div></section>
+
+<section class="block"><h2>Proof it works: tool #11</h2><p class="sub">“Reduce PDF Size Below 500KB Online Free” (<a href="#/reduce-pdf-size-below-500kb">/reduce-pdf-size-below-500kb</a>) was added using only steps 3 and 4 above — one registry entry plus one new module. None of the original 10 tool modules, the homepage code or the shared shell were edited to add it. The registry below is generated live from the same list the homepage uses, so what you see here is exactly what is live.</p>
+<div class="regTableWrap"><table class="reg"><thead><tr><th>#</th><th>Module</th><th>Slug &amp; exact keyword</th><th>Status</th></tr></thead><tbody id="regTableBody"></tbody></table></div>
+</section>
+
+<p><a href="#/">← Browse all tools</a></p>
+</div></main>
+
+<footer><div class="wrap footerGrid"><div><strong style="color:var(--ink)">ToolForgeHub</strong> — free PDF &amp; image tools, no signup.<br/>Working name only — domain not yet registered.</div><div><a href="#/about">About</a> · <a href="#/contact">Contact</a> · <a href="#/privacy">Privacy</a> · <a href="#/developers">For builders</a> · <a href="#/">All tools</a></div></div></footer>
+
+<script>
+/* =====================================================================
+   TOOLFORGEHUB — MODULAR ARCHITECTURE (read this before editing)
+
+   The whole app is four independent blocks:
+
+   1. SHELL        The static HTML above: header, footer, the shared
+                   tool-page template and the About / Contact / Privacy /
+                   For builders pages. One copy, used by every tool.
+   2. TOOL_REGISTRY  The central list below. ONE entry per tool holding
+                   its SEO config (slug, exact long-tail keyword, title,
+                   description, category, accepted files). The homepage,
+                   search, filters and related-tools all render from it.
+   3. TOOL MODULES   One self-contained module per tool further down.
+                   Each module owns ONLY its option controls, how-to
+                   steps, FAQs and its run() processing function.
+                   Modules never call or edit each other.
+   4. SharedUtils    Upload / drag-and-drop state, progress, download,
+                   and the pdf-lib / PDF.js / canvas helpers — written
+                   once, reused by every module.
+
+   TO ADD A TOOL: append ONE entry to TOOL_REGISTRY and ONE module to
+   the modules section. Nothing else changes. Full 6-step process:
+   see the "For builders" page (#/developers).
+   ===================================================================== */
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* =====================================================================
+   BLOCK 4 — SharedUtils: the single home for everything tools share.
+   File state, drag-and-drop, progress, result/download, PDF + image
+   helpers. Tool modules call these; they never re-implement them.
+   ===================================================================== */
+var SharedUtils={
+  files:[],
+  fmt:function(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB'},
+  /* — file list UI — */
+  renderFiles:function(){
+    $('fileList').innerHTML=SharedUtils.files.map(function(f,i){return '<div class="fileRow"><span>📄 '+esc(f.name)+' <span style="color:var(--muted)">('+SharedUtils.fmt(f.size)+')</span></span><button onclick="removeFile('+i+')">Remove</button></div>'}).join('');
+  },
+  addFiles:function(list){for(var i=0;i<list.length;i++)SharedUtils.files.push(list[i]);SharedUtils.renderFiles()},
+  reset:function(){SharedUtils.files=[];SharedUtils.renderFiles();$('extraDl').innerHTML='';$('prog').style.display='none';$('progBar').style.width='0';$('status').textContent='';$('resultBox').classList.remove('show')},
+  /* — progress + result / download — */
+  setProg:function(p){$('prog').style.display='block';$('progBar').style.width=p+'%'},
+  done:function(blob,name,info){
+    var url=URL.createObjectURL(blob);var d=$('dlBtn');d.href=url;d.setAttribute('download',name);
+    $('resultInfo').textContent=info;$('resultBox').classList.add('show');SharedUtils.setProg(100);
+    $('status').textContent='Done — check the size, then download.';
+  },
+  extraDownload:function(blob,name,label){
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.className='btn ghost';
+    a.textContent=label;a.style.display='inline-block';a.style.marginRight='8px';$('extraDl').appendChild(a);
+  },
+  fail:function(msg){$('status').textContent='⚠️ '+msg;SharedUtils.setProg(0)},
+  optVal:function(id){var el=$(id);return el?el.value:''},
+  /* — PDF helpers (pdf-lib + PDF.js), shared by all PDF modules — */
+  loadPDF:function(f){return f.arrayBuffer().then(function(buf){return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true})})},
+  extractText:function(f){
+    return f.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(async function(pdf){
+      var out=[];
+      for(var i=1;i<=pdf.numPages;i++){
+        var page=await pdf.getPage(i);var tc=await page.getTextContent();var line='',lastY=null;
+        tc.items.forEach(function(it){if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2){out.push(line);line=''}line+=(line?' ':'')+it.str;lastY=it.transform[5]});
+        if(line)out.push(line);out.push('');
+      }
+      return out;
+    });
+  },
+  saveCompact:function(doc){return doc.save({useObjectStreams:true,addDefaultPage:false})},
+  /* — image helpers (canvas), shared by all image modules — */
+  loadImg:function(f){return new Promise(function(res,rej){var img=new Image();img.onload=function(){res(img)};img.onerror=rej;img.src=URL.createObjectURL(f)})},
+  compressImageTo:function(f,target){
+    return SharedUtils.loadImg(f).then(async function(img){
+      var canvas=document.createElement('canvas');var scale=1,q=0.85,best=null;
+      for(var attempt=0;attempt<14;attempt++){
+        canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+        var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',q)});
+        best=blob;if(blob.size<=target)break;
+        if(q>0.4)q-=0.12;else{scale*=0.8;q=0.7}
+      }
+      return best;
+    });
+  },
+  cropToRatio:function(f,W,H){
+    return SharedUtils.loadImg(f).then(function(img){
+      var canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+      var targetRatio=W/H,srcRatio=img.width/img.height,sx=0,sy=0,sw=img.width,sh=img.height;
+      if(srcRatio>targetRatio){sw=img.height*targetRatio;sx=(img.width-sw)/2}else{sh=img.width/targetRatio;sy=(img.height-sh)*0.25}
+      ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+      return new Promise(function(r){canvas.toBlob(r,'image/jpeg',0.95)});
+    });
+  }
+};
+/* thin global wrappers kept for the shared template's inline handlers */
+function removeFile(i){SharedUtils.files.splice(i,1);SharedUtils.renderFiles()}
+function resetTool(){SharedUtils.reset()}
+
+/* =====================================================================
+   BLOCK 2 — TOOL_REGISTRY: the central list. One entry per tool.
+   Fields: id (matches a module below), slug, keyword (exact long-tail
+   phrase from Keyword Agent), title (the H1), desc, icon, cat
+   (pdf | image | convert), partial (true = honest server-step note),
+   isNew, accept, multiple, hint.
+   ===================================================================== */
+var TOOL_REGISTRY=[
+{id:'compress-pdf',slug:'compress-pdf-below-100kb-for-email',keyword:'compress pdf below 100kb for email',icon:'🗜️',cat:'pdf',partial:false,title:'Compress PDF Below 100KB for Email',desc:'Shrink a PDF to under 100KB so it passes email and portal size limits. Best effort in your browser — image-heavy PDFs compress most; text-only PDFs are already small.',accept:'.pdf',hint:'PDF files only'},
+{id:'merge-pdf',slug:'merge-2-pdf-files-online-free-without-signup',keyword:'merge 2 pdf files online free without signup',icon:'🔗',cat:'pdf',partial:false,title:'Merge 2 PDF Files Online Free Without Signup',desc:'Combine two (or more) PDFs into one file, in the order you add them. No signup, no watermark, no upload.',accept:'.pdf',multiple:true,hint:'Add 2 or more PDF files'},
+{id:'jpg-to-pdf',slug:'jpg-to-pdf-a4-size-for-printing',keyword:'jpg to pdf in a4 size for printing',icon:'🖼️',cat:'convert',partial:false,title:'JPG to PDF in A4 Size for Printing',desc:'Turn JPG or PNG photos into a print-ready A4 PDF — each image fitted and centred on its own A4 page at print quality.',accept:'.jpg,.jpeg,.png',multiple:true,hint:'JPG or PNG images'},
+{id:'pdf-to-word',slug:'convert-scanned-pdf-to-word-online-free',keyword:'convert scanned pdf to word online free',icon:'📝',cat:'convert',partial:true,title:'Convert Scanned PDF to Word Online Free',desc:'Extract the text from a PDF into an editable Word document. Works now for PDFs that contain real text. Scanned image-only PDFs need OCR, which needs a server step not built yet — this tool will tell you honestly if your file is scanned.',accept:'.pdf',hint:'PDF files only'},
+{id:'extract-pages',slug:'extract-specific-pages-from-pdf-online-free',keyword:'extract specific pages from pdf online free',icon:'✂️',cat:'pdf',partial:false,title:'Extract Specific Pages From PDF Online Free',desc:'Pull only the pages you need — for example pages 1, 3 and 5–7 — into a new, smaller PDF.',accept:'.pdf',hint:'PDF files only'},
+{id:'compress-image',slug:'compress-image-to-100kb-for-job-application',keyword:'compress image to 100kb for job application',icon:'📷',cat:'image',partial:false,title:'Compress Image to 100KB for Job Application',desc:'Shrink a JPG or PNG photo to under 100KB for job portals and application forms, keeping it as sharp as possible at that size.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
+{id:'passport-photo',slug:'passport-size-photo-35x45-mm-online',keyword:'passport size photo 35x45 mm online free',icon:'🪪',cat:'image',partial:false,title:'Passport Size Photo 35x45 mm Online Free',desc:'Make a correct 35 × 45 mm passport-size photo (413 × 531 px at 300 DPI) from any photo, plus a printable sheet of 8 copies.',accept:'.jpg,.jpeg,.png',hint:'A clear, front-facing photo works best'},
+{id:'pdf-to-excel',slug:'convert-bank-statement-pdf-to-excel-online',keyword:'convert bank statement pdf to excel online',icon:'📊',cat:'convert',partial:true,title:'Convert Bank Statement PDF to Excel Online',desc:'Extract the text lines from a bank-statement PDF into a spreadsheet file (CSV, opens in Excel). Basic line extraction works now; perfect column-by-column table detection needs a server step later.',accept:'.pdf',hint:'PDF bank statements — processed only on your device'},
+{id:'unlock-pdf',slug:'unlock-pdf-without-password-online-free',keyword:'unlock pdf without password online free',icon:'🔓',cat:'pdf',partial:true,title:'Unlock PDF Without Password Online Free',desc:'For your own files only. If your PDF opens without a password but has copy/print restrictions, this re-saves a clean copy. A PDF protected by an open password you don’t know cannot be unlocked here — no tool can do that legitimately.',accept:'.pdf',hint:'Your own PDF files only'},
+{id:'rotate-pdf',slug:'rotate-pdf-pages-and-save-online-free',keyword:'rotate pdf pages and save online free',icon:'🔄',cat:'pdf',partial:false,title:'Rotate PDF Pages and Save Online Free',desc:'Fix sideways or upside-down PDF pages — rotate all pages 90°, 180° or 270° and save the corrected file permanently.',accept:'.pdf',hint:'PDF files only'},
+/* — Tool #11: added by the modular process ONLY (one registry entry
+     here + one module below). No other entry or module was edited. — */
+{id:'reduce-pdf-500kb',slug:'reduce-pdf-size-below-500kb',keyword:'reduce pdf size below 500kb online free',icon:'📉',cat:'pdf',partial:false,isNew:true,title:'Reduce PDF Size Below 500KB Online Free',desc:'Shrink a PDF to under 500KB for application portals, email and uploads with strict size limits. Best effort in your browser — the tool re-saves your PDF in its most compact form and reports the real before/after size honestly.',accept:'.pdf',hint:'PDF files only'}
+];
+function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
+function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
+
+/* FAQs every tool shares, assembled by the engine. A module may add
+   its own extra FAQs in its `faqs` field — those stay inside the module. */
+function baseFaqs(t){
+  var base=[['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.']];
+  if(t.id==='unlock-pdf')base.unshift(['Should I unlock someone else’s PDF?','No. Use this tool only on your own files — for example a statement or certificate issued to you that has copy/print restrictions. Never use it on a file that belongs to someone else.']);
+  if(t.partial)base.unshift(['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.']);
+  return base;
+}
+
+/* =====================================================================
+   BLOCK 3 — TOOL MODULES. One object per tool, keyed by registry id.
+   Each module owns: controls() (its option inputs, or ''), faqs
+   (optional extras) and run(files, U) — its processing only.
+   `U` is SharedUtils. To add a tool, copy any module as a template,
+   change its internals, and add its registry entry. Never edit a
+   module that isn't yours.
+   ===================================================================== */
+var TOOL_MODULES={
+
+/* — Module: compress-pdf — */
+'compress-pdf':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Target: under 100 KB. The tool re-saves the PDF in its most compact form and reports the real before/after size — if a file can’t reach 100 KB in-browser (common for scanned PDFs), it will say so rather than pretend.</p>'},
+  run:async function(files,U){
+    var doc=await U.loadPDF(files[0]);U.setProg(60);
+    var bytes=await U.saveCompact(doc);
+    var note=bytes.length<=102400?'🎉 Under 100 KB — ready to email.':'Result is '+U.fmt(bytes.length)+' — still over 100 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    U.done(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
+  }
+},
+
+/* — Module: merge-pdf — */
+'merge-pdf':{
+  controls:function(){return ''},
+  run:async function(files,U){
+    if(files.length<2){U.fail('Add at least 2 PDF files to merge.');return}
+    var out=await PDFLib.PDFDocument.create();
+    for(var i=0;i<files.length;i++){
+      var src=await U.loadPDF(files[i]);
+      var pages=await out.copyPages(src,src.getPageIndices());
+      pages.forEach(function(p){out.addPage(p)});
+      U.setProg(15+((i+1)/files.length)*70);
+    }
+    var bytes=await out.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'merged.pdf','Merged '+files.length+' files · Result size: '+U.fmt(bytes.length));
+  }
+},
+
+/* — Module: jpg-to-pdf — */
+'jpg-to-pdf':{
+  controls:function(){return ''},
+  run:async function(files,U){
+    var pdf=await PDFLib.PDFDocument.create();var A4=[595.28,841.89];
+    for(var j=0;j<files.length;j++){
+      var buf=await files[j].arrayBuffer();
+      var img=files[j].type.indexOf('png')>-1?await pdf.embedPng(buf):await pdf.embedJpg(buf);
+      var page=pdf.addPage(A4);
+      var s=Math.min((A4[0]-48)/img.width,(A4[1]-48)/img.height);
+      var w=img.width*s,h=img.height*s;
+      page.drawImage(img,{x:(A4[0]-w)/2,y:(A4[1]-h)/2,width:w,height:h});
+      U.setProg(15+((j+1)/files.length)*70);
+    }
+    var bytes=await pdf.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'images-a4.pdf',files.length+' image(s) on A4 pages · Result size: '+U.fmt(bytes.length));
+  }
+},
+
+/* — Module: pdf-to-word (partial — OCR needs a future server step) — */
+'pdf-to-word':{
+  controls:function(){return ''},
+  run:async function(files,U){
+    var lines=await U.extractText(files[0]);var text=lines.join('\n').trim();U.setProg(70);
+    if(text.length<40){U.fail('This PDF appears to be a scanned image — it contains almost no real text ('+text.length+' characters). Converting it needs OCR, which requires a server step that is not built yet. We have NOT faked a conversion. A typed/handwritten-text PDF will work here today.');return}
+    var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Converted</title></head><body>'+lines.filter(function(l){return l.trim()}).map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+'</body></html>';
+    U.done(new Blob(['\ufeff'+html],{type:'application/msword'}),'converted.doc','Extracted '+text.length.toLocaleString()+' characters of real text into an editable Word document. Layout and tables from the original are not preserved in this version.');
+  }
+},
+
+/* — Module: extract-pages — */
+'extract-pages':{
+  controls:function(){return '<label>Pages to extract (e.g. 1, 3, 5-7)<input id="opt-pages" placeholder="1, 3, 5-7"/></label>'},
+  run:async function(files,U){
+    var spec=U.optVal('opt-pages');if(!spec){U.fail('Type the pages to extract, e.g. 1, 3, 5-7.');return}
+    var doc=await U.loadPDF(files[0]);var total=doc.getPageCount();var wanted=[];
+    spec.split(',').forEach(function(part){part=part.trim();if(part.indexOf('-')>-1){var ab=part.split('-');for(var n=parseInt(ab[0]);n<=parseInt(ab[1]);n++)wanted.push(n)}else if(part)wanted.push(parseInt(part))});
+    wanted=wanted.filter(function(n){return n>=1&&n<=total});
+    if(!wanted.length){U.fail('None of those pages exist — this PDF has '+total+' pages.');return}
+    var out=await PDFLib.PDFDocument.create();
+    var cp=await out.copyPages(doc,wanted.map(function(n){return n-1}));
+    cp.forEach(function(p){out.addPage(p)});U.setProg(80);
+    var bytes=await out.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'extracted-pages.pdf','Extracted pages '+wanted.join(', ')+' of '+total+' · Result size: '+U.fmt(bytes.length));
+  }
+},
+
+/* — Module: compress-image — */
+'compress-image':{
+  controls:function(){return '<label>Target size (KB)<input id="opt-kb" type="number" value="100" min="10" max="2000"/></label>'},
+  run:async function(files,U){
+    var target=(parseInt(U.optVal('opt-kb')||'100'))*1024;
+    var blob=await U.compressImageTo(files[0],target);
+    U.done(blob,'compressed-100kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=target?' · 🎉 Under the target size.':' · Could not go lower without making the photo unusable.'));
+  }
+},
+
+/* — Module: passport-photo — */
+'passport-photo':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Output: one 35×45 mm photo (413×531 px, 300 DPI) <strong>and</strong> a printable A4 sheet of 8 copies. The photo is centre-cropped to the 35:45 ratio — use a front-facing photo with headroom.</p>'},
+  run:async function(files,U){
+    var single=await U.cropToRatio(files[0],413,531);U.setProg(55);
+    var pdf=await PDFLib.PDFDocument.create();var pg=pdf.addPage([595.28,841.89]);
+    var imgBytes=await single.arrayBuffer();var emb=await pdf.embedJpg(imgBytes);
+    var pw=35/25.4*72,ph=45/25.4*72;
+    for(var r=0;r<4;r++)for(var c=0;c<2;c++)pg.drawImage(emb,{x:60+c*(pw+30),y:841.89-80-(r+1)*ph-r*24,width:pw,height:ph});
+    var sheet=await pdf.save();U.setProg(85);
+    U.done(new Blob([sheet],{type:'application/pdf'}),'passport-photo-sheet-35x45.pdf','Printable A4 sheet with 8 copies at exactly 35×45 mm. The single photo is the second download button.');
+    U.extraDownload(single,'passport-photo-35x45.jpg','⬇ Single photo (JPG)');
+  }
+},
+
+/* — Module: pdf-to-excel (partial — table detection needs a server) — */
+'pdf-to-excel':{
+  controls:function(){return ''},
+  run:async function(files,U){
+    var lines=await U.extractText(files[0]);var rows=lines.filter(function(l){return l.trim()});U.setProg(70);
+    if(rows.length<3){U.fail('This statement PDF appears to be scanned — almost no real text was found. Perfect statement extraction needs OCR + table detection on a server, which is not built yet. Nothing was faked. A digital (bank-downloaded) statement PDF works today.');return}
+    var csv=rows.map(function(l){return '"'+l.replace(/"/g,'""').split(/\s{2,}/).join('","')+'"'}).join('\n');
+    U.done(new Blob(['\ufeff'+csv],{type:'text/csv'}),'statement.csv','Extracted '+rows.length+' lines into a spreadsheet (CSV opens directly in Excel). Note: this is honest line-by-line extraction — automatic date/credit/debit column detection needs the future server step.');
+  }
+},
+
+/* — Module: unlock-pdf (partial — own files only) — */
+'unlock-pdf':{
+  controls:function(){return ''},
+  run:async function(files,U){
+    try{
+      var doc=await U.loadPDF(files[0]);var bytes=await doc.save();
+      U.done(new Blob([bytes],{type:'application/pdf'}),'unlocked-copy.pdf','Re-saved a clean copy of your own file with restrictions cleared where possible · Size: '+U.fmt(bytes.length));
+    }catch(e){
+      U.fail('This PDF is protected by an open password, so it cannot be opened — and therefore cannot be unlocked — without that password. If it is your file, recover the password from the issuer (bank, employer, board) and try again.');
+    }
+  }
+},
+
+/* — Module: rotate-pdf — */
+'rotate-pdf':{
+  controls:function(){return '<label>Rotate all pages by<select id="opt-rot"><option value="90">90° clockwise</option><option value="180">180° (upside down fix)</option><option value="270">270° clockwise</option></select></label>'},
+  run:async function(files,U){
+    var deg=parseInt(U.optVal('opt-rot')||'90');
+    var doc=await U.loadPDF(files[0]);
+    doc.getPages().forEach(function(p){p.setRotation(PDFLib.degrees(((p.getRotation().angle||0)+deg)%360))});
+    U.setProg(80);
+    var bytes=await doc.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'rotated.pdf','Rotated all '+doc.getPageCount()+' pages by '+deg+'° · Result size: '+U.fmt(bytes.length));
+  }
+},
+
+/* — Module: reduce-pdf-500kb — NEW. Added by the modular process:
+     this module + one TOOL_REGISTRY entry. Nothing else was touched. — */
+'reduce-pdf-500kb':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Target: under 500 KB — the limit many job, visa and university portals set. The tool re-saves the PDF in its most compact form and reports the real before/after size. If a file still can’t reach 500 KB in-browser (common for long scanned PDFs), it will say so rather than pretend — try the Extract Pages tool to split it.</p>'},
+  faqs:[['What is this tool for?','Portals that reject PDFs over 500 KB — job applications, visa and university forms, and email attachments. It is the 500 KB sibling of our 100 KB email compressor, added as a standalone page for this exact search.'],['Why 500 KB and not another size?','Because “reduce pdf size below 500kb” is the exact long-tail search this page was built for. For email, use the 100 KB compressor instead.']],
+  run:async function(files,U){
+    var doc=await U.loadPDF(files[0]);U.setProg(60);
+    var bytes=await U.saveCompact(doc);
+    var note=bytes.length<=512000?'🎉 Under 500 KB — ready to upload.':'Result is '+U.fmt(bytes.length)+' — still over 500 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    U.done(new Blob([bytes],{type:'application/pdf'}),'reduced-below-500kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
+  }
+}
+};
+
+/* =====================================================================
+   BLOCK 1 (engine side) — the shared shell's renderer + router.
+   Renders the homepage, tool pages, related tools and the builders'
+   registry table purely from TOOL_REGISTRY + TOOL_MODULES.
+   Never add tool-specific code here — it belongs in the module.
+   ===================================================================== */
+var cur=null;
+function badgeHTML(t){
+  if(t.partial)return '<span class="badge partial">PARTIAL — READ NOTE</span>';
+  if(t.isNew)return '<span class="badge new">NEW · ADDED AS A MODULE</span>';
+  return '<span class="badge">✓ WORKS IN BROWSER</span>';
+}
+function cardHTML(t){return '<article class="card" onclick="location.hash=\'#/'+t.slug+'\'"><div class="ic">'+t.icon+'</div><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc.split('.')[0])+'.</p>'+badgeHTML(t)+'<span class="slug">/'+t.slug+'</span></article>'}
+function renderGrid(list){$('toolsGrid').innerHTML=list.map(cardHTML).join('');$('noResults').style.display=list.length?'none':'block'}
+function renderRegistryTable(){
+  $('regTableBody').innerHTML=TOOL_REGISTRY.map(function(t,i){
+    return '<tr><td>'+(i+1)+'</td><td><code>'+t.id+'</code></td><td><a href="#/'+t.slug+'">/'+t.slug+'</a><br/><span class="kw">“'+esc(t.keyword)+'”</span></td><td>'+(t.partial?'Partial — honest note on page':(t.isNew?'Live · newest module':'Live'))+'</td></tr>';
+  }).join('');
+}
+/* homepage: initial render + search + filters — all registry-driven */
+renderGrid(TOOL_REGISTRY);
+renderRegistryTable();
+document.querySelector('#chips .chip[data-f="all"]').textContent='All '+TOOL_REGISTRY.length+' tools';
+$('search').addEventListener('input',function(){var q=this.value.toLowerCase();renderGrid(TOOL_REGISTRY.filter(function(t){return (t.title+' '+t.slug+' '+t.keyword+' '+t.cat).toLowerCase().indexOf(q)>-1}))});
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.f;renderGrid(f==='all'?TOOL_REGISTRY:TOOL_REGISTRY.filter(function(t){return t.cat===f}))})});
+
+/* routing — one shared tool template for every registry slug */
+function route(){
+  var h=location.hash.replace(/^#\//,'');
+  var views=['view-home','view-tool','view-about','view-contact','view-privacy','view-developers'];
+  views.forEach(function(v){$(v).classList.remove('on')});
+  var t=registryBySlug(h);
+  if(t){openTool(t);$('view-tool').classList.add('on');}
+  else if(h==='about'){$('view-about').classList.add('on');document.title='About — ToolForgeHub';}
+  else if(h==='contact'){$('view-contact').classList.add('on');document.title='Contact — ToolForgeHub';}
+  else if(h==='privacy'){$('view-privacy').classList.add('on');document.title='Privacy Policy — ToolForgeHub';}
+  else if(h==='developers'){$('view-developers').classList.add('on');document.title='How We Add New Tools — ToolForgeHub';}
+  else{$('view-home').classList.add('on');document.title='ToolForgeHub — Free Online PDF & Image Tools, No Signup';}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* open a tool page: registry config + the module's own pieces */
+function openTool(t){
+  cur=t;SharedUtils.reset();
+  var mod=TOOL_MODULES[t.id];
+  document.title=t.title+' — ToolForgeHub';
+  $('tSlug').textContent='/'+t.slug;
+  $('tTitle').textContent=t.title;
+  $('tDesc').textContent=t.desc;
+  $('tKeyword').textContent=t.keyword;
+  var b=$('tBadge');
+  b.textContent=t.partial?'PARTIAL — HONEST NOTE BELOW':(t.isNew?'NEW · ✓ WORKS FULLY IN YOUR BROWSER':'✓ WORKS FULLY IN YOUR BROWSER');
+  b.className='badge'+(t.partial?' partial':(t.isNew?' new':''));
+  $('tNote').innerHTML=t.partial?'<div class="note"><strong>Honest status:</strong> '+esc(t.desc)+'</div>':(t.id==='unlock-pdf'?'<div class="note"><strong>Your own files only.</strong> Use this only on PDFs that belong to you.</div>':(t.isNew?'<div class="ok"><strong>New tool:</strong> this page was added as a single module through our registry — see <a href="#/developers">how we add new tools</a>.</div>':''));
+  $('dropHint').textContent=t.hint+' — tap to choose, it stays on your device';
+  var fi=$('fileInput');fi.accept=t.accept;fi.multiple=!!t.multiple;
+  var ctl=mod&&mod.controls?mod.controls():'';
+  $('tControls').innerHTML=ctl;$('tControls').style.display=ctl?'grid':'none';
+  $('runBtn').textContent='Process: '+t.title;
+  $('tSteps').innerHTML=['<div class="step"><b>1 · Add your file</b><p>Drag &amp; drop or tap the box above. '+(t.multiple?'You can add more than one file.':'')+'</p></div>','<div class="step"><b>2 · '+(ctl?'Set options &amp; process':'Process')+'</b><p>Press the process button and watch the progress bar. Everything happens on your device.</p></div>','<div class="step"><b>3 · Download</b><p>Save the result from the green download button. Check the file size shown before you submit it anywhere.</p></div>'].join('');
+  var faqs=baseFaqs(t).concat(mod&&mod.faqs?mod.faqs:[]);
+  $('tFaq').innerHTML=faqs.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join('');
+  $('tRelated').innerHTML=TOOL_REGISTRY.filter(function(x){return x.id!==t.id}).slice(0,3).map(cardHTML).join('');
+}
+
+/* shared upload wiring (shell-level, used by every module) */
+var drop=$('drop'),fi=$('fileInput');
+drop.addEventListener('click',function(){fi.click()});
+['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(ev){SharedUtils.addFiles(ev.dataTransfer.files)});
+fi.addEventListener('change',function(){SharedUtils.addFiles(fi.files);fi.value=''});
+
+/* run button: dispatch to the CURRENT tool's module only */
+$('runBtn').addEventListener('click',async function(){
+  if(!cur)return;
+  var files=SharedUtils.files;
+  if(!files.length){SharedUtils.fail('Add a file first — drag & drop it or tap the box above.');return}
+  var mod=TOOL_MODULES[cur.id];
+  if(!mod){SharedUtils.fail('This tool’s module is missing — please report it from the Contact page.');return}
+  $('resultBox').classList.remove('show');$('extraDl').innerHTML='';
+  SharedUtils.setProg(15);$('status').textContent='Working on your device…';
+  try{await mod.run(files,SharedUtils)}
+  catch(err){SharedUtils.fail('Something went wrong with that file: '+(err.message||err)+'. Check it opens normally and try again.')}
+});
+route();
+</script>
+</body>
+</html>

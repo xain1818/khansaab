@@ -1,0 +1,136 @@
+Hi Zain,
+
+Here is the detailed keyword-hunting report for your universal tool website.
+Research date: 28 Nov 2026. Research only - nothing built, bought, or registered.
+
+HONEST NOTE ON NUMBERS FIRST
+No search-volume or keyword-difficulty figures in this report are verified. The agent did not invent any volume/KD scores. Every keyword is labelled "estimate / not verified" for volume and difficulty. The low-competition judgement comes from what was actually seen in live search results (who ranks, how strong they are, whether the exact long-tail phrase is covered). You must verify each keyword in a tool before building its page - see "How to verify" below.
+
+TOP 10 STARTER KEYWORDS (ranked, easiest wins first)
+1. compress pdf below 100kb for email - Compress PDF - do / convert - Exact size target + purpose. Big brands target "compress PDF", not "below 100kb for email". Small client-side sites rank here. Slug: /compress-pdf-below-100kb-for-email
+2. merge 2 pdf files online free without signup - Merge PDF - do - "2 pdf files" + "without signup" is very specific. SERP is full of small no-signup tool sites rather than only giants. Slug: /merge-2-pdf-files-online-free-without-signup
+3. jpg to pdf in a4 size for printing - JPG to PDF - do / convert - Purpose modifier (A4 + printing) that generic pages do not optimise for. Slug: /jpg-to-pdf-a4-size-for-printing
+4. convert scanned pdf to word online free - PDF to Word (OCR) - do / convert - "Scanned" is the key modifier. Small sites rank alongside Smallpdf. Slug: /convert-scanned-pdf-to-word-online-free
+5. extract specific pages from pdf online free - Split PDF - do - More specific than "split PDF". Users want 1-2 pages out. Slug: /extract-specific-pages-from-pdf-online-free
+6. compress image to 100kb for job application - Compress Image - do / convert - Size target + job-application purpose. Slug: /compress-image-to-100kb-for-job-application
+7. passport size photo 35x45 mm online free - Passport Photo / Image Resize - do - Exact dimension (35x45 mm) + free. Small dedicated sites rank. High value for Pakistan/UK/EU applicants. Slug: /passport-size-photo-35x45-mm-online
+8. convert bank statement pdf to excel online - PDF to Excel - do / convert - Specific document type, not generic "PDF to Excel". Niche tools rank. Slug: /convert-bank-statement-pdf-to-excel-online
+9. unlock pdf without password online free - Unlock PDF - do - Small free tools rank. Page must say "for your own files only". Slug: /unlock-pdf-without-password-online-free
+10. rotate pdf pages and save online free - Rotate PDF - do - "And save" signals the real pain. Small sites rank. Slug: /rotate-pdf-pages-and-save-online-free
+
+FULL GROUPED LIST - 40 KEYWORDS
+Merge PDF (4)
+- merge 2 pdf files online free without signup (Top 10 #2)
+- merge pdf files for university application online - /merge-pdf-for-university-application
+- combine scanned pdf pages into one pdf online - /combine-scanned-pdf-pages-into-one-pdf
+- merge pdf on mobile without app - /merge-pdf-on-mobile-without-app
+
+Split PDF (3)
+- extract specific pages from pdf online free (Top 10 #5)
+- split pdf by pages online free no signup - /split-pdf-by-pages-online-free
+- extract one page from pdf for whatsapp - /extract-one-page-from-pdf-for-whatsapp
+
+Compress PDF (5)
+- compress pdf below 100kb for email (Top 10 #1)
+- compress pdf to 200kb for job application - /compress-pdf-to-200kb-for-job-application
+- reduce pdf size below 500kb online free - /reduce-pdf-size-below-500kb
+- compress scanned pdf online free - /compress-scanned-pdf-online-free
+- compress pdf below 1mb for whatsapp - /compress-pdf-below-1mb-for-whatsapp
+
+PDF to Word (3)
+- convert scanned pdf to word online free (Top 10 #4)
+- convert handwritten pdf to word online - /convert-handwritten-pdf-to-word-online
+- convert pdf to word for job application cv - /convert-pdf-to-word-for-job-application-cv
+
+Word to PDF (2)
+- word to pdf for job application online free - /word-to-pdf-for-job-application
+- convert docx to pdf a4 size online - /convert-docx-to-pdf-a4-size
+
+JPG to PDF (3)
+- jpg to pdf in a4 size for printing (Top 10 #3)
+- convert multiple jpg to one pdf online free - /convert-multiple-jpg-to-one-pdf
+- jpg to pdf for university admission form - /jpg-to-pdf-for-university-admission
+
+PDF to JPG / PNG (2)
+- convert pdf to jpg 300 dpi online free - /convert-pdf-to-jpg-300-dpi
+- pdf to jpg for whatsapp status - /pdf-to-jpg-for-whatsapp-status
+
+Rotate PDF (2)
+- rotate pdf pages and save online free (Top 10 #10)
+- rotate scanned pdf pages online - /rotate-scanned-pdf-pages-online
+
+Unlock PDF (2)
+- unlock pdf without password online free (Top 10 #9)
+- remove password from pdf for printing - /remove-password-from-pdf-for-printing
+
+Protect PDF (2)
+- protect pdf with password online free - /protect-pdf-with-password-online-free
+- add password to pdf for email - /add-password-to-pdf-for-email
+
+PDF to Excel (2)
+- convert bank statement pdf to excel online (Top 10 #8)
+- convert pdf table to excel online free - /convert-pdf-table-to-excel-online
+
+PDF to Text / OCR (2)
+- extract text from scanned pdf online free - /extract-text-from-scanned-pdf-online-free
+- convert image to text online free ocr - /convert-image-to-text-online-free-ocr
+
+Watermark / Page Numbers (2)
+- add confidential watermark to pdf online free - /add-confidential-watermark-to-pdf-online
+- add page numbers to pdf online free - /add-page-numbers-to-pdf-online-free
+
+Image tools (4)
+- compress image to 100kb for job application (Top 10 #6)
+- passport size photo 35x45 mm online free (Top 10 #7)
+- remove background from passport photo online free - /remove-background-from-passport-photo-online-free
+- heic to jpg converter online free no signup - /heic-to-jpg-converter-online-free
+
+Extra / later-batch (2)
+- convert pdf to png online free - /convert-pdf-to-png-online-free
+- resize image to 20kb for online form - /resize-image-to-20kb-for-online-form
+
+Volume/difficulty for all 40: estimate / not verified.
+
+WHAT IS RANKING NOW - EVIDENCE FROM LIVE SERPS (28 Nov 2026)
+- The obvious long-tails are already crowded with small sites, not just giants. For merge PDF variants, small sites rank. For scanned-PDF-to-Word: formspal.com, sarvkit.com. For bank-statement-to-Excel: pdf2statement.com, banktorows.com. For watermark: pdfcommunity.org, lurapdf.com. For HEIC-to-JPG: phcode.dev, allutil.com, orbitcorner.com. This is good news: it proves Google will rank small, focused tool sites, but the winning edge is even more specific modifiers (size, purpose, document type, device), not just "free online".
+- What big brands do NOT cover well: exact file-size targets (100kb / 200kb / 20kb), purpose-specific pages (for email, for job application, for WhatsApp, for university admission), scanned/handwritten inputs, specific document types (bank statement, CV, admission form), and "and save" / "without signup" / "on mobile without app" angles. iLovePDF, Smallpdf and Adobe optimise their main tool pages for head terms and push Pro plans; they rarely build a page for "compress pdf below 100kb for email".
+- Weak-SERP signals seen repeatedly: forums/Reddit/Quora answers, thin blog guides with no tool, old posts, and small one-person tool sites with little content. Those are the pages a new site can outrank with a working tool + a short how-to guide on the same page.
+
+FUTURE / EMERGING OPPORTUNITIES
+- New formats: HEIC/HEIF (iPhone default), WebP, AVIF - "heic to jpg", "webp to jpg", "avif to png", "convert iphone photo to jpg for upload".
+- AI-flavoured angles (careful, crowded fast): "summarise pdf online", "chat with pdf", "extract text from handwritten notes" - only as later pages, after the core 10 are live.
+- Pakistan / South-Asia-specific modifiers (untested, high potential, needs verification): CNIC-size photo, NADRA / passport / visa photo sizes, HEC / university admission document sizes, FBR / tax-form PDFs, "for Rozee / job portal", fee-challan PDF, domicile / transcript scanning. Local-intent pages face far less competition than global English head terms.
+- Form-limit sizes as a keyword family: 20kb, 50kb, 100kb, 200kb, 500kb, 1MB - for images and PDFs, for "online form", "job application", "admission", "email", "WhatsApp". Each size x purpose is a potential page; build the ones that verify.
+- WhatsApp-first use cases: compress/send/share via WhatsApp, PDF-to-JPG for WhatsApp status, extract one page for WhatsApp - huge in Pakistan, barely targeted by Western tool sites.
+- Question keywords (People Also Ask / autosuggest style): "how to merge 2 pdf files without software", "how to reduce pdf size below 100kb", "how do I convert a scanned pdf to word", "how to unlock a pdf I forgot the password for", "what size is a passport photo in mm", "how to convert heic to jpg on windows". These make good FAQ sections on the tool pages and, later, supporting blog/guide pages that link to the tool.
+- Related keywords for later pages: PDF to PowerPoint, PDF to PNG, compress PNG, resize image for Instagram/LinkedIn, image to PDF for CNIC, QR code generator, word counter, text-to-speech for PDF, sign PDF online, delete pages from PDF, reorder PDF pages, PDF to ZIP, split image, crop image to exact mm/cm.
+
+HOW TO VERIFY EACH KEYWORD BEFORE BUILDING
+1. Google it manually (free, most important): search the exact phrase in an incognito window. Count how many of the top 10 are (a) big brands, (b) small tool sites, (c) forums/Reddit/Quora, (d) thin blog posts with no tool. If 3+ of the top 10 are weak, it is a real opening.
+2. Check the exact-match title: if no top-10 result has the exact phrase in its title/H1, the keyword is under-served.
+3. LowFruits (paid, about $25/mo, best for this strategy): paste a seed keyword, filter for weak SERPs - it flags keywords where forums, Quora, Reddit or weak sites rank.
+4. KWFinder / KeySearch (cheaper Ahrefs alternatives): check difficulty - aim for KD under about 30 - and volume - aim for at least about 20 searches/month. Below 20/month is fine for a first page only if the SERP is very weak.
+5. Google Keyword Planner (free with a Google Ads account, no spend needed): sanity-check volume bands; treat its ranges as rough.
+6. Ahrefs free / Google Search Console (later): once the first pages are live, Search Console shows the real queries bringing impressions - that data replaces all estimates.
+7. Rule before building any page: exact-phrase title + working tool on the page + short how-to/FAQ (300-500 words answering the question).
+
+RISKS - KEYWORDS TO AVOID
+- Head terms: "merge pdf", "compress pdf", "pdf to word", "jpg to pdf", "split pdf" - owned by iLovePDF, Smallpdf, Adobe. Do not build a page targeting only these.
+- Trademarked / brand terms: anything with "iLovePDF", "Smallpdf", "Adobe", "ILovePDF alternative" as the target - trademark risk and unwinnable.
+- "Crack / bypass / hack" wording: avoid "crack pdf password", "bypass pdf lock", "hack pdf". For Unlock PDF, the page must say clearly it is for your own files only.
+- Too broad / wrong intent: "free pdf", "pdf online", "pdf tools", "edit pdf" - vague, giant-dominated.
+- Software-download intent: "download pdf merger", "best pdf software" - these searchers want an app, not a web page.
+- Low-value / no-tool keywords: pure definition queries ("what is a pdf").
+- Unlock PDF legal/ethical note: only ever frame it as removing a password from your own document; never promise to open someone else's locked file.
+- Do not build on volume guesses: every keyword above is unverified for volume - if LowFruits/KWFinder shows about 0 volume AND a strong top 10, skip it and take the next one from the list.
+
+RECOMMENDED ORDER OF WORK
+1. Verify the Top 10 in LowFruits/KWFinder + manual SERP check (1-2 days).
+2. Build the Top 10 tool pages first, one keyword per page, exact phrase in title/H1/slug.
+3. Then build the rest of the 40 in group order, starting with Compress PDF and Merge PDF groups.
+4. Add the FAQ/question keywords onto the matching tool pages rather than as separate pages at first.
+5. Only after 10+ pages are live and indexed: check Search Console for real queries, then expand into the future-opportunities list (HEIC/WebP, Pakistan-specific, form-size family).
+
+Bottom line: the 40 keywords above are real, specific, and checked against live SERPs, but none has verified volume/difficulty. The strongest, most defensible starters are #1 (compress pdf below 100kb for email), #2 (merge 2 pdf files without signup), and #3 (jpg to pdf A4 for printing), because their exact phrases are under-served by big brands and the current top 10 is full of small, beatable sites. Nothing here requires buying a domain or building yet - Zain should approve the Top 10 after verification, then give the build command.
+
+- khan saab

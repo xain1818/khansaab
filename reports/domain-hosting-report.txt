@@ -1,0 +1,70 @@
+Hi Zain,
+
+Here is the detailed domain + hosting report for your universal tool website.
+Research date: 28 November 2026. Research only - nothing bought, registered, reserved, or built.
+
+KEY FINDING
+Almost every obvious "tool + word" .com is already taken or a live tool site in 2026. Only a handful of usable names had no live .com site found, and even those need a live registrar check before buying - web search cannot prove a domain is free. On hosting, the cheapest good setup is $0 hosting + an about $11/year domain.
+Exchange rate used: 1 USD about Rs 276 (28 Nov 2026). PKR figures are approximate.
+
+PART 1 - TOP 10 .COM DOMAINS (RANKED)
+1. toolforgehub.com - Could not verify definitively, no live .com site found. Forge = build/make tools; hub = many tools in one place. Universal, not PDF-only. 13 letters, a bit long, but clear and brandable.
+2. toolcraftly.com - Could not verify definitively, no direct hit for this exact spelling. Craft = well-made, quality tools. Friendly, easy to say. 12 letters.
+3. toolhive.com - Could not verify definitively, no live .com site found, BUT brand is crowded. Short (8 letters), memorable. Risk: ToolHive already exists as toolhive.io, a CNC software, Stacklok toolhive, and toolhives.netlify.app - high confusion risk.
+4. toolwalla.com - Could not verify definitively, no clear live site for this exact spelling. Walla is familiar in Pakistan/South Asia (like tools wala), easy to say. 10 letters. Risk: close to existing Tools Wala brands; less international.
+5. toolfuse.com - Likely taken / parked. Short and good, but DNS records exist since Aug 2011 - almost certainly registered/parked. Expect taken or premium price.
+6. toolary.com - Likely taken. Short, dictionary-like. But a Chrome extension called Toolary exists - probably registered, plus brand-confusion risk.
+7. toolmingle.com - TAKEN. Registered 11 Feb 2025, expires 11 Feb 2027 (registrar: Hostinger). Do not use.
+8. toolswift.com - TAKEN, live direct competitor. Live site with 100+ free tools (registered 2021). Do not use.
+9. toolnest.com - NOT RECOMMENDED, brand extremely crowded. The .com itself had no live site found, but ToolNest is used by 5+ live tool sites. Confusion is near-certain. Do not use.
+10. toolzenly.com - TAKEN, live direct competitor. Live site with 190+ tools including 44 PDF tools. Do not use.
+
+Also checked and taken/live (do not use): toolcrate.com, toolsprout.com, toolmintly.com, toolzenith.com, toolora.com, toolkaro.com, gotoolkit.com, toolnestly.com, toolvana.com, toolvibe.com, toolmigo.com, toolloop.com, tooloop.com, toolhuddle.com, toolsnaply.com, toolkitly.com, toolquik.com, toolzaply.com.
+
+Shortlist: check toolforgehub.com first, then toolcraftly.com. If both are taken at the registrar, toolhive.com and toolwalla.com are fallbacks, but weigh their brand-confusion risk first.
+
+PART 2 - CHEAPEST .COM REGISTRARS (FIRST YEAR AND RENEWAL)
+A cheap first year with an expensive renewal is where most beginners lose money. Verisign raised the .com wholesale fee to $10.97 on 1 Nov 2026, so no .com can honestly cost less than about $11.17/year long-term.
+
+- Spaceship: $9.48 first year (sale), $10.68/yr renewal, 3-year total $30.84 (about Rs 8,500), free WHOIS privacy. Cheapest to keep.
+- Cloudflare Registrar: $11.17 first year, $11.17/yr renewal flat at cost, 3-year total $33.51 (about Rs 9,250), free privacy. Cheapest honest price, zero markup. Must use Cloudflare nameservers.
+- Porkbun: $11.81 first year, $11.81/yr renewal flat, 3-year total $35.43 (about Rs 9,800), free privacy. Best all-rounder for a beginner.
+- Dynadot: $11.62 first year and renewal flat, about $34.86 for 3 years, free privacy.
+- Namecheap: $12.08 first year sale ($15.98 regular), renewal $19.98/yr + $0.20 ICANN, about $52 for 3 years. Popular, but renewal is about 80 percent higher. Flagged.
+- GoDaddy: $0.01 first year (needs 3-year purchase), renewal $22.99/yr. Worst renewal trap. Avoid.
+- Hostinger: Free 1 year with annual hosting, renewal about $19.99/yr. Only cheap if you host with them.
+
+Cheapest good advice: register at Porkbun ($11.81/yr flat, about Rs 3,260/yr) or Cloudflare Registrar ($11.17/yr, about Rs 3,080/yr). Avoid Namecheap/GoDaddy for the domain itself.
+
+If the .com is taken, prefer a different .com name over a fancy extension. .app is the best fallback (about $7.68-11.18 first year, about $23.18 renewal, HTTPS forced). Avoid .tools ($35-53 renewal), .io ($57-76 renewal), and .co ($45.48 renewal).
+
+PART 3 - HOSTING COMPARISON (CHEAPEST GOOD OPTIONS)
+1. Cloudflare Pages (static): $0/mo, free forever, renewal $0/mo. Fastest, served from 330+ cities, global CDN, unlimited bandwidth. Fits many SEO pages: up to 20,000 files/site. AdSense: yes. Downside: static only, PDF/image tools must run in the browser (JavaScript/WASM); needs some technical setup (Git/CLI). No cPanel, no email hosting.
+2. Namecheap Stellar (shared): about $1.98-2.28/mo, about $22.88-27.36 for year 1 (about Rs 6,300-7,550). Renewal $55.88/yr (about $4.66/mo, about Rs 15,400/yr). Speed slower, TTFB about 461-840 ms. Uptime 99.89-99.98 percent. Fits many SEO pages: 3 sites, 20 GB SSD, unmetered bandwidth. AdSense: yes. Downside: slowest, backups only twice a week, renewal is 2.4x the first year.
+3. Hostinger Premium (shared, Pakistan): Rs 599/mo on 48-month term = Rs 28,752 upfront, free domain 1 yr, free SSL. Renewal Rs 1,699/mo (about Rs 20,400/yr) + domain about Rs 5,500/yr = about Rs 25,900/yr. Speed fast, TTFB about 178-483 ms, LiteSpeed + NVMe. Uptime 99.99 percent. AdSense: yes. Downside: renewal jumps about 2.8x and needs a 48-month lock-in for the best price.
+
+Also noted, not recommended as cheap picks: SiteGround StartUp $2.99/mo intro, renews $17.99/mo. Bluehost Starter $3.99/mo intro, renews $9.99/mo.
+
+RECOMMENDED PICK - CHEAPEST GOOD OPTION
+Cloudflare Pages ($0) + domain at Porkbun/Cloudflare (about $11-12/yr, about Rs 3,100-3,300/yr). Total: about Rs 3,100/year, all-in.
+Why: free, fastest (global CDN), unlimited bandwidth, and it matches how successful competitors work - tools run as JavaScript in the visitor browser with no backend. That scales to hundreds of SEO pages at zero extra cost.
+Catch: it needs someone to build/deploy a static site (no cPanel point-and-click). If you want the simplest beginner setup instead, the fallback pick is Namecheap Stellar - about Rs 10,750 first year, then about Rs 18,700/year at renewal. Hostinger PK is only worth it if you prefer PKR billing and the free first-year domain, and you accept the steep Rs 1,699/mo renewal.
+
+Total first-year cost comparison (approx, at Rs 276 per USD):
+- Cloudflare Pages + Porkbun .com: about Rs 3,300 year 1, about Rs 3,300 every year after
+- Namecheap Stellar + Porkbun .com: about Rs 10,750 year 1, about Rs 18,700 every year after
+- Hostinger Premium PK (48-mo deal): Rs 28,752 upfront (covers 4 yrs hosting), about Rs 25,900/yr at renewal
+
+PART 4 - RISKS AND NEXT STEPS BEFORE CHOOSING
+1. Re-check availability live at a registrar. The could-not-verify names (toolforgehub, toolcraftly, toolhive, toolwalla) had no live site in search, but only a registrar search (Spaceship, Porkbun, or Cloudflare) proves a name is free. Check all 4 in one search before deciding.
+2. Watch the renewal, not the first year. GoDaddy ($22.99/yr), Namecheap ($19.98/yr), .tools ($35-53/yr) and .io ($57-76/yr) renewals are the traps. Flat-price registrars (Porkbun $11.81, Cloudflare $11.17, Spaceship $10.68) have no surprise.
+3. Trademark / brand closeness. Stay away from anything close to iLovePDF, Smallpdf, ToolZen/Toolzenly, ToolNest, ToolSwift, ToolHive, ToolMigo - all live competitors.
+4. Do not buy for-sale names. Several checked names are listed on aftermarket sites at premium prices - skip those.
+5. Turn on auto-renew + free WHOIS privacy at whichever registrar is chosen.
+6. AdSense later, not day one. AdSense needs real content on each tool page plus About/Contact/Privacy pages, and approval takes time. Static hosting (Cloudflare Pages) is fully AdSense-compatible.
+7. Payment from Pakistan: Hostinger PK bills in PKR; Porkbun/Cloudflare/Namecheap bill in USD (international debit/credit card needed - verify the card works for USD payments before checkout).
+8. SEO plan stays the same: 1 tool = 1 page = 1 long-tail keyword; do not target head keywords the big brands own.
+
+Nothing was bought, registered, reserved, or built. This report is for your approval first.
+
+- khan saab
