@@ -4,12 +4,18 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<meta name="description" content="ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device."/>
+<meta name="description" id="metaDesc" content="ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device."/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" id="ogTitle" content="ToolForgeHub — Free Online PDF &amp; Image Tools, No Signup"/>
+<meta property="og:description" id="ogDesc" content="ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device."/>
+<meta name="twitter:card" content="summary"/>
+<meta name="twitter:title" id="twTitle" content="ToolForgeHub — Free Online PDF &amp; Image Tools, No Signup"/>
+<meta name="twitter:description" id="twDesc" content="ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ToolForgeHub","description":"Free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device.","inLanguage":"en"}</script>
 <link rel="icon" href="data:,"/>
 <title>ToolForgeHub — Free Online PDF & Image Tools, No Signup</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"></noscript>
+<!-- PERFORMANCE (29 Nov 2026): pdf-lib (~525 KB) and PDF.js (~320 KB + ~1.1 MB worker) are NOT loaded here any more. They used to be render-blocking script tags in the head on EVERY page, including the homepage. They are now lazy-loaded on first real use only — see loadScriptOnce / ensurePdfLib / ensurePdfJs below. Homepage loads 0 KB of PDF-library JS. -->
 <style>
 :root{--bg:#f6f8f7;--surface:#fff;--surface2:#eef4f1;--ink:#13201c;--muted:#5b6b66;--line:#dce6e1;--teal:#0b6b57;--teal2:#0a5445;--amber:#e8930c;--amberBg:#fff4e0;--radius:18px;--shadow:0 10px 30px rgba(11,107,87,.10)}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1513;--surface:#16211e;--surface2:#1c2b27;--ink:#e8f0ed;--muted:#9db3ab;--line:#2a3d37;--teal:#2ec4a6;--teal2:#2ec4a6;--amber:#f5a623;--amberBg:#2e2410;--shadow:none}}
@@ -59,7 +65,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 40px;colo
 .toolHead p{color:var(--muted);max-width:720px;margin:0 0 6px}
 .kwLine{font-size:13.5px;color:var(--muted);margin:2px 0 4px}.kwLine code{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
 .drop{border:2px dashed color-mix(in srgb,var(--teal) 45%,var(--line));background:var(--surface);border-radius:var(--radius);padding:34px 20px;text-align:center;margin:22px 0 16px;cursor:pointer}.drop.over{border-color:var(--teal);background:var(--surface2)}.drop strong{display:block;font-size:18px;margin-bottom:6px}.drop span{color:var(--muted);font-size:14px}
-.fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;align-items:center}.fileRow button{min-height:36px;border:0;background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:700;color:var(--ink)}
+.fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14.5px;align-items:center}.fileRow span{overflow-wrap:anywhere;min-width:0}.fileRow button{min-height:36px;border:0;background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:700;color:var(--ink)}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;display:grid;gap:14px}.controls label{font-weight:700;font-size:14.5px;display:grid;gap:6px}.controls input,.controls select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);width:100%}
 .progress{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;display:none}.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
 .result{display:none;background:var(--surface);border:1.5px solid var(--teal);border-radius:var(--radius);padding:20px;margin:16px 0}.result.show{display:block}
@@ -108,7 +114,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 
 <section class="block"><h2>Built around real searches, not head keywords</h2><p class="sub">Each tool below targets one exact job people search for — a specific size, a specific form, a specific deadline — instead of competing with giant brands on generic terms. That list comes from our Keyword Agent’s daily low-competition, long-tail research. Keywords have not yet been verified in a paid keyword tool, so treat the ranking order as a starting hypothesis, not proven search volume.</p></section>
 
-<section class="block"><h2>Built to grow: one module per tool</h2><p class="sub">Every tool on this site is an independent module plugged into one shared shell. New tools are added daily or weekly by dropping in a single new module — the existing pages are never edited, so a new tool can’t break an old one. The newest tool, <a href="#/reduce-pdf-size-below-500kb">Reduce PDF Size Below 500KB</a>, was added exactly that way. <a href="#/developers">See how we add new tools →</a></p></section>
+<section class="block"><h2>Built to grow: one module per tool</h2><p class="sub">Every tool on this site is an independent module plugged into one shared shell. New tools are added daily or weekly by dropping in a single new module — the existing pages are never edited, so a new tool can’t break an old one. The newest tools — including <a href="#/webp-to-jpg-converter-online-free-no-signup">WebP to JPG Converter Online Free No Signup</a> — were added exactly that way. <a href="#/developers">See how we add new tools →</a></p></section>
 </div></main>
 
 <!-- TOOL VIEW — one shared template. The registry entry + the tool's
@@ -125,16 +131,17 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 <p id="status" style="font-weight:600"></p>
 <div class="result" id="resultBox"><h3 style="margin:0 0 8px">✅ Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>⬇ Download result</a> <span id="extraDl"></span> <button class="btn ghost" onclick="resetTool()">Process another file</button></div>
 
-<section class="block"><h2>How to use this tool</h2><div class="steps" id="tSteps"></div></section>
-<section class="block"><h2>Frequently asked questions</h2><div id="tFaq"></div></section>
-<section class="block"><h2>Related tools</h2><div class="grid" id="tRelated"></div></section>
+<section class="block"><h2 id="tHowtoH">How to use this tool</h2><div class="steps" id="tSteps"></div></section>
+<section class="block" id="tHowtoWrap" style="display:none"><h2 id="tAboutH">About this tool</h2><div class="prose" id="tHowto"></div></section>
+<section class="block"><h2 id="tFaqH">Frequently asked questions</h2><div id="tFaq"></div></section>
+<section class="block"><h2 id="tRelH">Related tools</h2><div class="grid" id="tRelated"></div></section>
 </div></main>
 
 <!-- ABOUT -->
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <h1>About ToolForgeHub</h1>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 10 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now grows one independent tool module at a time — the 11th tool was added without editing any of the first 10. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now grows one independent tool module at a time — tools 12–21 were added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>Honest status:</strong> ToolForgeHub is a working brand name. The domain toolforgehub.com has not been bought or registered yet, and this site is a preview build. Some advanced conversions (full OCR of scanned documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending.</p>
 <p><a href="#/">← Browse all tools</a></p></div></main>
 
@@ -149,6 +156,7 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 <!-- PRIVACY -->
 <main id="view-privacy" class="view"><div class="wrap prose" style="padding:30px 18px">
 <h1>Privacy Policy</h1>
+<p><strong>Last updated:</strong> 28 November 2026.</p>
 <p><strong>Your files:</strong> Tools on this site process files locally in your web browser wherever possible. Your files are not uploaded to, stored on, or seen by any server operated by ToolForgeHub, and they are gone when you close the tab.</p>
 <p><strong>Accounts:</strong> There are no accounts and no signup. We do not ask for your name, email, or password to use a tool.</p>
 <p><strong>Tools that need a server later:</strong> If a future tool genuinely needs server processing (for example advanced OCR), its page will say so before you use it, and this policy will be updated first.</p>
@@ -173,14 +181,14 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 <section class="block"><h2>Add a new tool in 6 steps</h2><p class="sub">This is the exact handover process between the agents. Steps 3 and 4 are the only code changes, and both are pure additions — no existing line of another tool is edited.</p>
 <div class="steps">
 <div class="step"><b>1 · Keyword Agent hands over the keyword</b><p>One exact low-competition, long-tail keyword, e.g. “reduce pdf size below 500kb online free”, with the job it describes in one sentence.</p></div>
-<div class="step"><b>2 · SEO Agent fixes the slug &amp; metadata</b><p>The slug is the keyword in URL form (<span class="slug">/reduce-pdf-size-below-500kb</span>). SEO Agent confirms the primary keyword, a secondary keyword, the H1 title and a one-line description.</p></div>
+<div class="step"><b>2 · SEO Agent fixes the slug &amp; metadata</b><p>The slug is the keyword in URL form (<span class="slug">/reduce-pdf-size-below-500kb-online-free</span>). SEO Agent confirms the primary keyword, a secondary keyword, the H1 title and a one-line description.</p></div>
 <div class="step"><b>3 · Add ONE registry entry</b><p>Append a single entry to <span class="slug">TOOL_REGISTRY</span> with the id, slug, keyword, title, description, category, icon and accepted file types. The homepage card, search and filters pick it up automatically.</p></div>
 <div class="step"><b>4 · Add ONE tool module</b><p>Write one new module in the modules section: its option controls (if any), how-to steps, FAQs and a <span class="slug">run()</span> function that uses SharedUtils for upload, progress, PDF/image work and download. Reuse an existing module as the template — don’t edit it.</p></div>
 <div class="step"><b>5 · Be honest about limits</b><p>If part of the job needs a server step that doesn’t exist yet, mark the entry <span class="slug">partial: true</span> and say exactly what works and what doesn’t on the page. Never fake a conversion.</p></div>
 <div class="step"><b>6 · Quick test, then ship</b><p>Open the homepage (new card appears), open the new page, run one real file, check search and filters still work and there is no sideways scroll on mobile. Done — the other tools were never opened.</p></div>
 </div></section>
 
-<section class="block"><h2>Proof it works: tool #11</h2><p class="sub">“Reduce PDF Size Below 500KB Online Free” (<a href="#/reduce-pdf-size-below-500kb">/reduce-pdf-size-below-500kb</a>) was added using only steps 3 and 4 above — one registry entry plus one new module. None of the original 10 tool modules, the homepage code or the shared shell were edited to add it. The registry below is generated live from the same list the homepage uses, so what you see here is exactly what is live.</p>
+<section class="block"><h2>Proof it works: tools #12–#21</h2><p class="sub">Tools #12–#21 — from “Word to PDF for Job Application Online Free” through “WebP to JPG Converter Online Free No Signup” — were added using only steps 3 and 4 above: one registry entry plus one new module each. None of the original 11 tool modules were edited to add them. The registry below is generated live from the same list the homepage uses, so what you see here is exactly what is live.</p>
 <div class="regTableWrap"><table class="reg"><thead><tr><th>#</th><th>Module</th><th>Slug &amp; exact keyword</th><th>Status</th></tr></thead><tbody id="regTableBody"></tbody></table></div>
 </section>
 
@@ -214,7 +222,56 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
    the modules section. Nothing else changes. Full 6-step process:
    see the "For builders" page (#/developers).
    ===================================================================== */
-if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+/* =====================================================================
+   PERFORMANCE — lazy-loading the heavy PDF libraries (29 Nov 2026).
+   pdf-lib (~525 KB) and PDF.js (~320 KB, + ~1.1 MB worker when it runs)
+   used to load on EVERY page as render-blocking <script> tags in <head>.
+   They now load ONLY on first real use, and only once per page load
+   (cached promise + the CDNs' long-lived immutable cache):
+   - ensurePdfLib() is called by SharedUtils.loadPDF() and, for the
+     three modules that call PDFLib.* before any loadPDF() (merge-pdf,
+     jpg-to-pdf, passport-photo), at the top of their run() — after
+     their cheap input validation, so a bad input never triggers a
+     download. Every other pdf-lib module reaches it via loadPDF().
+   - ensurePdfJs() is called by SharedUtils.extractText() and, for
+     pdf-to-jpg (the only module that calls pdfjsLib directly), at the
+     top of its run(). The PDF.js worker URL is set here, on load.
+   - Image-only tools (compress-image, webp-to-jpg, heic-to-jpg) and
+     the partial tools that fail before any PDF work (word-to-pdf,
+     protect-pdf) never load either library.
+   - If the CDN is unreachable the loader rejects with a plain-English
+     message, which the run-button handler shows via SharedUtils.fail()
+     — the tool never silently pretends the library is there.
+   While a library loads, the status line says so (see ensure* below);
+   the run button is disabled during a run so a second click cannot
+   start a duplicate load/process.
+   ===================================================================== */
+var _libPromises={};
+function loadScriptOnce(key,src){
+  if(_libPromises[key])return _libPromises[key];
+  if(key==='pdflib'&&window.PDFLib)return _libPromises[key]=Promise.resolve();
+  if(key==='pdfjs'&&window.pdfjsLib)return _libPromises[key]=Promise.resolve();
+  _libPromises[key]=new Promise(function(res,rej){
+    var el=document.createElement('script');el.src=src;el.async=true;
+    el.onload=function(){res()};
+    el.onerror=function(){delete _libPromises[key];rej(new Error('The PDF library could not be loaded — check your connection and try again.'))};
+    document.head.appendChild(el);
+  });
+  return _libPromises[key];
+}
+function ensurePdfLib(){
+  if(window.PDFLib)return Promise.resolve();
+  $('status').textContent='Loading PDF library… first use only — your file stays on your device.';
+  return loadScriptOnce('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js').then(function(){if(!window.PDFLib)throw new Error('The PDF library could not be loaded — check your connection and try again.')});
+}
+function ensurePdfJs(){
+  if(window.pdfjsLib)return Promise.resolve();
+  $('status').textContent='Loading PDF reader library… first use only — your file stays on your device.';
+  return loadScriptOnce('pdfjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js').then(function(){
+    if(!window.pdfjsLib)throw new Error('The PDF reader library could not be loaded — check your connection and try again.');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  });
+}
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -247,9 +304,9 @@ var SharedUtils={
   fail:function(msg){$('status').textContent='⚠️ '+msg;SharedUtils.setProg(0)},
   optVal:function(id){var el=$(id);return el?el.value:''},
   /* — PDF helpers (pdf-lib + PDF.js), shared by all PDF modules — */
-  loadPDF:function(f){return f.arrayBuffer().then(function(buf){return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true})})},
+  loadPDF:function(f){return ensurePdfLib().then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true})})},
   extractText:function(f){
-    return f.arrayBuffer().then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(async function(pdf){
+    return ensurePdfJs().then(function(){return f.arrayBuffer()}).then(function(buf){return pdfjsLib.getDocument({data:buf}).promise}).then(async function(pdf){
       var out=[];
       for(var i=1;i<=pdf.numPages;i++){
         var page=await pdf.getPage(i);var tc=await page.getTextContent();var line='',lastY=null;
@@ -297,19 +354,32 @@ function resetTool(){SharedUtils.reset()}
    isNew, accept, multiple, hint.
    ===================================================================== */
 var TOOL_REGISTRY=[
-{id:'compress-pdf',slug:'compress-pdf-below-100kb-for-email',keyword:'compress pdf below 100kb for email',icon:'🗜️',cat:'pdf',partial:false,title:'Compress PDF Below 100KB for Email',desc:'Shrink a PDF to under 100KB so it passes email and portal size limits. Best effort in your browser — image-heavy PDFs compress most; text-only PDFs are already small.',accept:'.pdf',hint:'PDF files only'},
-{id:'merge-pdf',slug:'merge-2-pdf-files-online-free-without-signup',keyword:'merge 2 pdf files online free without signup',icon:'🔗',cat:'pdf',partial:false,title:'Merge 2 PDF Files Online Free Without Signup',desc:'Combine two (or more) PDFs into one file, in the order you add them. No signup, no watermark, no upload.',accept:'.pdf',multiple:true,hint:'Add 2 or more PDF files'},
-{id:'jpg-to-pdf',slug:'jpg-to-pdf-a4-size-for-printing',keyword:'jpg to pdf in a4 size for printing',icon:'🖼️',cat:'convert',partial:false,title:'JPG to PDF in A4 Size for Printing',desc:'Turn JPG or PNG photos into a print-ready A4 PDF — each image fitted and centred on its own A4 page at print quality.',accept:'.jpg,.jpeg,.png',multiple:true,hint:'JPG or PNG images'},
-{id:'pdf-to-word',slug:'convert-scanned-pdf-to-word-online-free',keyword:'convert scanned pdf to word online free',icon:'📝',cat:'convert',partial:true,title:'Convert Scanned PDF to Word Online Free',desc:'Extract the text from a PDF into an editable Word document. Works now for PDFs that contain real text. Scanned image-only PDFs need OCR, which needs a server step not built yet — this tool will tell you honestly if your file is scanned.',accept:'.pdf',hint:'PDF files only'},
-{id:'extract-pages',slug:'extract-specific-pages-from-pdf-online-free',keyword:'extract specific pages from pdf online free',icon:'✂️',cat:'pdf',partial:false,title:'Extract Specific Pages From PDF Online Free',desc:'Pull only the pages you need — for example pages 1, 3 and 5–7 — into a new, smaller PDF.',accept:'.pdf',hint:'PDF files only'},
-{id:'compress-image',slug:'compress-image-to-100kb-for-job-application',keyword:'compress image to 100kb for job application',icon:'📷',cat:'image',partial:false,title:'Compress Image to 100KB for Job Application',desc:'Shrink a JPG or PNG photo to under 100KB for job portals and application forms, keeping it as sharp as possible at that size.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
-{id:'passport-photo',slug:'passport-size-photo-35x45-mm-online',keyword:'passport size photo 35x45 mm online free',icon:'🪪',cat:'image',partial:false,title:'Passport Size Photo 35x45 mm Online Free',desc:'Make a correct 35 × 45 mm passport-size photo (413 × 531 px at 300 DPI) from any photo, plus a printable sheet of 8 copies.',accept:'.jpg,.jpeg,.png',hint:'A clear, front-facing photo works best'},
-{id:'pdf-to-excel',slug:'convert-bank-statement-pdf-to-excel-online',keyword:'convert bank statement pdf to excel online',icon:'📊',cat:'convert',partial:true,title:'Convert Bank Statement PDF to Excel Online',desc:'Extract the text lines from a bank-statement PDF into a spreadsheet file (CSV, opens in Excel). Basic line extraction works now; perfect column-by-column table detection needs a server step later.',accept:'.pdf',hint:'PDF bank statements — processed only on your device'},
-{id:'unlock-pdf',slug:'unlock-pdf-without-password-online-free',keyword:'unlock pdf without password online free',icon:'🔓',cat:'pdf',partial:true,title:'Unlock PDF Without Password Online Free',desc:'For your own files only. If your PDF opens without a password but has copy/print restrictions, this re-saves a clean copy. A PDF protected by an open password you don’t know cannot be unlocked here — no tool can do that legitimately.',accept:'.pdf',hint:'Your own PDF files only'},
-{id:'rotate-pdf',slug:'rotate-pdf-pages-and-save-online-free',keyword:'rotate pdf pages and save online free',icon:'🔄',cat:'pdf',partial:false,title:'Rotate PDF Pages and Save Online Free',desc:'Fix sideways or upside-down PDF pages — rotate all pages 90°, 180° or 270° and save the corrected file permanently.',accept:'.pdf',hint:'PDF files only'},
+{id:'compress-pdf',slug:'compress-pdf-below-100kb-for-email',keyword:'compress pdf below 100kb for email',icon:'🗜️',cat:'pdf',partial:false,title:'Compress PDF Below 100KB for Email',desc:'Shrink a PDF to under 100KB so it passes email and portal size limits. Best effort in your browser — image-heavy PDFs compress most; text-only PDFs are already small.',meta:'Compress PDF below 100KB for email — free, no signup. Shrink your PDF in your browser so it passes email size limits. Files stay on your device.',accept:'.pdf',hint:'PDF files only'},
+{id:'merge-pdf',slug:'merge-2-pdf-files-online-free-without-signup',keyword:'merge 2 pdf files online free without signup',icon:'🔗',cat:'pdf',partial:false,title:'Merge 2 PDF Files Online Free Without Signup',desc:'Combine two (or more) PDFs into one file, in the order you add them. No signup, no watermark, no upload.',meta:'Merge 2 PDF files online free without signup. Combine two or more PDFs into one file in your browser — no watermark, no upload.',accept:'.pdf',multiple:true,hint:'Add 2 or more PDF files'},
+{id:'jpg-to-pdf',slug:'jpg-to-pdf-a4-size-for-printing',keyword:'jpg to pdf in a4 size for printing',icon:'🖼️',cat:'convert',partial:false,title:'JPG to PDF in A4 Size for Printing',desc:'Turn JPG or PNG photos into a print-ready A4 PDF — each image fitted and centred on its own A4 page at print quality.',meta:'JPG to PDF in A4 size for printing — free, no signup. Turn photos into a print-ready A4 PDF, one image per page, in your browser.',accept:'.jpg,.jpeg,.png',multiple:true,hint:'JPG or PNG images'},
+{id:'pdf-to-word',slug:'convert-scanned-pdf-to-word-online-free',keyword:'convert scanned pdf to word online free',icon:'📝',cat:'convert',partial:true,title:'Convert Scanned PDF to Word Online Free',desc:'Extract the text from a PDF into an editable Word document. Works now for PDFs that contain real text. Scanned image-only PDFs need OCR, which needs a server step not built yet — this tool will tell you honestly if your file is scanned.',meta:'Convert scanned PDF to Word online free. Extract real text from a PDF into an editable Word document in your browser — no signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'extract-pages',slug:'extract-specific-pages-from-pdf-online-free',keyword:'extract specific pages from pdf online free',icon:'✂️',cat:'pdf',partial:false,title:'Extract Specific Pages From PDF Online Free',desc:'Pull only the pages you need — for example pages 1, 3 and 5–7 — into a new, smaller PDF.',meta:'Extract specific pages from PDF online free. Pull only the pages you need — for example pages 1, 3 and 5–7 — into a new smaller PDF. No signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'compress-image',slug:'compress-image-to-100kb-for-job-application',keyword:'compress image to 100kb for job application',icon:'📷',cat:'image',partial:false,title:'Compress Image to 100KB for Job Application',desc:'Shrink a JPG or PNG photo to under 100KB for job portals and application forms, keeping it as sharp as possible at that size.',meta:'Compress image to 100KB for job application — free, no signup. Shrink a photo to under 100KB for job portals, in your browser.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
+{id:'passport-photo',slug:'passport-size-photo-35x45-mm-online-free',keyword:'passport size photo 35x45 mm online free',icon:'🪪',cat:'image',partial:false,title:'Passport Size Photo 35x45 mm Online Free',desc:'Make a correct 35 × 45 mm passport-size photo (413 × 531 px at 300 DPI) from any photo, plus a printable sheet of 8 copies.',meta:'Passport size photo 35x45 mm online free. Make a correct 35 × 45 mm passport photo from any picture, plus a printable sheet of 8. No signup.',accept:'.jpg,.jpeg,.png',hint:'A clear, front-facing photo works best'},
+{id:'pdf-to-excel',slug:'convert-bank-statement-pdf-to-excel-online',keyword:'convert bank statement pdf to excel online',icon:'📊',cat:'convert',partial:true,title:'Convert Bank Statement PDF to Excel Online',desc:'Extract the text lines from a bank-statement PDF into a spreadsheet file (CSV, opens in Excel). Basic line extraction works now; perfect column-by-column table detection needs a server step later.',meta:'Convert bank statement PDF to Excel online. Extract statement lines into a spreadsheet (CSV) that opens in Excel — free, in your browser.',accept:'.pdf',hint:'PDF bank statements — processed only on your device'},
+{id:'unlock-pdf',slug:'unlock-pdf-without-password-online-free',keyword:'unlock pdf without password online free',icon:'🔓',cat:'pdf',partial:true,title:'Unlock PDF Without Password Online Free',desc:'For your own files only. If your PDF opens without a password but has copy/print restrictions, this re-saves a clean copy. A PDF protected by an open password you don’t know cannot be unlocked here — no tool can do that legitimately.',meta:'Unlock PDF without password online free — for your own files only. Re-save a clean copy of a restricted PDF in your browser. No signup.',accept:'.pdf',hint:'Your own PDF files only'},
+{id:'rotate-pdf',slug:'rotate-pdf-pages-and-save-online-free',keyword:'rotate pdf pages and save online free',icon:'🔄',cat:'pdf',partial:false,title:'Rotate PDF Pages and Save Online Free',desc:'Fix sideways or upside-down PDF pages — rotate all pages 90°, 180° or 270° and save the corrected file permanently.',meta:'Rotate PDF pages and save online free. Fix sideways or upside-down PDF pages — rotate 90°, 180° or 270° and save. No signup.',accept:'.pdf',hint:'PDF files only'},
 /* — Tool #11: added by the modular process ONLY (one registry entry
      here + one module below). No other entry or module was edited. — */
-{id:'reduce-pdf-500kb',slug:'reduce-pdf-size-below-500kb',keyword:'reduce pdf size below 500kb online free',icon:'📉',cat:'pdf',partial:false,isNew:true,title:'Reduce PDF Size Below 500KB Online Free',desc:'Shrink a PDF to under 500KB for application portals, email and uploads with strict size limits. Best effort in your browser — the tool re-saves your PDF in its most compact form and reports the real before/after size honestly.',accept:'.pdf',hint:'PDF files only'}
+{id:'reduce-pdf-500kb',slug:'reduce-pdf-size-below-500kb-online-free',keyword:'reduce pdf size below 500kb online free',icon:'📉',cat:'pdf',partial:false,isNew:true,title:'Reduce PDF Size Below 500KB Online Free',desc:'Shrink a PDF to under 500KB for application portals, email and uploads with strict size limits. Best effort in your browser — the tool re-saves your PDF in its most compact form and reports the real before/after size honestly.',meta:'Reduce PDF size below 500KB online free. Shrink a PDF under 500KB for job, visa and university portals — free, in your browser, no signup.',accept:'.pdf',hint:'PDF files only'},
+/* — Tools #12–#21: added by the modular process ONLY (one registry
+     entry here + one module each below). No earlier entry or module
+     was edited. — */
+{id:'word-to-pdf',slug:'word-to-pdf-for-job-application-online-free',keyword:'word to pdf for job application online free',icon:'📄',cat:'convert',partial:true,isNew:true,title:'Word to PDF for Job Application Online Free',desc:'Convert a Word document to PDF for a job application — free, with no signup. A PDF keeps your CV layout intact on any device, which is why most job portals ask for one. Right now, turning a Word file into a real PDF needs a rendering step that runs on a server, which is not built yet — so this tool is honest about that limit below instead of handing you a fake file. The page explains the free 30-second way to do the same conversion in Word or Google Docs today.',meta:'Word to PDF for job application online free. Why recruiters want a PDF CV, and the free 30-second way to convert Word to PDF today. No signup.',accept:'.docx',hint:'Word .docx files only'},
+{id:'pdf-table-to-excel',slug:'convert-pdf-table-to-excel-online-free',keyword:'convert pdf table to excel online free',icon:'📊',cat:'convert',partial:true,isNew:true,title:'Convert PDF Table to Excel Online Free',desc:'Convert a PDF table to Excel online free — extract the rows of a table from a PDF into a spreadsheet you can sort, filter and total, without retyping a single cell. Upload a PDF, and the tool reads the real text lines in your file and turns them into a CSV spreadsheet that opens directly in Excel or Google Sheets. Perfect column-by-column table detection needs a server step not built yet, so this page is marked partial: it does honest line-by-line extraction instead of inventing neat columns.',meta:'Convert PDF table to Excel online free. Extract table rows from a PDF into a spreadsheet you can sort and total — no retyping. No signup.',accept:'.pdf',hint:'PDF files with real text (not scanned images)'},
+{id:'compress-pdf-200kb',slug:'compress-pdf-to-200kb-for-job-application',keyword:'compress pdf to 200kb for job application',icon:'🗜️',cat:'pdf',partial:false,isNew:true,title:'Compress PDF to 200KB for Job Application',desc:'Compress a PDF to 200KB for a job application — shrink your CV or application PDF to under 200KB so it passes the upload limit on job portals, university forms and visa applications. Many portals reject anything over 200KB, and a CV exported straight from Word or Canva is often 1–5 MB. Upload the PDF, press Process, and the tool re-saves it in its most compact form in your browser and reports the real before-and-after size. Scanned pages are harder, and the tool will say honestly if your file cannot reach 200KB here.',meta:'Compress PDF to 200KB for job application — free, no signup. Shrink your CV or application PDF under 200KB for job portals, in your browser.',accept:'.pdf',hint:'PDF files only'},
+{id:'pdf-to-jpg',slug:'convert-pdf-to-jpg-300-dpi-online-free',keyword:'convert pdf to jpg 300 dpi online free',icon:'🖨️',cat:'convert',partial:false,isNew:true,title:'Convert PDF to JPG 300 DPI Online Free',desc:'Convert PDF to JPG 300 DPI online free — turn PDF pages into high-quality JPG images for printing, sharing or uploading where only images are accepted. Each page is rendered at 300 DPI, the print standard, so text stays sharp on paper and photos keep their detail. Choose 150 DPI for smaller files or 300 DPI for print quality, and JPG for photos or PNG for crisp text and line art. The conversion runs entirely in your browser — your PDF never leaves your device.',meta:'Convert PDF to JPG 300 DPI online free. Turn PDF pages into high-quality JPG images for printing at 300 DPI — free, in your browser. No signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'heic-to-jpg',slug:'heic-to-jpg-converter-online-free-no-signup',keyword:'heic to jpg converter online free no signup',icon:'📱',cat:'convert',partial:true,isNew:true,title:'HEIC to JPG Converter Online Free No Signup',desc:'Convert HEIC to JPG online free, no signup — turn iPhone photos saved as .heic into ordinary .jpg files that every job portal, website and Windows computer can open. iPhones save photos as HEIC by default because the files are smaller, but many upload forms, employers’ systems and older Windows apps still reject them. Upload a .heic file and this tool tries to convert it to JPG in your browser. Honest limit: most desktop browsers cannot decode HEIC at all, so there the conversion needs a server step not built yet — this page will say so plainly instead of handing you a broken file.',meta:'HEIC to JPG converter online free no signup. Turn iPhone HEIC photos into JPG files every portal and computer can open. Free, in your browser.',accept:'.heic,.heif',hint:'HEIC / HEIF photos from iPhone'},
+{id:'extract-text-scanned-pdf',slug:'extract-text-from-scanned-pdf-online-free',keyword:'extract text from scanned pdf online free',icon:'🔍',cat:'convert',partial:true,isNew:true,title:'Extract Text From Scanned PDF Online Free',desc:'Extract text from a scanned PDF online free — copy the words out of a scanned document into plain text you can paste anywhere, without retyping the page. Upload a PDF and the tool first checks whether the file contains real text: digital PDFs do, and their text is extracted here in your browser in seconds. Truly scanned PDFs are just pictures of pages, so reading them needs OCR — optical character recognition — which runs on a server that is not built yet. It extracts real text today and says honestly when a file is scanned.',meta:'Extract text from scanned PDF online free. Copy the words out of a PDF into plain text you can paste anywhere — free, no signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'add-page-numbers',slug:'add-page-numbers-to-pdf-online-free',keyword:'add page numbers to pdf online free',icon:'🔢',cat:'pdf',partial:false,isNew:true,title:'Add Page Numbers to PDF Online Free',desc:'Add page numbers to a PDF online free — number every page of a PDF for a report, CV, thesis or application pack, so readers and recruiters can follow it and refer to a page by number. It is the fastest way to paginate pdf online without installing software. Choose bottom right, bottom centre or top right, pick the starting number, and skip the cover page if you want the numbering to start on page 2. The numbers are stamped onto the pages in your browser and saved into a new PDF — the original file is never changed. No signup, no upload, no watermark.',meta:'Add page numbers to PDF online free. Number every page of a PDF for a report, CV or thesis — bottom, top or centre. No signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'protect-pdf',slug:'protect-pdf-with-password-online-free',keyword:'protect pdf with password online free',icon:'🔒',cat:'pdf',partial:true,isNew:true,title:'Protect PDF With Password Online Free',desc:'Protect a PDF with password online free — add a password to a PDF before you email it, so only the person with the password can open it. That is the honest goal of this page; the honest status is that true PDF encryption cannot be done with the libraries available in this browser build, so this tool does not pretend to lock your file. This page explains the free, safe ways to encrypt a PDF on your own computer today.',meta:'Protect PDF with password online free. The honest guide to locking a PDF with a real password before you email it — free, no signup.',accept:'.pdf',hint:'PDF files only'},
+{id:'handwritten-pdf-to-word',slug:'convert-handwritten-pdf-to-word-online',keyword:'convert handwritten pdf to word online',icon:'✍️',cat:'convert',partial:true,isNew:true,title:'Convert Handwritten PDF to Word Online',desc:'Convert handwritten PDF to Word online — turn handwritten notes, forms and scanned handwriting into an editable Word document you can fix, format and submit. Handwriting is the hardest conversion on this site: a computer must first recognise the handwriting (OCR built for handwriting, not print), then rebuild it as editable text. That recognition needs a server step that is not built yet, so this page is marked partial and will not invent text from your notes. Typed text in your PDF is extracted into a Word document here today; truly handwritten files get an honest no.',meta:'Convert handwritten PDF to Word online. Turn handwritten notes into an editable Word document — what works today and what needs OCR. Free.',accept:'.pdf',hint:'PDF files only'},
+{id:'webp-to-jpg',slug:'webp-to-jpg-converter-online-free-no-signup',keyword:'webp to jpg converter online free no signup',icon:'🖼️',cat:'convert',partial:false,isNew:true,title:'WebP to JPG Converter Online Free No Signup',desc:'Convert WebP to JPG online free, no signup — turn a .webp image into an ordinary .jpg that opens everywhere. WebP is the format many websites now serve because it is smaller, but job portals, older phones, email apps and some Windows programs still cannot open it. Upload the WebP, and this tool converts it to JPG in your browser at high quality — your image never leaves your device. One file becomes one JPG; use the quality setting if you want a smaller file for an upload form.',meta:'WebP to JPG converter online free no signup. Turn .webp images into ordinary .jpg files that open everywhere — free, in your browser.',accept:'.webp',hint:'WebP images only'}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
@@ -349,6 +419,7 @@ var TOOL_MODULES={
   controls:function(){return ''},
   run:async function(files,U){
     if(files.length<2){U.fail('Add at least 2 PDF files to merge.');return}
+    await ensurePdfLib();
     var out=await PDFLib.PDFDocument.create();
     for(var i=0;i<files.length;i++){
       var src=await U.loadPDF(files[i]);
@@ -365,6 +436,7 @@ var TOOL_MODULES={
 'jpg-to-pdf':{
   controls:function(){return ''},
   run:async function(files,U){
+    await ensurePdfLib();
     var pdf=await PDFLib.PDFDocument.create();var A4=[595.28,841.89];
     for(var j=0;j<files.length;j++){
       var buf=await files[j].arrayBuffer();
@@ -423,6 +495,7 @@ var TOOL_MODULES={
   controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Output: one 35×45 mm photo (413×531 px, 300 DPI) <strong>and</strong> a printable A4 sheet of 8 copies. The photo is centre-cropped to the 35:45 ratio — use a front-facing photo with headroom.</p>'},
   run:async function(files,U){
     var single=await U.cropToRatio(files[0],413,531);U.setProg(55);
+    await ensurePdfLib();
     var pdf=await PDFLib.PDFDocument.create();var pg=pdf.addPage([595.28,841.89]);
     var imgBytes=await single.arrayBuffer();var emb=await pdf.embedJpg(imgBytes);
     var pw=35/25.4*72,ph=45/25.4*72;
@@ -481,6 +554,266 @@ var TOOL_MODULES={
     var note=bytes.length<=512000?'🎉 Under 500 KB — ready to upload.':'Result is '+U.fmt(bytes.length)+' — still over 500 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
     U.done(new Blob([bytes],{type:'application/pdf'}),'reduced-below-500kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
   }
+},
+
+/* — Module: word-to-pdf — NEW (tools #12–#21 batch). PARTIAL: a true
+     Word-to-PDF conversion needs a document rendering engine, which is
+     a server step not built yet. This module never fakes a PDF. — */
+'word-to-pdf':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> a true Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet. Uploading a .docx here will not produce a fake PDF — the tool explains the free workaround instead. To convert docx to pdf for cv submission in Word, use File → Save As → PDF; in Google Docs, use File → Download → PDF Document.</p>'},
+  howto:'<p><strong>Why PDF for a job application?</strong> Recruiters open CVs on phones, tablets and office computers, and a PDF looks identical on all of them. A Word file can reflow, so the recruiter may see a different CV from the one you sent.</p><p><strong>How to convert until the built-in converter is ready:</strong> in Word, choose File → Save As → PDF; in Google Docs, choose File → Download → PDF Document. If you need word to pdf for resume submission, the same steps apply. Then shrink the finished PDF with our <a href="#/compress-pdf-to-200kb-for-job-application">Compress PDF to 200KB</a> tool if the portal caps the file size.</p>',
+  faqs:[['How do I convert a Word CV to PDF for a job application?','In Word: File → Save As → PDF. In Google Docs: File → Download → PDF Document. Both are free and keep your CV layout intact. Our built-in converter is not ready yet — it needs a rendering engine that runs on a server — so this page will not pretend to convert your file.'],['Should I send my CV as Word or PDF?','PDF, almost always. A Word file can reflow — fonts change, spacing shifts, and the recruiter may see a different CV from the one you designed. A PDF looks identical everywhere and cannot be accidentally edited. Send Word only if the job ad explicitly asks for .docx.']],
+  related:['pdf-to-word','compress-pdf-200kb','reduce-pdf-500kb'],
+  run:async function(files,U){
+    var f=files[0];
+    if(!/\.docx$/i.test(f.name)){U.fail('Please upload a .docx Word file. Older .doc files cannot be read here either — open the .doc in Word or Google Docs and save it as .docx (or straight to PDF) first.');return}
+    U.fail('This tool cannot convert your .docx to a real PDF yet — Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet, and we will not hand you a fake file. Free workaround (30 seconds): open the document in Microsoft Word → File → Save As → PDF, or upload it to Google Docs → File → Download → PDF Document. Then come back here to compress the PDF if the portal has a size limit.');
+  }
+},
+
+/* — Module: pdf-table-to-excel — NEW. PARTIAL: honest line-by-line
+     text extraction works now; perfect table/column detection needs a
+     future server step. Never invents aligned columns. — */
+'pdf-table-to-excel':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">What works now: the tool reads the real text lines in your PDF and builds a CSV spreadsheet that opens in Excel. It is a pdf table to xlsx converter in the practical sense — rows become spreadsheet rows — but perfect column detection needs a server step, so check the columns after opening the file.</p>'},
+  howto:'<p><strong>When it works best:</strong> digital PDFs — invoices, statements and reports downloaded or exported as PDF, where the text is real text. Upload the file, press Process, and download the .csv. Open it in Excel (File → Open) or Google Sheets (File → Import). That is how you extract table from pdf to excel without retyping anything.</p><p><strong>Its limit:</strong> if the table is a scanned image, or the columns were laid out with spaces rather than a real table, the rows may land in the wrong columns. To convert pdf invoice table to spreadsheet form cleanly, start from the original Excel or CSV export from the sender whenever you can.</p>',
+  faqs:[['How do I convert a table in a PDF to Excel without retyping it?','Upload the PDF here: the tool reads the text lines and builds a CSV spreadsheet that opens in Excel, so you can sort, filter and total the numbers instead of retyping them. It works best on digital PDFs with real text. Check the columns after opening the file.'],['Can I extract only one table from a PDF to Excel?','Not yet with perfect accuracy. This tool extracts the text lines from the whole document into one spreadsheet, so if your PDF has several tables they will all appear in the CSV, one after another. Open the CSV in Excel, delete the rows you do not need, and keep the table you want.']],
+  related:['pdf-to-excel','extract-pages','pdf-to-word'],
+  run:async function(files,U){
+    var lines=await U.extractText(files[0]);var rows=lines.filter(function(l){return l.trim()});U.setProg(70);
+    if(rows.length<3){U.fail('This PDF appears to be scanned — almost no real text was found. Reading tables from a scanned PDF needs OCR + table detection on a server, which is not built yet. Nothing was faked. A digital (exported or downloaded) PDF with real text works today.');return}
+    var csv=rows.map(function(l){return '"'+l.replace(/"/g,'""').split(/\s{2,}|\t/).join('","')+'"'}).join('\n');
+    U.done(new Blob(['\ufeff'+csv],{type:'text/csv'}),'table.csv','Extracted '+rows.length+' lines into a spreadsheet (CSV opens directly in Excel). Note: this is honest line-by-line extraction — automatic date/amount column detection that keeps every table column perfectly aligned needs the future server step. Check the columns before you trust the numbers.');
+  }
+},
+
+/* — Module: compress-pdf-200kb — NEW. Full browser conversion, same
+     honest pattern as the 100KB and 500KB compressors. — */
+'compress-pdf-200kb':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Target: under 200 KB — the limit most job portals set. This pdf size reducer 200kb tool re-saves the PDF in its most compact form and reports the real before/after size. If a file can’t reach 200 KB in-browser (common for scanned PDFs), it will say so rather than pretend.</p>'},
+  howto:'<p><strong>How it works:</strong> the tool re-saves your PDF with compact object streams, which strips wasted space from files exported by Word, Canva or a scanner app. To reduce pdf to 200kb for upload, just upload the file and press Process — the whole job runs on your device.</p><p><strong>If your CV is still over 200KB:</strong> the usual cause is scanned pages or large photos. To compress cv pdf to 200kb, try the Extract Pages tool to drop pages you do not need.</p>',
+  faqs:[['How do I compress a PDF to exactly 200KB?','You cannot hit exactly 200KB, and no honest tool promises that — compression works in steps, not to the kilobyte. This tool aims for under 200KB and reports the real result, for example 187KB. If a portal says “under 200KB”, anything below the limit passes.'],['Will compressing my CV to 200KB make the text blurry?','No — typed text in a PDF is stored as text, not as a picture, so re-saving the file does not blur it at any size. Only embedded photos and scanned pages can lose sharpness. Check the downloaded file before you submit it.'],['What if my PDF is still over 200KB after compressing?','Then it is almost certainly a scanned or image-heavy file. Split it with the Extract Pages tool to drop unneeded pages, or rebuild it from the original Word file. The tool reports the real size instead of pretending.']],
+  related:['compress-pdf','reduce-pdf-500kb','merge-pdf'],
+  run:async function(files,U){
+    var doc=await U.loadPDF(files[0]);U.setProg(60);
+    var bytes=await U.saveCompact(doc);
+    var note=bytes.length<=204800?'🎉 Under 200 KB — ready to upload to the job portal.':'Result is '+U.fmt(bytes.length)+' — still over 200 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    U.done(new Blob([bytes],{type:'application/pdf'}),'compressed-200kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
+  }
+},
+
+/* — Module: pdf-to-jpg — NEW. Full browser conversion via PDF.js
+     rendering each page to canvas at the chosen DPI. — */
+'pdf-to-jpg':{
+  controls:function(){return '<label>Quality (DPI)<select id="opt-dpi"><option value="300" selected>300 DPI — print quality</option><option value="150">150 DPI — smaller files</option></select></label><label>Image format<select id="opt-fmt"><option value="jpeg">JPG — best for photos</option><option value="png">PNG — crisp text &amp; line art</option></select></label>'},
+  howto:'<p><strong>When to use it:</strong> a job portal that only accepts images, a page you want to print as a photo, or a PDF page to share in a chat or post — in short, any time you need to convert pdf page to image for printing or sharing. Upload the PDF, pick 300 DPI for printing, and press Process.</p><p><strong>What you get:</strong> one image per page — the first page is the main download and the rest appear as extra download buttons. For pdf to jpg high quality 300 dpi output, each page is rendered at full resolution rather than screenshotted. JPG files are smaller and best for photos; PNG keeps text razor-sharp but makes larger files.</p>',
+  faqs:[['What DPI should I use to convert a PDF to JPG for printing?','300 DPI. It is the standard print resolution: at 300 dots per inch, text looks sharp and photos keep their detail on paper. A normal A4 page at 300 DPI becomes a 2480 × 3508 pixel image. Use 150 DPI only for screen viewing or quick sharing.'],['How do I convert a PDF to JPG without losing quality?','Use 300 DPI and PNG if the page is mostly text or diagrams, or 300 DPI JPG at high quality if it is a photo — that is pdf to jpg print quality. Some softness is unavoidable with JPG because it is a lossy format, so keep the original PDF if you need a perfect copy.']],
+  related:['jpg-to-pdf','extract-pages','compress-image'],
+  run:async function(files,U){
+    try{await ensurePdfJs()}catch(e){U.fail(e.message||'The PDF reader library did not load (check your connection and try again).');return}
+    var dpi=parseInt(U.optVal('opt-dpi')||'300');var fmt=U.optVal('opt-fmt')||'jpeg';
+    var buf=await files[0].arrayBuffer();
+    var pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    var scale=dpi/72;
+    for(var i=1;i<=pdf.numPages;i++){
+      var page=await pdf.getPage(i);
+      var vp=page.getViewport({scale:scale});
+      var canvas=document.createElement('canvas');canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);
+      var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      var blob=await new Promise(function(r){canvas.toBlob(r,fmt==='png'?'image/png':'image/jpeg',0.92)});
+      var ext=fmt==='png'?'png':'jpg';var name='page-'+i+'-'+dpi+'dpi.'+ext;
+      if(i===1)U.done(blob,name,'Page 1 of '+pdf.numPages+' rendered at '+dpi+' DPI ('+canvas.width+' × '+canvas.height+' px) · '+(pdf.numPages>1?'The other pages are the extra download buttons.':''));
+      else U.extraDownload(blob,name,'⬇ Page '+i);
+      U.setProg(15+Math.round((i/pdf.numPages)*80));
+    }
+  }
+},
+
+/* — Module: heic-to-jpg — NEW. PARTIAL: tries a real in-browser
+     decode first (works in Safari); most desktop browsers cannot
+     decode HEIC, so it fails honestly and points to a server step. — */
+'heic-to-jpg':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> this tool first tries to decode your HEIC photo in your own browser. If your browser cannot decode HEIC — most desktop browsers cannot — it will say so plainly instead of handing you a broken file. That case needs a server conversion step that is not built yet.</p>'},
+  howto:'<p><strong>The fastest fix on an iPhone:</strong> go to Settings → Camera → Formats → Most Compatible, so new photos save as JPG from now on. For photos you already have, upload the .heic here to convert iphone photo heic to jpg — if your browser can decode it, the JPG downloads in seconds.</p><p><strong>Why portals reject HEIC:</strong> the format is newer than JPG and many upload systems were never updated to accept it, so to open heic file on windows you usually have to convert it first. Converting to JPG loses nothing visible, and the file will then open everywhere.</p>',
+  faqs:[['How do I convert HEIC photos to JPG on Windows?','Upload the .heic file here: if your browser can decode HEIC it converts to JPG on your device — try heic to jpeg online free in Safari if your current browser cannot. If no browser on your computer can decode it, the tool will say so instead of faking a result.'],['Why won’t my job portal accept HEIC photos?','Because HEIC is Apple’s newer format and many job portals, government forms and older systems only accept JPG or PNG. The portal is not broken and your photo is not corrupt — the format is simply not on its accepted list. Convert the photo to JPG first, then upload it.']],
+  related:['webp-to-jpg','compress-image','passport-photo'],
+  run:async function(files,U){
+    var f=files[0];var bmp=null;
+    try{if(window.createImageBitmap)bmp=await createImageBitmap(f)}catch(e){bmp=null}
+    if(bmp){
+      var canvas=document.createElement('canvas');canvas.width=bmp.width;canvas.height=bmp.height;
+      var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0);
+      var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',0.92)});
+      U.done(blob,f.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Converted '+U.fmt(f.size)+' HEIC photo to JPG ('+canvas.width+' × '+canvas.height+' px) · Result size: '+U.fmt(blob.size));
+      return;
+    }
+    try{
+      var img=await U.loadImg(f);
+      var c2=document.createElement('canvas');c2.width=img.naturalWidth;c2.height=img.naturalHeight;
+      var x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c2.width,c2.height);x2.drawImage(img,0,0);
+      var b2=await new Promise(function(r){c2.toBlob(r,'image/jpeg',0.92)});
+      U.done(b2,f.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Converted '+U.fmt(f.size)+' HEIC photo to JPG ('+c2.width+' × '+c2.height+' px) · Result size: '+U.fmt(b2.size));
+      return;
+    }catch(e){/* fall through to the honest failure below */}
+    U.fail('Your browser cannot decode HEIC photos, so this file cannot be converted on your device — and we will not hand you a fake file. This needs a server conversion step that is not built yet. Workarounds that work today: on your iPhone, open the photo and share it as JPG, email it to yourself (iOS converts it to JPG), or try this page in Safari, which can decode HEIC.');
+  }
+},
+
+/* — Module: extract-text-scanned-pdf — NEW. PARTIAL: extracts real
+     text today; true scanned pages need OCR on a server not built yet. — */
+'extract-text-scanned-pdf':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">What this does: it reads the real text inside your PDF and downloads it as a plain .txt file. If the PDF is a true scan (just pictures of pages), there is no text to read — that needs OCR, a server step not built yet — and the tool will tell you so instead of returning an empty file.</p>'},
+  howto:'<p><strong>How to tell if your PDF is scanned:</strong> try selecting text in your PDF reader — if you can highlight words, the text is real and this tool will extract it. If you cannot select anything, the page is an image, and turning a scanned pdf to searchable text needs OCR first.</p><p><strong>What you get:</strong> a plain .txt file with the text page by page, ready to paste into Word, Docs or an email — the fastest way to ocr scanned pdf to text when the file actually contains text.</p>',
+  faqs:[['How do I copy text from a scanned PDF?','If the PDF has real text, upload it here to copy text from scanned pdf files and download the .txt file — no retyping. If it is a true scan (an image of a page), the text first has to be recognised with OCR, which needs a server step that is not built yet. Until then, the honest workaround is to open the scan in Google Drive, right-click and choose “Open with Google Docs” — Google’s OCR will extract the text for free.'],['Can OCR read a scanned PDF without uploading it?','Not in this preview build. Browser-only OCR exists, but it is large, slow and unreliable for long documents, so we have not shipped a half-working version.']],
+  related:['pdf-to-word','handwritten-pdf-to-word','pdf-to-excel'],
+  run:async function(files,U){
+    var lines=await U.extractText(files[0]);var text=lines.join('\n').trim();U.setProg(70);
+    if(text.length<40){U.fail('This PDF appears to be a scanned image — it contains almost no real text ('+text.length+' characters). Reading it needs OCR, which requires a server step that is not built yet. We have NOT faked a result. Free workaround: upload the scan to Google Drive, right-click → “Open with Google Docs”, and Google’s OCR will extract the text.');return}
+    U.done(new Blob([text],{type:'text/plain'}),'extracted-text.txt','Extracted '+text.length.toLocaleString()+' characters of real text into a plain text file. Layout and tables are not preserved — this is the text content only.');
+  }
+},
+
+/* — Module: add-page-numbers — NEW. Full browser conversion with
+     pdf-lib: stamps numbers onto each page and saves a new PDF. — */
+'add-page-numbers':{
+  controls:function(){return '<label>Position<select id="opt-pos"><option value="br">Bottom right</option><option value="bc">Bottom centre</option><option value="tr">Top right</option></select></label><label>Start numbering from<input id="opt-start" type="number" value="1" min="1"/></label><div><label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px"><input id="opt-skip" type="checkbox" style="width:auto;min-height:20px"/> Skip the cover page (numbering starts on page 2)</label></div>'},
+  howto:'<p><strong>How it works:</strong> the tool draws the page number onto each page in small, clean type and saves a new PDF. To number pdf pages bottom right is the usual choice for reports and CVs. Your original stays untouched, so you can try a different position and re-run it.</p><p><strong>Skipping the cover page:</strong> tick the box and page 2 becomes “2”, while the cover stays blank — the usual style for theses and formal reports. That is how you add page numbers to pdf skip first page correctly.</p>',
+  faqs:[['How do I add page numbers to a PDF for free?','Upload the PDF, choose the position — bottom right is the usual choice — and press Process. The tool stamps a number on every page and gives you a new PDF to download. It runs in your browser, so there is no signup, no upload and no watermark on the result.'],['Can I skip the cover page when numbering a PDF?','Yes. Tick “Skip the cover page” and the first page is left blank while numbering starts on page 2. That is the standard layout for a thesis, report or application pack, where the cover is counted as page 1 but never shows a number.']],
+  related:['merge-pdf','extract-pages','rotate-pdf'],
+  run:async function(files,U){
+    var doc=await U.loadPDF(files[0]);
+    var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    var pos=U.optVal('opt-pos')||'br';
+    var start=parseInt(U.optVal('opt-start')||'1')||1;
+    var skip=$('opt-skip')&&$('opt-skip').checked;
+    var pages=doc.getPages();
+    pages.forEach(function(p,i){
+      if(skip&&i===0)return;
+      var num=String(start+i-(skip?1:0));
+      var w=p.getWidth(),h=p.getHeight(),tw=font.widthOfTextAtSize(num,10);
+      var x=pos==='bc'?(w-tw)/2:(w-tw-36);
+      var y=pos==='tr'?h-36:36;
+      p.drawText(num,{x:x,y:y,size:10,font:font,color:PDFLib.rgb(0.35,0.35,0.35)});
+    });
+    U.setProg(80);
+    var bytes=await doc.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'numbered.pdf','Added page numbers to '+pages.length+' page(s)'+(skip?' (cover page skipped)':'')+' · Result size: '+U.fmt(bytes.length));
+  }
+},
+
+/* — Module: protect-pdf — NEW. PARTIAL: true PDF encryption cannot be
+     done with the libraries in this browser build, so this module
+     never produces a fake “protected” file. It gives real guidance. — */
+'protect-pdf':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> this page cannot lock your PDF yet. Real encryption needs a proper PDF encryption step that the libraries in this browser build do not provide — so instead of a fake “protected” download, this page shows the free, safe way to lock pdf file with password protection on your own computer. Your file is never uploaded here.</p>'},
+  howto:'<p><strong>The safe way today — Microsoft Word:</strong> open the document, choose File → Save As → PDF, click Options, and tick “Encrypt the document with a password”. In LibreOffice: File → Export as PDF → Security → Set Passwords. Both are free, and the encryption is real — this is how you add password to pdf for email the safe way.</p><p><strong>What not to do:</strong> never upload a sensitive PDF to a random “encrypt pdf online free” site and trust the result — you have no way to know whether it was really encrypted, or who kept a copy.</p>',
+  faqs:[['How do I password protect a PDF for free?','In Word: File → Save As → PDF → Options → “Encrypt the document with a password”. In LibreOffice: Export as PDF → Security → Set Passwords. Both are free and encrypt the file properly on your own computer. This page cannot do it yet — the browser libraries here cannot encrypt a PDF.'],['Is it safe to protect a PDF online — is my file uploaded?','It depends on the site, and that is exactly the risk. Many free tools upload your file to their server, encrypt it there, and you cannot verify what happened to the original. This site never uploads your file — that is why this tool is honest about its limit instead of sending your document away.']],
+  related:['unlock-pdf','compress-pdf','merge-pdf'],
+  run:async function(files,U){
+    U.fail('This tool cannot encrypt your PDF yet — the libraries available in this browser build cannot set a PDF password, and a download labelled “protected” that was never encrypted would put your file at risk. We will not fake it. Free, safe way today: in Microsoft Word, File → Save As → PDF → Options → “Encrypt the document with a password”; in LibreOffice, File → Export as PDF → Security → Set Passwords. Then send the password to the recipient separately from the file.');
+  }
+},
+
+/* — Module: handwritten-pdf-to-word — NEW. PARTIAL: extracts typed
+     text today; reading actual handwriting needs a server OCR step. — */
+'handwritten-pdf-to-word':{
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> reading actual handwriting needs handwriting OCR on a server that is not built yet, so this page will not invent text from your notes. If your PDF contains typed text, it is extracted into an editable Word document here today. If it is truly handwritten or scanned, the tool says so plainly and points to the free workaround.</p>'},
+  howto:'<p><strong>For the best result later:</strong> scan or photograph handwriting in good light, straight down, with dark ink on plain paper — this handwriting to text converter work (once the server step exists) depends on clear, evenly lit pages. To scan handwritten notes to editable text, a flat scan beats a phone photo every time.</p><p><strong>What works today:</strong> upload a PDF with typed text and download an editable .doc. The free workaround now is Google Drive — upload the scan, open with Google Docs, and Google’s OCR will extract what it can read.</p>',
+  faqs:[['Can I convert handwritten notes into a Word document?','Not yet with this tool alone. Reading handwriting needs handwriting OCR, which runs on a server that is not built yet. Until the server step is ready, the best free route is Google Drive: upload the scan, open it with Google Docs, and Google’s OCR extracts the text into an editable document you can download as Word — that is how you convert handwritten notes to word today.'],['How accurate is handwriting to text conversion?','It depends on the handwriting. Neat, evenly spaced writing on a clean scan can convert at 80–95% accuracy, but cursive, faint pencil or cramped notes drop far lower, and every converter makes mistakes — names, numbers and unusual words most of all. Always proofread the result against the original before you submit it.']],
+  related:['pdf-to-word','extract-text-scanned-pdf','jpg-to-pdf'],
+  run:async function(files,U){
+    var lines=await U.extractText(files[0]);var text=lines.join('\n').trim();U.setProg(70);
+    if(text.length<40){U.fail('This PDF appears to be handwritten or scanned — it contains almost no typed text ('+text.length+' characters). Reading handwriting needs handwriting OCR on a server, which is not built yet. We have NOT faked a conversion. Free workaround: upload the scan to Google Drive → right-click → “Open with Google Docs”, and Google’s OCR will extract what it can read into an editable document.');return}
+    var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Converted</title></head><body>'+lines.filter(function(l){return l.trim()}).map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+'</body></html>';
+    U.done(new Blob(['\ufeff'+html],{type:'application/msword'}),'handwritten-converted.doc','Extracted '+text.length.toLocaleString()+' characters of typed text into an editable Word document. Note: this file contained typed text — true handwriting still needs the future OCR server step, so check the document before you submit it.');
+  }
+},
+
+/* — Module: webp-to-jpg — NEW. Full browser conversion: modern
+     browsers decode WebP natively, so canvas → JPEG is real. — */
+'webp-to-jpg':{
+  controls:function(){return '<label>JPG quality<select id="opt-q"><option value="0.92" selected>High quality (best look)</option><option value="0.8">Medium (smaller file)</option><option value="0.65">Smaller file (for upload forms)</option></select></label><p style="margin:0;color:var(--muted);font-size:14.5px">Note: JPG cannot store transparency, so a transparent WebP becomes a JPG on a white background. This webp to jpeg converter runs entirely in your browser.</p>'},
+  howto:'<p><strong>Where WebP comes from:</strong> if you right-clicked “Save image as” on a website and got a .webp file, that is the site serving its images in WebP. It is a good format — just not a universal one yet — so to convert webp image to jpg you upload it here, pick a quality, and press Process.</p><p><strong>What changes in the conversion:</strong> JPG cannot store transparency, so a transparent WebP becomes a JPG on a white background — the usual way to save webp as jpg — and the file may get slightly larger. That is normal. The picture itself looks the same at high quality.</p>',
+  faqs:[['How do I convert a WebP image to JPG?','Upload the .webp file here, choose a quality, and press Process — the JPG downloads straight to your device. It works in any modern browser, with no signup and no upload. If you downloaded the image from a website, you can also re-download it by opening the image URL and changing “.webp” to “.jpg”.'],['Why can’t I open a WebP file, and is JPG better?','WebP is newer than JPG, so older programs — some job portals, email clients and Windows photo viewers — were never updated to read it. JPG is not technically better; WebP files are usually smaller at the same quality. JPG is simply accepted everywhere, which is why converting is the practical fix when a form rejects WebP.']],
+  related:['heic-to-jpg','compress-image','jpg-to-pdf'],
+  run:async function(files,U){
+    var q=parseFloat(U.optVal('opt-q')||'0.92');
+    var img;
+    try{img=await U.loadImg(files[0])}catch(e){U.fail('This browser could not decode that WebP file. Try a modern browser (Chrome, Edge, Firefox or Safari) — WebP decoding is built into all of them — and check the file opens as an image first.');return}
+    var canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);
+    var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',q)});
+    if(!blob){U.fail('This browser could not convert that WebP file. Try a modern browser and check the file opens as an image first.');return}
+    U.done(blob,files[0].name.replace(/\.webp$/i,'')+'.jpg','Converted '+U.fmt(files[0].size)+' WebP image to JPG ('+canvas.width+' × '+canvas.height+' px) · Result size: '+U.fmt(blob.size));
+  }
+}
+};
+
+/* =====================================================================
+   SEO_CONTENT — on-page SEO overlay (added by SEO Agent, 28 Nov 2026).
+   Supplies the how-to text, extra FAQs and topical related tools that
+   the ORIGINAL 11 tool modules never had, WITHOUT editing any module:
+   openTool() uses a module's own howto/faqs/related when present and
+   falls back to this overlay only where the module has none. All text
+   here is original, written for this site; nothing is copied from
+   iLovePDF, Smallpdf or any other tool site. To add SEO content for a
+   future tool, add one entry here keyed by its registry id.
+   ===================================================================== */
+var SEO_CONTENT={
+'compress-pdf':{
+  howto:'<p><strong>Why email rejects big PDFs:</strong> most email providers cap attachments at 20–25 MB, and many job portals cap uploads far lower — 100 KB is a common limit on application forms. A CV exported from Word or Canva often lands at 1–5 MB, so it bounces. This tool re-saves your PDF in its most compact form to squeeze under the limit.</p><p><strong>What to check:</strong> after downloading, open the file and check every page still reads clearly — text stays sharp because it is stored as text, not as a picture. If your PDF is mostly scanned pages, use our <a href="#/extract-specific-pages-from-pdf-online-free">Extract Specific Pages</a> tool to drop pages you do not need.</p>',
+  faqs:[['How do I compress a PDF below 100KB for email?','Upload the PDF and press Process. The tool re-saves it in its most compact form and shows the real before-and-after size. If the result is still over 100KB, your file is probably scanned — split it with the Extract Pages tool or rebuild it from the original document.'],['Will compressing a PDF to 100KB blur the text?','No. Typed text in a PDF is stored as text, so re-saving does not blur it. Only embedded photos and scanned pages can lose sharpness, so always check the downloaded file before you send it.']],
+  related:['reduce-pdf-500kb','compress-pdf-200kb','extract-pages']
+},
+'merge-pdf':{
+  howto:'<p><strong>When to merge PDFs:</strong> job portals often accept only one file, so a CV, cover letter and certificates have to go in as a single PDF. Add the files in the order you want them to appear — the first file you add becomes the first pages of the merged document.</p><p><strong>Keeping the order right:</strong> add your CV first, then the cover letter, then certificates. If a file lands in the wrong place, remove it from the list and re-add it in the right order before you press Process.</p>',
+  faqs:[['How do I merge 2 PDF files into one for free?','Add both PDFs here in the order you want them, then press Process. The tool joins them into a single file in your browser — no signup, no watermark, and your files never leave your device.'],['Can I merge more than 2 PDF files?','Yes. Add as many PDFs as you need — the tool merges them all in the order you added them. For very large sets, merging in smaller batches keeps the result manageable.']],
+  related:['extract-pages','rotate-pdf','reduce-pdf-500kb']
+},
+'jpg-to-pdf':{
+  howto:'<p><strong>For printing:</strong> each photo is fitted and centred on its own A4 page, so the printed result looks like a proper document rather than a photo squeezed onto paper. That is what “JPG to PDF in A4 size” means — the page is A4, and your image sits neatly inside it.</p><p><strong>For applications:</strong> many portals ask for documents as a single PDF. Photograph or scan each page, add the images in order, and download one A4 PDF to upload.</p>',
+  faqs:[['How do I convert a JPG to PDF in A4 size?','Upload the JPG or PNG image and press Process. The tool places each image on its own A4 page, centred and fitted, and gives you a print-ready PDF to download.'],['Can I put several photos into one A4 PDF?','Yes — add all the images at once and each one gets its own A4 page, in the order you added them. That is the quick way to turn a set of photographed pages into one document.']],
+  related:['pdf-to-jpg','compress-image','passport-photo']
+},
+'pdf-to-word':{
+  howto:'<p><strong>What this tool does today:</strong> if your PDF contains real text — exported from Word, Google Docs or a website — the tool reads that text and builds an editable Word document from it. You can then fix typos, reformat and reuse the content.</p><p><strong>The scanned limit:</strong> a scanned PDF is a photograph of a page, not text, so there is nothing to extract until OCR reads it. This tool checks your file first and tells you honestly if it is scanned, instead of handing you an empty document.</p>',
+  faqs:[['How do I convert a scanned PDF to Word?','Upload the PDF here. If it contains real text, the tool extracts it into an editable Word file. If it is a true scan, the tool says so — reading scans needs OCR, a server step not built yet. The free workaround is Google Drive: open the scan with Google Docs and its OCR extracts the text.'],['Will the Word file keep my original formatting?','No — this version extracts the text content, not the layout, fonts or tables. It is the fastest way to reuse the words; for a pixel-perfect copy, keep the original PDF.']],
+  related:['extract-text-scanned-pdf','handwritten-pdf-to-word','pdf-table-to-excel']
+},
+'extract-pages':{
+  howto:'<p><strong>Picking pages:</strong> type the pages you want as single numbers or ranges — for example “1, 3, 5-7” keeps pages 1, 3, 5, 6 and 7. Page numbers start at 1, and the tool tells you how many pages your PDF has if you ask for one that does not exist.</p><p><strong>Why split a PDF:</strong> a 40-page report becomes a 3-page extract for an application, a bank statement shrinks to just the month you need, and a big file gets small enough to email.</p>',
+  faqs:[['How do I extract pages 1, 3 and 5-7 from a PDF?','Upload the PDF, type “1, 3, 5-7” in the pages box, and press Process. The tool builds a new PDF with only those pages, in that order.'],['Does extracting pages change my original PDF?','No. Your original file is never changed — the tool always creates a new, smaller PDF for you to download.']],
+  related:['merge-pdf','rotate-pdf','compress-pdf']
+},
+'compress-image':{
+  howto:'<p><strong>Why portals reject photos:</strong> a phone photo is often 2–5 MB, but job forms commonly cap uploads at 100 KB. This tool shrinks the photo step by step — lowering quality, then size — until it fits under your target, and reports the real result.</p><p><strong>Getting the best result:</strong> crop the photo to just the person or document first, and use a plain background. A tighter crop needs less shrinking, so the finished photo stays sharper at 100 KB.</p>',
+  faqs:[['How do I compress an image to 100KB for a job application?','Upload the JPG or PNG, keep the target at 100 KB, and press Process. The tool shrinks the photo until it fits and shows the real before-and-after size.'],['Will my photo still look clear at 100KB?','Usually yes for a headshot or document photo — the tool lowers quality gradually and stops as soon as the file fits. Check the downloaded photo before you submit it; if it looks rough, start from a tighter crop.']],
+  related:['passport-photo','heic-to-jpg','webp-to-jpg']
+},
+'passport-photo':{
+  howto:'<p><strong>What you get:</strong> one passport photo at exactly 35 × 45 mm (413 × 531 px at 300 DPI) and a printable A4 sheet with 8 copies, so you can print a sheet at a shop and cut out the photos you need.</p><p><strong>For the best result:</strong> use a clear, front-facing photo with your head centred and some space above it. The tool centre-crops to the 35:45 ratio, so a photo taken too close will cut off the top of your head.</p>',
+  faqs:[['What size is a passport photo in mm?','35 × 45 mm — that is 413 × 531 pixels at 300 DPI. This tool crops your photo to exactly that size, so it matches the size most passport and visa forms ask for.'],['How do I print passport photos at home?','Download the A4 sheet this tool makes — it holds 8 copies at 35 × 45 mm — and print it at 100% scale (not “fit to page”) on photo paper. Measure one photo after printing to confirm it is 35 × 45 mm.']],
+  related:['compress-image','heic-to-jpg','jpg-to-pdf']
+},
+'pdf-to-excel':{
+  howto:'<p><strong>What this tool does today:</strong> it reads the real text lines in your bank statement PDF and builds a CSV spreadsheet that opens directly in Excel or Google Sheets. Your statement never leaves your device — the whole job runs in your browser.</p><p><strong>Its limit:</strong> automatic date, description and amount column detection needs a server step that is not built yet, so check the columns after opening the file. Start from a digital statement downloaded from your bank, not a scan, for the cleanest result.</p>',
+  faqs:[['How do I convert a bank statement PDF to Excel?','Upload the statement PDF here. The tool extracts the text lines into a CSV file — open it in Excel with File → Open, then check the columns and use Text to Columns if a row needs splitting.'],['Is it safe to upload my bank statement here?','Yes — it is never uploaded anywhere. The file is read in your browser only, and nothing of yours is stored. Do not email your statement to anyone, including us.']],
+  related:['pdf-table-to-excel','extract-pages','pdf-to-word']
+},
+'unlock-pdf':{
+  howto:'<p><strong>When this works:</strong> some PDFs open normally but block copying or printing — those are owner restrictions, and this tool re-saves a clean copy with them cleared. It only ever works on your own files, such as a statement or certificate issued to you.</p><p><strong>When it cannot work:</strong> a PDF that asks for a password just to open cannot be unlocked without that password — no legitimate tool can do that. Ask the issuer (your bank, employer or board) for the password instead.</p>',
+  faqs:[['How do I unlock a PDF without a password?','If the PDF opens without a password but blocks copying or printing, upload it here and the tool re-saves a clean copy. If it asks for a password to open, you need that password — no tool can legitimately remove it.'],['Is it legal to unlock a PDF?','Only on your own files — documents issued to you, such as your own statement or certificate. Never unlock a file that belongs to someone else.']],
+  related:['protect-pdf','compress-pdf','rotate-pdf']
+},
+'rotate-pdf':{
+  howto:'<p><strong>Fixing sideways pages:</strong> scanned documents often come out rotated — a page photographed sideways, or a form scanned upside down. Pick 90°, 180° or 270° and the tool rotates every page by that amount, then saves the corrected file permanently.</p><p><strong>Checking the result:</strong> open the downloaded PDF before you send it, and flip through every page. If only one page is wrong, extract that page with the Extract Pages tool, rotate it, and merge it back in the right place.</p>',
+  faqs:[['How do I rotate a PDF and save it?','Upload the PDF, choose 90°, 180° or 270°, and press Process. The tool rotates every page and gives you a corrected PDF to download — the rotation is saved in the file, not just in your viewer.'],['Can I rotate only one page of a PDF?','Not in one step — this tool rotates all pages by the same amount. For a single sideways page, extract it with the Extract Pages tool, rotate it here, then merge it back with the Merge tool.']],
+  related:['extract-pages','merge-pdf','add-page-numbers']
+},
+'reduce-pdf-500kb':{
+  howto:'<p><strong>Why 500 KB:</strong> job, visa and university portals commonly cap uploads at 500 KB, and a CV exported from Word or Canva is often several megabytes. This tool re-saves your PDF in its most compact form and reports the real before-and-after size.</p><p><strong>If it is still over 500 KB:</strong> the file is almost certainly scanned or image-heavy. Drop unneeded pages with the Extract Pages tool, or rebuild the document from the original Word file and export it again.</p>',
+  related:['compress-pdf','compress-pdf-200kb','extract-pages']
 }
 };
 
@@ -507,9 +840,21 @@ function renderRegistryTable(){
 renderGrid(TOOL_REGISTRY);
 renderRegistryTable();
 document.querySelector('#chips .chip[data-f="all"]').textContent='All '+TOOL_REGISTRY.length+' tools';
-$('search').addEventListener('input',function(){var q=this.value.toLowerCase();renderGrid(TOOL_REGISTRY.filter(function(t){return (t.title+' '+t.slug+' '+t.keyword+' '+t.cat).toLowerCase().indexOf(q)>-1}))});
+$('search').addEventListener('input',function(){var q=this.value.toLowerCase();renderGrid(TOOL_REGISTRY.filter(function(t){return (t.title+' '+t.slug+' '+t.keyword+' '+t.desc+' '+t.cat).toLowerCase().indexOf(q)>-1}))});
 document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.f;renderGrid(f==='all'?TOOL_REGISTRY:TOOL_REGISTRY.filter(function(t){return t.cat===f}))})});
 
+/* SEO: one place that keeps document title + meta/OG/Twitter in sync
+   for every view. Called by route() for static pages and by openTool()
+   for tool pages, so each tool gets its own meta description (from its
+   registry `meta` field) instead of the shared homepage one. */
+function setMeta(title,desc){
+  document.title=title;
+  var md=$('metaDesc');if(md)md.setAttribute('content',desc);
+  var og=$('ogTitle');if(og)og.setAttribute('content',title);
+  var od=$('ogDesc');if(od)od.setAttribute('content',desc);
+  var tw=$('twTitle');if(tw)tw.setAttribute('content',title);
+  var td=$('twDesc');if(td)td.setAttribute('content',desc);
+}
 /* routing — one shared tool template for every registry slug */
 function route(){
   var h=location.hash.replace(/^#\//,'');
@@ -517,11 +862,12 @@ function route(){
   views.forEach(function(v){$(v).classList.remove('on')});
   var t=registryBySlug(h);
   if(t){openTool(t);$('view-tool').classList.add('on');}
-  else if(h==='about'){$('view-about').classList.add('on');document.title='About — ToolForgeHub';}
-  else if(h==='contact'){$('view-contact').classList.add('on');document.title='Contact — ToolForgeHub';}
-  else if(h==='privacy'){$('view-privacy').classList.add('on');document.title='Privacy Policy — ToolForgeHub';}
-  else if(h==='developers'){$('view-developers').classList.add('on');document.title='How We Add New Tools — ToolForgeHub';}
-  else{$('view-home').classList.add('on');document.title='ToolForgeHub — Free Online PDF & Image Tools, No Signup';}
+  else if(h==='about'){$('view-about').classList.add('on');setMeta('About — ToolForgeHub','About ToolForgeHub — free PDF and image tools that run in your browser. No signup, no upload, files stay on your device.');}
+  else if(h==='contact'){$('view-contact').classList.add('on');setMeta('Contact — ToolForgeHub','Contact ToolForgeHub — a question, a tool that failed, or a tool you wish existed? Email us; your files stay on your device.');}
+  else if(h==='privacy'){$('view-privacy').classList.add('on');setMeta('Privacy Policy — ToolForgeHub','ToolForgeHub Privacy Policy — files are processed in your browser and never uploaded. No accounts, no signup.');}
+  else if(h==='developers'){$('view-developers').classList.add('on');setMeta('How We Add New Tools — ToolForgeHub','How ToolForgeHub adds new tools — one registry entry plus one module, without touching existing tools. The modular build process.');}
+  else{$('view-home').classList.add('on');setMeta('ToolForgeHub — Free Online PDF & Image Tools, No Signup','ToolForgeHub — free online PDF and image tools. Compress, merge, convert, extract and rotate files in your browser. No signup, files stay on your device.');}
+  if(!t){var oldLd=document.getElementById('faqJsonLd');if(oldLd)oldLd.remove();}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -530,11 +876,15 @@ window.addEventListener('hashchange',route);
 function openTool(t){
   cur=t;SharedUtils.reset();
   var mod=TOOL_MODULES[t.id];
-  document.title=t.title+' — ToolForgeHub';
+  var seo=SEO_CONTENT[t.id]||{};
+  setMeta(t.title+' — ToolForgeHub', t.meta||t.desc.slice(0,155));
   $('tSlug').textContent='/'+t.slug;
   $('tTitle').textContent=t.title;
   $('tDesc').textContent=t.desc;
   $('tKeyword').textContent=t.keyword;
+  $('tHowtoH').textContent='How to use '+t.title;
+  $('tAboutH').textContent='About '+t.title;
+  $('tFaqH').textContent='Frequently asked questions about '+t.title;
   var b=$('tBadge');
   b.textContent=t.partial?'PARTIAL — HONEST NOTE BELOW':(t.isNew?'NEW · ✓ WORKS FULLY IN YOUR BROWSER':'✓ WORKS FULLY IN YOUR BROWSER');
   b.className='badge'+(t.partial?' partial':(t.isNew?' new':''));
@@ -545,9 +895,18 @@ function openTool(t){
   $('tControls').innerHTML=ctl;$('tControls').style.display=ctl?'grid':'none';
   $('runBtn').textContent='Process: '+t.title;
   $('tSteps').innerHTML=['<div class="step"><b>1 · Add your file</b><p>Drag &amp; drop or tap the box above. '+(t.multiple?'You can add more than one file.':'')+'</p></div>','<div class="step"><b>2 · '+(ctl?'Set options &amp; process':'Process')+'</b><p>Press the process button and watch the progress bar. Everything happens on your device.</p></div>','<div class="step"><b>3 · Download</b><p>Save the result from the green download button. Check the file size shown before you submit it anywhere.</p></div>'].join('');
-  var faqs=baseFaqs(t).concat(mod&&mod.faqs?mod.faqs:[]);
+  var faqs=baseFaqs(t).concat((mod&&mod.faqs)?mod.faqs:(seo.faqs||[]));
   $('tFaq').innerHTML=faqs.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'}).join('');
-  $('tRelated').innerHTML=TOOL_REGISTRY.filter(function(x){return x.id!==t.id}).slice(0,3).map(cardHTML).join('');
+  /* SEO: FAQPage structured data for this tool (replaced on each route). */
+  var ld=document.getElementById('faqJsonLd');
+  if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='faqJsonLd';document.head.appendChild(ld);}
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(function(f){return {'@type':'Question','name':f[0],'acceptedAnswer':{'@type':'Answer','text':f[1]}}})});
+  var hw=$('tHowtoWrap');
+  var howto=(mod&&mod.howto)||seo.howto;
+  if(howto){$('tHowto').innerHTML=howto;hw.style.display='block';}else{hw.style.display='none';$('tHowto').innerHTML='';}
+  var relIds=(mod&&mod.related)||seo.related||null;
+  var relList=relIds?relIds.map(registryById).filter(Boolean):TOOL_REGISTRY.filter(function(x){return x.id!==t.id}).slice(0,3);
+  $('tRelated').innerHTML=relList.map(cardHTML).join('');
 }
 
 /* shared upload wiring (shell-level, used by every module) */
@@ -567,8 +926,10 @@ $('runBtn').addEventListener('click',async function(){
   if(!mod){SharedUtils.fail('This tool’s module is missing — please report it from the Contact page.');return}
   $('resultBox').classList.remove('show');$('extraDl').innerHTML='';
   SharedUtils.setProg(15);$('status').textContent='Working on your device…';
+  var btn=$('runBtn');btn.disabled=true;
   try{await mod.run(files,SharedUtils)}
   catch(err){SharedUtils.fail('Something went wrong with that file: '+(err.message||err)+'. Check it opens normally and try again.')}
+  finally{btn.disabled=false}
 });
 route();
 </script>

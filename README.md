@@ -12,7 +12,7 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 
 ## The site
 
-- 11 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 21 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Modular approach: one shared layout/shell, one central `TOOL_REGISTRY`,
   one independent module per tool, shared utilities in one place.
   Adding a tool = add one module + one registry entry — other pages are
@@ -22,7 +22,7 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (11)
+## Tools in this snapshot (21)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -30,11 +30,21 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 4. Convert scanned PDF to Word online free — `/convert-scanned-pdf-to-word-online-free`
 5. Extract specific pages from PDF online free — `/extract-specific-pages-from-pdf-online-free`
 6. Compress image to 100kb for job application — `/compress-image-to-100kb-for-job-application`
-7. Passport size photo 35x45 mm online free — `/passport-size-photo-35x45-mm-online`
+7. Passport size photo 35x45 mm online free — `/passport-size-photo-35x45-mm-online-free`
 8. Convert bank statement PDF to Excel online — `/convert-bank-statement-pdf-to-excel-online`
 9. Unlock PDF without password online free — `/unlock-pdf-without-password-online-free` (for your own files only)
 10. Rotate PDF pages and save online free — `/rotate-pdf-pages-and-save-online-free`
-11. Reduce PDF size below 500kb online free — `/reduce-pdf-size-below-500kb` (demo modular tool)
+11. Reduce PDF size below 500kb online free — `/reduce-pdf-size-below-500kb-online-free`
+12. Word to PDF for job application online free — `/word-to-pdf-for-job-application-online-free`
+13. Convert PDF table to Excel online free — `/convert-pdf-table-to-excel-online-free`
+14. Compress PDF to 200kb for job application — `/compress-pdf-to-200kb-for-job-application`
+15. Convert PDF to JPG 300 DPI online free — `/convert-pdf-to-jpg-300-dpi-online-free`
+16. HEIC to JPG converter online free no signup — `/heic-to-jpg-converter-online-free-no-signup`
+17. Extract text from scanned PDF online free — `/extract-text-from-scanned-pdf-online-free`
+18. Add page numbers to PDF online free — `/add-page-numbers-to-pdf-online-free`
+19. Protect PDF with password online free — `/protect-pdf-with-password-online-free`
+20. Convert handwritten PDF to Word online — `/convert-handwritten-pdf-to-word-online`
+21. WebP to JPG converter online free no signup — `/webp-to-jpg-converter-online-free-no-signup`
 
 Honest limits in this snapshot: scanned PDF to Word and bank-statement
 PDF to Excel do real text extraction where possible, but OCR / table
