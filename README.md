@@ -13,7 +13,11 @@ GitHub Pages works free — Pages on a private repo needs paid Enterprise)
 and updated whenever the website changes.
 GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 
-Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Colour scheme (29 Nov 2026, Zain's choice): CLEAN WHITE + BLUE, like a professional tool site. Best-website redesign (29 Nov 2026, Zain: "try different thing which you like make a best website"): refined light theme with deep-navy / bright-blue accents (#2f6bff, #1e4fd8), premium hero with gradients, proper product cards — same headline, same 31 tools, same layout rules.
+Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Homepage subline (29 Nov 2026): "Free online tools for everyday jobs — no signup, no upload, your files stay on your device." — translated in all 25 languages. Colour scheme (29 Nov 2026, Zain's choice): CLEAN WHITE + BLUE, like a professional tool site. Best-website redesign (29 Nov 2026, Zain: "try different thing which you like make a best website"): refined light theme with deep-navy / bright-blue accents (#2f6bff, #1e4fd8), premium hero with gradients, proper product cards — same headline, same 31 tools, same layout rules. Professional redesign (29 Nov 2026, Zain: "it does not look professional"): calm white + flat professional blue, no gradients, consistent typography/spacing, restrained trust line — a proper professional product site.
+
+"For builders" page removed (29 Nov 2026, Zain's choice): the internal builder page is no longer on the public site; builder instructions are kept only as internal notes.
+
+AdSense-ready (29 Nov 2026): Terms of Service and Disclaimer pages added, Privacy strengthened (Google AdSense / advertising cookies / opt-out links, EEA/UK consent note), under-construction language removed. No AdSense account created, no application submitted, no ad code added. BLOCKER: do NOT apply on the github.io address — a custom .com domain is needed first, plus standalone tool pages, sitemap/robots, Search Console, ~2 weeks indexed. See `reports/adsense-audit-2026-11-29.md` and `reports/adsense-application-checklist-2026-11-29.md`.
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
@@ -89,6 +93,8 @@ only. Nothing is faked.
 - `reports/offpage-backlink-list-2026-11-29.md` — off-page backlink opportunities (nothing sent yet)
 - `reports/build-report-2026-11-29.md` — Website Building Agent daily build report (tools 22–31)
 - `reports/security-ledger.md` — Security Agent ledger (6 issues found and fixed 29 Nov 2026)
+- `reports/adsense-audit-2026-11-29.md` — AdSense readiness audit (Terms/Disclaimer added, Privacy strengthened; blocker: custom .com needed before applying)
+- `reports/adsense-application-checklist-2026-11-29.md` — AdSense application checklist
 
 ## Agents
 
