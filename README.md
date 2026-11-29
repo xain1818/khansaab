@@ -1,13 +1,19 @@
-# ToolForgeHub — private backup
+# ToolForgeHub — backup (now PUBLIC, live on GitHub Pages)
 
 Zain's universal tool website for passive income. Working brand name:
 ToolForgeHub. Working domain: NOT bought or registered yet. toolforgehub.com is TAKEN and Zain does not like that name — do not use it. Current recommended pick (not verified available live): toolcraftly.com.
 
+Live site: https://xain1818.github.io/khansaab/ (GitHub Pages, verified 200 OK 29 Nov 2026)
+
 ## What this repo is
 
 A backup snapshot of the ToolForgeHub website (web artifact slug:
-`toolforgehub`), kept private and updated whenever the website changes.
+`toolforgehub`), kept PUBLIC since 29 Nov 2026 (Zain made it public so
+GitHub Pages works free — Pages on a private repo needs paid Enterprise)
+and updated whenever the website changes.
 GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
+
+Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Professional redesign applied 29 Nov 2026: simple, attractive, clearly visible, calm professional palette.
 
 ## The site
 
@@ -94,5 +100,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: NOT bought yet.
-- This repo is PRIVATE. Do not make it public.
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/
+- This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).
