@@ -13,7 +13,7 @@ GitHub Pages works free — Pages on a private repo needs paid Enterprise)
 and updated whenever the website changes.
 GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 
-Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Professional redesign applied 29 Nov 2026: simple, attractive, clearly visible, calm professional palette.
+Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Colour scheme (29 Nov 2026, Zain's choice): CLEAN WHITE + BLUE, like a professional tool site. Replaces the slate-and-teal palette. Building Agent recolouring the whole site accordingly.
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom.
 
