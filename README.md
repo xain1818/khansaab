@@ -15,7 +15,7 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 
 Homepage headline (29 Nov 2026): "Every free online tool you need, in one place" — the site is a multi-tool site (PDF, image, calculator, text and more), not PDF-only. Colour scheme (29 Nov 2026, Zain's choice): CLEAN WHITE + BLUE, like a professional tool site. Best-website redesign (29 Nov 2026, Zain: "try different thing which you like make a best website"): refined light theme with deep-navy / bright-blue accents (#2f6bff, #1e4fd8), premium hero with gradients, proper product cards — same headline, same 31 tools, same layout rules.
 
-Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom.
+Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
 ## The site
 
