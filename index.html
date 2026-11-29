@@ -97,6 +97,18 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:30px 0 42px;colo
 .toolHead{max-width:760px}.toolHead h1{font-size:clamp(27px,5vw,40px);line-height:1.18;letter-spacing:-.02em;margin:10px 0 12px;text-transform:capitalize;font-weight:800}
 .toolHead p{color:var(--muted);max-width:720px;margin:0 0 6px;font-size:17px}
 .kwLine{font-size:13.5px;color:var(--muted);margin:2px 0 4px}.kwLine code{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+/* standalone tool page layout (29 Nov 2026): clean tool panel on top, all SEO/guide/FAQ content in the zone below */
+.toolPanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px;box-shadow:var(--shadow);margin-top:4px}
+.toolPanel .toolHead{max-width:none}
+.toolPanel .drop{background:var(--bg);margin-top:18px}
+.toolPanel .result{background:var(--bg)}
+.seoZone{margin-top:46px;border-top:2px solid var(--line)}
+.guideHead{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:26px 0 2px}
+.kwBox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kwBox p{margin:4px 0;color:var(--muted);font-size:14.5px}
+.kwBox code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;word-break:break-all}
+.bottomNav{margin:36px 0 4px;text-align:center;font-weight:700}
+@media(max-width:640px){.toolPanel{padding:20px 16px 18px}.guideHead{font-size:22px}}
 .drop{border:2px dashed color-mix(in srgb,var(--teal) 45%,var(--line));background:var(--surface);border-radius:var(--radius);padding:40px 20px;text-align:center;margin:24px 0 16px;cursor:pointer}.drop.over{border-color:var(--teal);background:var(--surface2)}.drop strong{display:block;font-size:19px;margin-bottom:6px}.drop span{color:var(--muted);font-size:14.5px}
 .fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:15px;align-items:center}.fileRow span{overflow-wrap:anywhere;min-width:0}.fileRow button{min-height:38px;border:0;background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:700;color:var(--ink)}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:14px 0;display:grid;gap:16px}.controls label{font-weight:700;font-size:15px;display:grid;gap:6px}.controls input,.controls select{border:1.5px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--bg);color:var(--ink);width:100%}
@@ -166,13 +178,18 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 <section class="block"><h2>Built to grow: one module per tool</h2><p class="sub">Every tool on this site is an independent module plugged into one shared shell. New tools are added daily or weekly by dropping in a single new module — the existing pages are never edited, so a new tool can’t break an old one. The newest tools — including <a href="#/percentage-decrease-calculator-online-free">Percentage Decrease Calculator Online Free</a> and <a href="#/sign-pdf-online-free-no-signup">Sign PDF Online Free No Signup</a> — were added exactly that way. <a href="#/developers">See how we add new tools →</a></p></section>
 </div></main>
 
-<!-- TOOL VIEW — one shared template. The registry entry + the tool's
-     own module fill in the title, description, options and logic. -->
+<!-- TOOL VIEW — one shared template, laid out as a STANDALONE page
+     per tool (29 Nov 2026, Zain's rule): TOP = only the clean tool
+     itself (exact-keyword H1, one-line description, upload / inputs,
+     big Run and Download buttons, progress and result — no SEO text,
+     no keyword line, no FAQs). BOTTOM (.seoZone) = everything else:
+     notes, how-to steps, the About / SEO prose, the exact keyword and
+     page address, related tools, and the FAQs LAST. The registry entry
+     + the tool's own module fill in every field. -->
 <main id="view-tool" class="view"><div class="wrap">
-<p class="crumb"><a href="#/" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span class="slug" id="tSlug"></span></p>
-<div class="toolHead"><span class="badge" id="tBadge"></span><h1 id="tTitle"></h1><p id="tDesc"></p><p class="kwLine"><span id="kwLabel">Built for the search:</span> <code id="tKeyword"></code></p></div>
-<div id="tNote"></div>
-<div id="phase2Box"></div>
+<p class="crumb"><a href="#/" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span class="slug" id="tSlugTop"></span></p>
+<div class="toolPanel">
+<div class="toolHead"><span class="badge" id="tBadge"></span><h1 id="tTitle"></h1><p id="tDesc"></p></div>
 <div class="drop" id="drop"><strong id="dropTitle">Drag &amp; drop your file here</strong><span id="dropHint">or tap to choose a file — it stays on your device</span><input type="file" id="fileInput" class="hiddenFile"/></div>
 <div class="fileList" id="fileList"></div>
 <div class="controls" id="tControls"></div>
@@ -180,11 +197,19 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 <div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
 <p id="status" style="font-weight:600"></p>
 <div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Process another file</button></div>
+</div>
 
+<div class="seoZone">
+<h2 class="guideHead" id="guideH">Guide, details &amp; FAQs</h2>
+<div id="tNote"></div>
+<div id="phase2Box"></div>
 <section class="block"><h2 id="tHowtoH">How to use this tool</h2><div class="steps" id="tSteps"></div></section>
 <section class="block" id="tHowtoWrap" style="display:none"><h2 id="tAboutH">About this tool</h2><div class="prose" id="tHowto"></div></section>
-<section class="block"><h2 id="tFaqH">Frequently asked questions</h2><div id="tFaq"></div></section>
+<section class="block"><h2 id="tDetailsH">Tool details</h2><div class="kwBox"><p class="kwLine"><span id="kwLabel">Built for the search:</span> <code id="tKeyword"></code></p><p>Page: <code id="tSlug"></code></p></div></section>
 <section class="block"><h2 id="tRelH">Related tools</h2><div class="grid" id="tRelated"></div></section>
+<section class="block"><h2 id="tFaqH">Frequently asked questions</h2><div id="tFaq"></div></section>
+<p class="bottomNav"><a href="#/" id="bottomAll">← All tools</a></p>
+</div>
 </div></main>
 
 <!-- ABOUT -->
@@ -356,6 +381,9 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
    ===================================================================== */
 var CUR_LANG='en';
 var UI_EN={navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navBuilders:'For builders',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Working name only — domain not yet registered.',heroH1:'Every free online tool you need, in one place',heroSub:'Free PDF, image, calculator, text and converter tools — and more — for everyday jobs. No signup, no upload: pick a tool, add your file or your numbers, and download the result. Everything runs in your browser, so your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',noResults:'No tool matches that search yet. Try “pdf”, “image”, “100kb” or “photo”.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Drag & drop your file here',dropSuffix:' — tap to choose, it stays on your device',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Process another file',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']]};
+/* Standalone-layout labels (29 Nov 2026): heading of the bottom guide zone on every tool page, translated for all 25 languages. */
+var GUIDE_H={es:'Guía, detalles y preguntas frecuentes',hi:'गाइड, विवरण और अक्सर पूछे जाने वाले प्रश्न',zh:'指南、详情与常见问题',ar:'الدليل والتفاصيل والأسئلة الشائعة',pt:'Guia, detalhes e perguntas frequentes',bn:'গাইড, বিবরণ ও সাধারণ প্রশ্ন',ru:'Руководство, подробности и частые вопросы',ja:'ガイド・詳細・よくある質問',de:'Anleitung, Details & häufige Fragen',fr:'Guide, détails et questions fréquentes',ur:'رہنمائی، تفصیلات اور عام سوالات',id:'Panduan, detail & pertanyaan umum',tr:'Kılavuz, ayrıntılar ve SSS',it:'Guida, dettagli e domande frequenti',nl:'Gids, details en veelgestelde vragen',ko:'가이드, 세부 정보 및 자주 묻는 질문',vi:'Hướng dẫn, chi tiết & câu hỏi thường gặp',th:'คู่มือ รายละเอียด และคำถามที่พบบ่อย',pl:'Przewodnik, szczegóły i częste pytania',fa:'راهنما، جزئیات و پرسش‌های متداول',ta:'வழிகாட்டி, விவரங்கள் & அடிக்கடி கேட்கப்படும் கேள்விகள்',te:'గైడ్, వివరాలు & తరచుగా అడిగే ప్రశ్నలు',mr:'मार्गदर्शक, तपशील आणि सामान्य प्रश्न',gu:'માર્ગદર્શિકા, વિગતો અને સામાન્ય પ્રશ્નો'};
+var DETAILS_H={es:'Detalles de la herramienta',hi:'टूल का विवरण',zh:'工具详情',ar:'تفاصيل الأداة',pt:'Detalhes da ferramenta',bn:'টুলের বিবরণ',ru:'Сведения об инструменте',ja:'ツールの詳細',de:'Details zum Tool',fr:'Détails de l’outil',ur:'ٹول کی تفصیلات',id:'Detail alat',tr:'Araç ayrıntıları',it:'Dettagli dello strumento',nl:'Tooldetails',ko:'도구 세부 정보',vi:'Chi tiết công cụ',th:'รายละเอียดเครื่องมือ',pl:'Szczegóły narzędzia',fa:'جزئیات ابزار',ta:'கருவி விவரங்கள்',te:'టూల్ వివరాలు',mr:'टूल तपशील',gu:'ટૂલ વિગતો'};
 var UI_STRINGS={en:UI_EN};
 var TOOL_I18N={};
 function T(key){var d=UI_STRINGS[CUR_LANG]||UI_EN;return d[key]!==undefined?d[key]:UI_EN[key]}
@@ -1928,6 +1956,10 @@ function openTool(t){
   if(si)setMeta(si.title.indexOf('ToolForgeHub')===0?si.title:si.title+' — ToolForgeHub', si.meta);
   else setMeta(t.title+' — ToolForgeHub', t.meta||t.desc.slice(0,155));
   $('tSlug').textContent='/'+t.slug;
+  var st=$('tSlugTop');if(st)st.textContent='/'+t.slug;
+  var gh=$('guideH');if(gh)gh.textContent=GUIDE_H[CUR_LANG]||'Guide, details & FAQs';
+  var dh=$('tDetailsH');if(dh)dh.textContent=DETAILS_H[CUR_LANG]||'Tool details';
+  var ba=$('bottomAll');if(ba)ba.textContent=T('crumbAll');
   $('tTitle').textContent=si?si.title:lt.title;
   $('tDesc').textContent=lt.desc;
   $('tKeyword').textContent=si?si.keyword:t.keyword;
