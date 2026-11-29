@@ -1,8 +1,7 @@
 # ToolForgeHub — private backup
 
 Zain's universal tool website for passive income. Working brand name:
-ToolForgeHub. Working domain (NOT bought or registered yet):
-toolforgehub.com — first choice, with toolcraftly.com as second choice.
+ToolForgeHub. Working domain: NOT bought or registered yet. toolforgehub.com is TAKEN and Zain does not like that name — do not use it. Current recommended pick (not verified available live): toolcraftly.com.
 
 ## What this repo is
 
@@ -12,7 +11,10 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 
 ## The site
 
-- 21 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 31 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- Multilingual (Phase 1): 25 languages — English default, language
+  switcher on every page, choice remembered (`tfh-lang`), RTL for
+  Arabic, Urdu and Persian. English SEO first, then translated SEO.
 - Modular approach: one shared layout/shell, one central `TOOL_REGISTRY`,
   one independent module per tool, shared utilities in one place.
   Adding a tool = add one module + one registry entry — other pages are
@@ -22,7 +24,7 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (21)
+## Tools in this snapshot (31)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -45,6 +47,21 @@ GitHub Agent uploads a fresh snapshot on every change, plus a daily sync.
 19. Protect PDF with password online free — `/protect-pdf-with-password-online-free`
 20. Convert handwritten PDF to Word online — `/convert-handwritten-pdf-to-word-online`
 21. WebP to JPG converter online free no signup — `/webp-to-jpg-converter-online-free-no-signup`
+22. Delete pages from PDF online free no signup — `/delete-pages-from-pdf-online-free-no-signup`
+23. Sign PDF online free no signup — `/sign-pdf-online-free-no-signup`
+24. Redact PDF online free no signup — `/redact-pdf-online-free-no-signup`
+25. Convert PDF to PowerPoint online free — `/convert-pdf-to-powerpoint-online-free`
+26. Compress PNG to 100kb online free — `/compress-png-to-100kb-online-free`
+27. Resize image for Instagram post online free — `/resize-image-for-instagram-post-online-free`
+28. Remove duplicate lines online free no signup — `/remove-duplicate-lines-online-free-no-signup`
+29. Character counter online free no signup — `/character-counter-online-free-no-signup`
+30. Loan EMI calculator monthly payment online free — `/loan-emi-calculator-monthly-payment-online-free`
+31. Percentage decrease calculator online free — `/percentage-decrease-calculator-online-free`
+
+Note (Keyword Agent re-check, 29 Nov 2026): 18 of 28 keywords KEEP,
+10 DROP as SEO pages. Tools 22, 26, 28, 29 and 31 are among the drops —
+they stay as supporting pages, no SEO push. See
+`reports/keyword-recheck-report-2026-11-29.md`.
 
 Honest limits in this snapshot: scanned PDF to Word and bank-statement
 PDF to Excel do real text extraction where possible, but OCR / table
@@ -57,6 +74,13 @@ only. Nothing is faked.
 - `site/toolforgehub.html` — same export, kept under `site/`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
+- `reports/keyword-recheck-report-2026-11-29.md` — Keyword Agent's proper re-check of all 28 keywords (18 KEEP, 10 DROP)
+- `reports/seo-report-2026-11-29.md` — SEO Agent daily report (JPG-to-PDF slug + H1 fixes, 21/21 audit)
+- `reports/multilingual-seo-specs-2026-11-29.md` — SEO specs for 25-language expansion
+- `reports/seo-specs-new-tools-2026-11-29.md` — SEO specs for tools 22–31
+- `reports/offpage-backlink-list-2026-11-29.md` — off-page backlink opportunities (nothing sent yet)
+- `reports/build-report-2026-11-29.md` — Website Building Agent daily build report (tools 22–31)
+- `reports/security-ledger.md` — Security Agent ledger (6 issues found and fixed 29 Nov 2026)
 
 ## Agents
 
