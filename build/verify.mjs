@@ -1,0 +1,171 @@
+// Verification for the standalone build. Run: node verify.mjs
+// Checks: app.js parses; every page exists with correct title/meta/H1/canonical;
+// no hash links remain; sitemap/robots correct; and (jsdom) each page actually
+// renders the right view with the right tool content and no console errors.
+import fs from 'node:fs';
+import path from 'node:path';
+import { JSDOM, VirtualConsole } from 'jsdom';
+
+const SITE = '/home/hatch/workspace/standalone-site/site';
+const fails = [];
+const notes = [];
+function check(cond, msg) { if (!cond) fails.push(msg); }
+
+const appJs = fs.readFileSync(path.join(SITE, 'assets', 'app.js'), 'utf8');
+const appCss = fs.readFileSync(path.join(SITE, 'assets', 'app.css'), 'utf8');
+check(appJs.includes('routeFromPath'), 'app.js missing routeFromPath patch');
+check(appJs.includes('__goTool'), 'app.js missing __goTool patch');
+check(!appJs.includes("location.hash=\\'#/'+t.slug"), 'app.js still sets location.hash for cards');
+check(appJs.includes('isEncrypted'), 'app.js missing encrypted-PDF refusal');
+check(appJs.includes('Math.min(parseInt(ab[1])'), 'app.js missing range clamp');
+// Audit fixes 30 Nov 2026 (M1/L1–L5): no hash links left in app.js (the 4 dead
+// #/ links in tool how-to text), no empty hrefs, one H1 per page, metas in
+// range, no unbuilt calculator names in legal pages.
+check(!appJs.includes('href="#/'), 'app.js still contains hash links (L2)');
+check(!appJs.includes('href=\\"#/'), 'app.js still contains escaped hash links (L2)');
+check(appCss.length > 10000, 'app.css suspiciously small');
+
+// ---- static checks per page ----
+const toolDirs = fs.readdirSync(SITE).filter(d => fs.statSync(path.join(SITE, d)).isDirectory() && d !== 'assets');
+check(fs.existsSync(path.join(SITE, 'index.html')), 'homepage missing');
+check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
+check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
+const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
+check((sitemap.match(/<loc>/g) || []).length === 40, 'sitemap should list 40 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
+
+const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
+const UNBUILT_NAMES = ['mortgage calculator', 'VAT calculator', 'calorie calculator', 'BMI calculator'];
+for (const p of allPages) {
+  const html = fs.readFileSync(path.join(SITE, p), 'utf8');
+  check(!html.includes('href="#/'), p + ' still contains hash links');
+  check(!html.includes('href=""'), p + ' still contains empty href="" links (L3)');
+  check(!html.includes('<style>'), p + ' still has inline <style>');
+  check(html.includes('assets/app.js'), p + ' missing app.js reference');
+  check(html.includes('assets/app.css'), p + ' missing app.css reference');
+  check(html.includes('<link rel="canonical"'), p + ' missing canonical');
+  const m = html.match(/<title>([^<]*)<\/title>/);
+  check(m && m[1].length > 10, p + ' bad title');
+  const d = html.match(/<meta name="description" id="metaDesc" content="([^"]*)"/);
+  check(d && d[1].length >= 120 && d[1].length <= 155, p + ' meta description must be 120-155 chars (L4): ' + (d ? d[1].length : 'none'));
+  const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+  check(h1Count === 1, p + ' must have exactly 1 H1 in the DOM, got ' + h1Count + ' (L1)');
+  for (const name of UNBUILT_NAMES) {
+    check(!html.toLowerCase().includes(name.toLowerCase()), p + ' still names unbuilt tool: ' + name + ' (M1)');
+  }
+}
+
+// ---- jsdom render tests ----
+async function render(relPath, url) {
+  const html = fs.readFileSync(path.join(SITE, relPath), 'utf8');
+  // inline the app script so jsdom runs it (external src files are not fetched)
+  const inlined = html.replace(/<script src="[^"]*assets\/app\.js"><\/script>/,
+    () => `<script>${appJs.replace(/<\/script>/g, '<\\/script>')}</script>`);
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push('jsdomError: ' + (e.detail?.message || e.message || e)));
+  vc.on('error', (e) => errors.push('console.error: ' + e));
+  const dom = new JSDOM(inlined, {
+    url, runScripts: 'dangerously', pretendToBeVisual: true,
+    virtualConsole: vc,
+    beforeParse(window) { window.scrollTo = () => {}; }, // jsdom lacks scrollTo; browsers have it
+  });
+  await new Promise(r => setTimeout(r, 300));
+  return { dom, errors };
+}
+
+function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.textContent.trim() : null; }
+
+// homepage
+{
+  const { dom, errors } = await render('index.html', 'https://example.com/khansaab/');
+  const doc = dom.window.document;
+  check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
+  check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
+  check(doc.querySelectorAll('#view-home .card').length === 34, 'homepage grid should have 34 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('.catOpt').length === 5, 'homepage should have 5 category checkboxes');
+  check(!!doc.querySelector('#search'), 'homepage search input missing');
+  check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
+  // L5 (30 Nov 2026): word-boundary search — "bmi" must NOT match "submit"
+  // in "Convert Handwritten PDF to Word"; "bmr" and "100kb" must match.
+  {
+    const input = doc.querySelector('#search');
+    const runSearch = (q) => {
+      input.value = q;
+      input.dispatchEvent(new dom.window.Event('input', { bubbles: true }));
+      return doc.querySelectorAll('#view-home .card').length;
+    };
+    check(runSearch('bmi') === 0, 'search "bmi" should return 0 tools, got ' + runSearch('bmi'));
+    check(doc.querySelector('#noResults')?.style.display === 'block', 'search "bmi" should show the no-results message');
+    const bmrCards = runSearch('bmr');
+    check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
+    check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
+    check(runSearch('passport') >= 1, 'search "passport" should find tools');
+    check(runSearch('') === 34, 'clearing search should show all 34 tools');
+  }
+  dom.window.close();
+}
+
+// every tool page
+let toolOk = 0;
+for (const dir of toolDirs) {
+  if (['about', 'contact', 'privacy', 'terms', 'disclaimer'].includes(dir)) continue;
+  const { dom, errors } = await render(dir + '/index.html', 'https://example.com/khansaab/' + dir + '/');
+  const doc = dom.window.document;
+  const h1 = text(doc, '#tTitle');
+  const desc = text(doc, '#tDesc');
+  const howto = doc.querySelector('#tHowto')?.innerHTML || '';
+  const faqs = doc.querySelectorAll('#tFaq details').length;
+  const related = doc.querySelectorAll('#tRelated .card').length;
+  const toolOn = doc.querySelector('#view-tool')?.classList.contains('on');
+  const title = (doc.querySelector('title')?.textContent || '');
+  if (errors.length) fails.push(dir + ' JS errors: ' + errors.join(' | '));
+  if (!toolOn) fails.push(dir + ': tool view not active on load');
+  if (!h1) fails.push(dir + ': H1 empty after render');
+  if (!desc) fails.push(dir + ': description empty');
+  if (howto.length < 50) fails.push(dir + ': how-to content missing/short (' + howto.length + ' chars)');
+  if (faqs < 3) fails.push(dir + ': fewer than 3 FAQs (' + faqs + ')');
+  if (related < 1) fails.push(dir + ': no related tools');
+  if (!title.includes(h1 || '___')) fails.push(dir + ': <title> does not contain H1');
+  // tool must open with its own slug in the page title/meta (exact keyword check via slug in canonical)
+  const canon = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+  if (!canon.endsWith('/' + dir + '/')) fails.push(dir + ': canonical wrong: ' + canon);
+  if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
+  dom.window.close();
+}
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/34`);
+
+// info pages
+for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {
+  const { dom, errors } = await render(info + '/index.html', 'https://example.com/khansaab/' + info + '/');
+  const doc = dom.window.document;
+  if (errors.length) fails.push(info + ' JS errors: ' + errors.join(' | '));
+  if (!doc.querySelector('#view-' + info)?.classList.contains('on')) fails.push(info + ': view not active on load');
+  dom.window.close();
+}
+
+// pathname fallback: tool page WITHOUT the boot slug must still open via routeFromPath
+{
+  let html = fs.readFileSync(path.join(SITE, 'bmr-calculator/index.html'), 'utf8');
+  html = html.replace(`<script>window.__PAGE_SLUG='bmr-calculator';</script>`, `<script>window.__PAGE_SLUG='';</script>`);
+  const inlined = html.replace(/<script src="[^"]*assets\/app\.js"><\/script>/,
+    () => `<script>${appJs.replace(/<\/script>/g, '<\\/script>')}</script>`);
+  const errors = [];
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', (e) => errors.push('jsdomError: ' + (e.detail?.message || e.message || e)));
+  const dom = new JSDOM(inlined, { url: 'https://example.com/khansaab/bmr-calculator/', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse(window) { window.scrollTo = () => {}; } });
+  await new Promise(r => setTimeout(r, 300));
+  const doc = dom.window.document;
+  check(errors.length === 0, 'pathname-fallback JS errors: ' + errors.join(' | '));
+  check(doc.querySelector('#view-tool')?.classList.contains('on'), 'pathname fallback did not open tool view');
+  check(text(doc, '#tTitle') === 'BMR Calculator', 'pathname fallback wrong tool: ' + text(doc, '#tTitle'));
+  dom.window.close();
+}
+
+console.log('NOTES:\n' + notes.join('\n'));
+if (fails.length) {
+  console.log('\nFAILURES (' + fails.length + '):\n' + fails.map(f => ' - ' + f).join('\n'));
+  process.exit(1);
+}
+console.log('\nALL CHECKS PASSED');

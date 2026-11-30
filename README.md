@@ -21,9 +21,11 @@ AdSense-ready (29 Nov 2026): Terms of Service and Disclaimer pages added, Privac
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
+Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (40 URLs) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
+
 ## The site
 
-- 31 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 34 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Multilingual (Phase 1): 25 languages — English default, language
   switcher on every page, choice remembered (`tfh-lang`), RTL for
   Arabic, Urdu and Persian. English SEO first, then translated SEO.
@@ -36,7 +38,7 @@ Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (31)
+## Tools in this snapshot (34)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -69,6 +71,9 @@ Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only
 29. Character counter online free no signup — `/character-counter-online-free-no-signup`
 30. Loan EMI calculator monthly payment online free — `/loan-emi-calculator-monthly-payment-online-free`
 31. Percentage decrease calculator online free — `/percentage-decrease-calculator-online-free`
+32. Paycheck calculator — `/paycheck-calculator` (new 30 Nov 2026, top-ranked keyword)
+33. BMR calculator — `/bmr-calculator` (new 30 Nov 2026, top-ranked keyword)
+34. TDEE calculator — `/tdee-calculator` (new 30 Nov 2026, top-ranked keyword)
 
 Note (Keyword Agent re-check, 29 Nov 2026): 18 of 28 keywords KEEP,
 10 DROP as SEO pages. Tools 22, 26, 28, 29 and 31 are among the drops —
@@ -82,8 +87,12 @@ only. Nothing is faked.
 
 ## Files in this repo
 
-- `index.html` — exported ToolForgeHub site (single-file export)
-- `site/toolforgehub.html` — same export, kept under `site/`
+- `index.html` — standalone homepage (34 tools, 25 languages)
+- `<tool-slug>/index.html` — one real standalone page per tool (34 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
+- `assets/app.css`, `assets/app.js` — shared standalone-site stylesheet and script
+- `sitemap.xml` (40 URLs), `robots.txt` — search-engine files for the standalone site
+- `site/toolforgehub.html` — single-file web-app export of the same 34 tools (backup copy)
+- `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
 - `reports/keyword-recheck-report-2026-11-29.md` — Keyword Agent's proper re-check of all 28 keywords (18 KEEP, 10 DROP)
@@ -95,6 +104,13 @@ only. Nothing is faked.
 - `reports/security-ledger.md` — Security Agent ledger (6 issues found and fixed 29 Nov 2026)
 - `reports/adsense-audit-2026-11-29.md` — AdSense readiness audit (Terms/Disclaimer added, Privacy strengthened; blocker: custom .com needed before applying)
 - `reports/adsense-application-checklist-2026-11-29.md` — AdSense application checklist
+- `reports/keyword-report-2026-11-30.md` — Keyword Agent daily report 30 Nov 2026 (147 new keeps, ranked; total workable 174)
+- `reports/domain-report-2026-11-30.md` — Domain Hosting Agent daily top-10 .com list 30 Nov 2026
+- `reports/seo-report-2026-11-30.md`, `reports/seo-specs-new-tools-2026-11-30.md` — SEO Agent daily reports 30 Nov 2026
+- `reports/build-report-2026-11-30.md`, `reports/standalone-build-report-2026-11-30.md` — Building Agent daily reports 30 Nov 2026 (tools 32–34 + standalone pages)
+- `reports/audit-report-2026-11-30.md`, `reports/audit-fixes-2026-11-30.md` — External Auditor daily audit + fixes 30 Nov 2026
+- `reports/test-report-2026-11-30.md`, `reports/test-ledger.md` — Website Tester Agent daily report + ledger
+- `reports/security-ledger.md` — Security Agent ledger (updated 30 Nov 2026)
 
 ## Agents
 
@@ -108,5 +124,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — now serving the 34-tool standalone site (synced 30 Nov 2026)
 - This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).

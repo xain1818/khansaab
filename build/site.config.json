@@ -1,0 +1,1 @@
+{"baseUrl":"https://xain1818.github.io/khansaab","note":"The ONLY place an absolute URL lives. All internal links in the site are relative. To point the site at a new .com later: change baseUrl to the new domain (e.g. https://tooldockly.com), re-run `node build.mjs`, push the output. That updates canonical tags, hreflang and sitemap.xml in one step."}

@@ -1,0 +1,1 @@
+{"name":"toolforgehub-standalone-build","private":true,"version":"1.0.0","description":"Generator for the standalone-pages build of ToolForgeHub. Run: node build.mjs","type":"module","dependencies":{"acorn":"^8.15.0","jsdom":"^31.0.1"}}

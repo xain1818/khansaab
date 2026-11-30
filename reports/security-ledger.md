@@ -47,6 +47,52 @@ Kept by Security Agent. Each day: check new areas, re-check previous fixes, do n
 - Check Privacy page wording after the disclosure edit.
 - Still to audit: pdf-lib `ignoreEncryption:true` edge cases; very large image dimensions vs canvas limits; multi-file merge with mixed types.
 
+## 2026-11-30 (second run, 12:27 PKT) — 34-tool build (31 + paycheck, BMR, TDEE)
+
+### Audit scope (source: fresh artifact export, 622,174 bytes, 34 registry entries)
+- Re-verified F1–F6 from 29 Nov: all still present (100 MB cap, CSV sanitizer ×2, 3 SRI hashes, Privacy disclosure, 7× revokeObjectURL, esc() with quotes).
+- Audited the 3 new tools (paycheck-calculator, bmr-calculator, tdee-calculator) + loan-emi, percentage-decrease, character-counter, compress-image, passport-photo, resize-instagram, reduce-pdf-500kb, merge-pdf, delete-pages, extract-pages, unlock-pdf, protect-pdf.
+- Checked every innerHTML use (28): all esc()'d, numeric, or developer static strings. addFiles rejection messages go to textContent, not innerHTML. cardHTML escapes title/desc. No eval/document.write/insertAdjacentHTML/outerHTML, no window.open/target=_blank, no fetch except the signature dataURL, no XHR.
+- localStorage now used for ONE key only: 'tfh-lang' (language choice, device-only, disclosed in Privacy). No other storage/tracking.
+- External URLs: only the 3 known CDNs + Google Fonts + schema.org/aboutads links + the site's own GitHub Pages link. No new CDN.
+- loadImg already guards huge images (>16,000 px/side or >100 MP rejected) — yesterday's open item CLOSED.
+- protect-pdf is HONEST: refuses to fake encryption, gives real Word/LibreOffice instructions. The pdf-lib "fake encryption" trap (save({encryption}) silently ignored) does NOT apply — the tool never passes an encryption option. Verified by reading the module.
+
+### Verified SAFE (new)
+- S11. Paycheck calculator: all inputs are selects/number inputs; fmt() is '$'+number; stateData returns null for unknown codes; FED tables exist for both 2026 and 2027; k401 capped at 100%.
+- S12. BMR/TDEE: readIn validates age ≤120, weight/height >0, body fat 1–70; TDEE reuses BMR readIn; activity factor from select.
+- S13. Percentage-decrease: fmtN already returns '—' for non-finite; division-by-zero guarded (o===0, p2>=100).
+- S14. Loan-EMI amort() loop capped at 1200 months — no hang.
+- S15. resize-instagram download names: user filename + fixed label, set via download property only.
+- S16. merge-pdf: addFiles extension filter + ≥2-file check; non-PDF content fails loudly via loadPDF throw.
+- S17. delete-pages byRange bounds-checked; run refuses deleting all pages.
+
+### Issues found — FIXED this run (artifact.edit ×3, all source-verified in fresh exports, node --check OK)
+- F7 [HIGH] Encrypted PDFs silently corrupted: U.loadPDF used PDFLib.load(buf,{ignoreEncryption:true}); pdf-lib does NOT decrypt — content stays ciphertext. PROVED empirically in Node with pdf-lib 1.17.1 on pypdf-made fixtures: BOTH owner-only and user-password PDFs "loaded", saved a broken file (original text gone, output could not even be reloaded — throws "Input document is encrypted"), while the site said "Done". Affected all 10 U.loadPDF users (compress, merge, extract, rotate, add-page-numbers, redact, sign, delete-pages, unlock, reduce-500kb). FIX: loadPDF now checks doc.isEncrypted after load and throws a clear error ("this PDF is encrypted or password-protected... remove the password or restrictions first..."), so every tool fails loudly. Unlock-pdf's catch message updated to cover owner-restricted PDFs too (not just open-password).
+- F8 [LOW] Loan-EMI showed NaN for absurd terms (e.g. 1,000,000 years → Math.pow overflow). FIX: isFinite checks on P/term/rate + term capped at 600 months (50 years).
+- F9 [LOW] BMR/TDEE showed "∞" for infinite weight/height (e.g. 1e400). FIX: isFinite checks in readIn (covers TDEE too, shared function).
+- F10 [LOW] Paycheck showed "-$∞" for absurd health-insurance amount. FIX: isFinite checks on amount and healthPer in run.
+- F11 [LOW] delete-pages range loop unclamped: typing "1-99999999" ran ~100M iterations, freezing the tab. FIX: loop bound clamped to st.total.
+- F12 [LOW] extract-pages had the SAME unclamped range loop (found by re-grepping after the delete-pages fix) — worse, it pushed ~100M numbers into an array before filtering. FIX: loop bound clamped to total. Zero unclamped range loops remain (grep: 0).
+
+### Fix verification (30 Nov 2026, ~12:40 PKT)
+- All fixes confirmed present in the final fresh export (export-2026-11-30-final2.html): F7–F12 checks all PASS, F1–F6 re-checks all PASS, 34 tools, 3 SRI hashes, inline script passes node --check. Builder unit-checked the guards (EMI/BMR/paycheck) in Node.
+- Empirical evidence kept: /tmp/pdflib-test/test.js + /tmp/enc_*.pdf fixtures (owner-only, user-password, plain) — re-run any time.
+
+### LIVE BROWSER TEST — STILL BLOCKED, not run
+- Same blocker as 29 Nov: no public preview URL for the artifact (share.shared=false) and the artifact must stay unshared — publishing would break Zain's no-launch-without-command rule. No headless Chromium/playwright in the VM. The 5 live checks from yesterday (3 SRI library loads, malicious file-name display, 101 MB rejection) PLUS today's F7 fix (encrypted PDF now rejected with a clear message in a real browser) remain UNVERIFIED in a real browser — re-run them the day the site gets a public test link. Verification rests on: byte-level SRI verification, source verification in fresh exports, node --check, builder unit tests, and the Node pdf-lib experiment above.
+
+### Open / needs Zain's decision (unchanged from 29 Nov)
+- D1. No CSP possible on the static artifact host; inline onclick + innerHTML mean a strict CSP needs a rewrite. Accept or approve a future CSP-friendly refactor.
+- D2. pdf.js worker has no SRI (loaded internally by pdf.js). Self-hosting libraries would fix it — needs Zain's decision.
+- D3. Google Fonts + CDN libraries remain third-party requests by design (disclosed in Privacy). Removing them entirely needs Zain's decision.
+- D4. Contact email in plaintext on Privacy/Contact pages — deliberate, accepted.
+
+### Re-check list for next run
+- Re-verify F7–F12 in the live build + live browser test when a public test link exists (encrypted PDF rejection is the top live check).
+- Check the next 3 new tools for the same patterns (isFinite guards, range-loop clamps, esc use, no new CDN without SRI).
+- Still to audit: pdf.js PasswordException message quality on encrypted PDFs (fails loudly but message is generic); very large PDF page counts vs thumbnail rendering in delete-pages/extract-pages; sign-pdf placement edge cases.
+
 ## SRI hashes (verified 29 Nov 2026)
 - pdf-lib 1.17.1: sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI
 - pdf.js 3.11.174: sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e (bytes verified vs cdnjs published sha512)
