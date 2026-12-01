@@ -23,9 +23,11 @@ Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only
 
 Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (40 URLs) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
 
+1 Dec 2026: 3 NEW tools built (compress image to 20KB / 50KB / 200KB, tools #35–37) — the web-app export at `site/toolforgehub.html` now has 37 tools, plus homepage polish (spacing, category filters, cards). Their standalone pages are not generated yet — the standalone site at the repo root still has 34 tool pages until the Building Agent runs the standalone rebuild; the next sync will pick those pages up.
+
 ## The site
 
-- 34 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 37 tools in the web app (34 as standalone pages + 3 new tools added 1 Dec 2026, standalone pages pending), each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Multilingual (Phase 1): 25 languages — English default, language
   switcher on every page, choice remembered (`tfh-lang`), RTL for
   Arabic, Urdu and Persian. English SEO first, then translated SEO.
@@ -91,7 +93,7 @@ only. Nothing is faked.
 - `<tool-slug>/index.html` — one real standalone page per tool (34 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
 - `assets/app.css`, `assets/app.js` — shared standalone-site stylesheet and script
 - `sitemap.xml` (40 URLs), `robots.txt` — search-engine files for the standalone site
-- `site/toolforgehub.html` — single-file web-app export of the same 34 tools (backup copy)
+- `site/toolforgehub.html` — single-file web-app export, now 37 tools (backup copy, synced 1 Dec 2026)
 - `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
@@ -107,6 +109,7 @@ only. Nothing is faked.
 - `reports/keyword-report-2026-11-30.md` — Keyword Agent daily report 30 Nov 2026 (147 new keeps, ranked; total workable 174)
 - `reports/domain-report-2026-11-30.md` — Domain Hosting Agent daily top-10 .com list 30 Nov 2026
 - `reports/seo-report-2026-11-30.md`, `reports/seo-specs-new-tools-2026-11-30.md` — SEO Agent daily reports 30 Nov 2026
+- `reports/build-report-2026-12-01.md` — Website Building Agent daily build report 1 Dec 2026 (tools 35–37: compress image 20KB/50KB/200KB)
 - `reports/build-report-2026-11-30.md`, `reports/standalone-build-report-2026-11-30.md` — Building Agent daily reports 30 Nov 2026 (tools 32–34 + standalone pages)
 - `reports/audit-report-2026-11-30.md`, `reports/audit-fixes-2026-11-30.md` — External Auditor daily audit + fixes 30 Nov 2026
 - `reports/test-report-2026-11-30.md`, `reports/test-ledger.md` — Website Tester Agent daily report + ledger
@@ -124,5 +127,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — now serving the 34-tool standalone site (synced 30 Nov 2026)
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 34-tool standalone site; web-app export updated to 37 tools 1 Dec 2026
 - This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).
