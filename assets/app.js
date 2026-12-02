@@ -2190,6 +2190,8 @@ var TOOL_MODULES={
   run:async function(files,U){
     var self=this;
     var P=parseFloat(U.optVal('siP')),R=parseFloat(U.optVal('siR')),T=parseFloat(U.optVal('siT')),I=parseFloat(U.optVal('siI'));
+    var r2=function(n){return isNaN(n)?n:Math.round(n*100)/100},r4=function(n){return isNaN(n)?n:Math.round(n*10000)/10000};
+    P=r2(P);R=r4(R);T=r2(T);I=r2(I); /* money to cents, rate to 4dp — no float dust (e.g. 2.9000000953674316) may reach the maths */
     var unit=U.optVal('siUnit')||'years',basis=parseInt(U.optVal('siBasis'),10)||365;
     var vals=[['P',P],['R',R],['T',T],['I',I]];
     var blanks=vals.filter(function(v){return isNaN(v[1])});
@@ -2263,6 +2265,8 @@ var TOOL_MODULES={
   run:async function(files,U){
     var self=this;
     var bal=parseFloat(U.optVal('ccBal')),apr=parseFloat(U.optVal('ccApr')),pay=parseFloat(U.optVal('ccPay')),extra=parseFloat(U.optVal('ccExtra'))||0;
+    var r2=function(n){return Math.round(n*100)/100},r4=function(n){return Math.round(n*10000)/10000};
+    bal=r2(bal);apr=r4(apr);pay=r2(pay);extra=r2(extra); /* money to cents, APR to 4dp — no float dust may reach the simulation */
     if(!(bal>0)||!isFinite(bal)){U.fail('Enter your card balance — an amount above zero.');return}
     if(!(apr>=0)||!isFinite(apr)){U.fail('Enter the APR — 0 if the card is on a 0% deal.');return}
     if(!(pay>0)){U.fail('Enter the fixed monthly payment you can make.');return}
@@ -2606,3 +2610,15 @@ $('runBtn').addEventListener('click',async function(){
 });
 initI18n();
 route();
+
+/* Typed values must always win: in Chrome, scrolling the mouse wheel over
+   a FOCUSED number input silently steps its value by the step attribute
+   (0.01 on time, 1 on a payment) — that rewrote typed values before
+   Calculate ran (3 years became 2.9, $150 became $146). Blurring the
+   input on wheel stops the step dead, so the typed value is left
+   untouched. One delegated listener covers every number input on every
+   tool, present and future. */
+document.addEventListener('wheel',function(e){
+  var t=e.target;
+  if(t&&t.tagName==='INPUT'&&t.type==='number'){t.blur();}
+},{capture:true,passive:true});
