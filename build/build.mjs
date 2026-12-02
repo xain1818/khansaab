@@ -17,7 +17,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-11-30';
+const TODAY = '2026-12-02';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -46,7 +46,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 34) throw new Error('expected 34 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 40) throw new Error('expected 40 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -64,6 +64,15 @@ let js = mainScript;
 // ---- patch the app JS for pretty URLs (hash -> real paths) ----
 // 1) Router: prefer the page's own slug (set by a tiny boot script), then hash
 //    (back-compat), then derive from the URL path (works under any base path).
+// ?q= deep link (2 Dec 2026): the 404 page search form sends the visitor
+// home with ?q=... — pre-fill the search box and filter on load.
+const qPatch = `
+/* ?q= search deep link (2 Dec 2026) — used by the 404 page search form. */
+try{var __q=new URLSearchParams(location.search).get('q');if(__q){var __s=$('search');if(__s&&$('view-home')&&$('view-home').classList.contains('on')){__s.value=__q;applyFilters();}}}catch(e){}
+`;
+if (!js.includes("$('search').addEventListener('input',applyFilters);")) throw new Error('search listener not found — source changed');
+js = js.replace("$('search').addEventListener('input',applyFilters);",
+  "$('search').addEventListener('input',applyFilters);" + qPatch);
 const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
 window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
 `;
@@ -73,8 +82,13 @@ js = js.replace(
   "var h=(window.__PAGE_SLUG||'')||location.hash.replace(/^#\\//,'')||routeFromPath();"
 );
 // 2) Tool cards: navigate to the real page instead of setting the hash.
+// CAUTION (1 Dec 2026 fix): cardHTML builds the onclick inside a single-quoted
+// JS string, so the slug must stay a CONCATENATED literal —
+// __goTool(\''+t.slug+'\') — NOT __goTool(t.slug). The bare form evaluated
+// `t` in global scope at click time (ReferenceError: t is not defined) and
+// every homepage card click silently did nothing on the live site.
 if (!js.includes("location.hash=\\'#/'+t.slug+'\\'")) throw new Error('cardHTML onclick not found — source changed');
-js = js.replace("location.hash=\\'#/'+t.slug+'\\'", "__goTool(t.slug)");
+js = js.replace("location.hash=\\'#/'+t.slug+'\\'", "__goTool(\\''+t.slug+'\\')");
 js = routePatch + js;
 // L2 (30 Nov 2026): how-to/SEO text inside tool modules links to other tools
 // with hash hrefs (href="#/slug"). On standalone pages __PAGE_SLUG wins over
@@ -110,6 +124,13 @@ function transformPage(html, opts) {
   out = out.replace(/(<meta property="og:description" id="ogDesc" content=")[^"]*("\/>)/, `$1${escAttr(opts.meta)}$2`);
   out = out.replace(/(<meta name="twitter:title" id="twTitle" content=")[^"]*("\/>)/, `$1${escAttr(opts.title)}$2`);
   out = out.replace(/(<meta name="twitter:description" id="twDesc" content=")[^"]*("\/>)/, `$1${escAttr(opts.meta)}$2`);
+  // 2 Dec 2026: social preview image + favicon. The source carries relative
+  // asset paths; standalone pages need the absolute og:image URL (crawlers
+  // fetch it out of page context) and the favicon relative to the page.
+  out = out.replace(/(<meta property="og:image" id="ogImage" content=")[^"]*("\/>)/, `$1${escAttr(BASE + '/assets/og-image.png')}$2`);
+  out = out.replace(/(<meta name="twitter:image" id="twImage" content=")[^"]*("\/>)/, `$1${escAttr(BASE + '/assets/og-image.png')}$2`);
+  out = out.replace('href="assets/favicon.svg"', `href="${opts.rel}assets/favicon.svg"`);
+  out = out.replace('href="assets/favicon.ico"', `href="${opts.rel}assets/favicon.ico"`);
   // replace the WebSite JSON-LD block with the page-specific one
   out = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">${opts.jsonLd}</script>`);
@@ -233,6 +254,10 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets', 'app.css'), css);
 fs.writeFileSync(path.join(OUT, 'assets', 'app.js'), js);
+// 2 Dec 2026: favicon + social preview image (sources in assets-src/).
+for (const f of ['favicon.svg', 'favicon.ico', 'og-image.png']) {
+  fs.copyFileSync(path.join(__dirname, 'assets-src', f), path.join(OUT, 'assets', f));
+}
 
 const pages = []; // {path, file}
 
@@ -240,7 +265,7 @@ const pages = []; // {path, file}
 {
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ToolForgeHub', description: 'Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.', inLanguage: 'en' });
   const html = transformPage(src, {
-    rel: '', title: 'Free online PDF & image tools — every tool you need, in one place — ToolForgeHub',
+    rel: '', title: 'Every free online tool you need, in one place — ToolForgeHub',
     meta: 'Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',
     canonicalPath: '/', jsonLd, pageSlug: null, prefill: homePrefill,
   });
@@ -306,6 +331,53 @@ for (const info of INFO) {
   fs.mkdirSync(path.join(OUT, info.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, info.slug, 'index.html'), html);
   pages.push({ path: `/${info.slug}/`, file: `${info.slug}/index.html` });
+}
+
+// ---------- 404 page (2 Dec 2026) ----------
+// GitHub Pages serves 404.html for ANY missing URL, at any path depth, so
+// every link and asset on this page is ABSOLUTE (from BASE) — relative links
+// would break when the missing URL is nested. It is a static page on purpose:
+// no app.js, no SPA shell — the header/footer markup is reused from the
+// source, the language selector gets a 3-line redirect, and the search form
+// sends the visitor home with ?q= (handled by the ?q= patch above).
+// Not in the sitemap, noindex, no canonical.
+{
+  const headerHtml = src.slice(src.indexOf('<header>'), src.indexOf('</header>') + '</header>'.length);
+  const footerHtml = src.slice(src.indexOf('<footer>'), src.indexOf('</footer>') + '</footer>'.length);
+  const absolutize = (html) => html.replace(/href="#\/([^"]*)"/g, (m, t) => {
+    const clean = t.replace(/\/$/, '');
+    return 'href="' + BASE + (clean ? '/' + clean + '/' : '/') + '"';
+  });
+  const notFound = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="robots" content="noindex"/>
+<title>Page not found — ToolForgeHub</title>
+<meta name="description" content="This page does not exist on ToolForgeHub. Go back to the homepage or search for the tool you need."/>
+<meta property="og:title" content="Page not found — ToolForgeHub"/>
+<meta property="og:description" content="This page does not exist on ToolForgeHub. Go back to the homepage or search for the tool you need."/>
+<meta property="og:image" content="${BASE}/assets/og-image.png"/>
+<link rel="icon" type="image/svg+xml" href="${BASE}/assets/favicon.svg"/>
+<link rel="alternate icon" href="${BASE}/assets/favicon.ico"/>
+<link rel="stylesheet" href="${BASE}/assets/app.css"/>
+</head>
+<body>
+${absolutize(headerHtml)}
+<main><div class="wrap"><div class="hero" style="text-align:center;padding:56px 0 8px">
+<p style="font-size:72px;line-height:1;font-weight:800;color:var(--blue);margin:0 0 8px">404</p>
+<h1 style="font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em">Page not found</h1>
+<p style="font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 24px">The page you were looking for does not exist or was moved. Search for the tool you need, or go back to all tools.</p>
+<form action="${BASE}/" method="get" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 16px;max-width:640px"><input type="search" name="q" placeholder="Search tools — try “100kb”, “passport”, “merge”…" aria-label="Search tools" style="flex:1;min-width:220px"/><button class="btn" type="submit">Search tools</button></form>
+<p><a href="${BASE}/">← Back to all tools</a></p>
+</div></div></main>
+${absolutize(footerHtml)}
+<script>document.getElementById('langSelect').addEventListener('change',function(e){location.href='${BASE}/?lang='+e.target.value;});</script>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(OUT, '404.html'), notFound);
 }
 
 // ---------- sitemap + robots ----------

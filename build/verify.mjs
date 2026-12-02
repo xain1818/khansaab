@@ -18,6 +18,32 @@ check(appJs.includes('__goTool'), 'app.js missing __goTool patch');
 check(!appJs.includes("location.hash=\\'#/'+t.slug"), 'app.js still sets location.hash for cards');
 check(appJs.includes('isEncrypted'), 'app.js missing encrypted-PDF refusal');
 check(appJs.includes('Math.min(parseInt(ab[1])'), 'app.js missing range clamp');
+// Card-navigation fix (1 Dec 2026): the broken __goTool(t.slug) form must
+// never come back — the literal-slug form is the only correct one.
+check(!appJs.includes('__goTool(t.slug)'), 'app.js contains the broken __goTool(t.slug) form');
+// ?q= search deep link (2 Dec 2026) for the 404 page search form.
+check(appJs.includes('URLSearchParams'), 'app.js missing ?q= search support');
+// 2 Dec 2026: favicon + social preview image + 404 page + contrast fix.
+check(fs.existsSync(path.join(SITE, 'assets', 'favicon.svg')), 'assets/favicon.svg missing');
+check(fs.existsSync(path.join(SITE, 'assets', 'favicon.ico')), 'assets/favicon.ico missing');
+check(fs.existsSync(path.join(SITE, 'assets', 'og-image.png')), 'assets/og-image.png missing');
+{
+  const png = fs.readFileSync(path.join(SITE, 'assets', 'og-image.png'));
+  check(png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630, 'og-image.png must be 1200x630, got ' + png.readUInt32BE(16) + 'x' + png.readUInt32BE(20));
+}
+check(fs.existsSync(path.join(SITE, '404.html')), '404.html missing');
+{
+  const nf = fs.readFileSync(path.join(SITE, '404.html'), 'utf8');
+  check(nf.includes('Page not found'), '404.html missing "Page not found"');
+  check(nf.includes('name="robots" content="noindex"'), '404.html must be noindex');
+  check(nf.includes('name="q"'), '404.html missing search box (name="q")');
+  check(!nf.includes('href="#/'), '404.html still contains hash links');
+  check(nf.includes('https://xain1818.github.io/khansaab/assets/app.css'), '404.html must link app.css by absolute URL');
+  check(nf.includes('https://xain1818.github.io/khansaab/'), '404.html must use absolute links');
+  check(!nf.includes('<style>'), '404.html must not use an inline <style> block');
+}
+check(appCss.includes('--muted:#475569'), 'app.css muted colour not darkened to #475569');
+check(!appCss.includes('--muted:#64748b'), 'app.css still contains the old low-contrast muted #64748b');
 // Audit fixes 30 Nov 2026 (M1/L1–L5): no hash links left in app.js (the 4 dead
 // #/ links in tool how-to text), no empty hrefs, one H1 per page, metas in
 // range, no unbuilt calculator names in legal pages.
@@ -32,7 +58,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 40, 'sitemap should list 40 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 46, 'sitemap should list 46 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -45,6 +71,9 @@ for (const p of allPages) {
   check(html.includes('assets/app.js'), p + ' missing app.js reference');
   check(html.includes('assets/app.css'), p + ' missing app.css reference');
   check(html.includes('<link rel="canonical"'), p + ' missing canonical');
+  check(html.includes('property="og:image" id="ogImage" content="https://xain1818.github.io/khansaab/assets/og-image.png"'), p + ' missing absolute og:image');
+  check(html.includes('name="twitter:image" id="twImage" content="https://xain1818.github.io/khansaab/assets/og-image.png"'), p + ' missing absolute twitter:image');
+  check(html.includes('rel="icon"'), p + ' missing favicon link');
   const m = html.match(/<title>([^<]*)<\/title>/);
   check(m && m[1].length > 10, p + ' bad title');
   const d = html.match(/<meta name="description" id="metaDesc" content="([^"]*)"/);
@@ -83,7 +112,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 34, 'homepage grid should have 34 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 40, 'homepage grid should have 40 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(doc.querySelectorAll('.catOpt').length === 5, 'homepage should have 5 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
@@ -102,7 +131,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 34, 'clearing search should show all 34 tools');
+    check(runSearch('') === 40, 'clearing search should show all 40 tools');
   }
   dom.window.close();
 }
@@ -134,7 +163,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/34`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/40`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {

@@ -246,7 +246,7 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <h1>About ToolForgeHub</h1>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 37 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 40 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>About this site:</strong> ToolForgeHub is a free online tools website. The brand name is ToolForgeHub. Some advanced conversions (full OCR of scanned documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending, and never fake a result.</p>
 <p><a href="#/">← Browse all tools</a></p></div></main>
 
@@ -596,6 +596,41 @@ gu:{'compress-image-20kb':['છબીને 20KB સુધી સંકુચિ
 Object.keys(TOOL_PACKS).forEach(function(l){var orig=TOOL_PACKS[l];TOOL_PACKS[l]=function(){var out=orig();var extra=T35_I18N[l];if(extra)Object.keys(extra).forEach(function(id){out[id]=extra[id]});return out}});
 
 /* =====================================================================
+   Tools #38–#40 (added 2 Dec 2026): full title + description packs for
+   the three new calculators in all 24 non-English languages, merged
+   into TOOL_PACKS additively (the same pattern as T32_I18N/T35_I18N).
+   English stays the registry entry. Translated how-to/FAQ bodies for
+   these tools are phase 2, like tools 11–37.
+   ===================================================================== */
+var T38_I18N={
+es:{'salary-take-home-uk':['Calculadora de Salario Neto Reino Unido','Calcula tu salario neto en el Reino Unido tras el impuesto sobre la renta, la Seguridad Social (National Insurance), la pensión y el préstamo estudiantil — tipos 2026/27, con los tramos escoceses si vives en Escocia.'],'simple-interest':['Calculadora de Interés Simple','Resuelve I = P × r × t para el interés, el capital, la tasa o el tiempo: completa tres valores y obtén el cuarto, más el importe total, para años, meses o días.'],'credit-card-payoff':['Calculadora de Pago de Tarjeta de Crédito','Descubre cuánto tardas en saldar el saldo de tu tarjeta de crédito, cuánto interés pagarás en total y lo que cuesta de verdad pagar solo el mínimo — lado a lado.']},
+hi:{'salary-take-home-uk':['वेतन कैलकुलेटर टेक-होम पे UK','आयकर, नेशनल इंश्योरेंस, पेंशन और छात्र ऋण कटौती के बाद अपना UK टेक-होम वेतन जानें — 2026/27 दरें, स्कॉटलैंड में रहने पर स्कॉटिश बैंड के साथ।'],'simple-interest':['साधारण ब्याज कैलकुलेटर','I = P × r × t से ब्याज, मूलधन, दर या समय निकालें — कोई भी तीन मान भरें और चौथा पाएं, कुल राशि के साथ, वर्षों, महीनों या दिनों के लिए।'],'credit-card-payoff':['क्रेडिट कार्ड भुगतान कैलकुलेटर','जानें कि क्रेडिट कार्ड बकाया चुकाने में कितना समय लगेगा, कुल कितना ब्याज देंगे, और केवल न्यूनतम भुगतान करने की असली लागत क्या है — साथ-साथ तुलना।']},
+zh:{'salary-take-home-uk':['英国到手工资计算器','计算扣除所得税、国民保险、养老金和学生贷款后的英国到手工资——2026/27 税率,如居住在苏格兰则使用苏格兰税率档。'],'simple-interest':['单利计算器','用 I = P × r × t 求利息、本金、利率或时间——填入任意三个值即可得到第四个值及总金额,可按年、月或日计算。'],'credit-card-payoff':['信用卡还清计算器','查看还清信用卡余额需要多长时间、总共要付多少利息,以及只还最低还款额的真实成本——并排对比。']},
+ar:{'salary-take-home-uk':['حاسبة الراتب الصافي في المملكة المتحدة','احسب صافي راتبك في المملكة المتحدة بعد ضريبة الدخل والتأمين الوطني والمعاش وقرض الطالب — بمعدلات 2026/27، مع الشرائح الاسكتلندية إذا كنت تعيش في اسكتلندا.'],'simple-interest':['حاسبة الفائدة البسيطة','حل I = P × r × t للفائدة أو أصل المبلغ أو المعدل أو المدة — املأ أي ثلاث قيم واحصل على الرابعة، بالإضافة إلى المبلغ الإجمالي، بالسنوات أو الأشهر أو الأيام.'],'credit-card-payoff':['حاسبة سداد بطاقة الائتمان','اعرف كم يستغرق سداد رصيد بطاقتك الائتمانية، وكم ستدفع من الفوائد إجمالًا، والتكلفة الحقيقية لدفع الحد الأدنى فقط — جنبًا إلى جنب.']},
+pt:{'salary-take-home-uk':['Calculadora de Salário Líquido Reino Unido','Calcule seu salário líquido no Reino Unido após imposto de renda, National Insurance, pensão e empréstimo estudantil — taxas 2026/27, com as faixas escocesas se você mora na Escócia.'],'simple-interest':['Calculadora de Juros Simples','Resolva I = P × r × t para juros, capital, taxa ou tempo — preencha três valores e obtenha o quarto, mais o valor total, para anos, meses ou dias.'],'credit-card-payoff':['Calculadora de Quitação de Cartão de Crédito','Veja quanto tempo leva para quitar o saldo do cartão de crédito, quanto pagará de juros no total e o custo real de pagar só o mínimo — lado a lado.']},
+bn:{'salary-take-home-uk':['বেতন ক্যালকুলেটর টেক-হোম পে UK','আয়কর, ন্যাশনাল ইন্স্যুরেন্স, পেনশন ও ছাত্রঋণ কাটার পর আপনার UK টেক-হোম বেতন জানুন — 2026/27 হার, স্কটল্যান্ডে থাকলে স্কটিশ ব্যান্ডসহ।'],'simple-interest':['সরল সুদ ক্যালকুলেটর','I = P × r × t দিয়ে সুদ, মূলধন, হার বা সময় বের করুন — যেকোনো তিনটি মান দিন, চতুর্থটি পান, মোট পরিমাণসহ, বছর, মাস বা দিনে।'],'credit-card-payoff':['ক্রেডিট কার্ড পরিশোধ ক্যালকুলেটর','দেখুন ক্রেডিট কার্ডের বকেয়া শোধ করতে কত সময় লাগবে, মোট কত সুদ দেবেন, এবং শুধু ন্যূনতম পরিশোধের আসল খরচ কত — পাশাপাশি তুলনা।']},
+ru:{'salary-take-home-uk':['Калькулятор зарплаты на руки (Великобритания)','Рассчитайте зарплату на руки в Великобритании после подоходного налога, National Insurance, пенсии и студенческого кредита — ставки 2026/27, с шотландскими шкалами для жителей Шотландии.'],'simple-interest':['Калькулятор простых процентов','Решайте I = P × r × t для процентов, основной суммы, ставки или срока — введите любые три значения и получите четвёртое, плюс итоговую сумму, для лет, месяцев или дней.'],'credit-card-payoff':['Калькулятор погашения кредитной карты','Узнайте, за сколько вы закроете долг по кредитной карте, сколько процентов заплатите в итоге и во что обходится минимальный платёж — рядом для сравнения.']},
+ja:{'salary-take-home-uk':['英国手取り給与計算機','所得税、国民保険、年金、学生ローンを差し引いた英国の手取り給与を計算します——2026/27年度の税率、スコットランド在住の場合はスコットランドの税率帯を適用。'],'simple-interest':['単利計算機','I = P × r × t で利息、元金、利率、期間を求めます——3つの値を入力すれば4つ目と合計金額が分かり、年・月・日単位で計算できます。'],'credit-card-payoff':['クレジットカード完済計算機','クレジットカード残高の完済にかかる期間、支払う利息の総額、最低支払額だけを払い続けた場合の実際の負担を並べて比較できます。']},
+de:{'salary-take-home-uk':['Gehaltsrechner Nettogehalt UK','Berechnen Sie Ihr Nettogehalt in Großbritannien nach Einkommensteuer, National Insurance, Rente und Studienkredit — Sätze 2026/27, mit schottischen Stufen, wenn Sie in Schottland leben.'],'simple-interest':['Rechner für einfache Zinsen','Lösen Sie I = P × r × t nach Zinsen, Kapital, Zinssatz oder Laufzeit — drei Werte eingeben, den vierten erhalten, plus Gesamtbetrag, für Jahre, Monate oder Tage.'],'credit-card-payoff':['Kreditkarten-Abzahlungsrechner','Sehen Sie, wie lange die Tilgung Ihres Kreditkartensaldos dauert, wie viele Zinsen Sie insgesamt zahlen und was die Mindestzahlung wirklich kostet — im direkten Vergleich.']},
+fr:{'salary-take-home-uk':['Calculateur de Salaire Net Royaume-Uni','Calculez votre salaire net au Royaume-Uni après impôt sur le revenu, National Insurance, pension et prêt étudiant — taux 2026/27, avec les tranches écossaises si vous vivez en Écosse.'],'simple-interest':['Calculateur d’Intérêts Simples','Résolvez I = P × r × t pour les intérêts, le capital, le taux ou la durée — saisissez trois valeurs et obtenez la quatrième, plus le montant total, en années, mois ou jours.'],'credit-card-payoff':['Calculateur de Remboursement de Carte de Crédit','Voyez combien de temps il faut pour solder votre carte de crédit, le total des intérêts payés et le coût réel du paiement minimum — côte à côte.']},
+ur:{'salary-take-home-uk':['تنخواہ کیلکولیٹر ٹیک ہوم پے UK','انکم ٹیکس، نیشنل انشورنس، پنشن اور طالب علم قرض کی کٹوتی کے بعد اپنی UK ٹیک ہوم تنخواہ جانیں — 2026/27 شرحیں، اسکاٹ لینڈ میں رہنے پر اسکاٹش بینڈز کے ساتھ۔'],'simple-interest':['سادہ سود کیلکولیٹر','I = P × r × t سے سود، اصل رقم، شرح یا مدت نکالیں — کوئی بھی تین اقدار بھریں اور چوتھی حاصل کریں، کل رقم کے ساتھ، سالوں، مہینوں یا دنوں کے لیے۔'],'credit-card-payoff':['کریڈٹ کارڈ ادائیگی کیلکولیٹر','دیکھیں کہ کریڈٹ کارڈ بیلنس ختم کرنے میں کتنا وقت لگے گا، کل کتنا سود دیں گے، اور صرف کم از کم ادائیگی کی اصل قیمت کیا ہے — ساتھ ساتھ موازنہ۔']},
+id:{'salary-take-home-uk':['Kalkulator Gaji Bersih Inggris (UK)','Hitung gaji bersih Anda di Inggris setelah pajak penghasilan, National Insurance, pensiun, dan pinjaman mahasiswa — tarif 2026/27, dengan lapisan Skotlandia bila Anda tinggal di Skotlandia.'],'simple-interest':['Kalkulator Bunga Sederhana','Selesaikan I = P × r × t untuk bunga, pokok, suku bunga, atau waktu — isi tiga nilai dan dapatkan nilai keempat, plus jumlah total, untuk tahun, bulan, atau hari.'],'credit-card-payoff':['Kalkulator Pelunasan Kartu Kredit','Lihat berapa lama saldo kartu kredit Anda lunas, total bunga yang akan dibayar, dan biaya sebenarnya dari hanya membayar minimum — berdampingan.']},
+tr:{'salary-take-home-uk':['Maaş Hesaplayıcı Net Maaş BK','Gelir vergisi, National Insurance, emeklilik ve öğrenci kredisi kesintilerinden sonra BK net maaşınızı hesaplayın — 2026/27 oranları, İskoçya’da yaşıyorsanız İskoç dilimleriyle.'],'simple-interest':['Basit Faiz Hesaplayıcı','I = P × r × t ile faizi, anaparayı, oranı veya süreyi çözün — üç değeri girin, dördüncüyü ve toplam tutarı alın; yıl, ay veya gün için.'],'credit-card-payoff':['Kredi Kartı Borç Kapatma Hesaplayıcı','Kredi kartı bakiyenizin ne kadar sürede kapanacağını, toplam ne kadar faiz ödeyeceğinizi ve yalnızca asgari ödemenin gerçek maliyetini yan yana görün.']},
+it:{'salary-take-home-uk':['Calcolatore di Stipendio Netto Regno Unito','Calcola il tuo stipendio netto nel Regno Unito dopo imposta sul reddito, National Insurance, pensione e prestito studentesco — aliquote 2026/27, con le fasce scozzesi se vivi in Scozia.'],'simple-interest':['Calcolatore di Interesse Semplice','Risolvi I = P × r × t per interesse, capitale, tasso o tempo — inserisci tre valori e ottieni il quarto, più l’importo totale, per anni, mesi o giorni.'],'credit-card-payoff':['Calcolatore di Estinzione Carta di Credito','Scopri quanto tempo serve per azzerare il saldo della carta di credito, quanti interessi pagherai in totale e il costo reale del pagamento minimo — fianco a fianco.']},
+nl:{'salary-take-home-uk':['Salariscalculator Nettoloon VK','Bereken uw nettoloon in het VK na inkomstenbelasting, National Insurance, pensioen en studielening — tarieven 2026/27, met Schotse schijven als u in Schotland woont.'],'simple-interest':['Rekenmachine voor Enkelvoudige Rente','Los I = P × r × t op voor rente, hoofdsom, percentage of tijd — vul drie waarden in en krijg de vierde, plus het totaalbedrag, voor jaren, maanden of dagen.'],'credit-card-payoff':['Creditcard Aflossingscalculator','Zie hoe lang het duurt om uw creditcardsaldo af te lossen, hoeveel rente u in totaal betaalt en wat alleen de minimumbetaling echt kost — naast elkaar.']},
+ko:{'salary-take-home-uk':['영국 실수령 급여 계산기','소득세, 국민보험(National Insurance), 연금, 학자금 대출을 공제한 영국 실수령액을 계산하세요 — 2026/27 세율, 스코틀랜드 거주 시 스코틀랜드 구간 적용.'],'simple-interest':['단리 계산기','I = P × r × t로 이자, 원금, 이율, 기간을 구하세요 — 세 가지 값을 입력하면 네 번째 값과 총액을 연, 월, 일 단위로 계산합니다.'],'credit-card-payoff':['신용카드 상환 계산기','신용카드 잔액을 갚는 데 걸리는 기간, 총 이자, 그리고 최소 결제만 했을 때의 실제 비용을 나란히 비교해 보세요.']},
+vi:{'salary-take-home-uk':['Máy Tính Lương Thực Lĩnh Anh (UK)','Tính lương thực lĩnh tại Anh sau thuế thu nhập, National Insurance, lương hưu và khoản vay sinh viên — thuế suất 2026/27, với biểu thuế Scotland nếu bạn sống ở Scotland.'],'simple-interest':['Máy Tính Lãi Đơn','Giải I = P × r × t cho tiền lãi, vốn gốc, lãi suất hoặc thời gian — điền ba giá trị để nhận giá trị thứ tư, cộng tổng số tiền, theo năm, tháng hoặc ngày.'],'credit-card-payoff':['Máy Tính Trả Nợ Thẻ Tín Dụng','Xem mất bao lâu để trả hết dư nợ thẻ tín dụng, tổng lãi phải trả và chi phí thực của việc chỉ trả mức tối thiểu — đặt cạnh nhau để so sánh.']},
+th:{'salary-take-home-uk':['เครื่องคำนวณเงินเดือนสุทธิ สหราชอาณาจักร','คำนวณเงินเดือนสุทธิในสหราชอาณาจักรหลังหักภาษีเงินได้ National Insurance เงินบำนาญ และเงินกู้เรียน — อัตรา 2026/27 พร้อมขั้นภาษีสกอตแลนด์หากคุณอาศัยในสกอตแลนด์'],'simple-interest':['เครื่องคำนวณดอกเบี้ยเชิงเดี่ยว','แก้ I = P × r × t เพื่อหาดอกเบี้ย เงินต้น อัตรา หรือเวลา — กรอกสามค่าเพื่อรับค่าที่สี่ พร้อมยอดรวม สำหรับปี เดือน หรือวัน'],'credit-card-payoff':['เครื่องคำนวณการผ่อนชำระบัตรเครดิต','ดูว่ายอดบัตรเครดิตจะหมดในเวลาเท่าใด ดอกเบี้ยรวมที่ต้องจ่าย และต้นทุนจริงของการจ่ายขั้นต่ำ — เทียบกันชัด ๆ']},
+pl:{'salary-take-home-uk':['Kalkulator Wynagrodzenia Netto Wielka Brytania','Oblicz wynagrodzenie netto w Wielkiej Brytanii po podatku dochodowym, National Insurance, emeryturze i kredycie studenckim — stawki 2026/27, ze szkockimi progami dla mieszkańców Szkocji.'],'simple-interest':['Kalkulator Odsetek Prostych','Rozwiąż I = P × r × t dla odsetek, kapitału, stopy lub czasu — wpisz trzy wartości i otrzymaj czwartą, wraz z kwotą całkowitą, dla lat, miesięcy lub dni.'],'credit-card-payoff':['Kalkulator Spłaty Karty Kredytowej','Zobacz, ile zajmie spłata salda karty kredytowej, ile odsetek zapłacisz łącznie i ile naprawdę kosztuje płacenie tylko minimum — w bezpośrednim porównaniu.']},
+fa:{'salary-take-home-uk':['ماشین حساب حقوق خالص بریتانیا','حقوق خالص خود در بریتانیا را پس از مالیات بر درآمد، بیمه ملی، بازنشستگی و وام دانشجویی محاسبه کنید — نرخ‌های 2026/27، با پلکان اسکاتلند اگر در اسکاتلند زندگی می‌کنید.'],'simple-interest':['ماشین حساب بهره ساده','با I = P × r × t بهره، اصل مبلغ، نرخ یا زمان را حل کنید — سه مقدار را وارد کنید و مقدار چهارم را به همراه مبلغ کل بگیرید، برای سال، ماه یا روز.'],'credit-card-payoff':['ماشین حساب تسویه کارت اعتباری','ببینید تسویه موجودی کارت اعتباری چقدر طول می‌کشد، در مجموع چقدر بهره می‌پردازید و پرداخت فقط حداقل مبلغ واقعاً چقدر هزینه دارد — در کنار هم.']},
+ta:{'salary-take-home-uk':['சம்பள கால்குலேட்டர் நிகர சம்பளம் UK','வருமான வரி, தேசிய காப்பீடு, ஓய்வூதியம் மற்றும் மாணவர் கடன் கழித்த பிறகு உங்கள் UK நிகர சம்பளத்தைக் கணக்கிடுங்கள் — 2026/27 விகிதங்கள், ஸ்காட்லாந்தில் வசித்தால் ஸ்காட்டிஷ் அடுக்குகளுடன்.'],'simple-interest':['எளிய வட்டி கால்குலேட்டர்','I = P × r × t மூலம் வட்டி, அசல், விகிதம் அல்லது காலத்தைக் கண்டறியுங்கள் — மூன்று மதிப்புகளை உள்ளிட்டு நான்காவது மற்றும் மொத்தத் தொகையைப் பெறுங்கள், ஆண்டுகள், மாதங்கள் அல்லது நாட்களில்.'],'credit-card-payoff':['கிரெடிட் கார்டு திருப்பிச் செலுத்தும் கால்குலேட்டர்','கிரெடிட் கார்டு நிலுவையை அடைக்க எவ்வளவு காலம் ஆகும், மொத்தம் எவ்வளவு வட்டி செலுத்துவீர்கள், குறைந்தபட்சத் தொகையை மட்டும் செலுத்துவதன் உண்மையான செலவு என்ன — அருகருகே ஒப்பிடுங்கள்.']},
+te:{'salary-take-home-uk':['జీతం కాలిక్యులేటర్ నికర జీతం UK','ఆదాయ పన్ను, నేషనల్ ఇన్సూరెన్స్, పెన్షన్ మరియు విద్యార్థి రుణం మినహాయింపుల తర్వాత మీ UK నికర జీతాన్ని లెక్కించండి — 2026/27 రేట్లు, స్కాట్లాండ్‌లో నివసిస్తే స్కాటిష్ స్లాబ్‌లతో.'],'simple-interest':['సాధారణ వడ్డీ కాలిక్యులేటర్','I = P × r × t తో వడ్డీ, అసలు, రేటు లేదా సమయాన్ని కనుగొనండి — ఏవైనా మూడు విలువలు నింపి నాల్గవది మరియు మొత్తం మొత్తాన్ని పొందండి, సంవత్సరాలు, నెలలు లేదా రోజుల కోసం.'],'credit-card-payoff':['క్రెడిట్ కార్డ్ చెల్లింపు కాలిక్యులేటర్','క్రెడిట్ కార్డ్ బ్యాలెన్స్ తీర్చడానికి ఎంత సమయం పడుతుంది, మొత్తం ఎంత వడ్డీ చెల్లిస్తారు, కనీస చెల్లింపు మాత్రమే చేయడం వల్ల అయ్యే అసలు ఖర్చు ఎంత — పక్కపక్కన చూడండి.']},
+mr:{'salary-take-home-uk':['पगार कॅल्क्युलेटर निव्वळ पगार UK','आयकर, नॅशनल इन्शुरन्स, पेन्शन आणि विद्यार्थी कर्ज वजावटींनंतर तुमचा UK निव्वळ पगार मोजा — 2026/27 दर, स्कॉटलंडमध्ये राहत असल्यास स्कॉटिश टप्प्यांसह.'],'simple-interest':['सरळ व्याज कॅल्क्युलेटर','I = P × r × t ने व्याज, मुद्दल, दर किंवा कालावधी काढा — कोणतीही तीन मूल्ये भरा आणि चौथे मिळवा, एकूण रकमेसह, वर्षे, महिने किंवा दिवसांसाठी.'],'credit-card-payoff':['क्रेडिट कार्ड परतफेड कॅल्क्युलेटर','क्रेडिट कार्ड शिल्लक फेडायला किती वेळ लागेल, एकूण किती व्याज द्याल, आणि फक्त किमान रक्कम भरण्याचा खरा खर्च किती — शेजारी-शेजारी तुलना.']},
+gu:{'salary-take-home-uk':['પગાર કેલ્ક્યુલેટર ચોખ્ખો પગાર UK','આવકવેરો, નેશનલ ઇન્શ્યોરન્સ, પેન્શન અને વિદ્યાર્થી લોન કપાત પછી તમારો UK ચોખ્ખો પગાર ગણો — 2026/27 દરો, સ્કોટલેન્ડમાં રહેતા હો તો સ્કોટિશ સ્લેબ સાથે.'],'simple-interest':['સાદું વ્યાજ કેલ્ક્યુલેટર','I = P × r × t થી વ્યાજ, મૂડી, દર અથવા સમય શોધો — કોઈપણ ત્રણ મૂલ્યો ભરો અને ચોથું મેળવો, કુલ રકમ સાથે, વર્ષ, મહિના કે દિવસ માટે.'],'credit-card-payoff':['ક્રેડિટ કાર્ડ ચુકવણી કેલ્ક્યુલેટર','જુઓ કે ક્રેડિટ કાર્ડ બેલેન્સ ચૂકવવામાં કેટલો સમય લાગશે, કુલ કેટલું વ્યાજ ચૂકવશો, અને ફક્ત લઘુત્તમ ચુકવણીનો સાચો ખર્ચ કેટલો — બાજુ-બાજુ સરખામણી.']}
+};
+Object.keys(TOOL_PACKS).forEach(function(l){var orig=TOOL_PACKS[l];TOOL_PACKS[l]=function(){var out=orig();var extra=T38_I18N[l];if(extra)Object.keys(extra).forEach(function(id){out[id]=extra[id]});return out}});
+
+/* =====================================================================
    BLOCK 4 — SharedUtils: the single home for everything tools share.
    File state, drag-and-drop, progress, result/download, PDF + image
    helpers. Tool modules call these; they never re-implement them.
@@ -759,7 +794,14 @@ var TOOL_REGISTRY=[
      master list — Ranks 4, 5, 6. — */
 {id:'compress-image-20kb',slug:'compress-image-to-20kb',keyword:'compress image to 20kb',icon:'📷',cat:'image',partial:false,isNew:true,title:'Compress Image to 20KB',desc:'Shrink a JPG or PNG photo to under 20KB for online forms, exam portals and signature uploads — the strictest size limit — keeping it as sharp as possible at that size.',meta:'Compress image to 20KB free — shrink a photo to under 20KB for online forms and signatures, in your browser. No signup, no upload.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
 {id:'compress-image-50kb',slug:'compress-image-to-50kb',keyword:'compress image to 50kb',icon:'📷',cat:'image',partial:false,isNew:true,title:'Compress Image to 50KB',desc:'Shrink a JPG or PNG photo to under 50KB for job portals, visa photos and exam forms, keeping it as sharp as possible at that size.',meta:'Compress image to 50KB free — shrink a photo to under 50KB for job portals, visa and exam forms, in your browser. No signup, no upload.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
-{id:'compress-image-200kb',slug:'compress-image-to-200kb',keyword:'compress image to 200kb',icon:'📷',cat:'image',partial:false,isNew:true,title:'Compress Image to 200KB',desc:'Shrink a JPG or PNG photo to under 200KB for job portals, admission forms and email attachments, keeping it as sharp as possible at that size.',meta:'Compress image to 200KB free — shrink a photo to under 200KB for job portals, admission forms and email, in your browser. No signup.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'}
+{id:'compress-image-200kb',slug:'compress-image-to-200kb',keyword:'compress image to 200kb',icon:'📷',cat:'image',partial:false,isNew:true,title:'Compress Image to 200KB',desc:'Shrink a JPG or PNG photo to under 200KB for job portals, admission forms and email attachments, keeping it as sharp as possible at that size.',meta:'Compress image to 200KB free — shrink a photo to under 200KB for job portals, admission forms and email, in your browser. No signup.',accept:'.jpg,.jpeg,.png',hint:'JPG or PNG images'},
+/* — Tools #38–#40: added 2 Dec 2026 by the modular process ONLY (one
+     registry entry here + one module each below). No earlier entry or
+     module was edited. Keywords: Keyword Agent 30 Nov 2026 ranked
+     master list — Ranks 7, 8, 9. — */
+{id:'salary-take-home-uk',slug:'salary-calculator-take-home-pay-uk',keyword:'salary calculator take home pay uk',icon:'💷',cat:'calc',partial:false,isNew:true,noFile:true,cta:'Calculate take-home pay',title:'Salary Calculator Take Home Pay UK',desc:'Work out your UK take-home pay after income tax, National Insurance, pension and student loan deductions — 2026/27 rates, with Scottish bands if you live in Scotland.',meta:'Work out your UK take-home pay after income tax, National Insurance, pension and student loan. Free 2026/27 salary calculator — no signup.',accept:'',hint:''},
+{id:'simple-interest',slug:'simple-interest-calculator',keyword:'simple interest calculator',icon:'💰',cat:'calc',partial:false,isNew:true,noFile:true,cta:'Calculate interest',title:'Simple Interest Calculator',desc:'Solve I = P × r × t for interest, principal, rate or time — fill in any three values and get the fourth, plus the total amount, for years, months or days.',meta:'Calculate simple interest with I = P × r × t. Solve for interest, principal, rate or time — free simple interest calculator, no signup.',accept:'',hint:''},
+{id:'credit-card-payoff',slug:'credit-card-payoff-calculator',keyword:'credit card payoff calculator',icon:'💳',cat:'calc',partial:false,isNew:true,noFile:true,cta:'Calculate payoff',title:'Credit Card Payoff Calculator',desc:'See how long a credit card balance takes to clear, how much interest you will pay in total, and what paying only the minimum really costs — side by side.',meta:'See how long it takes to pay off your credit card and how much interest you will pay. Free payoff calculator with a minimum-payment trap comparison.',accept:'',hint:''}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
@@ -2337,6 +2379,221 @@ var TOOL_MODULES={
   run:async function(files,U){
     var blob=await U.compressImageTo(files[0],204800);
     U.done(blob,'compressed-200kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=204800?' · 🎉 Under 200 KB — ready to upload.':' · Still over 200 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter or resize it smaller and try again.'));
+  }
+},
+
+/* — Module: salary-take-home-uk — NEW (2 Dec 2026, Master Rank 7).
+     UK take-home pay for tax year 2026/27: income tax (rest-of-UK and
+     Scottish bands), employee National Insurance, pension (treated as
+     salary sacrifice) and student loan, from the published GOV.UK /
+     gov.scot 2026/27 figures — personal allowance £12,570 with the
+     £100,000 taper; NI 8% on £12,570–£50,270, 2% above; student-loan
+     thresholds Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795 at 9%,
+     Postgraduate £21,000 at 6%; Scottish bands per the 2026/27
+     Scottish Rate Resolution (gov.scot). 100% client-side. — */
+'salary-take-home-uk':{
+  RUK:[[37700,.20],[112570,.40],[Infinity,.45]],
+  SCO:[[3967,.19],[16956,.20],[31092,.21],[62430,.42],[112570,.45],[Infinity,.48]],
+  LOANS:{plan1:[26900,.09,'Plan 1'],plan2:[29385,.09,'Plan 2'],plan4:[33795,.09,'Plan 4'],plan5:[25000,.09,'Plan 5'],pg:[21000,.06,'Postgraduate']},
+  fmt:function(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})},
+  taxBr:function(t,br){var tax=0,prev=0;for(var i=0;i<br.length;i++){if(t<=prev)break;tax+=(Math.min(t,br[i][0])-prev)*br[i][1];prev=br[i][0]}return tax},
+  parseCode:function(raw,scot){
+    var c=(raw||'').toUpperCase().replace(/\s+/g,'');
+    if(c.charAt(0)==='S'||c.charAt(0)==='C')c=c.slice(1);
+    if(c==='NT')return{mode:'none',allow:0};
+    if(c==='BR')return{mode:'flat',rate:.20,allow:0};
+    if(c==='D0')return{mode:'flat',rate:scot?.42:.40,allow:0};
+    if(c==='D1')return{mode:'flat',rate:scot?.48:.45,allow:0};
+    var km=c.match(/^K(\d+)$/);if(km)return{mode:'k',allow:-parseInt(km[1],10)*10};
+    var m=c.match(/^(\d+)[A-Z]*$/);if(m)return{mode:'std',allow:parseInt(m[1],10)*10};
+    return null;
+  },
+  calc:function(o){
+    var gross=o.gross,pension=gross*o.penPct/100;
+    var base=Math.max(0,gross-pension);
+    var pc=this.parseCode(o.code,o.scot);
+    var allow=pc.allow;
+    if(pc.mode==='std'&&base>100000)allow=Math.max(0,allow-(base-100000)/2);
+    var tax=0;
+    if(pc.mode==='flat')tax=base*pc.rate;
+    else if(pc.mode!=='none')tax=this.taxBr(Math.max(0,base-allow),o.scot?this.SCO:this.RUK);
+    var ni=0;if(base>12570)ni=(Math.min(base,50270)-12570)*.08+Math.max(0,base-50270)*.02;
+    var loan=0,loanLabel='';
+    if(o.loan&&this.LOANS[o.loan]){var L=this.LOANS[o.loan];loan=Math.max(0,base-L[0])*L[1];loanLabel=L[2]}
+    return{gross:gross,pension:pension,tax:tax,ni:ni,loan:loan,loanLabel:loanLabel,net:gross-pension-tax-ni-loan,allow:allow};
+  },
+  controls:function(){
+    return '<label>Gross salary (£)<input id="ukSal" type="number" placeholder="e.g. 40000" min="0"/></label>'
+    +'<label>That salary is paid<select id="ukFreq"><option value="1">Per year</option><option value="12">Per month</option><option value="52">Per week</option></select></label>'
+    +'<label>Tax code<input id="ukCode" type="text" value="1257L"/></label>'
+    +'<label>Pension contribution (% of salary)<input id="ukPen" type="number" placeholder="e.g. 5 — blank means 0" min="0" max="100" step="0.5"/></label>'
+    +'<label>Student loan plan<select id="ukLoan"><option value="">None</option><option value="plan1">Plan 1</option><option value="plan2">Plan 2</option><option value="plan4">Plan 4</option><option value="plan5">Plan 5 (courses from Aug 2023, England)</option><option value="pg">Postgraduate</option></select></label>'
+    +'<label>Tax region<select id="ukRegion"><option value="ruk">England, Wales or Northern Ireland</option><option value="scot">Scotland</option></select></label>'
+    +'<div id="ukOut"></div>'
+    +'<div class="note" style="margin:0"><strong>Rates: tax year 2026/27.</strong> Personal allowance £12,570. Rest of UK: 20% up to £50,270, 40% to £125,140, 45% above. Scotland: 19% to £16,537, 20% to £29,526, 21% to £43,662, 42% to £75,000, 45% to £125,140, 48% above. National Insurance: 8% on £12,570–£50,270, 2% above. Student loans (GOV.UK 2026/27): Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000 at 9%; Postgraduate £21,000 at 6%. Pension is treated as salary sacrifice, so it comes off before tax, National Insurance and student loan. Estimate only, not tax advice.</div>';
+  },
+  howto:'<p><strong>How to use it:</strong> enter your gross salary and how it is paid, check the tax code (1257L is the standard code for 2026/27), add any pension percentage and student loan plan, choose Scotland if you are a Scottish taxpayer, and press Calculate.</p><p><strong>Worked example:</strong> on a £40,000 salary with tax code 1257L, no pension and no student loan, the £12,570 personal allowance leaves £27,430 taxable, so income tax is £5,486.00 at 20%. National Insurance is £2,194.40 — 8% of the pay between £12,570 and £50,270. Take-home pay is £32,319.60 a year, or £2,693.30 a month.</p>',
+  faqs:[['How is UK take-home pay calculated?','Start with gross pay and take off any pension contribution. Income tax is then charged on what is left above your personal allowance, in bands — 20%, 40% and 45% in England, Wales and Northern Ireland, or the six Scottish bands in Scotland. National Insurance is charged separately at 8% on pay between £12,570 and £50,270 and 2% above that, and a student loan takes 9% (6% for a postgraduate loan) of pay above its threshold. Whatever remains is your take-home pay.'],['What is the personal allowance for 2026/27?','£12,570 — the amount you can earn before income tax starts, frozen at that level for 2026/27. The standard tax code 1257L is built from it (£12,570 ÷ 10). If you earn over £100,000 the allowance shrinks by £1 for every £2 above £100,000, and disappears completely at £125,140.'],['How much tax will I pay on a £40,000 salary?','With tax code 1257L in England, Wales or Northern Ireland: £5,486.00 of income tax (20% of the £27,430 above your personal allowance) plus £2,194.40 of National Insurance — £7,680.40 in total, leaving take-home pay of £32,319.60 a year, or £2,693.30 a month. In Scotland the income tax on £40,000 is £5,551.07 under the 2026/27 Scottish bands, so take-home pay is slightly lower.'],['Does my student loan reduce my take-home pay?','Yes — repayments come straight out of your pay, like a tax. For 2026/27 you repay 9% of everything above your plan threshold: Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000; a Postgraduate loan takes 6% above £21,000. On a £40,000 salary, Plan 2 costs (£40,000 − £29,385) × 9% = £955.35 a year.'],['Is Scottish income tax different?','Yes. Scotland sets its own bands: for 2026/27 a 19% starter rate to £16,537, 20% to £29,526, 21% to £43,662, 42% to £75,000, 45% to £125,140 and 48% above. The personal allowance and National Insurance are the same UK-wide. On a £40,000 salary a Scottish taxpayer pays £5,551.07 of income tax versus £5,486.00 in the rest of the UK, because the 21% intermediate band bites earlier than the 20% basic band ends elsewhere.']],
+  related:['paycheck-calculator','loan-emi','percentage-decrease'],
+  run:async function(files,U){
+    var self=this;
+    var amt=parseFloat(U.optVal('ukSal')),mult=parseFloat(U.optVal('ukFreq'))||1;
+    var code=U.optVal('ukCode')||'1257L';
+    var penPct=parseFloat(U.optVal('ukPen'))||0;
+    var loan=U.optVal('ukLoan')||'',scot=U.optVal('ukRegion')==='scot';
+    if(!(amt>0)||!isFinite(amt)){U.fail('Enter your gross salary — an amount above zero.');return}
+    if(penPct<0||penPct>100){U.fail('The pension percentage must be between 0 and 100.');return}
+    if(!this.parseCode(code,scot)){U.fail('That tax code was not recognised — use the code on your payslip, e.g. 1257L, BR, D0, D1, NT or K100.');return}
+    var r=this.calc({gross:amt*mult,penPct:penPct,code:code,loan:loan,scot:scot});
+    var rows=[['Gross pay',r.gross],['Pension contribution',-r.pension],['Income tax',-r.tax],['National Insurance',-r.ni],['Student loan'+(r.loanLabel?' ('+r.loanLabel+')':''),-r.loan],['Take-home pay',r.net]];
+    var tbl='<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Breakdown</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per month</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per year</th></tr></thead><tbody>'
+      +rows.map(function(row,i){var last=i===rows.length-1;function cell(v){return (v<0?'−':'')+self.fmt(Math.abs(v))}return '<tr'+(last?' style="font-weight:800"':'')+'><td style="padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[0])+'</td><td style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)">'+cell(row[1]/12)+'</td><td style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)">'+cell(row[1])+'</td></tr>'}).join('')+'</tbody></table>';
+    var ded=r.pension+r.tax+r.ni+r.loan;
+    $('ukOut').innerHTML='<div class="statGrid">'
+      +'<div class="stat"><b>'+self.fmt(r.net/12)+'</b><span>Take-home pay per month</span></div>'
+      +'<div class="stat"><b>'+self.fmt(r.net)+'</b><span>Take-home pay per year</span></div>'
+      +'<div class="stat"><b>'+self.fmt(r.net/52)+'</b><span>Take-home pay per week</span></div>'
+      +'<div class="stat"><b>'+self.fmt(ded)+'</b><span>Total deductions per year</span></div></div>'
+      +tbl
+      +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px">Tax year 2026/27 · '+(scot?'Scottish income-tax bands':'Rest-of-UK income-tax bands')+' · Tax code '+esc(code.toUpperCase())+' · Personal allowance used: '+self.fmt(Math.max(0,r.allow))+'. Estimate only, not tax advice; your payslip follows your employer payroll and any other income or benefits you have.</p>';
+    var rep=['UK TAKE-HOME PAY — TAX YEAR 2026/27 (ESTIMATE ONLY)','Region: '+(scot?'Scotland':'England, Wales or Northern Ireland')+' · Tax code: '+code.toUpperCase()+(loan?' · Student loan: '+r.loanLabel:''),'',
+      'Gross pay: '+self.fmt(r.gross)+' per year',
+      'Pension contribution: '+self.fmt(r.pension),
+      'Income tax: '+self.fmt(r.tax),
+      'National Insurance: '+self.fmt(r.ni),
+      'Student loan: '+self.fmt(r.loan),
+      'TAKE-HOME PAY: '+self.fmt(r.net)+' per year · '+self.fmt(r.net/12)+' per month · '+self.fmt(r.net/52)+' per week','',
+      'Estimate only, not tax advice. Pension treated as salary sacrifice.'];
+    U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'uk-take-home-pay.txt','Take-home pay: '+self.fmt(r.net/12)+' a month ('+self.fmt(r.net)+' a year) — income tax '+self.fmt(r.tax)+', National Insurance '+self.fmt(r.ni)+', pension '+self.fmt(r.pension)+', student loan '+self.fmt(r.loan)+' a year. Full breakdown in the download. Estimate only, not tax advice.');
+  }
+},
+
+/* — Module: simple-interest — NEW (2 Dec 2026, Master Rank 8).
+     Simple interest, I = P × r × t, solved for whichever of the four
+     values is left blank. Time in years, months or days, with a
+     365-day or 360-day (banker's) year for day counts. 100%
+     client-side, no library. — */
+'simple-interest':{
+  fmt:function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},
+  controls:function(){
+    return '<p style="margin:0;color:var(--muted);font-size:14.5px">Fill in any <strong>three</strong> of the four boxes and leave the one you want to find blank — the tool solves it with I = P × r × t and always shows the total amount (principal + interest).</p>'
+    +'<label>Principal ($)<input id="siP" type="number" placeholder="e.g. 10000" min="0"/></label>'
+    +'<label>Annual interest rate (%)<input id="siR" type="number" placeholder="e.g. 5" min="0" step="0.01"/></label>'
+    +'<label>Time<input id="siT" type="number" placeholder="e.g. 3" min="0" step="0.01"/></label>'
+    +'<label>Time is measured in<select id="siUnit"><option value="years">Years</option><option value="months">Months</option><option value="days">Days</option></select></label>'
+    +'<label>Interest ($)<input id="siI" type="number" placeholder="e.g. 1500 — or leave blank to solve for it" min="0"/></label>'
+    +'<label>Day-count year (applies to day periods)<select id="siBasis"><option value="365">365-day year</option><option value="360">360-day year (banker’s year)</option></select></label>'
+    +'<div id="siOut"></div>';
+  },
+  howto:'<p><strong>How to use it:</strong> fill in any three of principal, annual rate, time and interest, leave the fourth blank, and press Calculate — the tool solves the missing value with I = P × r × t and always shows the total amount, principal plus interest. Time can be entered in years, months or days; for days you can choose a 365-day or a 360-day year.</p><p><strong>Worked examples:</strong> $10,000 at 5% for 3 years earns $10,000 × 0.05 × 3 = $1,500 of interest, a total of $11,500. Working backwards, $500 of interest on $2,000 over 2.5 years means r = $500 ÷ ($2,000 × 2.5) = 10% a year.</p>',
+  faqs:[['What is the simple interest formula?','I = P × r × t: interest equals principal times the annual rate (as a decimal, so 5% is 0.05) times the time in years. The total amount is A = P + I. This calculator solves the same formula in any direction — give it any three of P, r, t and I and it finds the fourth.'],['How is simple interest different from compound interest?','Simple interest is charged only on the original principal, so it grows in a straight line: the same amount every year. Compound interest is charged on the principal plus all the interest already earned, so it grows faster and faster. Loans quoted with a flat rate use simple interest; savings accounts and credit cards compound — which is why the same rate costs more on a card than it earns in a simple-interest example.'],['How do I calculate simple interest for a period in months?','Turn the months into years first: t = months ÷ 12. Eight months is 8/12 of a year, so $1,200 at 6% for 8 months earns $1,200 × 0.06 × 8/12 = $48. In this calculator, just choose Months as the time unit and it does the conversion for you.'],['What is the 360-day year?','A convention from banking — the banker’s year — that treats every month as 30 days and the year as 360 days, so daily interest is easy to work out by hand. It makes the daily rate slightly bigger than a 365-day year: $10,000 at 5% for 90 days earns $125.00 on a 360-day basis but $123.29 on a 365-day basis. Check which basis a lender uses before comparing offers.'],['How do I find the interest rate?','Rearrange the formula: r = I ÷ (P × t). If $2,000 earns $500 over 2.5 years, r = $500 ÷ ($2,000 × 2.5) = 0.10, which is 10% a year. In this calculator, fill in principal, time and interest, leave the rate blank, and press Calculate.']],
+  related:['loan-emi','percentage-decrease','paycheck-calculator'],
+  run:async function(files,U){
+    var self=this;
+    var P=parseFloat(U.optVal('siP')),R=parseFloat(U.optVal('siR')),T=parseFloat(U.optVal('siT')),I=parseFloat(U.optVal('siI'));
+    var unit=U.optVal('siUnit')||'years',basis=parseInt(U.optVal('siBasis'),10)||365;
+    var vals=[['P',P],['R',R],['T',T],['I',I]];
+    var blanks=vals.filter(function(v){return isNaN(v[1])});
+    if(blanks.length>1){U.fail('Fill in any three of the four boxes and leave only the value you want to find blank.');return}
+    if(vals.some(function(v){return !isNaN(v[1])&&v[1]<0})){U.fail('Values cannot be negative — check the boxes and try again.');return}
+    var toYears=function(t){return unit==='years'?t:unit==='months'?t/12:t/basis};
+    var fromYears=function(y){return unit==='years'?y:unit==='months'?y*12:y*basis};
+    var solved='';
+    if(blanks.length===1){
+      var b=blanks[0][0];
+      if(b==='I'){if(P===0||R===0||T===0){U.fail('Principal, rate and time must all be above zero to work out the interest.');return}I=P*(R/100)*toYears(T);solved='interest'}
+      else if(b==='P'){var d1=(R/100)*toYears(T);if(d1===0){U.fail('A zero rate or zero time earns no interest, so the principal cannot be worked out — check the values.');return}P=I/d1;solved='principal'}
+      else if(b==='R'){var d2=P*toYears(T);if(d2===0){U.fail('A zero principal or zero time earns no interest, so the rate cannot be worked out — check the values.');return}R=I/d2*100;solved='rate'}
+      else{var d3=P*(R/100);if(d3===0){U.fail('A zero principal or zero rate earns no interest, so the time cannot be worked out — check the values.');return}T=fromYears(I/d3);solved='time'}
+    }else{
+      I=P*(R/100)*toYears(T);solved='interest (recalculated from principal, rate and time)';
+    }
+    var tY=toYears(T),A=P+I;
+    var rows=[['Principal',self.fmt(P)],['Annual rate',R.toLocaleString('en-US',{maximumFractionDigits:4})+'%'],['Time',T.toLocaleString('en-US',{maximumFractionDigits:4})+' '+unit+' ('+tY.toLocaleString('en-US',{maximumFractionDigits:6})+' years)'],['Simple interest',self.fmt(I)],['Total amount (principal + interest)',self.fmt(A)]];
+    var tbl='<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px"><tbody>'
+      +rows.map(function(row,i){var last=i===rows.length-1;return '<tr'+(last?' style="font-weight:800"':'')+'><td style="padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[0])+'</td><td style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[1])+'</td></tr>'}).join('')+'</tbody></table>';
+    $('siOut').innerHTML='<div class="statGrid">'
+      +'<div class="stat"><b>'+self.fmt(I)+'</b><span>Simple interest</span></div>'
+      +'<div class="stat"><b>'+self.fmt(A)+'</b><span>Total amount</span></div>'
+      +'<div class="stat"><b>'+self.fmt(P)+'</b><span>Principal</span></div>'
+      +'<div class="stat"><b>'+R.toLocaleString('en-US',{maximumFractionDigits:4})+'%</b><span>Annual rate</span></div></div>'
+      +tbl
+      +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px">Solved for the '+esc(solved)+'. Check: I = P × r × t = '+self.fmt(P)+' × '+(R/100)+' × '+tY.toLocaleString('en-US',{maximumFractionDigits:6})+' = '+self.fmt(I)+'.</p>';
+    var rep=['SIMPLE INTEREST — I = P × r × t','',
+      'Principal: '+self.fmt(P),
+      'Annual rate: '+R+'%',
+      'Time: '+T+' '+unit+' ('+tY+' years)',
+      'Interest: '+self.fmt(I),
+      'TOTAL AMOUNT: '+self.fmt(A),'',
+      'Solved for the '+solved+'.'];
+    U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'simple-interest.txt','Interest: '+self.fmt(I)+' · Total amount: '+self.fmt(A)+' — solved for the '+solved+' with I = P × r × t. Full breakdown in the download.');
+  }
+},
+
+/* — Module: credit-card-payoff — NEW (2 Dec 2026, Master Rank 9).
+     Month-by-month payoff simulation: interest at APR/12 on the
+     balance, then the payment comes off (capped at what is owed, so
+     the last payment is smaller). Always compares the fixed payment
+     with a minimum-only plan (interest + 1% of balance, minimum $25 —
+     labelled as an estimate of a typical US minimum formula). A
+     payment that does not cover the monthly interest is reported as
+     "payment too low — the balance grows". 100% client-side. — */
+'credit-card-payoff':{
+  fmt:function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},
+  sim:function(bal,apr,payFn){
+    var m=apr/100/12,b=bal,months=0,totI=0,totP=0;
+    while(b>0.004&&months<1200){
+      var interest=b*m;totI+=interest;
+      var pay=payFn(b,interest);if(pay>b+interest)pay=b+interest;
+      b=b+interest-pay;totP+=pay;months++;
+    }
+    return{months:months,interest:totI,paid:totP,done:b<=0.004};
+  },
+  payoffDate:function(months){var d=new Date();d.setMonth(d.getMonth()+months);return d.toLocaleString('en-US',{month:'long',year:'numeric'})},
+  controls:function(){
+    return '<label>Card balance ($)<input id="ccBal" type="number" placeholder="e.g. 5000" min="0"/></label>'
+    +'<label>APR (%)<input id="ccApr" type="number" placeholder="e.g. 22" min="0" step="0.01"/></label>'
+    +'<label>Fixed monthly payment ($)<input id="ccPay" type="number" placeholder="e.g. 150" min="0"/></label>'
+    +'<label>Extra monthly payment ($, optional)<input id="ccExtra" type="number" placeholder="e.g. 50 — blank means 0" min="0"/></label>'
+    +'<div id="ccOut"></div>'
+    +'<div class="note" style="margin:0"><strong>Honest note:</strong> estimates assume no new charges and a fixed APR; real cards vary — many charge interest daily, and APRs change. The minimum-payment figures use interest + 1% of the balance (minimum $25), an estimate of a typical US minimum formula; your issuer’s formula may differ.</div>';
+  },
+  howto:'<p><strong>How to use it:</strong> enter your card balance, the APR and the fixed amount you can pay each month — plus any extra you can add — and press Calculate. The tool works month by month: interest is charged on the balance, then your payment comes off, until nothing is left.</p><p><strong>Worked example:</strong> a $5,000 balance at 22% APR paid at $150 a month clears in 52 months with $2,798.05 of interest — the last payment is smaller than $150. Paying only the minimum (interest plus 1% of the balance, at least $25) takes 230 months and $8,099.77 of interest on the same balance. That gap is the minimum-payment trap.</p>',
+  faqs:[['How is a credit card payoff time calculated?','Month by month. Each month the card charges interest on the balance (balance × APR ÷ 12), then your payment comes off what you owe. The calculator repeats that until the balance reaches zero, counting the months and adding up every month of interest. Because the payment is capped at what you actually owe, the final payment is usually smaller than the rest.'],['What happens if I only pay the minimum?','The minimum shrinks as the balance falls, so the debt drags on for years. On a $5,000 balance at 22% APR, paying only the minimum (interest plus 1% of the balance, at least $25 — a typical US formula) takes 230 months, over 19 years, and costs $8,099.77 in interest — more than the original balance. A fixed $150 a month clears the same card in 52 months with $2,798.05 of interest.'],['How much interest will I pay?','It depends on the balance, the APR and how much you pay each month — interest is charged on the whole balance, so most of it lands in the early months when the balance is highest. On $5,000 at 22% APR: $2,798.05 at $150 a month, $1,749.88 at $200 a month, and $8,099.77 paying only the minimum. Enter your own numbers above to get your figure.'],['What monthly payment pays off $5,000 in 2 years?','About $259.40 a month at 22% APR. The amortisation formula gives the payment as balance × monthly rate ÷ (1 − (1 + monthly rate)^−24), which works out at $259.39 — round up to $259.40 so the last cent is covered. Total interest over the two years is about $1,225, less than half the interest on the $150-a-month plan.'],['Does paying extra each month really help?','Yes — every extra dollar comes straight off the balance after interest, so the next month is charged on less, and the saving compounds. Adding $50 a month to the $150 payment on a $5,000 balance at 22% APR clears the card in 34 months instead of 52 and saves $1,048.17 of interest. The earlier you start, the bigger the saving.']],
+  related:['loan-emi','paycheck-calculator','percentage-decrease'],
+  run:async function(files,U){
+    var self=this;
+    var bal=parseFloat(U.optVal('ccBal')),apr=parseFloat(U.optVal('ccApr')),pay=parseFloat(U.optVal('ccPay')),extra=parseFloat(U.optVal('ccExtra'))||0;
+    if(!(bal>0)||!isFinite(bal)){U.fail('Enter your card balance — an amount above zero.');return}
+    if(!(apr>=0)||!isFinite(apr)){U.fail('Enter the APR — 0 if the card is on a 0% deal.');return}
+    if(!(pay>0)){U.fail('Enter the fixed monthly payment you can make.');return}
+    if(extra<0){U.fail('The extra payment cannot be negative.');return}
+    var total=pay+extra;
+    var firstInterest=bal*apr/100/12;
+    var tooLow=apr>0&&total<=firstInterest;
+    var minRes=this.sim(bal,apr,function(b,i){return Math.max(25,i+b*0.01)});
+    var html='';
+    var fixedRes=null;
+    if(tooLow){
+      html+='<div class="note" style="margin:0 0 10px;border-color:#dc2626"><strong>Payment too low — the balance grows.</strong> Your payment of '+self.fmt(total)+' a month does not cover the first month of interest ('+self.fmt(firstInterest)+'), so the balance would rise every month and the card would never be paid off. Raise the payment above '+self.fmt(firstInterest)+' a month to start clearing the debt.</div>';
+    }else{
+      fixedRes=this.sim(bal,apr,function(){return total});
+      html+='<div class="statGrid">'
+        +'<div class="stat"><b>'+fixedRes.months+' months</b><span>Until debt-free</span></div>'
+        +'<div class="stat"><b>'+esc(this.payoffDate(fixedRes.months))+'</b><span>Payoff date</span></div>'
+        +'<div class="stat"><b>'+self.fmt(fixedRes.interest)+'</b><span>Total interest</span></div>'
+        +'<div class="stat"><b>'+self.fmt(fixedRes.paid)+'</b><span>Total paid</span></div></div>';
+    }
+    var rows=[['Months to debt-free',fixedRes?String(fixedRes.months):'Never — balance grows',String(minRes.months)],['Payoff date',fixedRes?this.payoffDate(fixedRes.months):'—',this.payoffDate(minRes.months)],['Total interest',fixedRes?self.fmt(fixedRes.interest):'—',self.fmt(minRes.interest)],['Total paid',fixedRes?self.fmt(fixedRes.paid):'—',self.fmt(minRes.paid)]];
+    html+='<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Comparison</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Your payment ('+self.fmt(total)+'/mo)</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Minimum only</th></tr></thead><tbody>'
+      +rows.map(function(row){return '<tr><td style="padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[0])+'</td><td style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[1])+'</td><td style="text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)">'+esc(row[2])+'</td></tr>'}).join('')+'</tbody></table>';
+    if(fixedRes)html+='<p style="margin:10px 0 0;color:var(--muted);font-size:14px">The minimum-payment trap: paying only the minimum takes '+(minRes.months-fixedRes.months)+' months longer and costs '+self.fmt(minRes.interest-fixedRes.interest)+' more in interest than your fixed payment. Estimates assume no new charges and a fixed APR; real cards vary.</p>';
+    $('ccOut').innerHTML=html;
+    var rep=['CREDIT CARD PAYOFF — ESTIMATE','Balance: '+self.fmt(bal)+' · APR: '+apr+'% · Your payment: '+self.fmt(total)+' a month','',
+      tooLow?'YOUR PAYMENT: too low — it does not cover the monthly interest of '+self.fmt(firstInterest)+', so the balance grows.':'YOUR PAYMENT: debt-free in '+fixedRes.months+' months ('+this.payoffDate(fixedRes.months)+') · Total interest '+self.fmt(fixedRes.interest)+' · Total paid '+self.fmt(fixedRes.paid),
+      'MINIMUM ONLY (interest + 1% of balance, min $25 — typical US formula estimate): '+minRes.months+' months · Total interest '+self.fmt(minRes.interest)+' · Total paid '+self.fmt(minRes.paid),'',
+      'Estimates assume no new charges and a fixed APR; real cards vary.'];
+    U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'credit-card-payoff.txt',tooLow?'Payment too low — the balance grows: '+self.fmt(total)+' a month does not cover the '+self.fmt(firstInterest)+' monthly interest. Minimum-only comparison is in the download.':'Debt-free in '+fixedRes.months+' months ('+this.payoffDate(fixedRes.months)+') with '+self.fmt(fixedRes.interest)+' total interest — versus '+minRes.months+' months and '+self.fmt(minRes.interest)+' paying only the minimum. Full comparison in the download.');
   }
 }
 };
