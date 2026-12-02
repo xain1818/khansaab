@@ -2609,12 +2609,16 @@ function openTool(t){
   ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(function(f){return {'@type':'Question','name':f[0],'acceptedAnswer':{'@type':'Answer','text':f[1]}}})});
   var hw=$('tHowtoWrap');
   var locHowto=(CUR_LANG!=='en'&&isTop10&&HOWTO_I18N[CUR_LANG]&&HOWTO_I18N[CUR_LANG][t.id])?HOWTO_I18N[CUR_LANG][t.id].howto:null;
-  /* 'What to enter' guide: first thing in the how-to section, directly
+  /* 'What to enter' guide: rendered in #tGuide, immediately below the
+     tool panel (bottom of the tool), BEFORE the "How to use" steps —
+     Zain's rule (2 Dec 2026). It must NOT live inside #tHowto: that
+     section sits below the steps, so the guide ended up a viewport
      below the tool. English only for now — translated bodies are
      phase 2, so a translated how-to (top 10, non-English) is shown
      without it. */
   var guide=locHowto?'':((mod&&mod.guide)||fileGuide(t));
-  var howto=guide+(locHowto||(mod&&mod.howto)||seo.howto||'');
+  $('tGuide').innerHTML=guide;
+  var howto=locHowto||(mod&&mod.howto)||seo.howto||'';
   if(howto){$('tHowto').innerHTML=howto;hw.style.display='block';}else{hw.style.display='none';$('tHowto').innerHTML='';}
   var relIds=(mod&&mod.related)||seo.related||null;
   var relList=relIds?relIds.map(registryById).filter(Boolean):TOOL_REGISTRY.filter(function(x){return x.id!==t.id}).slice(0,3);

@@ -223,7 +223,10 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
      structure): TOP = only the clean tool itself (exact-keyword H1,
      one-line description, upload / inputs, big Run and Download
      buttons, progress and result — no SEO text, no keyword line, no
-     FAQs). AFTER the tool, in this exact order in .seoZone:
+     FAQs). IMMEDIATELY after the tool — bottom of the tool, before
+     anything else — comes the "What to enter" guide (#tGuide): what
+     to type/choose in each input, what happens if left blank. AFTER
+     that, in this exact order in .seoZone:
      (1) How to use steps FIRST, (2) SEO / About zone — honest and
      phase-2 notes, the About prose, and Tool details (exact keyword
      + page address), (3) Related tools, (4) FAQs LAST, followed only
@@ -241,6 +244,8 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 <p id="status" style="font-weight:600"></p>
 <div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Process another file</button></div>
 </div>
+
+<div id="tGuide"></div>
 
 <div class="seoZone">
 <section class="block"><h2 id="tHowtoH">How to use this tool</h2><div class="steps" id="tSteps"></div></section>
@@ -2919,12 +2924,16 @@ function openTool(t){
   ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(function(f){return {'@type':'Question','name':f[0],'acceptedAnswer':{'@type':'Answer','text':f[1]}}})});
   var hw=$('tHowtoWrap');
   var locHowto=(CUR_LANG!=='en'&&isTop10&&HOWTO_I18N[CUR_LANG]&&HOWTO_I18N[CUR_LANG][t.id])?HOWTO_I18N[CUR_LANG][t.id].howto:null;
-  /* 'What to enter' guide: first thing in the how-to section, directly
+  /* 'What to enter' guide: rendered in #tGuide, immediately below the
+     tool panel (bottom of the tool), BEFORE the "How to use" steps —
+     Zain's rule (2 Dec 2026). It must NOT live inside #tHowto: that
+     section sits below the steps, so the guide ended up a viewport
      below the tool. English only for now — translated bodies are
      phase 2, so a translated how-to (top 10, non-English) is shown
      without it. */
   var guide=locHowto?'':((mod&&mod.guide)||fileGuide(t));
-  var howto=guide+(locHowto||(mod&&mod.howto)||seo.howto||'');
+  $('tGuide').innerHTML=guide;
+  var howto=locHowto||(mod&&mod.howto)||seo.howto||'';
   if(howto){$('tHowto').innerHTML=howto;hw.style.display='block';}else{hw.style.display='none';$('tHowto').innerHTML='';}
   var relIds=(mod&&mod.related)||seo.related||null;
   var relList=relIds?relIds.map(registryById).filter(Boolean):TOOL_REGISTRY.filter(function(x){return x.id!==t.id}).slice(0,3);
