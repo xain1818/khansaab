@@ -46,7 +46,7 @@
 <link rel="alternate" hreflang="te" href="https://xain1818.github.io/khansaab/rotate-pdf-pages-and-save-online-free/?lang=te"/>
 <link rel="alternate" hreflang="mr" href="https://xain1818.github.io/khansaab/rotate-pdf-pages-and-save-online-free/?lang=mr"/>
 <link rel="alternate" hreflang="gu" href="https://xain1818.github.io/khansaab/rotate-pdf-pages-and-save-online-free/?lang=gu"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <!-- PERFORMANCE (29 Nov 2026): pdf-lib (~525 KB) and PDF.js (~320 KB + ~1.1 MB worker) are NOT loaded here any more. They used to be render-blocking script tags in the head on EVERY page, including the homepage. They are now lazy-loaded on first real use only — see loadScriptOnce / ensurePdfLib / ensurePdfJs below. Homepage loads 0 KB of PDF-library JS. -->
 <link rel="stylesheet" href="../assets/app.css"/>
 </head>
@@ -68,7 +68,7 @@
 <div class="hero">
 <p id="heroH1" class="heroH1">Every free online tool you need, in one place</p>
 <p id="heroSub">Free online tools for everyday jobs — no signup, no upload, your files stay on your device.</p>
-<div class="searchBox"><input id="search" type="search" placeholder="Search tools — try “100kb”, “passport”, “merge”…" aria-label="Search tools"/><button class="btn" id="findBtn" onclick="document.getElementById('toolsGrid').scrollIntoView({behavior:'smooth'})">Find tool</button></div>
+<div class="searchBox"><input id="search" type="search" placeholder="Search tools — try “100kb”, “passport”, “merge”…" aria-label="Search tools"/><button class="btn" id="findBtn" onclick="document.getElementById('toolsGrid').scrollIntoView({behavior:'smooth'})">Find tool</button><div id="searchSuggest" class="suggest" role="listbox" aria-label="Tool suggestions"></div></div>
 <div class="trust" id="trustRow"><span>100% free</span><span>No signup</span><span>Files stay on your device</span><span>Works on mobile</span></div>
 </div>
 <div class="catFilters" id="catFilters" role="group" aria-labelledby="catFilterLabel">
@@ -140,7 +140,7 @@
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <p class="infoH1">About ToolForgeHub</p>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 40 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 43 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>About this site:</strong> ToolForgeHub is a free online tools website. The brand name is ToolForgeHub. Some advanced conversions (full OCR of scanned documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending, and never fake a result.</p>
 <p><a href="../">← Browse all tools</a></p></div></main>
 
@@ -193,6 +193,7 @@
 
 
 <footer><div class="wrap footerGrid"><div><strong style="color:var(--ink)">ToolForgeHub</strong> — <span data-i18n="footerTag">free online tools — PDF, image, calculator, text and more, no signup.</span><br/><span data-i18n="footerNote">Free tools for everyday jobs.</span></div><div><a href="../about/" data-i18n="navAbout">About</a> · <a href="../contact/" data-i18n="navContact">Contact</a> · <a href="../privacy/" data-i18n="navPrivacy">Privacy</a> · <a href="../terms/" data-i18n="navTerms">Terms</a> · <a href="../disclaimer/" data-i18n="navDisclaimer">Disclaimer</a> · <a href="../" data-i18n="navAll">All tools</a></div></div></footer>
+<button type="button" id="backTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
 
 <script>window.__PAGE_SLUG='rotate-pdf-pages-and-save-online-free';</script>
 <script src="../assets/app.js"></script>

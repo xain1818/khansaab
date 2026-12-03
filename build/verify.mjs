@@ -58,7 +58,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 46, 'sitemap should list 46 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 49, 'sitemap should list 49 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -112,7 +112,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 40, 'homepage grid should have 40 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 43, 'homepage grid should have 43 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(doc.querySelectorAll('.catOpt').length === 5, 'homepage should have 5 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
@@ -131,7 +131,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 40, 'clearing search should show all 40 tools');
+    check(runSearch('') === 43, 'clearing search should show all 43 tools');
   }
   dom.window.close();
 }
@@ -160,10 +160,27 @@ for (const dir of toolDirs) {
   // tool must open with its own slug in the page title/meta (exact keyword check via slug in canonical)
   const canon = doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
   if (!canon.endsWith('/' + dir + '/')) fails.push(dir + ': canonical wrong: ' + canon);
+  // 2 Dec 2026: "What to enter" guide must sit immediately below the tool
+  // panel, BEFORE the "How to use" steps — check rendered DOM order, not
+  // which child is first inside one container.
+  {
+    const panel = doc.querySelector('.toolPanel');
+    const g = doc.querySelector('#tGuide .enterGuide');
+    const stepsH = doc.querySelector('#tHowtoH');
+    const aboutH = doc.querySelector('#tAboutH');
+    const F = 4; // Node.DOCUMENT_POSITION_FOLLOWING
+    if (!g) fails.push(dir + ': "What to enter" guide missing');
+    else {
+      if (panel && !(panel.compareDocumentPosition(g) & F)) fails.push(dir + ': guide is not after the tool panel');
+      if (stepsH && !(g.compareDocumentPosition(stepsH) & F)) fails.push(dir + ': guide is not before the How-to-use steps');
+      if (aboutH && !(g.compareDocumentPosition(aboutH) & F)) fails.push(dir + ': guide is not before the About section');
+    }
+    if (doc.querySelector('#tHowto .enterGuide')) fails.push(dir + ': guide still inside #tHowto (About section)');
+  }
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/40`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/43`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {

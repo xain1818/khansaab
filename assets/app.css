@@ -25,6 +25,18 @@ html[dir="rtl"] body{text-align:right}html[dir="rtl"] .searchBox{direction:rtl}h
 .searchBox:focus-within{border-color:var(--blue)}
 .searchBox input{flex:1;border:0;background:transparent;padding:0 12px;color:var(--ink);min-width:0;font-size:16px;min-height:46px}.searchBox input:focus{outline:none}
 .searchBox .btn{min-height:46px;padding:10px 24px;font-size:15.5px;border-radius:8px}
+.searchBox{position:relative}
+.suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.14);padding:6px;display:none;text-align:left}
+@media(prefers-color-scheme:dark){.suggest{box-shadow:0 10px 30px rgba(0,0,0,.45)}}
+.suggest.open{display:block}
+.suggestItem{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:0;background:transparent;border-radius:8px;cursor:pointer;color:var(--ink);font-size:15px;font-weight:500;text-align:start;min-height:44px}
+.suggestItem:hover,.suggestItem.active{background:var(--blueSoft)}
+.suggestItem .sTitle{min-width:0;overflow-wrap:anywhere}
+.suggestItem .sCat{font-size:12.5px;color:var(--muted);font-weight:600;flex:none}
+#backTop{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--blue);font-size:21px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(15,23,42,.14);transform:translateY(76px);transition:transform .18s ease}
+#backTop.show{transform:none}
+#backTop:hover{background:var(--blueSoft)}
+@media(prefers-reduced-motion:reduce){#backTop{transition:none}}
 .btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:8px;padding:11px 20px;font-weight:600;cursor:pointer;min-height:46px}.btn:hover{background:var(--blue2);border-color:var(--blue2);text-decoration:none}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:var(--surface2)}.btn.amber{background:var(--surface);color:var(--blue2);border-color:var(--blue)}
 @media(prefers-color-scheme:dark){.btn{color:#0f172a}.btn.ghost{color:var(--ink)}.btn.amber{color:var(--blue)}}
 .trust{display:flex;gap:8px 22px;flex-wrap:wrap;justify-content:center;margin:24px 0 0;font-size:14px;font-weight:500;color:var(--muted)}
@@ -121,7 +133,7 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 .btnRow{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:640px){.navlinks a{padding:9px 10px}.hero{padding:48px 0 32px}.hero p{font-size:16.5px}.grid{grid-template-columns:1fr;gap:16px}.searchBox{flex-direction:column;gap:10px}.searchBox .btn{width:100%}.catH{font-size:19px}.card{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.catOpt,.clearFilters,.searchBox,.drop,.progress i{transition:none}}
-
+@media print{header,footer,.notice,.crumb,#tGuide,.seoZone,#runBtn,.progress,#status,.drop,button{display:none!important}.toolPanel{border:0;padding:0;margin:0}.result{border:0}}
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}

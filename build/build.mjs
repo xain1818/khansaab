@@ -17,7 +17,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-02';
+const TODAY = '2026-12-03';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -46,7 +46,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 40) throw new Error('expected 40 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 43) throw new Error('expected 43 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -201,6 +201,13 @@ function faqList(t) {
   const extra = mod.faqs || seo.faqs || [];
   return base.concat(extra);
 }
+/* "What to enter" fallback for file tools without their own guide —
+   mirrors fileGuide() in the artifact SPA. */
+function fileGuide(t) {
+  if (!t || t.noFile) return '';
+  const h = t.hint || t.accept || 'a file';
+  return '<div class="enterGuide"><h3>What to enter</h3><p>' + (t.multiple ? 'Files: ' : 'File: ') + esc(h) + '. ' + (t.multiple ? 'Add as many as you like' : 'One file at a time') + ', each under 100 MB. A file of the wrong type is refused with a message and nothing is uploaded — your file never leaves your device.</p></div>';
+}
 function relatedTools(t) {
   const mod = MODULES[t.id] || {};
   const seo = SEO_CONTENT[t.id] || {};
@@ -277,7 +284,11 @@ const pages = []; // {path, file}
 for (const t of REGISTRY) {
   const mod = MODULES[t.id] || {};
   const seo = SEO_CONTENT[t.id] || {};
-  const howto = seo.howto || mod.howto || '';
+  // 2 Dec 2026: "What to enter" guide lives in #tGuide, immediately below
+  // the tool panel — NOT inside #tHowto (that section sits below the
+  // "How to use" steps, so the guide rendered a viewport below the tool).
+  const guide = (mod.guide || fileGuide(t));
+  const howto = (seo.howto || mod.howto || '');
   const faqs = faqList(t);
   const rel = relatedTools(t);
   const title = `${t.title} — ToolForgeHub`;
@@ -295,6 +306,7 @@ for (const t of REGISTRY) {
     out = out.replace('<code id="tSlug"></code>', `<code id="tSlug">/${t.slug}</code>`);
     out = out.replace('<span class="badge" id="tBadge"></span>',
       `<span class="badge${t.partial ? ' partial' : ''}" id="tBadge">${t.partial ? 'Partial tool' : (t.isNew ? 'New' : 'Free tool')}</span>`);
+    if (guide) out = out.replace('<div id="tGuide"></div>', `<div id="tGuide">${guide}</div>`);
     if (howto) {
       out = out.replace('<section class="block" id="tHowtoWrap" style="display:none">',
         '<section class="block" id="tHowtoWrap">');
