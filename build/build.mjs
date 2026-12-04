@@ -17,7 +17,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-03';
+const TODAY = '2026-12-04';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -46,7 +46,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 43) throw new Error('expected 43 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 46) throw new Error('expected 46 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -271,11 +271,23 @@ const pages = []; // {path, file}
 // ---------- homepage ----------
 {
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ToolForgeHub', description: 'Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.', inLanguage: 'en' });
-  const html = transformPage(src, {
+  let html = transformPage(src, {
     rel: '', title: 'Every free online tool you need, in one place — ToolForgeHub',
     meta: 'Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',
     canonicalPath: '/', jsonLd, pageSlug: null, prefill: homePrefill,
   });
+  // C1b (4 Dec 2026): the static (no-JS) category-checkbox counts are
+  // recomputed from TOOL_REGISTRY at build time, so the static fallback
+  // can never go stale again when tools are added — the artifact source
+  // once said Image (4) / Calculators (5) for a 46-tool registry.
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const c of CAT_ORDER_S) {
+    const label = UI_EN[CAT_LABEL_S[c]];
+    const n = REGISTRY.filter((t) => t.cat === c).length;
+    const re = new RegExp(escRe(label) + ' \\(\\d+\\)');
+    if (!re.test(html)) throw new Error('static category label not found for: ' + c);
+    html = html.replace(re, label + ' (' + n + ')');
+  }
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
   pages.push({ path: '/', file: 'index.html' });
 }

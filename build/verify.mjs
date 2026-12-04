@@ -51,6 +51,42 @@ check(!appJs.includes('href="#/'), 'app.js still contains hash links (L2)');
 check(!appJs.includes('href=\\"#/'), 'app.js still contains escaped hash links (L2)');
 check(appCss.length > 10000, 'app.css suspiciously small');
 
+// 4 Dec 2026 fixes (Tester 4 Dec run): R4 final-grade title must equal its
+// keyword (no colon); resultActions must render Share + Print; the three
+// calculators that lacked Copy must set TFH_RESULT_TEXT.
+check(appJs.includes("title:'Final Grade Calculator What Do I Need on Final Exam'"), 'final-grade registry title must match its keyword (R4)');
+check(!appJs.includes("title:'Final Grade Calculator: What Do I Need on Final Exam'"), 'final-grade registry title still has the colon (R4)');
+check(appJs.includes('tfhShareTool'), 'app.js missing Share handler (F-SHARE)');
+check(appJs.includes('tfhPrintResult'), 'app.js missing Print handler (F-PRINT)');
+check(appJs.includes("esc(T('shareLink'))"), 'resultActions must render the Share button (F-SHARE)');
+check(appJs.includes("esc(T('printResult'))"), 'resultActions must render the Print button (F-PRINT)');
+check(appJs.includes('window.print()'), 'app.js missing window.print() call (F-PRINT)');
+for (const id of ['salary-take-home-uk', 'simple-interest', 'credit-card-payoff']) {
+  check(appJs.includes("TFH_RESULT_TEXT['" + id + "']"), 'app.js missing TFH_RESULT_TEXT for ' + id + ' (F-COPY2)');
+  check(appJs.includes("resultActions('" + id + "'"), 'app.js missing resultActions call for ' + id + ' (F-COPY2)');
+}
+check(appJs.includes('UI_T8'), 'app.js missing UI_T8 translation patch (T8)');
+check(appJs.includes('T1719_I18N'), 'app.js missing T1719 title translations (I11)');
+check(appJs.includes("$('sec2H')"), 'applyLanguage must set sec2H (T8)');
+check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
+// C1b (4 Dec 2026): static (no-JS) category-checkbox counts on the homepage
+// must match the static grid group counts for the same category.
+{
+  const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const boxCounts = {};
+  for (const m of home.matchAll(/catOptText">([^<]+?) \((\d+)\)</g)) boxCounts[m[1]] = +m[2];
+  const gridCounts = {};
+  for (const m of home.matchAll(/catH">([^<]+?) <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1]] = +m[2];
+  check(Object.keys(boxCounts).length === 5, 'homepage should have 5 static category checkboxes, got ' + Object.keys(boxCounts).length);
+  for (const [label, n] of Object.entries(boxCounts)) {
+    check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
+  }
+  const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
+  check(total === 46, 'static checkbox counts must total 46 tools, got ' + total + ' (C1b)');
+  check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
+  check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
+}
+
 // ---- static checks per page ----
 const toolDirs = fs.readdirSync(SITE).filter(d => fs.statSync(path.join(SITE, d)).isDirectory() && d !== 'assets');
 check(fs.existsSync(path.join(SITE, 'index.html')), 'homepage missing');
@@ -58,7 +94,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 49, 'sitemap should list 49 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 52, 'sitemap should list 52 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -112,7 +148,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 43, 'homepage grid should have 43 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 46, 'homepage grid should have 46 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(doc.querySelectorAll('.catOpt').length === 5, 'homepage should have 5 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
@@ -131,7 +167,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 43, 'clearing search should show all 43 tools');
+    check(runSearch('') === 46, 'clearing search should show all 46 tools');
   }
   dom.window.close();
 }
@@ -180,7 +216,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/43`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/46`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {

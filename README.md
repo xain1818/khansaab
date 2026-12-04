@@ -21,7 +21,7 @@ AdSense-ready (29 Nov 2026): Terms of Service and Disclaimer pages added, Privac
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
-Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (49 URLs as of 3 Dec 2026) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
+Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (52 URLs as of 4 Dec 2026) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
 
 1 Dec 2026: 3 NEW tools built (compress image to 20KB / 50KB / 200KB, tools #35–37) — the web-app export at `site/toolforgehub.html` now has 37 tools, plus homepage polish (spacing, category filters, cards). Their standalone pages are not generated yet — the standalone site at the repo root still has 34 tool pages until the Building Agent runs the standalone rebuild; the next sync will pick those pages up.
 
@@ -29,9 +29,11 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 3 Dec 2026: 3 NEW tools built (student loan payoff calculator, debt payoff calculator snowball/avalanche, car loan calculator — tools #41–43, Master Ranks 10–12), site total now 43 tools, sitemap 49 URLs. Phase 2 translations day 1 done (tools 11–13 fully translated in all 25 languages). New site-wide features: search suggestions under the search box, back-to-top button + "/" shortcut to search, copy-result button on the new tools. Fonts tidied (unused IBM Plex Mono removed; Plus Jakarta Sans only), favicon 404s fixed, About page corrected to 43 tools. Share-link and Print-result buttons were NOT shipped — the hosting shell blocks them (see `reports/build-report-2026-12-03.md`); this needs Zain's awareness. `verify.mjs` ALL CHECKS PASSED, 43/43 tool pages render.
 
+4 Dec 2026: 3 NEW tools built (final grade calculator "what do I need on final exam" — tools #44, Zain-approved one-day swap for the December exam peak; mortgage affordability calculator — #45, Master Rank 13; retirement calculator — #46, Master Rank 14), site total now 46 tools, week 15/21, sitemap 52 URLs. Phase 2 translations day 2 done (tools 14–16 fully translated in all 25 languages). Category filters step 1 done: full specific sub-category list designed, all 46 tools mapped to 13 sub-categories (see `reports/category-redesign-step1-2026-12-04.md`) — not yet applied to the live filter panel. Security Agent audited all 46 tools and fixed 7 new issues (F13–F19: "$∞" guards on 5 calculators, retirement age capped at 120, delete-pages thumbnail cap 200, friendly encrypted-PDF message). Tester found 7 issues, all fixed the same day: final-grade title colon, stale static checkbox counts (now recomputed at build time), copy button on the newest calculators, Share + Print buttons now rendered (Share copies the tool link, Print uses window.print() on loan/salary/payoff tools; both work on the live GitHub Pages site, not inside the Muse preview shell). `verify.mjs` ALL CHECKS PASSED, 46/46 tool pages render; fresh web-app export verified 135/135 checks.
+
 ## The site
 
-- 40 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 46 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Multilingual (Phase 1): 25 languages — English default, language
   switcher on every page, choice remembered (`tfh-lang`), RTL for
   Arabic, Urdu and Persian. English SEO first, then translated SEO.
@@ -44,7 +46,7 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (40)
+## Tools in this snapshot (46)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -86,6 +88,12 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 38. Salary calculator take home pay UK — `/salary-calculator-take-home-pay-uk` (new 2 Dec 2026, Master Rank 7)
 39. Simple interest calculator — `/simple-interest-calculator` (new 2 Dec 2026, Master Rank 8)
 40. Credit card payoff calculator — `/credit-card-payoff-calculator` (new 2 Dec 2026, Master Rank 9)
+41. Student loan payoff calculator — `/student-loan-payoff-calculator` (new 3 Dec 2026, Master Rank 10)
+42. Debt payoff calculator snowball/avalanche — `/debt-payoff-calculator-snowball-avalanche` (new 3 Dec 2026, Master Rank 11)
+43. Car loan calculator — `/car-loan-calculator` (new 3 Dec 2026, Master Rank 12)
+44. Final grade calculator what do I need on final exam — `/final-grade-calculator-what-do-i-need-on-final-exam` (new 4 Dec 2026, Rank 2 keep, Zain-approved swap)
+45. Mortgage affordability calculator — `/mortgage-affordability-calculator` (new 4 Dec 2026, Master Rank 13)
+46. Retirement calculator — `/retirement-calculator` (new 4 Dec 2026, Master Rank 14)
 
 Note (Keyword Agent re-check, 29 Nov 2026): 18 of 28 keywords KEEP,
 10 DROP as SEO pages. Tools 22, 26, 28, 29 and 31 are among the drops —
@@ -99,14 +107,14 @@ only. Nothing is faked.
 
 ## Files in this repo
 
-- `index.html` — standalone homepage (40 tools, 25 languages)
-- `<tool-slug>/index.html` — one real standalone page per tool (40 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
+- `index.html` — standalone homepage (46 tools, 25 languages)
+- `<tool-slug>/index.html` — one real standalone page per tool (46 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
 - `404.html` — custom 404 page (new 2 Dec 2026)
 - `assets/app.css`, `assets/app.js` — shared standalone-site stylesheet and script
 - `assets/favicon.svg` — site favicon (new 2 Dec 2026); `assets/favicon.ico` and `assets/og-image.png` (social preview, 1200×630) are in the local backup but binary, so not pushed by this sync route — see note above
-- `sitemap.xml` (49 URLs), `robots.txt` — search-engine files for the standalone site
-- `site/toolforgehub.html` — single-file web-app export, now 40 tools (backup copy, synced 2 Dec 2026)
-- `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `click-test-2026-12-01.mjs`, `live-click-repro.mjs`, `live-gotool-probe.mjs`, `verify-fixes-2026-11-30.mjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
+- `sitemap.xml` (52 URLs), `robots.txt` — search-engine files for the standalone site
+- `site/toolforgehub.html` — single-file web-app export, now 46 tools (backup copy, synced 4 Dec 2026)
+- `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `click-test-2026-12-01.mjs`, `live-click-repro.mjs`, `live-gotool-probe.mjs`, `verify-fixes-2026-11-30.mjs`, `verify-fixes-2026-12-04.mjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
 - `reports/keyword-recheck-report-2026-11-29.md` — Keyword Agent's proper re-check of all 28 keywords (18 KEEP, 10 DROP)
@@ -123,10 +131,14 @@ only. Nothing is faked.
 - `reports/seo-report-2026-11-30.md`, `reports/seo-specs-new-tools-2026-11-30.md` — SEO Agent daily reports 30 Nov 2026
 - `reports/build-report-2026-12-01.md` — Website Building Agent daily build report 1 Dec 2026 (tools 35–37: compress image 20KB/50KB/200KB)
 - `reports/build-report-2026-12-02.md` — Website Building Agent daily build report 2 Dec 2026 (tools 38–40: UK take-home salary, simple interest, credit card payoff; standalone rebuild, 404/favicon/og-image)
+- `reports/build-report-2026-12-03.md` — Website Building Agent daily build report 3 Dec 2026 (tools 41–43: student loan payoff, debt payoff snowball/avalanche, car loan; Phase 2 translations day 1)
+- `reports/build-report-2026-12-04.md` — Website Building Agent daily build report 4 Dec 2026 (tools 44–46: final grade, mortgage affordability, retirement; Phase 2 translations day 2; category-filter step 1)
+- `reports/test-report-2026-12-04.md` — Website Tester Agent daily report 4 Dec 2026 (7 issues found, all fixed same day)
+- `reports/category-redesign-step1-2026-12-04.md` — specific sub-category filter design + mapping of all 46 tools to 13 sub-categories
 - `reports/build-report-2026-11-30.md`, `reports/standalone-build-report-2026-11-30.md` — Building Agent daily reports 30 Nov 2026 (tools 32–34 + standalone pages)
 - `reports/audit-report-2026-11-30.md`, `reports/audit-fixes-2026-11-30.md` — External Auditor daily audit + fixes 30 Nov 2026
 - `reports/test-report-2026-11-30.md`, `reports/test-ledger.md` — Website Tester Agent daily report + ledger
-- `reports/security-ledger.md` — Security Agent ledger (updated 30 Nov 2026)
+- `reports/security-ledger.md` — Security Agent ledger (updated 4 Dec 2026: 7 new issues F13–F19 found and fixed)
 
 ## Agents
 
@@ -140,5 +152,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 40-tool standalone site; web-app export updated to 40 tools 2 Dec 2026
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 46-tool standalone site; web-app export updated to 46 tools 4 Dec 2026
 - This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).

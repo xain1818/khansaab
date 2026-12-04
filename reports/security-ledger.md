@@ -97,3 +97,54 @@ Kept by Security Agent. Each day: check new areas, re-check previous fixes, do n
 - pdf-lib 1.17.1: sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI
 - pdf.js 3.11.174: sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e (bytes verified vs cdnjs published sha512)
 - pptxgenjs 3.12.0: sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ
+
+## 2026-12-04 (third run, 12:27 PKT) — 46-tool build (34 + 12 new)
+
+### Audit scope (source: fresh artifact export, 1,333,273 bytes, 46 registry entries)
+- Re-verified F1–F12 from 29/30 Nov: ALL STILL PRESENT — 100 MB cap in addFiles (f.size>104857600), CSV formula-injection sanitizer in BOTH builders (`if(/^[=+\-@|%]/.test(c))c="'"+c` in statement.csv + table.csv), all 3 SRI hashes, Privacy disclosure paragraph (Google Fonts + cdnjs/jsDelivr, localStorage tfh-lang only), 7× revokeObjectURL, esc() with &quot;/&#39;, loadPDF isEncrypted throw, isFinite guards in EMI/BMR/TDEE/paycheck, range loops clamped in delete-pages + extract-pages (Math.min(...,total)).
+- Audited the 12 new tools since 30 Nov: car-loan, compress-image-20kb/50kb/200kb, credit-card-payoff, debt-payoff-snowball, final-grade, mortgage-affordability, retirement, salary-take-home-uk, simple-interest, student-loan-payoff.
+- Checked all 40 innerHTML uses: every user-influenced value esc()'d (file names, debt names, tax code, table cells, search suggestions, card titles/descs, FAQ/how-to steps). No eval/document.write/insertAdjacentHTML/outerHTML, no window.open/target=_blank, no XHR. Only fetch is the signature dataURL fetch. Only localStorage key is 'tfh-lang'. No new CDN (same 3 libraries + pdf.js worker). node --check passes on the inline script.
+- New shared features checked: search suggestions (Feature 4, esc'd titles), back-to-top + "/" shortcut (Feature 7), Copy-result button via TFH_RESULT_TEXT + navigator.clipboard with textarea fallback (safe). Share/Print buttons NOT shipped (hosting shell owns sharing; print call unavailable inside it) — already documented, no action. Recently-used/favourites/dark-mode NOT yet in this build (only mentions in translated prose).
+
+### Verified SAFE (new)
+- S18. All amortisation while-loops capped at 1200 months (credit-card, student-loan, car-loan sims, debt-payoff outer loop); debt-payoff inner while strictly decreases `left` each iteration, terminates.
+- S19. Retirement project()/neededMonthly() are closed-form (Math.pow), no loops — huge horizons cannot hang, only display ∞ (see F17).
+- S20. compress-image 20/50/200kb reuse the shared 14-attempt compressImageTo with fixed byte targets (20480/51200/204800); loadImg 16000px/100MP guard intact.
+- S21. Sign-pdf: signature dataURL always from canvas.toDataURL (draw/type/upload-downscaled to max 800px wide); placements clamped inside the page; initials drawn via pdf-lib drawText, not HTML. 30 Nov open item on sign-pdf placement CLOSED.
+- S22. cardHTML esc() on title/desc; search-suggestion titles esc()'d; tax code input esc()'d in salary-uk output; debt names esc()'d in payoff-order table.
+- S23. Car-loan/mortgage/final-grade use the num() pattern (non-finite → 0/null) with bounds checks; term is a select (15/20/30); mortgage down% <100 enforced; final-grade pctOk 0–100.
+- S24. Privacy page disclosure still accurate (F4): fonts/libraries + tfh-lang only. No new storage or tracking to disclose.
+- S25. 30 Nov open item "large PDF page counts vs thumbnails" — CONFIRMED still present, see F18 (fix dispatched).
+
+### Issues found — FIXES DISPATCHED 4 Dec 2026 (artifact.edit, verification pending builder handoff)
+- F13 [LOW] Simple-interest: no isFinite guard — 1e400 inputs display "$∞". Fix: fail if any filled value is non-finite.
+- F14 [LOW] Debt-payoff: bal/apr/min/extra can be Infinity ("$∞" in report, misleading "never clears"). Fix: isFinite checks per row + extra.
+- F15 [LOW] Credit-card + student-loan: pay/extra Infinity passes `!(pay>0)` check → "$∞/mo" in table header/result line. Fix: isFinite checks on pay and extra (bal/apr already guarded).
+- F16 [LOW] Mortgage: pmiRate parsed with `parseFloat(...)||0` does not catch Infinity. Fix: non-finite PMI rate treated as 0.
+- F17 [LOW] Retirement: ages unbounded in JS (HTML max=110 not enforced) → million-year horizon overflows to "∞". Fix: fail if age/retAge/FIRE age > 120.
+- F18 [LOW-MED] Delete-pages: thumbnails rendered for EVERY page, no cap — multi-hundred-page PDF renders hundreds of canvases into the DOM and can freeze the tab. Fix: cap at first 200 thumbnails + honest note; range box / blanks scan / run() still work for all pages.
+- F19 [LOW] pdf.js tools (delete-pages load, sign-pdf load, redact-pdf load, pdf-to-jpg/pptx/extract-text runs) show generic "No password given" for encrypted PDFs. Fix: detect PasswordException in the shared run catch + the three load catches and show the same clear encrypted-PDF wording as the F7 loadPDF error.
+
+### Fix verification (4 Dec 2026) — PENDING
+- Builder handoff awaited; will verify in a fresh export (grep each fix + node --check) before closing these items.
+
+### Open / needs Zain's decision (unchanged from 29/30 Nov)
+- D1. No CSP possible on the static artifact host; inline onclick + innerHTML mean a strict CSP needs a rewrite.
+- D2. pdf.js worker has no SRI (loaded internally by pdf.js). Self-hosting libraries would fix it.
+- D3. Google Fonts + CDN libraries remain third-party requests by design (disclosed in Privacy).
+- D4. Contact email in plaintext on Privacy/Contact pages — deliberate, accepted.
+
+### LIVE BROWSER TEST — STILL BLOCKED, not run
+- Same blocker as 29/30 Nov: no public preview URL for the artifact (share.shared=false) and the artifact must stay unshared. No headless Chromium/playwright in the VM. Live checks still unverified in a real browser: 3 SRI library loads, malicious file-name display, 101 MB rejection, encrypted-PDF rejection (F7 + F19 wording). Re-run them the day the site gets a public test link.
+
+### Re-check list for next run
+- Verify F13–F19 in the fresh export after the builder handoff.
+- Check the next 3 new tools for the same patterns (isFinite guards, loop caps, esc use, no new CDN without SRI).
+- Still to audit: multi-file merge with mixed types (extension filter + loadPDF throw — spot-check live when possible); redact-pdf drag-box edge cases on very tall pages.
+
+### Fix verification (4 Dec 2026, ~12:44 PKT) — ALL PASS
+- Fresh export after the builder handoff (export-2026-12-04-after-fix.html, 990,797 bytes): F13 guard present (simple-interest, fails on any non-finite filled value); F14 both guards present (debt-payoff row + extra, correct placement after the blank-row skip); F15 present in BOTH credit-card and student-loan runs; F16 present (`pmiRate=pmiIn==='' ? 0.5 : (isFinite(parseFloat(pmiIn)) ? parseFloat(pmiIn) : 0)`); F17 present (`age>120||retAge>120||fireAge>120` fail before the age checks); F18 present (`for i<=Math.min(200,pdf.numPages)` + the >200 note, range/blanks/run untouched); F19 present at 4 spots (shared run catch + delete-pages/sign-pdf/redact-pdf load catches) with the exact F7 wording; encrypted wording now appears 5× total (F7 + 4 new paths).
+- Builder's mid-edit mishap confirmed corrected: SharedUtils.extractText loop is back to the uncapped original (it only reads text, no canvases) — verified by grep.
+- Node logic tests of the shipped guard expressions all pass (Infinity triggers fail, normal values pass; 2000-page PDF → 200 thumbnails; PMI 1e400 → 0; age 200 blocked).
+- Inline script passes node --check. F1–F12 spot re-check all still present (100 MB cap, CSV sanitizer ×2, 3 SRI hashes, 7× revokeObjectURL, isEncrypted). innerHTML count unchanged (42 = 42, earlier "40" was a line-count artifact). No titles/descriptions/SEO/translations/colours/layout changed.
+- F13–F19 CLOSED. Live-browser verification of the fixes still blocked (no public preview URL) — same standing blocker.
