@@ -76,13 +76,13 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
   const boxCounts = {};
   for (const m of home.matchAll(/catOptText">([^<]+?) \((\d+)\)</g)) boxCounts[m[1]] = +m[2];
   const gridCounts = {};
-  for (const m of home.matchAll(/catH">([^<]+?) <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1]] = +m[2];
-  check(Object.keys(boxCounts).length === 5, 'homepage should have 5 static category checkboxes, got ' + Object.keys(boxCounts).length);
+  for (const m of home.matchAll(/catH">([^<]+?) <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1].replace(/&amp;/g, '&')] = +m[2]; // 5 Dec 2026: grid headings are HTML-escaped (Loan &amp; Finance), checkbox labels are not
+  check(Object.keys(boxCounts).length === 13, 'homepage should have 13 static category checkboxes, got ' + Object.keys(boxCounts).length);
   for (const [label, n] of Object.entries(boxCounts)) {
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 46, 'static checkbox counts must total 46 tools, got ' + total + ' (C1b)');
+  check(total === 49, 'static checkbox counts must total 49 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -94,7 +94,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 52, 'sitemap should list 52 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 55, 'sitemap should list 55 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -148,8 +148,8 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 46, 'homepage grid should have 46 cards, got ' + doc.querySelectorAll('#view-home .card').length);
-  check(doc.querySelectorAll('.catOpt').length === 5, 'homepage should have 5 category checkboxes');
+  check(doc.querySelectorAll('#view-home .card').length === 49, 'homepage grid should have 49 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('.catOpt').length === 13, 'homepage should have 13 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
   // L5 (30 Nov 2026): word-boundary search — "bmi" must NOT match "submit"
@@ -167,7 +167,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 46, 'clearing search should show all 46 tools');
+    check(runSearch('') === 49, 'clearing search should show all 49 tools');
   }
   dom.window.close();
 }
@@ -216,7 +216,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/46`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/49`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {
