@@ -17,7 +17,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-05';
+const TODAY = '2026-12-08';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -46,7 +46,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 49) throw new Error('expected 49 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 58) throw new Error('expected 58 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -228,7 +228,7 @@ function cardStatic(rel, t) {
 // load, so search/filter keep working exactly as now. Icons come from the
 // artifact's own IC map; badge/label text from UI_EN — no invented copy.
 const CAT_ORDER_S = evalDeclarator('CAT_ORDER');
-const CAT_ICON_S = evalDeclarator('CAT_ICON'); // 5 Dec 2026: 13 specific cats map to 5 icon groups
+const CAT_ICON_S = evalDeclarator('CAT_ICON'); // 5 Dec 2026: 14 specific cats map to 5 icon groups
 const CAT_LABEL_S = evalDeclarator('CAT_LABEL');
 const IC_MAP = (() => {
   const m = mainScript.match(/var IC=(\{.*?\});/s);
