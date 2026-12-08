@@ -21,7 +21,7 @@ AdSense-ready (29 Nov 2026): Terms of Service and Disclaimer pages added, Privac
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
-Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (55 URLs as of 5 Dec 2026) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
+Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (64 URLs as of 8 Dec 2026) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
 
 1 Dec 2026: 3 NEW tools built (compress image to 20KB / 50KB / 200KB, tools #35–37) — the web-app export at `site/toolforgehub.html` now has 37 tools, plus homepage polish (spacing, category filters, cards). Their standalone pages are not generated yet — the standalone site at the repo root still has 34 tool pages until the Building Agent runs the standalone rebuild; the next sync will pick those pages up.
 
@@ -33,9 +33,15 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 5 Dec 2026: 3 NEW tools built (401k calculator — #47, Master Rank 15, with 2026 IRS limits; income tax calculator — #48, Master Rank 16, full 2026 federal brackets; how many weeks pregnant calculator — #49, Master Rank 17), site total now 49 tools, week 18/21, sitemap 55 URLs. Phase 2 translations day 3 done (tools 17–19 fully translated in all 25 languages). Category filters step 2 APPLIED: the 5 generic filters are replaced by 13 specific sub-categories (PDF Compress 3 / PDF Convert 8 / PDF Edit 9; Image Compress 5 / Image Resize 2 / Image Convert 2; Loan & Finance 6 / Income & Tax 3 / Saving & Investing 3; Student & Education 1 / Health & Fitness 3 / Math 1 / Text Tools 3) — every tool in exactly one category, search + multi-select + Clear all still working, tool cards unchanged. Income-tax registry meta fixed (159 → 142 chars). `verify.mjs` ALL CHECKS PASSED, 49/49 tool pages render. Open flags: Share + Print buttons' live behaviour on the hosting shell is still unverified (see `reports/build-report-2026-12-05.md`); a cosmetic ~7px stat-text overflow at phone width on the 401k page.
 
+6 Dec 2026: 3 NEW tools built (rent vs buy calculator — #50, Master Rank 18; mortgage refinance calculator — #51, Master Rank 19; pregnancy due date calculator — #52, Master Rank 20), site total now 52 tools, **WEEK COMPLETE 21/21** (Mon 30 Nov–Sun 6 Dec), sitemap 58 URLs. Phase 2 translations day 4 done (tools 20–22 fully translated in all 25 languages: convert handwritten PDF to Word, webp to jpg, delete pages). Category counts now: Loan & Finance 8, Health & Fitness 4; 13 categories, 52 tools, every tool in exactly one category. `verify.mjs` ALL CHECKS PASSED, 52/52 tool pages render; fresh web-app export verified. Open flags: Share + Print buttons' live behaviour on the hosting shell is still unverified (see `reports/build-report-2026-12-06.md`).
+
+7 Dec 2026: 3 NEW tools built (ovulation calculator — #53, Master Rank 21; period calculator — #54, Master Rank 22; high school GPA calculator — #55, Master Rank 23), site total now 55 tools, **NEW WEEK 3/21** (week of 7 Dec, Ranks 21–41), sitemap 61 URLs. Phase 2 translations day 5 done (tools 23–25 fully translated in all 25 languages: sign PDF, redact PDF, PDF to PowerPoint; PHASE2_DONE now covers 15 tools, 11–25). Category counts now: Health & Fitness 6, Student & Education 2, Loan & Finance 8; 13 categories, 55 tools, every tool in exactly one category. `verify.mjs` ALL CHECKS PASSED, 55/55 tool pages render; fresh web-app export verified. Open flags: Share + Print buttons' live behaviour on the hosting shell is still unverified (see `reports/build-report-2026-12-07.md`).
+
+8 Dec 2026: 3 NEW tools built (split PDF by size for email — #56, Master Rank 24; compress PDF to 50KB online free — #57, Master Rank 25; remove background from photo — #58, Master Rank 26), site total now 58 tools, **NEW WEEK 6/21** (week of 7 Dec, Ranks 21–41), sitemap 64 URLs. Phase 2 translations day 6 done (tools 26–28 fully translated in all 25 languages: compress PNG to 100KB, resize image for Instagram, remove duplicate lines; PHASE2_DONE now covers 18 tools, 11–28). New 14th category: Image Edit. `verify.mjs` ALL CHECKS PASSED, 58/58 tool pages render. NOTE: web-app export still at 55 tools — the artifact was not rebuilt with tools 56–58; the standalone site (58 tools) is what GitHub Pages serves. Open flags: Share + Print buttons' live behaviour on the hosting shell is still unverified (see `reports/build-report-2026-12-08.md`).
+
 ## The site
 
-- 49 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 58 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Multilingual (Phase 1): 25 languages — English default, language
   switcher on every page, choice remembered (`tfh-lang`), RTL for
   Arabic, Urdu and Persian. English SEO first, then translated SEO.
@@ -48,7 +54,7 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (46)
+## Tools in this snapshot (58)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -99,6 +105,15 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 47. 401k calculator — `/401k-calculator` (new 5 Dec 2026, Master Rank 15)
 48. Income tax calculator — `/income-tax-calculator` (new 5 Dec 2026, Master Rank 16)
 49. How many weeks pregnant calculator — `/how-many-weeks-pregnant-calculator` (new 5 Dec 2026, Master Rank 17)
+50. Rent vs buy calculator — `/rent-vs-buy-calculator` (new 6 Dec 2026, Master Rank 18)
+51. Mortgage refinance calculator — `/mortgage-refinance-calculator` (new 6 Dec 2026, Master Rank 19)
+52. Pregnancy due date calculator — `/pregnancy-due-date-calculator` (new 6 Dec 2026, Master Rank 20)
+53. Ovulation calculator — `/ovulation-calculator` (new 7 Dec 2026, Master Rank 21)
+54. Period calculator — `/period-calculator` (new 7 Dec 2026, Master Rank 22)
+55. High school GPA calculator — `/high-school-gpa-calculator` (new 7 Dec 2026, Master Rank 23)
+56. Split PDF by size for email — `/split-pdf-by-size-for-email` (new 8 Dec 2026, Master Rank 24)
+57. Compress PDF to 50KB online free — `/compress-pdf-to-50kb-online-free` (new 8 Dec 2026, Master Rank 25)
+58. Remove background from photo — `/remove-background-from-photo` (new 8 Dec 2026, Master Rank 26)
 
 Note (Keyword Agent re-check, 29 Nov 2026): 18 of 28 keywords KEEP,
 10 DROP as SEO pages. Tools 22, 26, 28, 29 and 31 are among the drops —
@@ -112,13 +127,13 @@ only. Nothing is faked.
 
 ## Files in this repo
 
-- `index.html` — standalone homepage (49 tools, 25 languages)
-- `<tool-slug>/index.html` — one real standalone page per tool (49 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
+- `index.html` — standalone homepage (58 tools, 25 languages)
+- `<tool-slug>/index.html` — one real standalone page per tool (58 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
 - `404.html` — custom 404 page (new 2 Dec 2026)
 - `assets/app.css`, `assets/app.js` — shared standalone-site stylesheet and script
 - `assets/favicon.svg` — site favicon (new 2 Dec 2026); `assets/favicon.ico` and `assets/og-image.png` (social preview, 1200×630) are in the local backup but binary, so not pushed by this sync route — see note above
-- `sitemap.xml` (55 URLs), `robots.txt` — search-engine files for the standalone site
-- `site/toolforgehub.html` — single-file web-app export, now 49 tools (backup copy, synced 5 Dec 2026)
+- `sitemap.xml` (64 URLs), `robots.txt` — search-engine files for the standalone site
+- `site/toolforgehub.html` — single-file web-app export, still 55 tools — the artifact was not rebuilt with tools 56–58 yet (backup copy, synced 7 Dec 2026)
 - `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `click-test-2026-12-01.mjs`, `live-click-repro.mjs`, `live-gotool-probe.mjs`, `verify-fixes-2026-11-30.mjs`, `verify-fixes-2026-12-04.mjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
@@ -139,6 +154,9 @@ only. Nothing is faked.
 - `reports/build-report-2026-12-03.md` — Website Building Agent daily build report 3 Dec 2026 (tools 41–43: student loan payoff, debt payoff snowball/avalanche, car loan; Phase 2 translations day 1)
 - `reports/build-report-2026-12-04.md` — Website Building Agent daily build report 4 Dec 2026 (tools 44–46: final grade, mortgage affordability, retirement; Phase 2 translations day 2; category-filter step 1)
 - `reports/build-report-2026-12-05.md` — Website Building Agent daily build report 5 Dec 2026 (tools 47–49: 401k, income tax, how many weeks pregnant; Phase 2 translations day 3; category-filter step 2 applied)
+- `reports/build-report-2026-12-06.md` — Website Building Agent daily build report 6 Dec 2026 (tools 50–52: rent vs buy, mortgage refinance, pregnancy due date; Phase 2 translations day 4; WEEK COMPLETE 21/21)
+- `reports/build-report-2026-12-07.md` — Website Building Agent daily build report 7 Dec 2026 (tools 53–55: ovulation, period, high school GPA; Phase 2 translations day 5; NEW WEEK 3/21)
+- `reports/build-report-2026-12-08.md` — Website Building Agent daily build report 8 Dec 2026 (tools 56–58: split PDF by size, compress PDF to 50KB, remove background from photo; Phase 2 translations day 6; NEW WEEK 6/21)
 - `reports/test-report-2026-12-04.md` — Website Tester Agent daily report 4 Dec 2026 (7 issues found, all fixed same day)
 - `reports/category-redesign-step1-2026-12-04.md` — specific sub-category filter design + mapping of all 46 tools to 13 sub-categories
 - `reports/build-report-2026-11-30.md`, `reports/standalone-build-report-2026-11-30.md` — Building Agent daily reports 30 Nov 2026 (tools 32–34 + standalone pages)
@@ -158,5 +176,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 49-tool standalone site; web-app export updated to 49 tools 5 Dec 2026
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 58-tool standalone site once this push lands; web-app export still at 55 tools (artifact not rebuilt with tools 56–58 yet)
 - This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).
