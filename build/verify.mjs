@@ -66,6 +66,9 @@ for (const id of ['salary-take-home-uk', 'simple-interest', 'credit-card-payoff'
   check(appJs.includes("resultActions('" + id + "'"), 'app.js missing resultActions call for ' + id + ' (F-COPY2)');
 }
 check(appJs.includes('UI_T8'), 'app.js missing UI_T8 translation patch (T8)');
+check(appJs.includes('UI_T9'), 'app.js missing UI_T9 translation patch (T9)');
+check(appJs.includes('filterModal'), 'app.js missing More filters modal (T9)');
+check(appJs.includes('moreFiltersBtn'), 'app.js missing More filters button (T9)');
 check(appJs.includes('T1719_I18N'), 'app.js missing T1719 title translations (I11)');
 check(appJs.includes("$('sec2H')"), 'applyLanguage must set sec2H (T8)');
 check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
@@ -77,12 +80,12 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
   for (const m of home.matchAll(/catOptText">([^<]+?) \((\d+)\)</g)) boxCounts[m[1]] = +m[2];
   const gridCounts = {};
   for (const m of home.matchAll(/catH">([^<]+?) <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1].replace(/&amp;/g, '&')] = +m[2]; // 5 Dec 2026: grid headings are HTML-escaped (Loan &amp; Finance), checkbox labels are not
-  check(Object.keys(boxCounts).length === 14, 'homepage should have 14 static category checkboxes, got ' + Object.keys(boxCounts).length);
+  check(Object.keys(boxCounts).length === 15, 'homepage should have 15 static category checkboxes, got ' + Object.keys(boxCounts).length);
   for (const [label, n] of Object.entries(boxCounts)) {
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 58, 'static checkbox counts must total 58 tools, got ' + total + ' (C1b)');
+  check(total === 61, 'static checkbox counts must total 61 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -94,7 +97,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 64, 'sitemap should list 64 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 67, 'sitemap should list 67 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -148,8 +151,8 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 58, 'homepage grid should have 58 cards, got ' + doc.querySelectorAll('#view-home .card').length);
-  check(doc.querySelectorAll('.catOpt').length === 14, 'homepage should have 14 category checkboxes');
+  check(doc.querySelectorAll('#view-home .card').length === 61, 'homepage grid should have 61 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('.catOpt').length === 15, 'homepage should have 15 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
   // L5 (30 Nov 2026): word-boundary search — "bmi" must NOT match "submit"
@@ -167,7 +170,38 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 58, 'clearing search should show all 58 tools');
+    check(runSearch('') === 61, 'clearing search should show all 61 tools');
+  }
+  // T9 (8 Dec 2026): More filters modal + one icon per category on cards
+  {
+    check(doc.querySelectorAll('.modalCheck').length === 15, 'filter modal should have 15 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
+    check(doc.querySelectorAll('.catOptExtra').length === 7, '7 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
+    check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 61, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
+    check(icons.size === 15, 'cards should use 15 distinct category icons, got ' + icons.size);
+    const btn = doc.querySelector('#moreFiltersBtn');
+    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
+    const modalBox = doc.querySelector('.modalCheck[value="math"]');
+    modalBox.checked = true;
+    doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Apply should close the modal');
+    check(doc.querySelectorAll('#view-home .card').length === 1, 'applying Math filter should show 1 tool, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelector('#moreFiltersBtn')?.textContent.includes('(1)'), 'More filters button should show the hidden-filter count');
+    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
+    doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    check(doc.querySelectorAll('#view-home .card').length === 61, 'modal Clear all + Apply should restore all 61 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    doc.querySelector('.modalCheck[value="math"]').checked = true;
+    doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
+    check(doc.querySelectorAll('#view-home .card').length === 61, 'Escape should not apply modal changes');
+    btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
+    check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
   }
   dom.window.close();
 }
@@ -216,7 +250,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/58`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/61`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {
