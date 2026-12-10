@@ -122,6 +122,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);margin-top:72p
 @media(prefers-color-scheme:dark){.drop{border-color:var(--line)}}
 .drop::before{content:"↑";display:grid;place-items:center;width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--blueSoft);color:var(--blue);font-size:22px;font-weight:700;line-height:1}
 .drop.over{border-color:var(--blue);background:var(--blueSoft)}.drop strong{display:block;font-size:18px;margin-bottom:6px;font-weight:600}.drop span{color:var(--muted);font-size:14.5px}
+#dropHint{display:block}
+#uploadBtn{margin-top:18px;min-height:54px;padding:14px 38px;font-size:16.5px;border-radius:10px}
+#tfhToast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-16px);background:var(--navy);color:#fff;border:1px solid var(--line);padding:11px 24px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(15,23,42,.28);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:1000;max-width:92vw;text-align:center}
+#tfhToast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){#tfhToast{transition:none}}
 .fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-size:14.5px;align-items:center}.fileRow span{overflow-wrap:anywhere;min-width:0}.fileRow button{min-height:38px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:600;color:var(--ink)}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;margin:16px 0;display:grid;gap:18px}.controls label{font-weight:600;font-size:14.5px;display:grid;gap:8px}.controls input,.controls select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--ink);width:100%}
 .controls input:focus,.controls select:focus,.controls textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #dbeafe}
@@ -158,7 +163,7 @@ canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radi
 .btnRow{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:640px){.navlinks a{padding:9px 10px}.hero{padding:48px 0 32px}.hero p{font-size:16.5px}.grid{grid-template-columns:1fr;gap:16px}.searchBox{flex-direction:column;gap:10px}.searchBox .btn{width:100%}.catH{font-size:19px}.card{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.catOpt,.clearFilters,.searchBox,.drop,.progress i{transition:none}}
-@media print{header,footer,.notice,.crumb,#tGuide,.seoZone,#runBtn,.progress,#status,.drop,button{display:none!important}.toolPanel{border:0;padding:0;margin:0}.result{border:0}}
+@media print{header,footer,.notice,.crumb,#tGuide,.seoZone,#runBtn,.progress,#status,.drop,#tfhToast,button{display:none!important}.toolPanel{border:0;padding:0;margin:0}.result{border:0}}
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}

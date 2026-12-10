@@ -82,10 +82,10 @@
 <label class="catOpt"><input type="checkbox" class="catCheck" value="image-edit"/><span class="catOptText">Image Edit (1)</span></label>
 <label class="catOpt"><input type="checkbox" class="catCheck" value="loan-finance"/><span class="catOptText">Loan & Finance (6)</span></label>
 <button type="button" class="moreFilters" id="moreFiltersBtn">More filters</button>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="income-tax"/><span class="catOptText">Income & Tax (3)</span></label>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="saving-investing"/><span class="catOptText">Saving & Investing (3)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="income-tax"/><span class="catOptText">Income & Tax (4)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="saving-investing"/><span class="catOptText">Saving & Investing (4)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="student-education"/><span class="catOptText">Student & Education (1)</span></label>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="health-fitness"/><span class="catOptText">Health & Fitness (7)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="health-fitness"/><span class="catOptText">Health & Fitness (8)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="math"/><span class="catOptText">Math (1)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="text-tools"/><span class="catOptText">Text Tools (4)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="time-date"/><span class="catOptText">Time & Date (1)</span></label>
@@ -109,10 +109,10 @@
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="image-convert"/><span class="modalOptText">Image Convert (2)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="image-edit"/><span class="modalOptText">Image Edit (1)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="loan-finance"/><span class="modalOptText">Loan & Finance (8)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="income-tax"/><span class="modalOptText">Income & Tax (3)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="saving-investing"/><span class="modalOptText">Saving & Investing (3)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="income-tax"/><span class="modalOptText">Income & Tax (4)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="saving-investing"/><span class="modalOptText">Saving & Investing (4)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="student-education"/><span class="modalOptText">Student & Education (2)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="health-fitness"/><span class="modalOptText">Health & Fitness (7)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="health-fitness"/><span class="modalOptText">Health & Fitness (8)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="math"/><span class="modalOptText">Math (1)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="text-tools"/><span class="modalOptText">Text Tools (4)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="time-date"/><span class="modalOptText">Time & Date (1)</span></label>
@@ -153,13 +153,13 @@
 <p class="crumb"><a href="../" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span class="slug" id="tSlugTop">/car-loan-calculator</span></p>
 <div class="toolPanel">
 <div class="toolHead"><span class="badge" id="tBadge">New</span><h1 id="tTitle">Car Loan Calculator</h1><p id="tDesc">Work out your monthly car payment from the price, down payment, trade-in, tax, fees, APR and term — with a comparison table for 36 to 84 months. Free, no signup.</p></div>
-<div class="drop" id="drop"><strong id="dropTitle">Drag &amp; drop your file here</strong><span id="dropHint">or tap to choose a file — it stays on your device</span><input type="file" id="fileInput" class="hiddenFile"/></div>
+<div class="drop" id="drop"><strong id="dropTitle">Upload your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><button type="button" class="btn" id="uploadBtn">Upload file</button><input type="file" id="fileInput" class="hiddenFile"/></div>
 <div class="fileList" id="fileList"></div>
 <div class="controls" id="tControls"></div>
 <button class="btn" id="runBtn" style="width:100%;font-size:17px;padding:16px">Process file</button>
 <div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
 <p id="status" style="font-weight:600"></p>
-<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Process another file</button></div>
+<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Upload another file</button></div>
 </div>
 
 <div id="tGuide"><div class="enterGuide"><h3>What to enter</h3><dl><dt>Vehicle price ($)</dt><dd>The sticker or agreed price of the car, e.g. 30000. Required — blank or zero gives an error.</dd><dt>Down payment ($)</dt><dd>Cash you pay upfront, e.g. 3000. Blank means 0. A bigger down payment lowers the amount financed, the monthly payment and the total interest.</dd><dt>Trade-in value ($)</dt><dd>What the dealer gives you for your old car. Blank means 0. It comes off the amount financed and, in most US states, off the sales tax too.</dd><dt>Amount still owed on trade-in ($, optional)</dt><dd>What you still owe on the car you are trading in. Blank means 0. If you owe more than the trade-in is worth, the difference (negative equity) is added to the new loan.</dd><dt>Sales tax (%)</dt><dd>Your state or local car sales tax rate, e.g. 6. Blank means 0. It is charged on the price minus the trade-in value, as most US states do it; some states tax the full price.</dd><dt>Fees ($)</dt><dd>Dealer and registration fees rolled into the loan, e.g. 400. Blank means 0.</dd><dt>Rebate ($, optional)</dt><dd>A manufacturer rebate or incentive that comes off the amount financed. Blank means 0.</dd><dt>APR (%)</dt><dd>The loan’s annual interest rate, e.g. 7.2. Blank means 0%.</dd><dt>Term (months)</dt><dd>How long the loan runs: 36, 48, 60, 72 or 84 months. The result compares every term, whichever one you pick.</dd><dt>Extra monthly payment ($, optional)</dt><dd>Extra you plan to pay each month on top of the payment. Blank means 0. The result shows the months and interest it saves.</dd><dt>Monthly take-home pay ($, optional)</dt><dd>Your pay after tax, used only for the 15% affordability check. Leave it blank to skip the check.</dd></dl></div></div>
@@ -180,7 +180,7 @@
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <p class="infoH1">About ToolForgeHub</p>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 61 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 64 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>About this site:</strong> ToolForgeHub is a free online tools website. The brand name is ToolForgeHub. Some advanced conversions (OCR of scanned PDF documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending, and never fake a result. OCR of a single image is different: the Image to Text tool recognises text from photos and screenshots right in your browser.</p>
 <p><a href="../">← Browse all tools</a></p></div></main>
 
@@ -233,6 +233,7 @@
 
 
 <footer><div class="wrap footerGrid"><div><strong style="color:var(--ink)">ToolForgeHub</strong> — <span data-i18n="footerTag">free online tools — PDF, image, calculator, text and more, no signup.</span><br/><span data-i18n="footerNote">Free tools for everyday jobs.</span></div><div><a href="../about/" data-i18n="navAbout">About</a> · <a href="../contact/" data-i18n="navContact">Contact</a> · <a href="../privacy/" data-i18n="navPrivacy">Privacy</a> · <a href="../terms/" data-i18n="navTerms">Terms</a> · <a href="../disclaimer/" data-i18n="navDisclaimer">Disclaimer</a> · <a href="../" data-i18n="navAll">All tools</a></div></div></footer>
+<div id="tfhToast" role="status" aria-live="polite" aria-hidden="true"></div>
 <button type="button" id="backTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
 
 <script>window.__PAGE_SLUG='car-loan-calculator';</script>
