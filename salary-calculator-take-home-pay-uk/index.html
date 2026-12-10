@@ -82,10 +82,10 @@
 <label class="catOpt"><input type="checkbox" class="catCheck" value="image-edit"/><span class="catOptText">Image Edit (1)</span></label>
 <label class="catOpt"><input type="checkbox" class="catCheck" value="loan-finance"/><span class="catOptText">Loan & Finance (6)</span></label>
 <button type="button" class="moreFilters" id="moreFiltersBtn">More filters</button>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="income-tax"/><span class="catOptText">Income & Tax (3)</span></label>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="saving-investing"/><span class="catOptText">Saving & Investing (3)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="income-tax"/><span class="catOptText">Income & Tax (4)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="saving-investing"/><span class="catOptText">Saving & Investing (4)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="student-education"/><span class="catOptText">Student & Education (1)</span></label>
-<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="health-fitness"/><span class="catOptText">Health & Fitness (7)</span></label>
+<label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="health-fitness"/><span class="catOptText">Health & Fitness (8)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="math"/><span class="catOptText">Math (1)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="text-tools"/><span class="catOptText">Text Tools (4)</span></label>
 <label class="catOpt catOptExtra"><input type="checkbox" class="catCheck" value="time-date"/><span class="catOptText">Time & Date (1)</span></label>
@@ -109,10 +109,10 @@
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="image-convert"/><span class="modalOptText">Image Convert (2)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="image-edit"/><span class="modalOptText">Image Edit (1)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="loan-finance"/><span class="modalOptText">Loan & Finance (8)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="income-tax"/><span class="modalOptText">Income & Tax (3)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="saving-investing"/><span class="modalOptText">Saving & Investing (3)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="income-tax"/><span class="modalOptText">Income & Tax (4)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="saving-investing"/><span class="modalOptText">Saving & Investing (4)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="student-education"/><span class="modalOptText">Student & Education (2)</span></label>
-<label class="modalOpt"><input type="checkbox" class="modalCheck" value="health-fitness"/><span class="modalOptText">Health & Fitness (7)</span></label>
+<label class="modalOpt"><input type="checkbox" class="modalCheck" value="health-fitness"/><span class="modalOptText">Health & Fitness (8)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="math"/><span class="modalOptText">Math (1)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="text-tools"/><span class="modalOptText">Text Tools (4)</span></label>
 <label class="modalOpt"><input type="checkbox" class="modalCheck" value="time-date"/><span class="modalOptText">Time & Date (1)</span></label>
@@ -153,13 +153,13 @@
 <p class="crumb"><a href="../" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span class="slug" id="tSlugTop">/salary-calculator-take-home-pay-uk</span></p>
 <div class="toolPanel">
 <div class="toolHead"><span class="badge" id="tBadge">New</span><h1 id="tTitle">Salary Calculator Take Home Pay UK</h1><p id="tDesc">Work out your UK take-home pay after income tax, National Insurance, pension and student loan deductions — 2026/27 rates, with Scottish bands if you live in Scotland.</p></div>
-<div class="drop" id="drop"><strong id="dropTitle">Drag &amp; drop your file here</strong><span id="dropHint">or tap to choose a file — it stays on your device</span><input type="file" id="fileInput" class="hiddenFile"/></div>
+<div class="drop" id="drop"><strong id="dropTitle">Upload your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><button type="button" class="btn" id="uploadBtn">Upload file</button><input type="file" id="fileInput" class="hiddenFile"/></div>
 <div class="fileList" id="fileList"></div>
 <div class="controls" id="tControls"></div>
 <button class="btn" id="runBtn" style="width:100%;font-size:17px;padding:16px">Process file</button>
 <div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
 <p id="status" style="font-weight:600"></p>
-<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Process another file</button></div>
+<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Upload another file</button></div>
 </div>
 
 <div id="tGuide"><div class="enterGuide"><h3>What to enter</h3><dl><dt>Gross salary (£)</dt><dd>Your pay before any tax or deductions — type the number only, e.g. 40000. Required: leave it blank and the tool asks for an amount above zero.</dd><dt>That salary is paid</dt><dd>How often you get this amount — per year, per month or per week. The tool turns it into a yearly figure before working out the tax.</dd><dt>Tax code</dt><dd>The code on your payslip, e.g. 1257L. The number times 10 is your tax-free allowance (£12,570 for 1257L). Leave it as 1257L if you do not know yours — that is the standard code. Blank means 1257L. A code the tool does not recognise gives a clear error naming example codes. BR means 20% tax on everything (common for a second job); D0 is 40% (42% in Scotland); D1 is 45% (48% in Scotland); NT means no tax is taken; a K code means your allowance is negative, so you pay tax on extra income.</dd><dt>Pension contribution (% of salary)</dt><dd>The percentage of your salary that goes into your pension, e.g. 5. Blank means 0. Must be between 0 and 100.</dd><dt>Student loan plan</dt><dd>Pick the plan on your loan statement — or None if you have no student loan. Plan 1: courses started before Sept 2012, 9% of pay above £26,900. Plan 2: Sept 2012 to July 2023, above £29,385. Plan 4: Scotland, above £33,795. Plan 5: courses from Aug 2023 in England, above £25,000. Postgraduate: above £21,000 at 6%. There is no Plan 3 in the UK system — if you cannot find your plan, check your loan statement.</dd><dt>Tax region</dt><dd>England, Wales or Northern Ireland use one set of tax bands; Scotland has its own bands. Pick Scotland only if you are a Scottish taxpayer.</dd></dl></div></div>
@@ -180,7 +180,7 @@
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <p class="infoH1">About ToolForgeHub</p>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 61 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 64 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>About this site:</strong> ToolForgeHub is a free online tools website. The brand name is ToolForgeHub. Some advanced conversions (OCR of scanned PDF documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending, and never fake a result. OCR of a single image is different: the Image to Text tool recognises text from photos and screenshots right in your browser.</p>
 <p><a href="../">← Browse all tools</a></p></div></main>
 
@@ -233,6 +233,7 @@
 
 
 <footer><div class="wrap footerGrid"><div><strong style="color:var(--ink)">ToolForgeHub</strong> — <span data-i18n="footerTag">free online tools — PDF, image, calculator, text and more, no signup.</span><br/><span data-i18n="footerNote">Free tools for everyday jobs.</span></div><div><a href="../about/" data-i18n="navAbout">About</a> · <a href="../contact/" data-i18n="navContact">Contact</a> · <a href="../privacy/" data-i18n="navPrivacy">Privacy</a> · <a href="../terms/" data-i18n="navTerms">Terms</a> · <a href="../disclaimer/" data-i18n="navDisclaimer">Disclaimer</a> · <a href="../" data-i18n="navAll">All tools</a></div></div></footer>
+<div id="tfhToast" role="status" aria-live="polite" aria-hidden="true"></div>
 <button type="button" id="backTop" aria-label="Back to top" title="Back to top" aria-hidden="true" tabindex="-1">↑</button>
 
 <script>window.__PAGE_SLUG='salary-calculator-take-home-pay-uk';</script>
