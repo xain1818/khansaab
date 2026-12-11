@@ -369,6 +369,151 @@ footer a:hover{color:#ffffff}
 @media print{.dpOverlay{display:none!important}}
 @media(prefers-reduced-motion:reduce){.kbKey,.dpHint,.dpExit{transition:none}}
 
+/* ================================================================
+   PROFESSIONAL THEME + DARK/LIGHT SWITCH (11 Dec 2026, Zain).
+   Calm neutral base, one deep-blue brand colour, restrained muted
+   accents, soft-tinted icon tiles. The header switch sets
+   html[data-theme]; the choice is remembered on the visitor's
+   device only ('tfh-theme'), first visit follows the system.
+   These rules come last and use html[data-theme=...] specificity so
+   a manual choice always wins over the system media queries above,
+   in both directions. Every dark-media rule above has a matching
+   light/dark pair below.
+   ================================================================ */
+html[data-theme="light"]{color-scheme:light;--bg:#f7f8fa;--surface:#ffffff;--surface2:#f0f3f7;--ink:#131a26;--muted:#4c5a6d;--line:#e1e7ef;--blue:#1d4ed8;--blue2:#1e40af;--blueSoft:#eaf0fe;--navy:#101828;--amber:#92580a;--amberBg:#fdf6e9;--shadow:0 12px 32px rgba(16,24,40,.08);--shadowSm:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b101b;--surface:#121a29;--surface2:#182335;--ink:#e8edf5;--muted:#a7b4c6;--line:#243248;--blue:#84adff;--blue2:#a9c6ff;--blueSoft:#1a2c4d;--navy:#0b101b;--amber:#e3b341;--amberBg:#2b2110;--shadow:0 12px 32px rgba(0,0,0,.45);--shadowSm:0 1px 2px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.3)}
+body,header,footer,.toolPanel,.controls,.result,details,.searchBox,.catOpt,.modalOpt,.sbtn,.drop,.stat,.medRow,.fileRow,.thumb,.step,.archCard,.kbTypePanel,.bugModalInner,.filterModalPanel,.suggest{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+header{background:var(--surface);background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:none}
+.logoMark{background:#1d4ed8;color:#fff;box-shadow:0 2px 8px rgba(29,78,216,.28)}
+html[data-theme="dark"] .logoMark{background:#2e63e7;color:#fff}
+.navlinks a{color:var(--ink)}
+.navlinks a:hover{background:var(--surface2)}
+#langSelect{background:var(--surface);color:var(--ink);border-color:var(--line)}
+/* The switch itself: visible in the header on every page */
+.themeToggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;margin-inline-start:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.themeToggle:hover{border-color:var(--blue);background:var(--blueSoft)}
+.themeToggle svg{width:18px;height:18px;flex:none;display:block}
+.themeToggle .iconSun{display:none}
+html[data-theme="dark"] .themeToggle .iconSun{display:block}
+html[data-theme="dark"] .themeToggle .iconMoon{display:none}
+.hero{padding:60px 0 34px}
+.hero h1{font-weight:800;letter-spacing:-.025em}
+.hero h1::after{width:56px;height:4px;margin:22px auto 0;background:var(--blue)}
+.searchBox{border-radius:14px;box-shadow:var(--shadowSm)}
+html[data-theme="light"] .searchBox:focus-within{box-shadow:0 0 0 4px rgba(29,78,216,.14),var(--shadowSm)}
+html[data-theme="dark"] .searchBox:focus-within{box-shadow:0 0 0 4px rgba(132,173,255,.22),var(--shadowSm)}
+.btn{border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+html[data-theme="light"] .btn{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+html[data-theme="light"] .btn:hover{background:#1e40af;border-color:#1e40af;box-shadow:0 4px 14px rgba(29,78,216,.25)}
+html[data-theme="dark"] .btn{background:#2e63e7;border-color:#2e63e7;color:#fff}
+html[data-theme="dark"] .btn:hover{background:#2456c9;border-color:#2456c9;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.btn:hover{transform:none}
+html[data-theme="light"] .btn.ghost,html[data-theme="dark"] .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="light"] .btn.ghost:hover,html[data-theme="dark"] .btn.ghost:hover{background:var(--surface2);border-color:var(--line);box-shadow:var(--shadowSm)}
+html[data-theme="light"] .btn.amber{background:var(--surface);color:var(--blue2);border-color:var(--blue)}
+html[data-theme="dark"] .btn.amber{background:var(--surface);color:var(--blue);border-color:var(--blue)}
+html[data-theme="light"] .trust span::before{color:#2e7d64}
+html[data-theme="dark"] .trust span::before{color:#4cc2a0}
+/* Category accents: muted professional tones, one per category */
+.catOpt:has(input[value="pdf-compress"]),.modalOpt:has(input[value="pdf-compress"]),.catGroup[data-cat="pdf-compress"]{--cat:#a63a2c}
+.catOpt:has(input[value="pdf-convert"]),.modalOpt:has(input[value="pdf-convert"]),.catGroup[data-cat="pdf-convert"]{--cat:#2f5fd0}
+.catOpt:has(input[value="pdf-edit"]),.modalOpt:has(input[value="pdf-edit"]),.catGroup[data-cat="pdf-edit"]{--cat:#7a5aa6}
+.catOpt:has(input[value="image-compress"]),.modalOpt:has(input[value="image-compress"]),.catGroup[data-cat="image-compress"]{--cat:#2e7d64}
+.catOpt:has(input[value="image-resize"]),.modalOpt:has(input[value="image-resize"]),.catGroup[data-cat="image-resize"]{--cat:#b04a72}
+.catOpt:has(input[value="image-convert"]),.modalOpt:has(input[value="image-convert"]),.catGroup[data-cat="image-convert"]{--cat:#2f7d94}
+.catOpt:has(input[value="image-edit"]),.modalOpt:has(input[value="image-edit"]),.catGroup[data-cat="image-edit"]{--cat:#b83a52}
+.catOpt:has(input[value="loan-finance"]),.modalOpt:has(input[value="loan-finance"]),.catGroup[data-cat="loan-finance"]{--cat:#a9742c}
+.catOpt:has(input[value="income-tax"]),.modalOpt:has(input[value="income-tax"]),.catGroup[data-cat="income-tax"]{--cat:#2f857c}
+.catOpt:has(input[value="saving-investing"]),.modalOpt:has(input[value="saving-investing"]),.catGroup[data-cat="saving-investing"]{--cat:#6a8a3f}
+.catOpt:has(input[value="student-education"]),.modalOpt:has(input[value="student-education"]),.catGroup[data-cat="student-education"]{--cat:#6658b8}
+.catOpt:has(input[value="health-fitness"]),.modalOpt:has(input[value="health-fitness"]),.catGroup[data-cat="health-fitness"]{--cat:#b45a2d}
+.catOpt:has(input[value="math"]),.modalOpt:has(input[value="math"]),.catGroup[data-cat="math"]{--cat:#4a5aa8}
+.catOpt:has(input[value="text-tools"]),.modalOpt:has(input[value="text-tools"]),.catGroup[data-cat="text-tools"]{--cat:#35709e}
+.catOpt:has(input[value="time-date"]),.modalOpt:has(input[value="time-date"]),.catGroup[data-cat="time-date"]{--cat:#8a5a7d}
+.catOpt:has(input[value="hardware-tests"]),.modalOpt:has(input[value="hardware-tests"]),.catGroup[data-cat="hardware-tests"]{--cat:#54677d}
+.catOpt:has(input[value="medical-tests"]),.modalOpt:has(input[value="medical-tests"]),.catGroup[data-cat="medical-tests"]{--cat:#2e8a7d}
+.catOpt:hover,.modalOpt:hover{transform:none}
+html[data-theme="light"] .catOpt:has(input:checked),html[data-theme="light"] .modalOpt:has(input:checked){color:var(--blue2);background:var(--blueSoft);border-color:var(--blue)}
+html[data-theme="dark"] .catOpt:has(input:checked),html[data-theme="dark"] .modalOpt:has(input:checked){color:var(--blue);background:var(--blueSoft);border-color:var(--blue)}
+html[data-theme="light"] .moreFilters{color:var(--blue2);background:var(--blueSoft)}
+html[data-theme="light"] .moreFilters:hover{background:#dbe7fd;transform:none}
+html[data-theme="dark"] .moreFilters{color:var(--blue);background:var(--blueSoft)}
+html[data-theme="dark"] .moreFilters:hover{background:var(--surface2);transform:none}
+.clearFilters:hover:not(:disabled){transform:none}
+.catH::before{width:22px;height:6px}
+.grid{gap:20px}
+.card{border-radius:16px;padding:26px;box-shadow:var(--shadowSm);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+html[data-theme="light"] .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.09);border-color:#c7d2e0}
+html[data-theme="dark"] .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.5);border-color:#33465f}
+/* Soft-tinted icon tiles: muted per-tool colour at low tint, coloured glyph */
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--blueSoft);color:var(--blue);background:color-mix(in srgb,var(--ic,#2f5fd0) 11%,var(--surface));color:var(--ic,#2f5fd0);border:1px solid var(--line);border-color:color-mix(in srgb,var(--ic,#2f5fd0) 22%,var(--surface));box-shadow:none;transition:none}
+html[data-theme="dark"] .card .ic{background:color-mix(in srgb,var(--ic,#2f5fd0) 20%,var(--surface));color:color-mix(in srgb,var(--ic,#2f5fd0) 55%,#ffffff);border-color:color-mix(in srgb,var(--ic,#2f5fd0) 34%,var(--surface))}
+.card:hover .ic{transform:none}
+.card .ic svg{width:29px;height:29px}
+.card .ic svg [style]{fill:color-mix(in srgb,var(--ic,#2f5fd0) 16%,transparent)!important}
+.badge{background:var(--blueSoft)}
+html[data-theme="light"] .badge{color:var(--blue2)}
+html[data-theme="dark"] .badge{color:var(--blue)}
+html[data-theme="light"] .badge.new{background:#1d4ed8;color:#fff}
+html[data-theme="dark"] .badge.new{background:#2e63e7;color:#fff}
+.step:hover,.archCard:hover{transform:none;box-shadow:var(--shadow)}
+.drop::before{background:var(--blueSoft);color:var(--blue);box-shadow:none}
+html[data-theme="light"] .drop{border-color:#c7d2e0}
+html[data-theme="dark"] .drop{border-color:var(--line)}
+html[data-theme="light"] .controls input:focus,html[data-theme="light"] .controls select:focus,html[data-theme="light"] .controls textarea:focus{box-shadow:0 0 0 3px rgba(29,78,216,.16)}
+html[data-theme="dark"] .controls input:focus,html[data-theme="dark"] .controls select:focus,html[data-theme="dark"] .controls textarea:focus{box-shadow:0 0 0 3px rgba(132,173,255,.25)}
+html[data-theme="light"] .ok{color:var(--blue2)}
+html[data-theme="dark"] .ok{color:var(--blue)}
+html[data-theme="light"] .thumb.sel{background:#fdf0ef}
+html[data-theme="dark"] .thumb.sel{background:rgba(184,58,82,.16)}
+.sbtn:hover{transform:none}
+html[data-theme="light"] .sbtn.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+html[data-theme="dark"] .sbtn.on{background:#2e63e7;border-color:#2e63e7;color:#fff}
+html[data-theme="light"] ::selection{background:#d7e3fd;color:#131a26}
+html[data-theme="dark"] ::selection{background:#2e4a86;color:#e8edf5}
+html[data-theme="light"] .suggest{box-shadow:0 12px 32px rgba(16,24,40,.14)}
+html[data-theme="dark"] .suggest{box-shadow:0 12px 32px rgba(0,0,0,.55)}
+#tfhToast{background:#101828;color:#f2f5fa;border-color:#101828}
+html[data-theme="dark"] #tfhToast{background:#e8edf5;color:#101828;border-color:#e8edf5}
+/* Keyboard / mouse / medical pieces in both modes */
+html[data-theme="light"] .kbKey.tested{background:#e2f2e7;color:#1d5c3a;border-color:#9fd3ae}
+html[data-theme="dark"] .kbKey.tested{background:#173d28;color:#a9dfba;border-color:#2e7d4f}
+html[data-theme="light"] .kbKey.manual{background:#fdf3d7;color:#7a5510;border-color:#e3c878}
+html[data-theme="dark"] .kbKey.manual{background:#3d2f0e;color:#f0d48a;border-color:#a97e2c}
+html[data-theme="light"] .kbKey.typed{background:#dcf2ee;color:#14554c;border-color:#5fb3a4;box-shadow:inset 0 0 0 2px #5fb3a4}
+html[data-theme="dark"] .kbKey.typed{background:#123c36;color:#93d8ca;border-color:#2e8a7d;box-shadow:inset 0 0 0 2px #2e8a7d}
+html[data-theme="light"] .kbKey.held,html[data-theme="light"] .msBtn.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+html[data-theme="dark"] .kbKey.held,html[data-theme="dark"] .msBtn.on{background:#2e63e7;border-color:#2e63e7;color:#fff}
+.kbNotice{background:var(--surface2);border:1px solid var(--line);box-shadow:var(--shadowSm)}
+.kbNoticeIcon{background:#1d4ed8;box-shadow:none}
+html[data-theme="dark"] .kbNoticeIcon{background:#2e63e7}
+.kbTypePanel input{border:1.5px solid var(--line)}
+.kbTypePanel input:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blueSoft)}
+html[data-theme="light"] .kbSwPressed{background:#e2f2e7;border-color:#9fd3ae}
+html[data-theme="dark"] .kbSwPressed{background:#173d28;border-color:#2e7d4f}
+html[data-theme="light"] .kbSwTyped{background:#dcf2ee;border-color:#5fb3a4;box-shadow:inset 0 0 0 2px #5fb3a4}
+html[data-theme="dark"] .kbSwTyped{background:#123c36;border-color:#2e8a7d}
+html[data-theme="light"] .kbSwTapped{background:#fdf3d7;border-color:#e3c878}
+html[data-theme="dark"] .kbSwTapped{background:#3d2f0e;border-color:#a97e2c}
+html[data-theme="light"] .chipOk{background:#e2f2e7;color:#1d5c3a}
+html[data-theme="light"] .chipLow{background:#e3ecfd;color:#1e40af}
+html[data-theme="light"] .chipHigh{background:#fbe7e4;color:#8c2b1f}
+html[data-theme="dark"] .chipOk{background:#173d28;color:#a9dfba}
+html[data-theme="dark"] .chipLow{background:#1d3565;color:#b9d2ff}
+html[data-theme="dark"] .chipHigh{background:#4d1f1a;color:#f3b8ae}
+html[data-theme="light"] .alertBox{background:#fdf0ef;border-color:#eec4bf;color:#7a271c}
+html[data-theme="dark"] .alertBox{background:#3a1712;border-color:#8c3a2f;color:#f3c6bd}
+/* Footer: clean light in light mode, deep neutral in dark mode */
+footer{margin-top:80px;padding:48px 0 52px}
+html[data-theme="light"] footer{background:var(--surface);border-top:1px solid var(--line);color:var(--muted)}
+html[data-theme="dark"] footer{background:#080d16;border-top:1px solid var(--line);color:var(--muted)}
+html[data-theme] footer strong{color:var(--ink)!important}
+html[data-theme] footer a{color:var(--muted);font-weight:600}
+html[data-theme] footer a:hover{color:var(--blue)}
+@media(max-width:640px){.hero{padding:44px 0 28px}.card .ic{width:50px;height:50px}.card .ic svg{width:28px;height:28px}.themeToggle{margin-inline-start:2px;padding:8px 13px}.nav{padding:10px 0;row-gap:4px}.navlinks a{padding:8px 9px}.langWrap{margin-inline-start:2px}.langWrap label{display:none}#langSelect{max-width:138px}footer{padding:42px 0 calc(46px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media(prefers-reduced-motion:reduce){body,header,footer,.toolPanel,.controls,.result,details,.searchBox,.catOpt,.modalOpt,.sbtn,.drop,.stat,.medRow,.fileRow,.thumb,.step,.archCard,.kbTypePanel,.bugModalInner,.filterModalPanel,.suggest,.card,.themeToggle{transition:none}html[data-theme] .card:hover{transform:none}}
+@media print{html[data-theme="dark"]{--bg:#ffffff;--surface:#ffffff;--surface2:#f0f3f7;--ink:#000000;--muted:#333333;--line:#cccccc;--blue:#1d4ed8;--blue2:#1e40af;--blueSoft:#eaf0fe}.themeToggle{display:none!important}}
+
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}
