@@ -48,6 +48,8 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 11 Dec 2026 (late night, Zain's order — extra 5 hardware/medical tools live tonight, separate from scheduled tasks): 5 NEW tools built (keyboard test online — #68, CBC report normal range checker — #69, dead pixel test online — #70, blood pressure checker by age — #71, mouse test online — #72), site total now 72 tools, sitemap 78 URLs. First hardware + medical tools (Zain's personal pick / idea); medical tools are client-side interpreters only with disclaimer, never diagnose. Standalone regenerated, all checks passed. Report: `reports/hardware-medical-keyword-report-2026-12-11.md`. Open flag: real-phone verification still owed.
 
+11 Dec 2026 (late night 2, Zain's order — keyboard test mobile mode live tonight): Keyboard Test now works properly on phones/tablets — clear no-physical-keyboard message, Bluetooth/USB keyboard path, mobile typing box (keys light teal), tap on-screen keys to mark checked (yellow). Site still 72 tools, sitemap 78 URLs. Standalone regenerated, all checks passed. Open flag: real-phone verification still owed.
+
 ## The site
 
 - 72 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
