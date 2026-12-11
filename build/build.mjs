@@ -26,7 +26,7 @@ const escAttr = (s) => esc(s).replace(/'/g, '&#39;');
 
 // ---- extract JS data with a real parser (acorn): exact source ranges ----
 const mainScriptStart = src.indexOf('<script>\n', src.indexOf('</style>'));
-const mainScriptEnd = src.lastIndexOf('</script>');
+const mainScriptEnd = src.indexOf('</script>', mainScriptStart);
 const mainScript = src.slice(mainScriptStart + '<script>\n'.length, mainScriptEnd);
 const ast = acorn.parse(mainScript, { ecmaVersion: 2022 });
 function evalDeclarator(name) {
@@ -220,7 +220,7 @@ const TOOL_ICON_S = evalDeclarator('TOOL_ICON'); // 11 Dec 2026: unique icon per
 const TOOL_COLOR_S = evalDeclarator('TOOL_COLOR'); // 11 Dec 2026: solid colour per tool
 function iconDiv(t) {
   const svg = TOOL_ICON_S[t.id] || IC_MAP[CAT_ICON_S[t.cat]] || IC_MAP.text;
-  const bg = TOOL_COLOR_S[t.id] ? ` style="background:${TOOL_COLOR_S[t.id]}"` : '';
+  const bg = TOOL_COLOR_S[t.id] ? ` style="--ic:${TOOL_COLOR_S[t.id]}"` : '';
   return `<div class="ic"${bg}>${svg}</div>`;
 }
 function cardStatic(rel, t) {
