@@ -1631,7 +1631,25 @@ var SharedUtils={
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);SharedUtils._extraUrls.push(a.href);a.download=name;a.className='btn ghost';
     a.textContent=label;a.style.display='inline-block';a.style.marginRight='8px';$('extraDl').appendChild(a);
   },
-  fail:function(msg){var st=$('status');st.textContent='⚠️ '+msg;SharedUtils.setProg(0);try{st.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},
+  /* Fail (11 Dec 2026, Tester): an error must never sit above the
+     PREVIOUS run's result — on the CBC/BP medical checkers a stale
+     "Normal" under an error could mislead, and the same applied to
+     every calculator whose output lives inside the controls
+     (div[id$="Out"]) instead of #resultBox. Clear the old result,
+     its download links and copy text here, once, for every tool. */
+  fail:function(msg){
+    var st=$('status');st.textContent='⚠️ '+msg;SharedUtils.setProg(0);
+    var rb=$('resultBox');if(rb)rb.classList.remove('show');
+    var ex=$('extraDl');if(ex)ex.innerHTML='';
+    var d=$('dlBtn');if(d){d.removeAttribute('href');d.removeAttribute('download')}
+    if(typeof TFH_RESULT_TEXT!=='undefined'){for(var rk in TFH_RESULT_TEXT)delete TFH_RESULT_TEXT[rk]}
+    var ctl=$('tControls');
+    if(ctl){
+      ctl.querySelectorAll('div[id$="Out"]').forEach(function(el){el.innerHTML=''});
+      ctl.querySelectorAll('textarea[id$="Out"]').forEach(function(el){el.value=''});
+    }
+    try{st.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+  },
   optVal:function(id){var el=$(id);return el?el.value:''},
   /* — PDF helpers (pdf-lib + PDF.js), shared by all PDF modules — */
   loadPDF:function(f){return ensurePdfLib().then(function(){return f.arrayBuffer()}).then(function(buf){return PDFLib.PDFDocument.load(buf,{ignoreEncryption:true})}).then(function(doc){if(doc.isEncrypted)throw new Error('this PDF is encrypted or password-protected, so it cannot be processed here. If it is your file, remove the password or restrictions first (for example in Adobe Acrobat, or with qpdf --decrypt on your own computer) and try again.');return doc})},
@@ -7420,3 +7438,71 @@ document.addEventListener('wheel',function(e){
   var t=e.target;
   if(t&&t.tagName==='INPUT'&&t.type==='number'){t.blur();}
 },{capture:true,passive:true});
+
+/* Dark/light switch (11 Dec 2026, Zain): one tap in the header,
+   remembered on this device only ('tfh-theme', never sent anywhere),
+   system preference on first visit and followed live until the
+   visitor makes their own choice. Label in all 25 site languages.
+   MUST stay inside this main script: build.mjs copies only this
+   script to assets/app.js — as a separate <script> it was dropped
+   from the standalone site and the button was dead (Tester 11 Dec). */
+(function(){
+  var LABELS={
+    en:['Switch to dark mode','Switch to light mode','Dark','Light'],
+    es:['Cambiar a modo oscuro','Cambiar a modo claro','Oscuro','Claro'],
+    hi:['डार्क मोड पर जाएँ','लाइट मोड पर जाएँ','डार्क','लाइट'],
+    zh:['切换到深色模式','切换到浅色模式','深色','浅色'],
+    ar:['التبديل إلى الوضع الداكن','التبديل إلى الوضع الفاتح','داكن','فاتح'],
+    pt:['Mudar para o modo escuro','Mudar para o modo claro','Escuro','Claro'],
+    bn:['ডার্ক মোডে যান','লাইট মোডে যান','ডার্ক','লাইট'],
+    ru:['Включить тёмную тему','Включить светлую тему','Тёмная','Светлая'],
+    ja:['ダークモードに切り替え','ライトモードに切り替え','ダーク','ライト'],
+    de:['Zum dunklen Modus wechseln','Zum hellen Modus wechseln','Dunkel','Hell'],
+    fr:['Passer au mode sombre','Passer au mode clair','Sombre','Clair'],
+    ur:['ڈارک موڈ پر جائیں','لائٹ موڈ پر جائیں','ڈارک','لائٹ'],
+    id:['Beralih ke mode gelap','Beralih ke mode terang','Gelap','Terang'],
+    tr:['Koyu moda geç','Açık moda geç','Koyu','Açık'],
+    it:['Passa alla modalità scura','Passa alla modalità chiara','Scura','Chiara'],
+    nl:['Schakel naar donkere modus','Schakel naar lichte modus','Donker','Licht'],
+    ko:['다크 모드로 전환','라이트 모드로 전환','다크','라이트'],
+    vi:['Chuyển sang chế độ tối','Chuyển sang chế độ sáng','Tối','Sáng'],
+    th:['สลับเป็นโหมดมืด','สลับเป็นโหมดสว่าง','มืด','สว่าง'],
+    pl:['Przełącz na tryb ciemny','Przełącz na tryb jasny','Ciemny','Jasny'],
+    fa:['تغییر به حالت تیره','تغییر به حالت روشن','تیره','روشن'],
+    ta:['டார்க் பயன்முறைக்கு மாறு','லைட் பயன்முறைக்கு மாறு','டார்க்','லைட்'],
+    te:['డార్క్ మోడ్‌కు మారండి','లైట్ మోడ్‌కు మారండి','డార్క్','లైట్'],
+    mr:['डार्क मोडवर जा','लाइट मोडवर जा','डार्क','लाइट'],
+    gu:['ડાર્ક મોડ પર જાઓ','લાઇટ મોડ પર જાઓ','ડાર્ક','લાઇટ']
+  };
+  var btn=document.getElementById('themeToggle');
+  var txt=document.getElementById('themeToggleText');
+  var lang='en';
+  function current(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'}
+  function paint(){
+    if(!btn)return;
+    var dark=current()==='dark';
+    var L=LABELS[lang]||LABELS.en;
+    var label=dark?L[1]:L[0];
+    btn.setAttribute('aria-label',label);
+    btn.setAttribute('title',label);
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    if(txt)txt.textContent=dark?L[3]:L[2];
+  }
+  function apply(theme,save){
+    document.documentElement.setAttribute('data-theme',theme);
+    document.documentElement.style.colorScheme=theme;
+    if(save){try{localStorage.setItem('tfh-theme',theme)}catch(e){}}
+    paint();
+  }
+  window.__tfhThemeLabel=function(l){lang=LABELS[l]?l:'en';paint()};
+  if(btn)btn.addEventListener('click',function(){apply(current()==='dark'?'light':'dark',true)});
+  /* Follow the system live only while the visitor has not chosen. */
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys=function(e){var saved=null;try{saved=localStorage.getItem('tfh-theme')}catch(err){}if(saved!=='dark'&&saved!=='light')apply(e.matches?'dark':'light',false)};
+    if(mq.addEventListener)mq.addEventListener('change',onSys);
+    else if(mq.addListener)mq.addListener(onSys);
+  }catch(e){}
+  try{var sl=localStorage.getItem('tfh-lang');if(sl&&LABELS[sl])lang=sl}catch(e){}
+  paint();
+})();
