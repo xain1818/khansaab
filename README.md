@@ -52,6 +52,8 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 11 Dec 2026 (late night 3, Zain's order — professional theme + dark/light switch live tonight): Zain disliked the colourful rainbow theme the same night it went live; replaced immediately with a calm professional theme (neutral base, one deep-blue brand colour, muted category accents, soft-tinted bigger icon tiles, clean light footer / deep neutral in dark) plus a dark/light switch in the header on every page (instant, remembered on device only, system preference first visit, no flash, label in 25 languages, Privacy discloses on-device theme choice). Site still 72 tools, sitemap 78 URLs. Standalone regenerated, all checks passed. Open flag: real-phone verification still owed.
 
+11 Dec 2026 (late night 4, Zain's order — warm coral orange brand live tonight): Zain chose a warm coral orange brand colour (dislikes blue) with beautiful contrast — calm neutral professional base kept, coral brand (#bc3f21 light / #ff9a7a dark), muted category accents, soft-tinted icon tiles, dark/light switch on every page. Site still 72 tools, sitemap 78 URLs. Standalone regenerated, all checks passed. Open flag: real-phone verification still owed.
+
 ## The site
 
 - 72 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
