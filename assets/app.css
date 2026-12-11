@@ -105,7 +105,7 @@ table.reg td .kw{color:var(--muted);font-size:13px}
 footer{background:var(--surface);border-top:1px solid var(--line);margin-top:72px;padding:40px 0 48px;color:var(--muted);font-size:14px}.footerGrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer a{color:var(--muted)}footer a:hover{color:var(--blue)}
 .view{display:none}.view.on{display:block}
 .crumb{font-size:14px;margin:28px 0 14px;color:var(--muted)}
-.toolHead{max-width:760px}.toolHead h1{font-size:clamp(26px,4.6vw,36px);line-height:1.2;letter-spacing:-.018em;margin:10px 0 12px;text-transform:capitalize;font-weight:700}
+.toolHead{max-width:760px}.toolHead h1{font-size:clamp(26px,4.6vw,36px);line-height:1.2;letter-spacing:-.018em;margin:10px 0 12px;font-weight:700}
 .toolHead p{color:var(--muted);max-width:720px;margin:0 0 8px;font-size:16.5px}
 .kwLine{font-size:13.5px;color:var(--muted);margin:4px 0 6px}.kwLine code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
 .toolPanel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px 30px 28px;margin-top:12px}
@@ -130,6 +130,11 @@ footer{background:var(--surface);border-top:1px solid var(--line);margin-top:72p
 .fileList{margin:10px 0}.fileRow{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px;font-size:14.5px;align-items:center}.fileRow span{overflow-wrap:anywhere;min-width:0}.fileRow button{min-height:38px;border:1px solid var(--line);background:var(--surface2);border-radius:8px;cursor:pointer;padding:6px 12px;font-weight:600;color:var(--ink)}
 .controls{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;margin:16px 0;display:grid;gap:18px}.controls label{font-weight:600;font-size:14.5px;display:grid;gap:8px}.controls input,.controls select{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--ink);width:100%}
 .controls input:focus,.controls select:focus,.controls textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #dbeafe}
+.timeBoxes{display:flex;align-items:flex-start;gap:6px;margin-top:2px}
+.timeBox{display:flex;flex-direction:column;gap:3px;width:78px;flex:0 0 auto}
+.timeBox input{text-align:center;padding:10px 6px}
+.timeBoxLab{font-size:12px;color:var(--muted);font-weight:600;text-align:center}
+.timeSep{font-size:20px;font-weight:700;line-height:42px;color:var(--muted)}
 @media(prefers-color-scheme:dark){.controls input:focus,.controls select:focus,.controls textarea:focus{box-shadow:0 0 0 3px rgba(96,165,250,.25)}}
 .progress{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;display:none}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
 .result{display:none;background:var(--surface);border:1px solid var(--blue);border-radius:12px;padding:26px;margin:18px 0}.result.show{display:block}
@@ -161,6 +166,22 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:10p
 .limRow{margin:9px 0}.limRow .limTop{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}.limBar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.limBar i{display:block;height:100%;background:var(--blue)}
 canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
 .btnRow{display:flex;gap:8px;flex-wrap:wrap}
+.bugModal{position:fixed;inset:0;display:none;z-index:60}
+.bugModal.open{display:block}
+.bugModalBackdrop{position:absolute;inset:0;background:rgba(15,23,42,.55)}
+.bugModalPanel{position:absolute;inset:0;overflow:auto;padding:18px;display:flex;align-items:flex-start;justify-content:center}
+.bugModalInner{background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;padding:22px;margin:auto}
+.bugModalHead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bugModalHead h2{margin:0;font-size:20px}
+.bugModalClose{border:1px solid var(--line);background:var(--surface2);border-radius:8px;width:36px;height:36px;font-size:16px;cursor:pointer;color:var(--ink)}
+.bugLab{display:grid;gap:6px;font-weight:600;font-size:14.5px;margin:14px 0}
+.bugLab input,.bugLab textarea{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--ink);width:100%;font:inherit}
+.bugHint{font-weight:400;font-size:13px;color:var(--muted)}
+.bugErr{color:#b91c1c;font-weight:700;font-size:14px;margin:6px 0}
+.bugModalFoot{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.bugRow{margin-top:14px;text-align:center}
+.bugToolLine{margin:0 0 4px;color:var(--muted);font-size:14px}
+.bugDevice{font-size:13.5px;color:var(--muted);margin:14px 0 0}
 @media(max-width:640px){.navlinks a{padding:9px 10px}.hero{padding:48px 0 32px}.hero p{font-size:16.5px}.grid{grid-template-columns:1fr;gap:16px}.searchBox{flex-direction:column;gap:10px}.searchBox .btn{width:100%}.catH{font-size:19px}.card{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn,.catOpt,.clearFilters,.searchBox,.drop,.progress i{transition:none}}
 @media print{header,footer,.notice,.crumb,#tGuide,.seoZone,#runBtn,.progress,#status,.drop,#tfhToast,button{display:none!important}.toolPanel{border:0;padding:0;margin:0}.result{border:0}}
