@@ -366,6 +366,55 @@ footer a:hover{color:#ffffff}
 .bpScale{position:relative;display:flex;height:44px;border-radius:10px;overflow:hidden;margin:18px 0 6px;border:1px solid var(--line)}
 .bpSeg{flex:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;text-align:center;padding:2px}
 .bpMarker{position:absolute;top:-2px;bottom:-2px;width:4px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--surface)}
+
+/* Keyboard Test mobile mode (11 Dec 2026, Zain): keyboard-not-detected
+   notice, mobile typing box, teal typed keys, legend, swipeable board
+   with big tappable keys on phones. Theme variables, dark mode and
+   reduced motion respected, no libraries. */
+.kbKey.typed{background:#ccfbf1;color:#115e59;border-color:#2dd4bf;box-shadow:inset 0 0 0 2px #2dd4bf}
+@media(prefers-color-scheme:dark){.kbKey.typed{background:#134e4a;color:#99f6e4;border-color:#2dd4bf}}
+.kbNotice{position:relative;display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#f5f3ff,#eff6ff);border:1px solid #c4b5fd;border-radius:16px;padding:20px 52px 20px 20px;box-shadow:var(--shadowSm)}
+.kbNotice[hidden]{display:none}
+@media(prefers-color-scheme:dark){.kbNotice{background:linear-gradient(135deg,#2e1065,#172554);border-color:#6d28d9}}
+.kbNoticeIcon{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(124,58,237,.35)}
+.kbNoticeIcon svg{width:30px;height:30px}
+.kbNotice h3{margin:2px 0 6px;font-size:19px;letter-spacing:-.01em}
+.kbNotice p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.kbNoticeBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.kbNoticeBtns .btn{min-height:48px}
+.kbNoticeX{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;min-height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--ink);font-size:16px;cursor:pointer}
+.kbNoticeX:hover{background:var(--surface2)}
+.kbScroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+.kbSwipe{display:none;margin:0;color:var(--muted);font-size:13.5px;font-weight:600;text-align:center}
+.kbLegend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13.5px;font-weight:600;color:var(--muted)}
+.kbLegend span{display:inline-flex;align-items:center;gap:7px}
+.kbSw{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);flex:none}
+.kbSwHeld{background:var(--blue)}
+.kbSwPressed{background:#dcfce7;border-color:#86efac}
+.kbSwTyped{background:#ccfbf1;border-color:#2dd4bf;box-shadow:inset 0 0 0 2px #2dd4bf}
+.kbSwTapped{background:#fef9c3;border-color:#facc15;border-style:dashed}
+@media(prefers-color-scheme:dark){.kbSwPressed{background:#14532d;border-color:#166534}.kbSwTyped{background:#134e4a}.kbSwTapped{background:#422006;border-color:#a16207}}
+.kbTypePanel{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px}
+.kbTypePanel label{font-size:17px;font-weight:700}
+.kbTypePanel p{margin:0;color:var(--muted);font-size:14.5px;max-width:680px}
+.kbTypePanel input{width:100%;border:2px solid #c4b5fd;border-radius:12px;background:var(--surface);color:var(--ink);font-size:18px;padding:14px 16px;min-height:56px}
+.kbTypePanel input:focus{border-color:#7c3aed;outline:none;box-shadow:0 0 0 4px rgba(124,58,237,.18)}
+.kbTypeMeta{display:flex;gap:8px 26px;flex-wrap:wrap;font-size:14.5px;color:var(--muted)}
+.kbTypeMeta b{color:var(--ink);font-size:16px}
+@media(max-width:720px){
+  .kbWrap{min-width:800px}
+  .kbNav{flex-basis:162px}
+  .kbKey{font-size:12px;min-height:48px;border-radius:8px;padding:2px 1px}
+  .kbRow,.kbMain,.kbNav{gap:6px}
+  .kbWrap{gap:10px}
+  .kbSwipe{display:block}
+  .kbNotice{padding:18px 48px 18px 16px;gap:12px}
+  .kbNoticeIcon{width:46px;height:46px}
+  .kbNoticeBtns .btn{flex:1 1 100%}
+  .kbTypePanel{padding:16px}
+}
+@media print{.kbNotice,.kbTypePanel,.kbLegend,.kbSwipe{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kbNoticeBtns .btn{transition:none}}
 @media print{.dpOverlay{display:none!important}}
 @media(prefers-reduced-motion:reduce){.kbKey,.dpHint,.dpExit{transition:none}}
 
@@ -6613,23 +6662,139 @@ var TOOL_MODULES={
   ],
   nav:[['Insert','Ins'],['Home','Home'],['PageUp','PgUp'],['Delete','Del'],['End','End'],['PageDown','PgDn'],['',''],['ArrowUp','↑'],['',''],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']],
   labels:{},
+  /* Mobile-mode strings in all 25 languages (11 Dec 2026). Order:
+     0 notice title, 1 notice body, 2 type button, 3 tap button,
+     4 got it, 5 typing title, 6 typing hint, 7 placeholder,
+     8 last typed, 9 held, 10 pressed, 11 typed, 12 tapped,
+     13 swipe hint, 14 keyboard detected, 15 typed message ({k}),
+     16 keys lit from typing. */
+  i18n:{
+  en:['Keyboard not detected','A phone or tablet has no physical keyboard to test. Connect a Bluetooth or USB keyboard and press its keys here — or test your mobile keyboard in the typing box below, or tap the board keys to check the layout.','Test my mobile keyboard','Tap the board','Got it','Mobile keyboard test','Tap the box and type with your phone keyboard. Matching keys light up teal on the board. Honest limit: a touch keyboard does not send every physical key code, so Fn, arrows and some symbols may not register — that does not mean they are broken. Volume and power buttons cannot be read by a website.','Tap here and type…','Last typed key','Held now','Pressed (real keyboard)','Typed (mobile keyboard)','Tapped by hand','Swipe sideways to see the whole board — the keys are big enough to tap.','Physical keyboard detected — press its keys and watch them light up.','{k} typed — lit teal on the board.','keys lit from typing'],
+  es:['Teclado no detectado','Un teléfono o tableta no tiene teclado físico que probar. Conecta un teclado Bluetooth o USB y pulsa sus teclas aquí, o prueba tu teclado móvil en el cuadro de abajo, o toca las teclas del tablero para revisar la distribución.','Probar mi teclado móvil','Tocar el tablero','Entendido','Prueba del teclado móvil','Toca el cuadro y escribe con el teclado de tu teléfono. Las teclas coinciden en verde azulado. Límite honesto: un teclado táctil no envía todos los códigos físicos, así que Fn, flechas y algunos símbolos pueden no registrarse; no significa que estén rotos. Una web no puede leer los botones de volumen ni de encendido.','Toca aquí y escribe…','Última tecla escrita','Pulsada ahora','Pulsada (teclado real)','Escrita (teclado móvil)','Tocada a mano','Desliza de lado para ver todo el tablero: las teclas son grandes para tocar.','Teclado físico detectado: pulsa sus teclas y míralas iluminarse.','{k} escrita: iluminada en verde azulado.','teclas iluminadas al escribir'],
+  hi:['कीबोर्ड नहीं मिला','फोन या टैबलेट में टेस्ट करने के लिए कोई असली कीबोर्ड नहीं होता। Bluetooth या USB कीबोर्ड जोड़कर उसकी कुंजियाँ यहाँ दबाएँ — या नीचे टाइपिंग बॉक्स में अपना मोबाइल कीबोर्ड टेस्ट करें, या लेआउट देखने के लिए बोर्ड की कुंजियाँ टैप करें।','मेरा मोबाइल कीबोर्ड टेस्ट करें','बोर्ड टैप करें','समझ गया','मोबाइल कीबोर्ड टेस्ट','बॉक्स टैप करके फोन के कीबोर्ड से टाइप करें। मिलती-जुलती कुंजियाँ बोर्ड पर हरी-नीली जलेंगी। ईमानदार सीमा: टच कीबोर्ड हर असली की कोड नहीं भेजता, इसलिए Fn, तीर और कुछ चिह्न दर्ज नहीं हो सकते — इसका मतलब खराबी नहीं है। वेबसाइट वॉल्यूम और पावर बटन नहीं पढ़ सकती।','यहाँ टैप करके टाइप करें…','आखिरी टाइप कुंजी','अभी दबाई हुई','दबाई (असली कीबोर्ड)','टाइप की (मोबाइल कीबोर्ड)','हाथ से टैप की','पूरा बोर्ड देखने के लिए बगल में स्वाइप करें — कुंजियाँ टैप करने लायक बड़ी हैं।','असली कीबोर्ड मिला — उसकी कुंजियाँ दबाएँ और जलते देखें।','{k} टाइप हुई — बोर्ड पर हरी-नीली जली।','टाइप से जली कुंजियाँ'],
+  zh:['未检测到键盘','手机或平板没有可测试的实体键盘。连接蓝牙或 USB 键盘并在这里按它的按键，或者在下面的输入框测试手机键盘，或者点按键盘图检查布局。','测试我的手机键盘','点按键盘图','知道了','手机键盘测试','点按输入框，用手机键盘打字。对应的按键会在键盘图上亮起青绿色。实话实说：触摸键盘不会发送每个实体按键代码，所以 Fn、方向键和一些符号可能无法记录——这不代表它们坏了。网站无法读取音量和电源按钮。','点这里打字…','上一个输入的键','正在按住','已按下（实体键盘）','已输入（手机键盘）','手动点按','左右滑动查看整个键盘——按键足够大，可以点按。','已检测到实体键盘——按它的按键，看它们亮起。','已输入 {k}——在键盘图上亮起青绿色。','个键因输入而亮起'],
+  ar:['لم يتم اكتشاف لوحة مفاتيح','الهاتف أو الجهاز اللوحي ليس فيه لوحة مفاتيح حقيقية لاختبارها. صِل لوحة مفاتيح Bluetooth أو USB واضغط مفاتيحها هنا — أو اختبر لوحة مفاتيح هاتفك في صندوق الكتابة بالأسفل، أو المس مفاتيح اللوحة لفحص التخطيط.','اختبار لوحة مفاتيح هاتفي','المس اللوحة','فهمت','اختبار لوحة مفاتيح الهاتف','المس الصندوق واكتب بلوحة مفاتيح هاتفك. المفاتيح المطابقة تضيء باللون الأخضر المزرق. حدّ صريح: لوحة اللمس لا ترسل كل رموز المفاتيح الحقيقية، فقد لا تُسجَّل Fn والأسهم وبعض الرموز — ولا يعني ذلك أنها معطلة. لا يستطيع موقع قراءة أزرار الصوت والطاقة.','المس هنا واكتب…','آخر مفتاح مكتوب','مضغوط الآن','مضغوط (لوحة حقيقية)','مكتوب (لوحة الهاتف)','ملموس باليد','اسحب جانبيًا لرؤية اللوحة كاملة — المفاتيح كبيرة بما يكفي للمس.','تم اكتشاف لوحة مفاتيح حقيقية — اضغط مفاتيحها وشاهدها تضيء.','كُتب {k} — أضاء بالأخضر المزرق على اللوحة.','مفاتيح أضاءت من الكتابة'],
+  pt:['Teclado não detetado','Um telemóvel ou tablet não tem teclado físico para testar. Ligue um teclado Bluetooth ou USB e prima as suas teclas aqui — ou teste o teclado do telemóvel na caixa abaixo, ou toque nas teclas do quadro para ver a disposição.','Testar o meu teclado móvel','Tocar no quadro','Entendi','Teste do teclado móvel','Toque na caixa e escreva com o teclado do telemóvel. As teclas correspondentes acendem em verde-azulado. Limite honesto: um teclado tátil não envia todos os códigos físicos, por isso Fn, setas e alguns símbolos podem não registar — não significa que estejam avariados. Um site não consegue ler os botões de volume nem de energia.','Toque aqui e escreva…','Última tecla escrita','Premida agora','Premida (teclado real)','Escrita (teclado móvel)','Tocada à mão','Deslize para o lado para ver o quadro todo — as teclas são grandes para tocar.','Teclado físico detetado — prima as suas teclas e veja-as acender.','{k} escrita — acendeu em verde-azulado no quadro.','teclas acesas ao escrever'],
+  bn:['কীবোর্ড পাওয়া যায়নি','ফোন বা ট্যাবলেটে পরীক্ষা করার মতো আসল কীবোর্ড নেই। Bluetooth বা USB কীবোর্ড যুক্ত করে এখানে তার কী চাপুন — অথবা নিচের টাইপিং বাক্সে মোবাইল কীবোর্ড পরীক্ষা করুন, অথবা লেআউট দেখতে বোর্ডের কী ট্যাপ করুন।','আমার মোবাইল কীবোর্ড পরীক্ষা করুন','বোর্ড ট্যাপ করুন','বুঝেছি','মোবাইল কীবোর্ড পরীক্ষা','বাক্সে ট্যাপ করে ফোনের কীবোর্ডে টাইপ করুন। মিলে যাওয়া কী বোর্ডে সবুজ-নীল জ্বলবে। সৎ সীমা: টাচ কীবোর্ড প্রতিটি আসল কী কোড পাঠায় না, তাই Fn, তীর ও কিছু চিহ্ন নথিভুক্ত নাও হতে পারে — মানে সেগুলো নষ্ট নয়। ওয়েবসাইট ভলিউম ও পাওয়ার বোতাম পড়তে পারে না।','এখানে ট্যাপ করে টাইপ করুন…','শেষ টাইপ করা কী','এখন চাপা আছে','চাপা (আসল কীবোর্ড)','টাইপ করা (মোবাইল কীবোর্ড)','হাতে ট্যাপ করা','পুরো বোর্ড দেখতে পাশে সোয়াইপ করুন — কীগুলো ট্যাপ করার মতো বড়।','আসল কীবোর্ড পাওয়া গেছে — তার কী চাপুন আর জ্বলতে দেখুন।','{k} টাইপ হয়েছে — বোর্ডে সবুজ-নীল জ্বলেছে।','টাইপে জ্বলা কী'],
+  ru:['Клавиатура не обнаружена','У телефона или планшета нет физической клавиатуры для проверки. Подключите Bluetooth- или USB-клавиатуру и нажимайте её клавиши здесь — или проверьте мобильную клавиатуру в поле ниже, или нажимайте клавиши на схеме, чтобы проверить раскладку.','Проверить мобильную клавиатуру','Нажимать схему','Понятно','Проверка мобильной клавиатуры','Нажмите поле и печатайте с клавиатуры телефона. Совпадающие клавиши загорятся бирюзовым. Честное ограничение: сенсорная клавиатура не отправляет все физические коды, поэтому Fn, стрелки и некоторые символы могут не регистрироваться — это не значит, что они сломаны. Сайт не может читать кнопки громкости и питания.','Нажмите здесь и печатайте…','Последняя напечатанная клавиша','Удерживается сейчас','Нажата (настоящая клавиатура)','Напечатана (мобильная клавиатура)','Отмечена вручную','Смахните вбок, чтобы увидеть всю схему — клавиши достаточно большие.','Физическая клавиатура обнаружена — нажимайте её клавиши и смотрите, как они загораются.','{k} напечатана — загорелась бирюзовым на схеме.','клавиш загорелось от печати'],
+  ja:['キーボードが検出されません','スマホやタブレットにはテストできる物理キーボードがありません。BluetoothまたはUSBキーボードを接続してここでキーを押すか、下の入力ボックスでスマホのキーボードをテストするか、ボードのキーをタップして配置を確認してください。','スマホのキーボードをテスト','ボードをタップ','分かりました','スマホキーボードテスト','ボックスをタップしてスマホのキーボードで入力してください。対応するキーが青緑色に光ります。正直な制限：タッチキーボードは物理キーのコードをすべて送らないため、Fnや矢印、一部の記号は記録されない場合があります。故障という意味ではありません。音量と電源ボタンはウェブサイトでは読み取れません。','ここをタップして入力…','最後に入力したキー','押している最中','押した（実キーボード）','入力した（スマホキーボード）','手でタップ','横にスワイプすると全体が見えます。キーはタップできる大きさです。','物理キーボードを検出しました。キーを押して光るのを確認してください。','{k} を入力——ボードで青緑色に光りました。','入力で光ったキー'],
+  de:['Keine Tastatur erkannt','Ein Handy oder Tablet hat keine physische Tastatur zum Testen. Verbinden Sie eine Bluetooth- oder USB-Tastatur und drücken Sie hier ihre Tasten — oder testen Sie Ihre Handy-Tastatur im Eingabefeld unten, oder tippen Sie auf die Tasten der Abbildung, um das Layout zu prüfen.','Meine Handy-Tastatur testen','Auf die Abbildung tippen','Verstanden','Handy-Tastaturtest','Tippen Sie in das Feld und schreiben Sie mit der Handy-Tastatur. Passende Tasten leuchten türkis. Ehrliche Grenze: Eine Touch-Tastatur sendet nicht jeden physischen Tastencode, daher werden Fn, Pfeile und manche Symbole vielleicht nicht registriert — das heißt nicht, dass sie kaputt sind. Eine Website kann Lautstärke- und Einschalttasten nicht lesen.','Hier tippen und schreiben…','Zuletzt getippte Taste','Wird gerade gehalten','Gedrückt (echte Tastatur)','Getippt (Handy-Tastatur)','Von Hand markiert','Seitlich wischen, um die ganze Abbildung zu sehen — die Tasten sind groß genug zum Tippen.','Physische Tastatur erkannt — drücken Sie ihre Tasten und sehen Sie sie aufleuchten.','{k} getippt — leuchtet türkis auf der Abbildung.','Tasten durch Tippen erleuchtet'],
+  fr:['Clavier non détecté','Un téléphone ou une tablette n’a pas de clavier physique à tester. Connectez un clavier Bluetooth ou USB et appuyez sur ses touches ici — ou testez le clavier de votre mobile dans la zone ci-dessous, ou touchez les touches du schéma pour vérifier la disposition.','Tester mon clavier mobile','Toucher le schéma','Compris','Test du clavier mobile','Touchez la zone et tapez avec le clavier du téléphone. Les touches correspondantes s’allument en turquoise. Limite honnête : un clavier tactile n’envoie pas tous les codes physiques, donc Fn, les flèches et certains symboles peuvent ne pas s’enregistrer — cela ne veut pas dire qu’ils sont cassés. Un site ne peut pas lire les boutons de volume ni d’alimentation.','Touchez ici et tapez…','Dernière touche tapée','Maintenue maintenant','Appuyée (vrai clavier)','Tapée (clavier mobile)','Touchée à la main','Balayez sur le côté pour voir tout le schéma — les touches sont assez grandes pour être touchées.','Clavier physique détecté — appuyez sur ses touches et regardez-les s’allumer.','{k} tapée — allumée en turquoise sur le schéma.','touches allumées en tapant'],
+  ur:['کی بورڈ نہیں ملا','فون یا ٹیبلٹ میں ٹیسٹ کرنے کے لیے اصل کی بورڈ نہیں ہوتا۔ Bluetooth یا USB کی بورڈ جوڑ کر اس کی کلیدیں یہاں دبائیں — یا نیچے ٹائپنگ باکس میں موبائل کی بورڈ ٹیسٹ کریں، یا ترتیب دیکھنے کے لیے بورڈ کی کلیدیں ٹیپ کریں۔','میرا موبائل کی بورڈ ٹیسٹ کریں','بورڈ ٹیپ کریں','سمجھ گیا','موبائل کی بورڈ ٹیسٹ','باکس ٹیپ کر کے فون کے کی بورڈ سے ٹائپ کریں۔ ملتی کلیدیں بورڈ پر سبز نیلی روشن ہوں گی۔ صاف حد: ٹچ کی بورڈ ہر اصل کی کوڈ نہیں بھیجتا، اس لیے Fn، تیر اور کچھ علامتیں درج نہیں ہو سکتیں — اس کا مطلب خرابی نہیں۔ ویب سائٹ والیوم اور پاور بٹن نہیں پڑھ سکتی۔','یہاں ٹیپ کر کے ٹائپ کریں…','آخری ٹائپ کلید','ابھی دبائی ہوئی','دبائی (اصل کی بورڈ)','ٹائپ کی (موبائل کی بورڈ)','ہاتھ سے ٹیپ کی','پورا بورڈ دیکھنے کے لیے سائیڈ پر سوائپ کریں — کلیدیں ٹیپ کرنے جتنی بڑی ہیں۔','اصل کی بورڈ مل گیا — اس کی کلیدیں دبائیں اور روشن ہوتے دیکھیں۔','{k} ٹائپ ہوئی — بورڈ پر سبز نیلی روشن ہوئی۔','ٹائپ سے روشن کلیدیں'],
+  id:['Keyboard tidak terdeteksi','Ponsel atau tablet tidak punya keyboard fisik untuk diuji. Hubungkan keyboard Bluetooth atau USB dan tekan tombolnya di sini — atau uji keyboard ponsel Anda di kotak ketik di bawah, atau ketuk tombol papan untuk memeriksa tata letak.','Uji keyboard ponsel saya','Ketuk papan','Mengerti','Tes keyboard ponsel','Ketuk kotak dan ketik dengan keyboard ponsel. Tombol yang cocok menyala hijau kebiruan. Batas jujur: keyboard sentuh tidak mengirim semua kode tombol fisik, jadi Fn, panah, dan beberapa simbol mungkin tidak tercatat — bukan berarti rusak. Situs web tidak bisa membaca tombol volume dan daya.','Ketuk di sini dan ketik…','Tombol terakhir diketik','Ditahan sekarang','Ditekan (keyboard asli)','Diketik (keyboard ponsel)','Diketuk manual','Geser ke samping untuk melihat seluruh papan — tombol cukup besar untuk diketuk.','Keyboard fisik terdeteksi — tekan tombolnya dan lihat menyala.','{k} diketik — menyala hijau kebiruan di papan.','tombol menyala dari mengetik'],
+  tr:['Klavye algılanmadı','Telefon veya tablette test edilecek fiziksel klavye yoktur. Bluetooth veya USB klavye bağlayıp tuşlarına burada basın — ya da aşağıdaki yazma kutusunda mobil klavyenizi test edin, ya da düzeni kontrol etmek için tahta tuşlarına dokunun.','Mobil klavyemi test et','Tahtaya dokun','Anladım','Mobil klavye testi','Kutuya dokunup telefon klavyesiyle yazın. Eşleşen tuşlar tahtada turkuaz yanar. Dürüst sınır: dokunmatik klavye her fiziksel tuş kodunu göndermez; Fn, oklar ve bazı simgeler kaydedilmeyebilir — bozuk oldukları anlamına gelmez. Bir web sitesi ses ve güç düğmelerini okuyamaz.','Buraya dokunup yazın…','Son yazılan tuş','Şu an basılı','Basıldı (gerçek klavye)','Yazıldı (mobil klavye)','Elle dokunuldu','Tahtanın tamamını görmek için yana kaydırın — tuşlar dokunulacak kadar büyük.','Fiziksel klavye algılandı — tuşlarına basın ve yandıklarını görün.','{k} yazıldı — tahtada turkuaz yandı.','yazmayla yanan tuş'],
+  it:['Tastiera non rilevata','Un telefono o tablet non ha una tastiera fisica da testare. Collega una tastiera Bluetooth o USB e premi i suoi tasti qui — oppure prova la tastiera del telefono nella casella sotto, o tocca i tasti della plancia per controllare la disposizione.','Prova la tastiera del telefono','Tocca la plancia','Ho capito','Test tastiera del telefono','Tocca la casella e scrivi con la tastiera del telefono. I tasti corrispondenti si accendono in verde acqua. Limite onesto: una tastiera touch non invia tutti i codici fisici, quindi Fn, frecce e alcuni simboli potrebbero non registrarsi — non significa che siano rotti. Un sito non può leggere i pulsanti volume e accensione.','Tocca qui e scrivi…','Ultimo tasto scritto','Premuto ora','Premuto (tastiera vera)','Scritto (tastiera telefono)','Toccato a mano','Scorri di lato per vedere tutta la plancia — i tasti sono abbastanza grandi da toccare.','Tastiera fisica rilevata — premi i suoi tasti e guardali accendersi.','{k} scritto — acceso in verde acqua sulla plancia.','tasti accesi scrivendo'],
+  nl:['Geen toetsenbord gevonden','Een telefoon of tablet heeft geen fysiek toetsenbord om te testen. Verbind een Bluetooth- of USB-toetsenbord en druk hier op de toetsen — of test je telefoontoetsenbord in het vak hieronder, of tik op de toetsen van het bord om de indeling te controleren.','Test mijn telefoontoetsenbord','Tik op het bord','Begrepen','Test telefoontoetsenbord','Tik in het vak en typ met je telefoontoetsenbord. Overeenkomende toetsen lichten turquoise op. Eerlijke grens: een touchscreen-toetsenbord stuurt niet elke fysieke toetscode, dus Fn, pijlen en sommige symbolen worden misschien niet geregistreerd — dat betekent niet dat ze kapot zijn. Een website kan volume- en aan/uit-knoppen niet lezen.','Tik hier en typ…','Laatst getypte toets','Nu ingedrukt','Ingedrukt (echt toetsenbord)','Getypt (telefoontoetsenbord)','Met de hand aangetikt','Veeg zijwaarts om het hele bord te zien — de toetsen zijn groot genoeg om aan te tikken.','Fysiek toetsenbord gevonden — druk op de toetsen en zie ze oplichten.','{k} getypt — turquoise opgelicht op het bord.','toetsen opgelicht door typen'],
+  ko:['키보드가 감지되지 않음','휴대폰이나 태블릿에는 테스트할 물리 키보드가 없습니다. Bluetooth 또는 USB 키보드를 연결해 여기서 키를 누르거나, 아래 입력 상자에서 휴대폰 키보드를 테스트하거나, 보드 키를 눌러 배열을 확인하세요.','휴대폰 키보드 테스트','보드 누르기','알겠어요','휴대폰 키보드 테스트','상자를 눌러 휴대폰 키보드로 입력하세요. 맞는 키가 보드에 청록색으로 켜집니다. 솔직한 한계: 터치 키보드는 모든 물리 키 코드를 보내지 않아 Fn, 화살표, 일부 기호는 기록되지 않을 수 있습니다. 고장이라는 뜻은 아닙니다. 웹사이트는 음량과 전원 버튼을 읽을 수 없습니다.','여기를 눌러 입력…','마지막 입력 키','지금 누르는 중','눌렀음 (실제 키보드)','입력했음 (휴대폰 키보드)','손으로 눌렀음','옆으로 밀면 보드 전체가 보입니다. 키가 누르기 충분히 큽니다.','물리 키보드가 감지됐습니다. 키를 눌러 켜지는 것을 확인하세요.','{k} 입력 — 보드에 청록색으로 켜졌습니다.','입력으로 켜진 키'],
+  vi:['Không phát hiện bàn phím','Điện thoại hoặc máy tính bảng không có bàn phím vật lý để kiểm tra. Kết nối bàn phím Bluetooth hoặc USB và nhấn phím của nó tại đây — hoặc kiểm tra bàn phím điện thoại trong ô gõ bên dưới, hoặc chạm các phím trên bảng để xem bố cục.','Kiểm tra bàn phím điện thoại','Chạm vào bảng','Đã hiểu','Kiểm tra bàn phím điện thoại','Chạm vào ô và gõ bằng bàn phím điện thoại. Phím tương ứng sáng màu xanh ngọc trên bảng. Giới hạn thật: bàn phím cảm ứng không gửi mọi mã phím vật lý, nên Fn, phím mũi tên và một số ký hiệu có thể không ghi nhận — không có nghĩa là hỏng. Website không đọc được nút âm lượng và nguồn.','Chạm vào đây và gõ…','Phím gõ gần nhất','Đang giữ','Đã nhấn (bàn phím thật)','Đã gõ (bàn phím điện thoại)','Chạm bằng tay','Vuốt ngang để xem toàn bộ bảng — phím đủ lớn để chạm.','Đã phát hiện bàn phím vật lý — nhấn phím và xem chúng sáng.','Đã gõ {k} — sáng xanh ngọc trên bảng.','phím sáng khi gõ'],
+  th:['ไม่พบคีย์บอร์ด','โทรศัพท์หรือแท็บเล็ตไม่มีคีย์บอร์ดจริงให้ทดสอบ เชื่อมต่อคีย์บอร์ด Bluetooth หรือ USB แล้วกดปุ่มที่นี่ หรือทดสอบคีย์บอร์ดมือถือในช่องพิมพ์ด้านล่าง หรือแตะปุ่มบนบอร์ดเพื่อดูเลย์เอาต์','ทดสอบคีย์บอร์ดมือถือของฉัน','แตะบอร์ด','เข้าใจแล้ว','ทดสอบคีย์บอร์ดมือถือ','แตะช่องแล้วพิมพ์ด้วยคีย์บอร์ดโทรศัพท์ ปุ่มที่ตรงกันจะสว่างสีเขียวอมฟ้าบนบอร์ด ข้อจำกัดตรง ๆ: คีย์บอร์ดสัมผัสไม่ส่งรหัสปุ่มจริงทุกปุ่ม ดังนั้น Fn ลูกศร และสัญลักษณ์บางตัวอาจไม่ถูกบันทึก ไม่ได้แปลว่าเสีย เว็บไซต์อ่านปุ่มเสียงและปุ่มเปิดปิดไม่ได้','แตะที่นี่แล้วพิมพ์…','ปุ่มที่พิมพ์ล่าสุด','กำลังกดอยู่','กดแล้ว (คีย์บอร์ดจริง)','พิมพ์แล้ว (คีย์บอร์ดมือถือ)','แตะด้วยมือ','ปัดด้านข้างเพื่อดูบอร์ดทั้งหมด ปุ่มใหญ่พอให้แตะ','พบคีย์บอร์ดจริงแล้ว กดปุ่มและดูปุ่มสว่าง','พิมพ์ {k} แล้ว สว่างสีเขียวอมฟ้าบนบอร์ด','ปุ่มที่สว่างจากการพิมพ์'],
+  pl:['Nie wykryto klawiatury','Telefon ani tablet nie mają fizycznej klawiatury do przetestowania. Podłącz klawiaturę Bluetooth lub USB i naciskaj jej klawisze tutaj — albo przetestuj klawiaturę telefonu w polu poniżej, albo dotykaj klawiszy planszy, aby sprawdzić układ.','Przetestuj klawiaturę telefonu','Dotykaj planszy','Rozumiem','Test klawiatury telefonu','Dotknij pola i pisz klawiaturą telefonu. Pasujące klawisze zapalą się na turkusowo. Uczciwe ograniczenie: klawiatura dotykowa nie wysyła każdego kodu fizycznego, więc Fn, strzałki i niektóre symbole mogą się nie zapisać — nie znaczy to, że są zepsute. Strona nie może czytać przycisków głośności ani zasilania.','Dotknij tutaj i pisz…','Ostatni wpisany klawisz','Wciśnięty teraz','Naciśnięty (prawdziwa klawiatura)','Wpisany (klawiatura telefonu)','Dotknięty ręcznie','Przesuń w bok, aby zobaczyć całą planszę — klawisze są dość duże do dotykania.','Wykryto fizyczną klawiaturę — naciskaj jej klawisze i patrz, jak się zapalają.','Wpisano {k} — zapalił się na turkusowo na planszy.','klawiszy zapalonych pisaniem'],
+  fa:['صفحه‌کلید پیدا نشد','گوشی یا تبلت صفحه‌کلید واقعی برای تست ندارد. صفحه‌کلید Bluetooth یا USB وصل کنید و کلیدهایش را اینجا فشار دهید — یا صفحه‌کلید گوشی را در کادر پایین تست کنید، یا کلیدهای تخته را لمس کنید تا چیدمان را ببینید.','تست صفحه‌کلید گوشی من','لمس تخته','فهمیدم','تست صفحه‌کلید گوشی','کادر را لمس کنید و با صفحه‌کلید گوشی تایپ کنید. کلیدهای متناظر روی تخته سبزآبی روشن می‌شوند. محدودیت صادقانه: صفحه‌کلید لمسی همه کدهای کلید واقعی را نمی‌فرستد، پس Fn، جهت‌ها و برخی نمادها شاید ثبت نشوند — یعنی خراب نیستند. وب‌سایت دکمه‌های صدا و روشن/خاموش را نمی‌خواند.','اینجا لمس و تایپ کنید…','آخرین کلید تایپ‌شده','اکنون نگه داشته شده','فشرده شده (صفحه‌کلید واقعی)','تایپ شده (صفحه‌کلید گوشی)','با دست لمس شده','برای دیدن همه تخته به پهلو بکشید — کلیدها برای لمس به‌اندازه کافی بزرگ‌اند.','صفحه‌کلید واقعی پیدا شد — کلیدهایش را فشار دهید و روشن شدنشان را ببینید.','{k} تایپ شد — روی تخته سبزآبی روشن شد.','کلید روشن‌شده با تایپ'],
+  ta:['விசைப்பலகை கண்டறியப்படவில்லை','தொலைபேசி அல்லது டேப்லெட்டில் சோதிக்க உண்மையான விசைப்பலகை இல்லை. Bluetooth அல்லது USB விசைப்பலகையை இணைத்து அதன் விசைகளை இங்கே அழுத்துங்கள் — அல்லது கீழே உள்ள பெட்டியில் மொபைல் விசைப்பலகையைச் சோதியுங்கள், அல்லது அமைப்பைப் பார்க்க பலகை விசைகளைத் தட்டுங்கள்.','என் மொபைல் விசைப்பலகையைச் சோதி','பலகையைத் தட்டு','புரிந்தது','மொபைல் விசைப்பலகை சோதனை','பெட்டியைத் தட்டி தொலைபேசி விசைப்பலகையில் தட்டச்சு செய்யுங்கள். பொருந்தும் விசைகள் பலகையில் பச்சை-நீலமாக ஒளிரும். நேர்மையான வரம்பு: தொடு விசைப்பலகை எல்லா உண்மை விசைக் குறியீடுகளையும் அனுப்பாது, எனவே Fn, அம்புகள், சில குறியீடுகள் பதிவாகாமல் போகலாம் — அவை பழுது என்று அர்த்தமல்ல. இணையதளம் ஒலி மற்றும் மின் பொத்தான்களைப் படிக்க முடியாது.','இங்கே தட்டி தட்டச்சு செய்…','கடைசியாக தட்டச்சு செய்த விசை','இப்போது அழுத்தப்பட்டுள்ளது','அழுத்தியது (உண்மை விசைப்பலகை)','தட்டச்சு செய்தது (மொபைல் விசைப்பலகை)','கையால் தட்டியது','முழு பலகையையும் பார்க்க பக்கவாட்டில் தள்ளுங்கள் — விசைகள் தட்டப் போதுமான பெரியவை.','உண்மை விசைப்பலகை கண்டறியப்பட்டது — அதன் விசைகளை அழுத்தி ஒளிர்வதைப் பாருங்கள்.','{k} தட்டச்சு செய்யப்பட்டது — பலகையில் பச்சை-நீலமாக ஒளிர்ந்தது.','தட்டச்சால் ஒளிர்ந்த விசைகள்'],
+  te:['కీబోర్డ్ కనిపించలేదు','ఫోన్ లేదా టాబ్లెట్‌లో పరీక్షించడానికి నిజమైన కీబోర్డ్ లేదు. Bluetooth లేదా USB కీబోర్డ్ కలిపి దాని కీలను ఇక్కడ నొక్కండి — లేదా కింద టైపింగ్ పెట్టెలో మొబైల్ కీబోర్డ్ పరీక్షించండి, లేదా అమరిక చూడటానికి బోర్డు కీలను నొక్కండి.','నా మొబైల్ కీబోర్డ్ పరీక్షించు','బోర్డు నొక్కు','అర్థమైంది','మొబైల్ కీబోర్డ్ పరీక్ష','పెట్టెను నొక్కి ఫోన్ కీబోర్డ్‌తో టైప్ చేయండి. సరిపోయే కీలు బోర్డుపై ఆకుపచ్చ-నీలంగా వెలిగుతాయి. నిజాయితీ పరిమితి: టచ్ కీబోర్డ్ ప్రతి నిజమైన కీ కోడ్ పంపదు, కాబట్టి Fn, బాణాలు, కొన్ని చిహ్నాలు నమోదు కాకపోవచ్చు — అవి పాడైనట్లు కాదు. వెబ్‌సైట్ వాల్యూమ్, పవర్ బటన్‌లు చదవలేదు.','ఇక్కడ నొక్కి టైప్ చేయండి…','చివరిగా టైప్ చేసిన కీ','ఇప్పుడు నొక్కి ఉంది','నొక్కింది (నిజమైన కీబోర్డ్)','టైప్ చేసింది (మొబైల్ కీబోర్డ్)','చేతితో నొక్కింది','మొత్తం బోర్డు చూడటానికి పక్కకు జరపండి — కీలు నొక్కడానికి సరిపడా పెద్దవి.','నిజమైన కీబోర్డ్ కనిపించింది — దాని కీలు నొక్కి వెలగడం చూడండి.','{k} టైప్ అయింది — బోర్డుపై ఆకుపచ్చ-నీలంగా వెలిగింది.','టైపింగ్‌తో వెలిగిన కీలు'],
+  mr:['कीबोर्ड सापडला नाही','फोन किंवा टॅब्लेटमध्ये चाचणीसाठी खरा कीबोर्ड नसतो. Bluetooth किंवा USB कीबोर्ड जोडून त्याच्या की इथे दाबा — किंवा खालील टायपिंग बॉक्समध्ये मोबाईल कीबोर्डची चाचणी करा, किंवा मांडणी पाहण्यासाठी बोर्डच्या की टॅप करा.','माझा मोबाईल कीबोर्ड तपासा','बोर्ड टॅप करा','समजले','मोबाईल कीबोर्ड चाचणी','बॉक्स टॅप करून फोनच्या कीबोर्डने टाइप करा. जुळणाऱ्या की बोर्डवर हिरव्या-निळ्या उजळतील. प्रामाणिक मर्यादा: टच कीबोर्ड प्रत्येक खरा की कोड पाठवत नाही, त्यामुळे Fn, बाण आणि काही चिन्हे नोंदवली जाणार नाहीत — म्हणजे ती बिघडलेली नाहीत. वेबसाइट व्हॉल्यूम आणि पॉवर बटणे वाचू शकत नाही.','इथे टॅप करून टाइप करा…','शेवटची टाइप केलेली की','आता दाबलेली','दाबलेली (खरा कीबोर्ड)','टाइप केलेली (मोबाईल कीबोर्ड)','हाताने टॅप केलेली','संपूर्ण बोर्ड पाहण्यासाठी बाजूला स्वाइप करा — की टॅप करण्याइतक्या मोठ्या आहेत.','खरा कीबोर्ड सापडला — त्याच्या की दाबा आणि उजळताना पहा.','{k} टाइप झाली — बोर्डवर हिरवी-निळी उजळली.','टाइपने उजळलेल्या की'],
+  gu:['કીબોર્ડ મળ્યું નહીં','ફોન કે ટેબ્લેટમાં ચકાસવા માટે સાચું કીબોર્ડ હોતું નથી. Bluetooth કે USB કીબોર્ડ જોડીને તેની કી અહીં દબાવો — અથવા નીચેના ટાઇપિંગ બોક્સમાં મોબાઇલ કીબોર્ડ ચકાસો, અથવા ગોઠવણ જોવા બોર્ડની કી ટેપ કરો.','મારું મોબાઇલ કીબોર્ડ ચકાસો','બોર્ડ ટેપ કરો','સમજાયું','મોબાઇલ કીબોર્ડ ચકાસણી','બોક્સ ટેપ કરીને ફોનના કીબોર્ડથી ટાઇપ કરો. મળતી કી બોર્ડ પર લીલી-વાદળી ચમકશે. સાચી મર્યાદા: ટચ કીબોર્ડ દરેક સાચો કી કોડ મોકલતું નથી, એટલે Fn, તીર અને કેટલાક ચિહ્નો નોંધાય નહીં — એટલે તે બગડેલા નથી. વેબસાઇટ વોલ્યુમ અને પાવર બટન વાંચી શકતી નથી.','અહીં ટેપ કરીને ટાઇપ કરો…','છેલ્લી ટાઇપ કરેલી કી','હમણાં દબાયેલી','દબાયેલી (સાચું કીબોર્ડ)','ટાઇપ કરેલી (મોબાઇલ કીબોર્ડ)','હાથે ટેપ કરેલી','આખું બોર્ડ જોવા બાજુમાં સ્વાઇપ કરો — કી ટેપ કરવા જેટલી મોટી છે.','સાચું કીબોર્ડ મળ્યું — તેની કી દબાવો અને ચમકતી જુઓ.','{k} ટાઇપ થઈ — બોર્ડ પર લીલી-વાદળી ચમકી.','ટાઇપથી ચમકેલી કી']
+  },
+  L:function(i){var a=this.i18n[CUR_LANG]||this.i18n.en;return a[i]!==undefined?a[i]:this.i18n.en[i]},
+  isTouchFirst:function(){
+    try{
+      var coarse=window.matchMedia('(pointer:coarse)').matches;
+      var fine=window.matchMedia('(any-pointer:fine)').matches;
+      if(coarse&&!fine)return true;
+      if(('ontouchstart' in window)&&navigator.maxTouchPoints>0&&window.innerWidth<=1024&&!fine)return true;
+    }catch(e){}
+    return false;
+  },
+  dismissNotice:function(){
+    var n=$('kbNotice');if(n)n.hidden=true;
+    try{localStorage.setItem('tfh-kb-mobile-notice','1')}catch(e){}
+  },
+  goType:function(){
+    this.dismissNotice();
+    var box=$('kbType');if(!box)return;
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+    setTimeout(function(){box.focus({preventScroll:true})},350);
+  },
+  goBoard:function(){
+    this.dismissNotice();
+    var b=$('kbScroll');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});
+  },
+  physicalDetected:function(){
+    var n=$('kbNotice');
+    if(n&&!n.hidden){n.hidden=true;this.msg(this.L(14))}
+  },
+  charCode:function(ch){
+    if(/^[a-zA-Z]$/.test(ch))return 'Key'+ch.toUpperCase();
+    if(/^[0-9]$/.test(ch))return 'Digit'+ch;
+    var map={' ':'Space','\n':'Enter','\t':'Tab','`':'Backquote','~':'Backquote','!':'Digit1','@':'Digit2','#':'Digit3','$':'Digit4','%':'Digit5','^':'Digit6','&':'Digit7','*':'Digit8','(':'Digit9',')':'Digit0','-':'Minus','_':'Minus','=':'Equal','+':'Equal','[':'BracketLeft','{':'BracketLeft',']':'BracketRight','}':'BracketRight','\\':'Backslash','|':'Backslash',';':'Semicolon',':':'Semicolon',"'":'Quote','"':'Quote',',':'Comma','<':'Comma','.':'Period','>':'Period','/':'Slash','?':'Slash'};
+    return map[ch]||null;
+  },
+  markTyped:function(code,label){
+    var st=this.state;
+    st.typed[code]=1;delete st.manual[code];st.typedPresses++;
+    st.last=label+' ('+code+')';
+    this.paint(code);this.stats();
+    var lt=$('kbLastTyped');if(lt)lt.textContent=label;
+    var tc=$('kbTypedCount');if(tc)tc.textContent=Object.keys(st.typed).length;
+    this.msg(this.L(15).replace('{k}',label));
+  },
+  typedInput:function(e){
+    var box=e.target,val=box.value,prev=this._prevType||'';
+    var i=0;while(i<prev.length&&i<val.length&&prev[i]===val[i])i++;
+    var j=0;while(j<prev.length-i&&j<val.length-i&&prev[prev.length-1-j]===val[val.length-1-j])j++;
+    var inserted=val.slice(i,val.length-j);
+    var removed=prev.slice(i,prev.length-j);
+    this._prevType=val;
+    if(inserted){
+      var self=this;
+      inserted.split('').forEach(function(ch){
+        var code=self.charCode(ch);
+        if(code)self.markTyped(code,ch===' '?'Space':ch.toUpperCase());
+        else{var lt=$('kbLastTyped');if(lt)lt.textContent=ch}
+      });
+    }else if(removed){
+      this.markTyped('Backspace','⌫ Back');
+    }
+  },
+  typedKey:function(e){
+    var specials=['Enter','Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'];
+    if(specials.indexOf(e.code)>=0&&this.labels[e.code]){
+      if(e.code==='Tab')e.preventDefault();
+      this.markTyped(e.code,this.labels[e.code]);
+    }
+  },
   state:null,
-  fresh:function(){return {tested:{},manual:{},held:{},counts:{},last:'—',maxTogether:0,presses:0}},
+  fresh:function(){return {tested:{},typed:{},manual:{},held:{},counts:{},last:'—',maxTogether:0,presses:0,typedPresses:0}},
   total:function(){var n=0;this.rows.forEach(function(r){n+=r.length});this.nav.forEach(function(k){if(k[0])n++});return n},
   controls:function(){
     var self=this;if(!this.state)this.state=this.fresh();
+    if(!this.state.typed)this.state.typed={};
+    this._prevType='';
     this.rows.concat([this.nav]).forEach(function(r){r.forEach(function(k){if(k[0])self.labels[k[0]]=k[1]})});
     setTimeout(function(){self.init()},0);
+    var kbSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M5.5 9.5h.01M9 9.5h.01M12.5 9.5h.01M16 9.5h.01M19 9.5h.01M5.5 12.5h.01M19 12.5h.01M8 15.5h8"/></svg>';
     return '<input type="hidden" id="kbResetHook" oninput="TOOL_MODULES[\'keyboard-test-online\'].resetState()"/>'
-    +'<p style="margin:0;font-size:15.5px"><strong>Press keys on your real keyboard.</strong> A key turns <strong>blue</strong> while you hold it and <strong>green</strong> once it has been pressed and released — green means that key works. Work through the whole board; anything still grey at the end is a key to check again.</p>'
+    +'<p style="margin:0;font-size:15.5px"><strong>Press keys on your real keyboard.</strong> A key turns <strong>blue</strong> while you hold it and <strong>green</strong> once it has been pressed and released — green means that key works. On a phone or tablet, use the mobile keyboard test below instead.</p>'
+    +'<div class="kbNotice" id="kbNotice" role="alertdialog" aria-labelledby="kbNoticeTitle" hidden>'
+    +'<span class="kbNoticeIcon">'+kbSvg+'</span>'
+    +'<div><h3 id="kbNoticeTitle">'+esc(this.L(0))+'</h3><p>'+esc(this.L(1))+'</p>'
+    +'<div class="kbNoticeBtns"><button type="button" class="btn" onclick="TOOL_MODULES[\'keyboard-test-online\'].goType()">'+esc(this.L(2))+'</button>'
+    +'<button type="button" class="btn ghost" onclick="TOOL_MODULES[\'keyboard-test-online\'].goBoard()">'+esc(this.L(3))+'</button>'
+    +'<button type="button" class="btn ghost" onclick="TOOL_MODULES[\'keyboard-test-online\'].dismissNotice()">'+esc(this.L(4))+'</button></div></div>'
+    +'<button type="button" class="kbNoticeX" aria-label="'+esc(this.L(4))+'" onclick="TOOL_MODULES[\'keyboard-test-online\'].dismissNotice()">✕</button></div>'
     +'<div class="statGrid"><div class="stat"><b id="kbCount">0 / '+this.total()+'</b><span>Keys tested</span></div><div class="stat"><b id="kbLast">—</b><span>Last key pressed</span></div><div class="stat"><b id="kbHeld">0</b><span>Held right now</span></div><div class="stat"><b id="kbMax">0</b><span>Most held together</span></div></div>'
-    +'<div class="kbWrap" id="kbBoard" onclick="TOOL_MODULES[\'keyboard-test-online\'].tap(event)"></div>'
-    +'<p id="kbMsg" style="margin:0;color:var(--muted);font-size:14.5px" role="status" aria-live="polite">Tip: hold several keys at once to see how many your keyboard can register together (key rollover). On a phone or tablet there is no physical keyboard to test — connect a Bluetooth keyboard, or tap keys on screen to mark them checked by hand (yellow).</p>'
+    +'<div class="kbScroll" id="kbScroll"><div class="kbWrap" id="kbBoard" onclick="TOOL_MODULES[\'keyboard-test-online\'].tap(event)"></div></div>'
+    +'<p class="kbSwipe">'+esc(this.L(13))+'</p>'
+    +'<div class="kbLegend"><span><i class="kbSw kbSwHeld"></i>'+esc(this.L(9))+'</span><span><i class="kbSw kbSwPressed"></i>'+esc(this.L(10))+'</span><span><i class="kbSw kbSwTyped"></i>'+esc(this.L(11))+'</span><span><i class="kbSw kbSwTapped"></i>'+esc(this.L(12))+'</span></div>'
+    +'<div class="kbTypePanel"><label for="kbType">'+esc(this.L(5))+'</label><p>'+esc(this.L(6))+'</p>'
+    +'<input id="kbType" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="'+esc(this.L(7))+'" oninput="TOOL_MODULES[\'keyboard-test-online\'].typedInput(event)" onkeydown="TOOL_MODULES[\'keyboard-test-online\'].typedKey(event)"/>'
+    +'<div class="kbTypeMeta"><span>'+esc(this.L(8))+': <b id="kbLastTyped">—</b></span><span><b id="kbTypedCount">'+Object.keys(this.state.typed).length+'</b> '+esc(this.L(16))+'</span></div></div>'
+    +'<p id="kbMsg" style="margin:0;color:var(--muted);font-size:14.5px" role="status" aria-live="polite">Tip: hold several keys at once to see how many your keyboard can register together (key rollover). Tapping a board key marks it checked by hand (yellow); typing in the mobile box lights keys teal.</p>'
     +'<div id="kbOut"></div>';
   },
   keyHTML:function(k){
     if(!k[0])return '<span class="kbKey blank"></span>';
-    var st=this.state,cls='kbKey'+(st.held[k[0]]?' held':(st.tested[k[0]]?' tested':(st.manual[k[0]]?' manual':'')));
+    var st=this.state,cls='kbKey'+(st.held[k[0]]?' held':(st.tested[k[0]]?' tested':((st.typed&&st.typed[k[0]])?' typed':(st.manual[k[0]]?' manual':''))));
     return '<span class="'+cls+'" data-code="'+k[0]+'" style="flex-grow:'+(k[2]||1)+'" title="'+esc(k[0])+'">'+esc(k[1])+'</span>';
   },
   render:function(){
@@ -6639,8 +6804,9 @@ var TOOL_MODULES={
     this.stats();
   },
   stats:function(){
-    var st=this.state,n=Object.keys(st.tested).length,m=Object.keys(st.manual).length;
-    var c=$('kbCount');if(c)c.textContent=(n+m)+' / '+this.total()+(m?' ('+n+' pressed, '+m+' by hand)':'');
+    var st=this.state,n=Object.keys(st.tested).length,ty=Object.keys(st.typed||{}).length,m=Object.keys(st.manual).length;
+    var seen={};[st.tested,st.typed||{},st.manual].forEach(function(o){Object.keys(o).forEach(function(k){seen[k]=1})});
+    var c=$('kbCount');if(c)c.textContent=Object.keys(seen).length+' / '+this.total()+((ty||m)?' ('+n+' pressed, '+ty+' typed, '+m+' by hand)':'');
     var l=$('kbLast');if(l)l.textContent=st.last;
     var h=$('kbHeld');if(h)h.textContent=Object.keys(st.held).length;
     var x=$('kbMax');if(x)x.textContent=st.maxTogether;
@@ -6648,10 +6814,17 @@ var TOOL_MODULES={
   msg:function(t){var m=$('kbMsg');if(m)m.textContent=t},
   paint:function(code){
     var el=document.querySelector('#kbBoard [data-code="'+code+'"]');if(!el)return;var st=this.state;
-    el.className='kbKey'+(st.held[code]?' held':(st.tested[code]?' tested':(st.manual[code]?' manual':'')));
+    el.className='kbKey'+(st.held[code]?' held':(st.tested[code]?' tested':((st.typed&&st.typed[code])?' typed':(st.manual[code]?' manual':''))));
   },
   init:function(){
     this.render();
+    var notice=$('kbNotice');
+    if(notice){
+      var dismissed=false;
+      try{dismissed=localStorage.getItem('tfh-kb-mobile-notice')==='1'}catch(e){}
+      var anyTested=Object.keys(this.state.tested).length>0;
+      notice.hidden=!(this.isTouchFirst()&&!dismissed&&!anyTested);
+    }
     if(this._wired)return;this._wired=true;var self=this;
     document.addEventListener('keydown',function(e){
       if(!cur||cur.id!=='keyboard-test-online'||!$('kbBoard'))return;
@@ -6659,6 +6832,7 @@ var TOOL_MODULES={
       if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
       if(['Tab','Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','F1','F3','F5','F7','Quote','Slash'].indexOf(e.code)>=0)e.preventDefault();
       if(e.repeat)return;
+      self.physicalDetected();
       var st=self.state;
       st.held[e.code]=Date.now();st.presses++;
       st.counts[e.code]=(st.counts[e.code]||0)+1;
@@ -6686,40 +6860,48 @@ var TOOL_MODULES={
     var el=e.target.closest?e.target.closest('.kbKey'):null;
     if(!el||!el.getAttribute('data-code'))return;
     var code=el.getAttribute('data-code'),st=this.state;
-    if(st.tested[code])return;
+    if(st.tested[code]||(st.typed&&st.typed[code])){this.msg((this.labels[code]||code)+' is already lit — it has been '+(st.tested[code]?'pressed on a real keyboard.':'typed on the mobile keyboard.'));return}
     if(st.manual[code])delete st.manual[code];else st.manual[code]=1;
     this.paint(code);this.stats();
     this.msg(st.manual[code]?(this.labels[code]||code)+' marked checked by hand (yellow). Pressing it on a real keyboard turns it green instead.':'Hand mark removed from '+(this.labels[code]||code)+'.');
   },
   resetState:function(){
-    this.state=this.fresh();this.render();
-    this.msg('Cleared. Press keys on your real keyboard — blue while held, green once released and working.');
+    this.state=this.fresh();this._prevType='';this.render();
+    var box=$('kbType');if(box)box.value='';
+    var lt=$('kbLastTyped');if(lt)lt.textContent='—';
+    var tc=$('kbTypedCount');if(tc)tc.textContent='0';
+    var out=$('kbOut');if(out)out.innerHTML='';
+    this.msg('Cleared. Press keys on your real keyboard, type in the mobile box, or tap the board to start again.');
   },
   run:function(files,U){
-    var st=this.state,tested=Object.keys(st.tested),manual=Object.keys(st.manual),total=this.total();
-    if(!tested.length&&!manual.length){U.fail('Press a few keys on your keyboard first — each one turns green when it works — then press the summary button.');return}
+    var st=this.state,tested=Object.keys(st.tested),typed=Object.keys(st.typed||{}),manual=Object.keys(st.manual),total=this.total();
+    var seenAll={};[st.tested,st.typed||{},st.manual].forEach(function(o){Object.keys(o).forEach(function(k){seenAll[k]=1})});var litCount=Object.keys(seenAll).length;
+    if(!litCount){U.fail('Press a few keys first — on a real keyboard, in the mobile typing box, or by tapping the board — then press the summary button.');return}
     var self=this,untested=[];
-    this.rows.concat([this.nav]).forEach(function(r){r.forEach(function(k){if(k[0]&&!st.tested[k[0]]&&!st.manual[k[0]])untested.push(self.labels[k[0]]||k[0])})});
+    this.rows.concat([this.nav]).forEach(function(r){r.forEach(function(k){if(k[0]&&!seenAll[k[0]])untested.push(self.labels[k[0]]||k[0])})});
     var lines=['KEYBOARD TEST ONLINE — SUMMARY',
-      'Keys tested: '+(tested.length+manual.length)+' of '+total+' ('+tested.length+' pressed on the keyboard, '+manual.length+' marked by hand)',
-      'Total key presses: '+st.presses,
+      'Keys tested: '+litCount+' of '+total+' ('+tested.length+' pressed on a real keyboard, '+typed.length+' typed on the mobile keyboard, '+manual.length+' tapped by hand)',
+      'Total real key presses: '+st.presses,
+      'Total typed characters: '+(st.typedPresses||0),
       'Most keys held together: '+st.maxTogether,
       untested.length?'Not tested yet: '+untested.join(', '):'Every key on the board was tested.'];
-    var html='<div class="statGrid"><div class="stat"><b>'+(tested.length+manual.length)+' / '+total+'</b><span>Keys tested</span></div>'
-      +'<div class="stat"><b>'+st.presses+'</b><span>Total presses</span></div>'
+    var html='<div class="statGrid"><div class="stat"><b>'+litCount+' / '+total+'</b><span>Keys tested</span></div>'
+      +'<div class="stat"><b>'+tested.length+'</b><span>Pressed (real)</span></div>'
+      +'<div class="stat"><b>'+typed.length+'</b><span>Typed (mobile)</span></div>'
+      +'<div class="stat"><b>'+manual.length+'</b><span>Tapped by hand</span></div>'
       +'<div class="stat"><b>'+st.maxTogether+'</b><span>Most held together</span></div></div>'
       +(untested.length?'<p style="margin:12px 0 0;font-size:14.5px"><strong>Not tested yet ('+untested.length+'):</strong> '+esc(untested.join(', '))+'. Press each one — if a key never turns green after a few firm presses, it may be faulty, stuck, or remapped by software.</p>'
         :'<p style="margin:12px 0 0;font-size:14.5px"><strong>Every key on the board works.</strong> If typing still feels wrong, check your keyboard language/layout in your device settings.</p>');
     TFH_RESULT_TEXT['keyboard-test-online']=lines.join('\n');
     $('kbOut').innerHTML=html+resultActions('keyboard-test-online','keyboard-test-online',true);
-    U.done(new Blob([lines.join('\n')],{type:'text/plain'}),'keyboard-test-summary.txt','Tested '+(tested.length+manual.length)+' of '+total+' keys — full summary above.');
+    U.done(new Blob([lines.join('\n')],{type:'text/plain'}),'keyboard-test-summary.txt','Tested '+litCount+' of '+total+' keys — full summary above.');
   },
-  guide:'<div class="enterGuide"><h3>What to do</h3><dl><dt>Press every key</dt><dd>Click or tap anywhere on this page first so it has focus, then press each key on your real keyboard one by one. Blue = held right now, green = pressed and released, so it works.</dd><dt>Hold keys together</dt><dd>Hold 4, 6, then more keys at once. The “most held together” counter shows your keyboard rollover — gaming keyboards register many, basic ones stop around 6.</dd><dt>On a phone or tablet</dt><dd>There is no physical keyboard to test. Connect a Bluetooth keyboard and press its keys, or tap the on-screen keys to mark them checked by hand (yellow) as a checklist.</dd><dt>Keys that never light up</dt><dd>Some combinations are reserved by the browser or operating system (for example Ctrl+W closes the tab) and can never reach this page. The Fn key on laptops also sends nothing by itself — test Fn combinations by what they do, like brightness.</dd></dl></div>',
+  guide:'<div class="enterGuide"><h3>What to do</h3><dl><dt>Press every key</dt><dd>Click or tap anywhere on this page first so it has focus, then press each key on your real keyboard one by one. Blue = held right now, green = pressed and released, so it works.</dd><dt>Hold keys together</dt><dd>Hold 4, 6, then more keys at once. The “most held together” counter shows your keyboard rollover — gaming keyboards register many, basic ones stop around 6.</dd><dt>On a phone or tablet</dt><dd>There is no physical keyboard to test, so the tool says so clearly. Connect a Bluetooth or USB keyboard and press its keys for a real test, type in the mobile keyboard box to light keys teal, or tap the on-screen keys to mark them checked by hand (yellow). Volume and power buttons cannot be read by a website.</dd><dt>Keys that never light up</dt><dd>Some combinations are reserved by the browser or operating system (for example Ctrl+W closes the tab) and can never reach this page. The Fn key on laptops also sends nothing by itself — test Fn combinations by what they do, like brightness.</dd></dl></div>',
   howto:'<ol><li>Click on the page, then press every key on your keyboard one by one.</li><li>Watch each key turn blue while held and green once released — green means it works.</li><li>Hold several keys together to check rollover, then press “Show my keyboard summary”.</li></ol><p><strong>Reading the result:</strong> grey keys were never registered. Press a grey key firmly a few times; if it stays grey, clean around it, try another USB port or fresh batteries, and check it is not remapped in software. A key that stays blue after you let go is stuck — the tool warns you if a key is held for over 11 seconds. <strong>Worked example:</strong> if you test 79 of 84 keys and only F9–F12 and Menu stay grey, your typing keys are fine — those few may need Fn held with them on a laptop, which is normal.</p>',
   faqs:[['How do I test if my keyboard keys are working?','Press each key while this page is open. A working key turns blue while held and green when released. Any key that stays grey after a few firm presses is not reaching the computer.'],
   ['Why does a key stay blue after I let go?','That key is probably stuck — dirt or a worn switch is keeping it pressed. Tap it repeatedly, clean around it with the keyboard unplugged, and test again. The tool warns you after 11 seconds.'],
   ['What is key rollover and how many keys should register together?','Rollover is how many keys the keyboard can report at the same time. Basic keyboards manage about 6; gaming keyboards often manage every key (NKRO). Hold keys together here and read the counter.'],
-  ['Can I test a phone or tablet keyboard here?','A touchscreen keyboard cannot be tested this way — there are no physical switches. Connect a Bluetooth keyboard to test it for real, or tap the on-screen keys as a hand checklist.'],
+  ['Can I test a phone or tablet keyboard here?','Yes — in the mobile keyboard test box. Tap it, type with your phone keyboard, and matching keys light up teal. A touch keyboard does not send every physical key code, so Fn, arrows and some symbols may not register; that does not mean they are broken. To test a real keyboard, connect it by Bluetooth or USB and press its keys. Volume and power buttons cannot be read by a website.'],
   ['Why do some shortcuts close the tab or do nothing?','Browsers and operating systems reserve combinations like Ctrl+W, Alt+Tab and the Windows key before any web page can see them. That is normal and does not mean the keys are broken.']],
   related:['mouse-test-online','dead-pixel-test-online','character-counter']
 },
