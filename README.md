@@ -21,7 +21,7 @@ AdSense-ready (29 Nov 2026): Terms of Service and Disclaimer pages added, Privac
 
 Tool-page layout (29 Nov 2026): each tool page is a standalone page — TOP only clean and clear design (tool first), SEO keywords and FAQs at the LAST / bottom. Refined 29 Nov 2026, following best-performing tool sites (structure only, no copying): top ONLY the tool, then in order — (1) How to use, (2) SEO / About this tool, (3) Related tools, (4) FAQs last.
 
-Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (73 URLs as of 11 Dec 2026) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
+Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own real standalone page now, 100%): each tool is a real static page at the repo root (`/<tool-slug>/index.html`), with its own title/meta/canonical/hreflang-25/JSON-LD, plus `sitemap.xml` (78 URLs as of 11 Dec 2026 late night) and `robots.txt`. The live GitHub Pages site now serves these standalone pages. The single-file web-app export is kept as a backup at `site/toolforgehub.html`. Generator source (build scripts + config) is kept under `build/` — change `build/site.config.json` `baseUrl` to point the site at a new .com later, re-run `node build/build.mjs`, push. External Auditor corrections applied 30 Nov 2026 (unbuilt calculator names removed from legal pages, exactly 1 H1 per page, 4 links fixed, 0 empty hrefs); `verify.mjs` ALL CHECKS PASSED, 34/34 tool pages render.
 
 1 Dec 2026: 3 NEW tools built (compress image to 20KB / 50KB / 200KB, tools #35–37) — the web-app export at `site/toolforgehub.html` now has 37 tools, plus homepage polish (spacing, category filters, cards). Their standalone pages are not generated yet — the standalone site at the repo root still has 34 tool pages until the Building Agent runs the standalone rebuild; the next sync will pick those pages up.
 
@@ -46,10 +46,11 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 11 Dec 2026 (night, Zain's order — live tonight, not waiting for 12 Dec): buttons fix + colourful bigger icons / whole-theme upgrade applied to all 67 tools (clean white base, colourful category accents, bigger solid-colour icons with white glyphs, smooth transitions, black footer — original design, iLovePDF/iLoveIMG style inspiration only) + Share/Print fix; standalone site regenerated and verified, sitemap still 73 URLs. Reports: `reports/colourful-bigger-icons-2026-12-11.md`, `reports/share-print-fix-2026-12-11.md`, `reports/monetization-check-2026-12-11.md`, `reports/medical-test-tools-plan-2026-12-11.md`. Open flag: real-phone verification still owed.
 
+11 Dec 2026 (late night, Zain's order — extra 5 hardware/medical tools live tonight, separate from scheduled tasks): 5 NEW tools built (keyboard test online — #68, CBC report normal range checker — #69, dead pixel test online — #70, blood pressure checker by age — #71, mouse test online — #72), site total now 72 tools, sitemap 78 URLs. First hardware + medical tools (Zain's personal pick / idea); medical tools are client-side interpreters only with disclaimer, never diagnose. Standalone regenerated, all checks passed. Report: `reports/hardware-medical-keyword-report-2026-12-11.md`. Open flag: real-phone verification still owed.
 
 ## The site
 
-- 67 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
+- 72 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.
 - Multilingual (Phase 1): 25 languages — English default, language
   switcher on every page, choice remembered (`tfh-lang`), RTL for
   Arabic, Urdu and Persian. English SEO first, then translated SEO.
@@ -62,7 +63,7 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 - Same kinds of tools as iLovePDF, but targeting low-competition,
   long-tail keywords — NOT head keywords owned by big brands.
 
-## Tools in this snapshot (67)
+## Tools in this snapshot (72)
 
 1. Compress PDF below 100kb for email — `/compress-pdf-below-100kb-for-email`
 2. Merge 2 PDF files online free without signup — `/merge-2-pdf-files-online-free-without-signup`
@@ -144,13 +145,13 @@ only. Nothing is faked.
 
 ## Files in this repo
 
-- `index.html` — standalone homepage (67 tools, 25 languages)
-- `<tool-slug>/index.html` — one real standalone page per tool (67 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
+- `index.html` — standalone homepage (72 tools, 25 languages)
+- `<tool-slug>/index.html` — one real standalone page per tool (72 tools) + `about/`, `contact/`, `privacy/`, `terms/`, `disclaimer/` info pages
 - `404.html` — custom 404 page (new 2 Dec 2026)
 - `assets/app.css`, `assets/app.js` — shared standalone-site stylesheet and script
 - `assets/favicon.svg` — site favicon (new 2 Dec 2026); `assets/favicon.ico` and `assets/og-image.png` (social preview, 1200×630) are in the local backup but binary, so not pushed by this sync route — see note above
-- `sitemap.xml` (73 URLs), `robots.txt` — search-engine files for the standalone site
-- `site/toolforgehub.html` — single-file web-app export, 67 tools (synced 11 Dec 2026)
+- `sitemap.xml` (78 URLs), `robots.txt` — search-engine files for the standalone site
+- `site/toolforgehub.html` — single-file web-app export, 72 tools (synced 11 Dec 2026 late night)
 - `build/` — standalone-site generator source: `build.mjs`, `verify.mjs`, `spotcheck.mjs`, `bmr-check.mjs`, `click-test-2026-12-01.mjs`, `live-click-repro.mjs`, `live-gotool-probe.mjs`, `verify-fixes-2026-11-30.mjs`, `verify-fixes-2026-12-04.mjs`, `verify-2026-12-09.cjs`, `verify-e2e-2026-12-09.cjs`, `verify-2026-12-10.cjs`, `package.json`, `package-lock.json`, `site.config.json`, `STANDALONE-README.md`
 - `reports/keyword-hunting-report.txt` — Keyword Agent's 40 low-competition long-tail keywords, Top 10 starters
 - `reports/domain-hosting-report.txt` — Domain Hosting Agent's domain + hosting research
@@ -197,5 +198,5 @@ only. Nothing is faked.
 
 ## Status
 
-- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 67-tool standalone site once this push lands; web-app export also at 67 tools
+- Domain: NOT bought yet. Hosting: GitHub Pages (FREE), live at https://xain1818.github.io/khansaab/ — serving the 72-tool standalone site once this push lands; web-app export also at 72 tools
 - This repo is PUBLIC (made public by Zain 29 Nov 2026 to enable free GitHub Pages).
