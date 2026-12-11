@@ -1,0 +1,9 @@
+# Monetization weekly check — Fri 11 Dec 2026 (first weekly run)
+Checked live https://xain1818.github.io/khansaab/ + local standalone site vs checklist (found at ~/workspace/goals/monetization-adsense-approval/hidden_files/adsense-application-checklist-2026-11-29.md — note folder name differs from cron body path).
+- Live: 67 tools, sitemap 73 URLs (home + 67 tools + about/contact/privacy/terms/disclaimer), robots.txt allows all + sitemap line, HTTPS.
+- About/Contact/Privacy/Terms/Disclaimer present live with contact email; Privacy/Terms last updated 29 Nov, Disclaimer 30 Nov 2026. Privacy already covers future AdSense cookies/opt-out/EEA-UK consent.
+- Sample new tool (profit-margin-calculator) live: own title/meta description, how-to, about, related, FAQs — original substantial content. No "under construction" hits, no ad code (adsbygoogle/ca-pub- = 0), no secret-pattern hits in site code, viewport meta present. Mobile/fast: not re-measured this run (not verified beyond existing checks).
+- Minor gap (not a blocker): Privacy does not yet mention the new Report a bug form (optional name, visitor's own email app, screenshot stays on device). Recommend Building Agent add 2-3 lines + bump date before applying. Disclaimer calculator list names only 5 calculators; generic wording covers the rest, could refresh.
+- Blockers unchanged: (a) no custom .com bought — do not apply on github.io; (b) Search Console not set up (needs .com); (c) ~2 weeks indexed after domain live. No ads.txt (correct — only after approval with publisher ID). No new blocker found.
+- Changed since Fri 4 Dec: 46 -> 67 tools (+21, 3/day), deep translation Phase 2 to tools 11-37, Report a bug live, Running Pace time fix, security fixes. Traffic/ranking/earnings: not verified, none claimed.
+- Nothing bought, no AdSense account/application/ad code. khan saab to email report to Zain.
