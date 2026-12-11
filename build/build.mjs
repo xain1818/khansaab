@@ -88,7 +88,7 @@ js = js.replace(
 // `t` in global scope at click time (ReferenceError: t is not defined) and
 // every homepage card click silently did nothing on the live site.
 if (!js.includes("location.hash=\\'#/'+t.slug+'\\'")) throw new Error('cardHTML onclick not found — source changed');
-js = js.replace("location.hash=\\'#/'+t.slug+'\\'", "__goTool(\\''+t.slug+'\\')");
+js = js.replaceAll("location.hash=\\'#/'+t.slug+'\\'", "__goTool(\\''+t.slug+'\\')");
 js = routePatch + js;
 // L2 (30 Nov 2026): how-to/SEO text inside tool modules links to other tools
 // with hash hrefs (href="#/slug"). On standalone pages __PAGE_SLUG wins over
@@ -216,8 +216,15 @@ function relatedTools(t) {
     : REGISTRY.filter(x => x.id !== t.id).slice(0, 3);
   return list;
 }
+const TOOL_ICON_S = evalDeclarator('TOOL_ICON'); // 11 Dec 2026: unique icon per tool
+const TOOL_COLOR_S = evalDeclarator('TOOL_COLOR'); // 11 Dec 2026: solid colour per tool
+function iconDiv(t) {
+  const svg = TOOL_ICON_S[t.id] || IC_MAP[CAT_ICON_S[t.cat]] || IC_MAP.text;
+  const bg = TOOL_COLOR_S[t.id] ? ` style="background:${TOOL_COLOR_S[t.id]}"` : '';
+  return `<div class="ic"${bg}>${svg}</div>`;
+}
 function cardStatic(rel, t) {
-  return `<article class="card"><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none"><div class="ic">${IC_MAP[CAT_ICON_S[t.cat]] || IC_MAP.text}</div><h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p><span class="slug">/${t.slug}</span></a></article>`;
+  return `<article class="card"><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p><span class="slug">/${t.slug}</span></a></article>`;
 }
 
 // ---- T5 (30 Nov 2026): static homepage grid --------------------------------
@@ -242,7 +249,7 @@ function homeCardStatic(t) {
   const badge = t.partial ? `<span class="badge partial">${esc(UI_EN.badgePartial)}</span>`
     : t.isNew ? `<span class="badge new">${esc(UI_EN.badgeNew)}</span>`
     : `<span class="badge">${esc(UI_EN.badgeOk)}</span>`;
-  return `<a class="card" href="${t.slug}/" style="color:inherit"><div class="ic">${IC_MAP[CAT_ICON_S[t.cat]] || IC_MAP.text}</div><h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p>${badge}<span class="slug">/${t.slug}</span></a>`;
+  return `<a class="card" href="${t.slug}/" style="color:inherit">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p>${badge}<span class="slug">/${t.slug}</span></a>`;
 }
 function homeGridStatic() {
   let html = '';
