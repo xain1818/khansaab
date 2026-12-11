@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<script>/* Dark/light switch (11 Dec 2026): apply the visitor's saved choice
+   before first paint; first visit follows the system preference. */
+(function(){var t='light';try{var saved=localStorage.getItem('tfh-theme');if(saved==='dark'||saved==='light')t=saved;else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t})();</script>
 <meta name="robots" content="noindex"/>
 <title>Page not found — ToolForgeHub</title>
 <meta name="description" content="This page does not exist on ToolForgeHub. Go back to the homepage or search for the tool you need."/>
@@ -27,5 +30,72 @@
 </div></div></main>
 <footer><div class="wrap footerGrid"><div><strong style="color:var(--ink)">ToolForgeHub</strong> — <span data-i18n="footerTag">free online tools — PDF, image, calculator, text and more, no signup.</span><br/><span data-i18n="footerNote">Free tools for everyday jobs.</span></div><div><a href="https://xain1818.github.io/khansaab/about/" data-i18n="navAbout">About</a> · <a href="https://xain1818.github.io/khansaab/contact/" data-i18n="navContact">Contact</a> · <a href="https://xain1818.github.io/khansaab/privacy/" data-i18n="navPrivacy">Privacy</a> · <a href="https://xain1818.github.io/khansaab/terms/" data-i18n="navTerms">Terms</a> · <a href="https://xain1818.github.io/khansaab/disclaimer/" data-i18n="navDisclaimer">Disclaimer</a> · <a href="https://xain1818.github.io/khansaab/" data-i18n="navAll">All tools</a></div></div></footer>
 <script>document.getElementById('langSelect').addEventListener('change',function(e){location.href='https://xain1818.github.io/khansaab/?lang='+e.target.value;});</script>
+<script>/* Dark/light switch (11 Dec 2026, Zain): one tap in the header,
+   remembered on this device only ('tfh-theme', never sent anywhere),
+   system preference on first visit and followed live until the
+   visitor makes their own choice. Label in all 25 site languages.
+   MUST stay inside this main script: build.mjs copies only this
+   script to assets/app.js — as a separate <script> it was dropped
+   from the standalone site and the button was dead (Tester 11 Dec). */
+(function(){
+  var LABELS={
+    en:['Switch to dark mode','Switch to light mode','Dark','Light'],
+    es:['Cambiar a modo oscuro','Cambiar a modo claro','Oscuro','Claro'],
+    hi:['डार्क मोड पर जाएँ','लाइट मोड पर जाएँ','डार्क','लाइट'],
+    zh:['切换到深色模式','切换到浅色模式','深色','浅色'],
+    ar:['التبديل إلى الوضع الداكن','التبديل إلى الوضع الفاتح','داكن','فاتح'],
+    pt:['Mudar para o modo escuro','Mudar para o modo claro','Escuro','Claro'],
+    bn:['ডার্ক মোডে যান','লাইট মোডে যান','ডার্ক','লাইট'],
+    ru:['Включить тёмную тему','Включить светлую тему','Тёмная','Светлая'],
+    ja:['ダークモードに切り替え','ライトモードに切り替え','ダーク','ライト'],
+    de:['Zum dunklen Modus wechseln','Zum hellen Modus wechseln','Dunkel','Hell'],
+    fr:['Passer au mode sombre','Passer au mode clair','Sombre','Clair'],
+    ur:['ڈارک موڈ پر جائیں','لائٹ موڈ پر جائیں','ڈارک','لائٹ'],
+    id:['Beralih ke mode gelap','Beralih ke mode terang','Gelap','Terang'],
+    tr:['Koyu moda geç','Açık moda geç','Koyu','Açık'],
+    it:['Passa alla modalità scura','Passa alla modalità chiara','Scura','Chiara'],
+    nl:['Schakel naar donkere modus','Schakel naar lichte modus','Donker','Licht'],
+    ko:['다크 모드로 전환','라이트 모드로 전환','다크','라이트'],
+    vi:['Chuyển sang chế độ tối','Chuyển sang chế độ sáng','Tối','Sáng'],
+    th:['สลับเป็นโหมดมืด','สลับเป็นโหมดสว่าง','มืด','สว่าง'],
+    pl:['Przełącz na tryb ciemny','Przełącz na tryb jasny','Ciemny','Jasny'],
+    fa:['تغییر به حالت تیره','تغییر به حالت روشن','تیره','روشن'],
+    ta:['டார்க் பயன்முறைக்கு மாறு','லைட் பயன்முறைக்கு மாறு','டார்க்','லைட்'],
+    te:['డార్క్ మోడ్‌కు మారండి','లైట్ మోడ్‌కు మారండి','డార్క్','లైట్'],
+    mr:['डार्क मोडवर जा','लाइट मोडवर जा','डार्क','लाइट'],
+    gu:['ડાર્ક મોડ પર જાઓ','લાઇટ મોડ પર જાઓ','ડાર્ક','લાઇટ']
+  };
+  var btn=document.getElementById('themeToggle');
+  var txt=document.getElementById('themeToggleText');
+  var lang='en';
+  function current(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'}
+  function paint(){
+    if(!btn)return;
+    var dark=current()==='dark';
+    var L=LABELS[lang]||LABELS.en;
+    var label=dark?L[1]:L[0];
+    btn.setAttribute('aria-label',label);
+    btn.setAttribute('title',label);
+    btn.setAttribute('aria-pressed',dark?'true':'false');
+    if(txt)txt.textContent=dark?L[3]:L[2];
+  }
+  function apply(theme,save){
+    document.documentElement.setAttribute('data-theme',theme);
+    document.documentElement.style.colorScheme=theme;
+    if(save){try{localStorage.setItem('tfh-theme',theme)}catch(e){}}
+    paint();
+  }
+  window.__tfhThemeLabel=function(l){lang=LABELS[l]?l:'en';paint()};
+  if(btn)btn.addEventListener('click',function(){apply(current()==='dark'?'light':'dark',true)});
+  /* Follow the system live only while the visitor has not chosen. */
+  try{
+    var mq=window.matchMedia('(prefers-color-scheme: dark)');
+    var onSys=function(e){var saved=null;try{saved=localStorage.getItem('tfh-theme')}catch(err){}if(saved!=='dark'&&saved!=='light')apply(e.matches?'dark':'light',false)};
+    if(mq.addEventListener)mq.addEventListener('change',onSys);
+    else if(mq.addListener)mq.addListener(onSys);
+  }catch(e){}
+  try{var sl=localStorage.getItem('tfh-lang');if(sl&&LABELS[sl])lang=sl}catch(e){}
+  paint();
+})();</script>
 </body>
 </html>

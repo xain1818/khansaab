@@ -60,6 +60,15 @@ css += '\na.card{color:inherit}a.card:hover{text-decoration:none}\n';
 css += '.hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}\n';
 css += '.prose .infoH1{font-size:clamp(27px,4.4vw,34px);letter-spacing:-.018em;line-height:1.2;font-weight:700;color:var(--ink);margin:.67em 0}\n';
 let js = mainScript;
+// Tester 11 Dec 2026 (dead theme toggle): the dark/light handler once lived
+// in a SECOND <script> after the main one. Only the main script is copied
+// to assets/app.js and transformPage() swallowed the second script, so the
+// live button had no handler at all. Fail the build loudly if that ever
+// recurs instead of silently shipping a dead button again.
+if (!js.includes("document.getElementById('themeToggle')") || !js.includes("localStorage.setItem('tfh-theme'"))
+  throw new Error('theme toggle handler missing from main script — it must live inside the main <script>, not a separate one');
+if (src.slice(mainScriptEnd).includes('<script'))
+  throw new Error('extra <script> after the main script — build.mjs only copies the main script to assets/app.js, so it would be silently dropped; merge it into the main script');
 
 // ---- patch the app JS for pretty URLs (hash -> real paths) ----
 // 1) Router: prefer the page's own slug (set by a tiny boot script), then hash
@@ -374,6 +383,13 @@ for (const info of INFO) {
 // sends the visitor home with ?q= (handled by the ?q= patch above).
 // Not in the sitemap, noindex, no canonical.
 {
+  // Tester 11 Dec 2026: the 404 header carries the theme toggle too, but
+  // this static page loads no app.js — inline the same pre-paint + toggle
+  // code from the source so the button is not dead here either.
+  const prePaint = src.match(/<script>\/\* Dark\/light switch \(11 Dec 2026\):[\s\S]*?<\/script>/);
+  if (!prePaint) throw new Error('theme pre-paint script not found in source head');
+  const themeJs = mainScript.slice(mainScript.indexOf('/* Dark/light switch (11 Dec 2026, Zain):')).trim();
+  if (!themeJs.includes("btn.addEventListener('click'")) throw new Error('theme toggle code not found at end of main script');
   const headerHtml = src.slice(src.indexOf('<header>'), src.indexOf('</header>') + '</header>'.length);
   const footerHtml = src.slice(src.indexOf('<footer>'), src.indexOf('</footer>') + '</footer>'.length);
   const absolutize = (html) => html.replace(/href="#\/([^"]*)"/g, (m, t) => {
@@ -385,6 +401,7 @@ for (const info of INFO) {
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+${prePaint[0]}
 <meta name="robots" content="noindex"/>
 <title>Page not found — ToolForgeHub</title>
 <meta name="description" content="This page does not exist on ToolForgeHub. Go back to the homepage or search for the tool you need."/>
@@ -406,6 +423,7 @@ ${absolutize(headerHtml)}
 </div></div></main>
 ${absolutize(footerHtml)}
 <script>document.getElementById('langSelect').addEventListener('change',function(e){location.href='${BASE}/?lang='+e.target.value;});</script>
+<script>${themeJs}</script>
 </body>
 </html>
 `;

@@ -54,6 +54,8 @@ Standalone pages live (30 Nov 2026, Zain's order: build every tool as its own re
 
 11 Dec 2026 (late night 4, Zain's order — warm coral orange brand live tonight): Zain chose a warm coral orange brand colour (dislikes blue) with beautiful contrast — calm neutral professional base kept, coral brand (#bc3f21 light / #ff9a7a dark), muted category accents, soft-tinted icon tiles, dark/light switch on every page. Site still 72 tools, sitemap 78 URLs. Standalone regenerated, all checks passed. Open flag: real-phone verification still owed.
 
+12 Dec 2026 (night, Tester extra run): dark/light theme toggle was DEAD on every page (handler sat in a second script that build.mjs dropped) — merged into the main script, build guard added, 404 toggle inlined; stale medical result fixed (SharedUtils.fail() now clears all result areas, so CBC/BP invalid input no longer leaves the previous result displayed). Tester re-verified: theme toggles light/dark/light with persistence, BP invalid clears stale result, suite 21/21, verify.mjs 72/72. Site still 72 tools, sitemap 78 URLs. Report: `reports/test-report-2026-12-11-night.md`. Open flag: real-phone verification still owed.
+
 ## The site
 
 - 72 tools, each as a standalone SEO page: 1 tool = 1 page = 1 keyword.

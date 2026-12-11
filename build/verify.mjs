@@ -23,6 +23,11 @@ check(appJs.includes('Math.min(parseInt(ab[1])'), 'app.js missing range clamp');
 check(!appJs.includes('__goTool(t.slug)'), 'app.js contains the broken __goTool(t.slug) form');
 // ?q= search deep link (2 Dec 2026) for the 404 page search form.
 check(appJs.includes('URLSearchParams'), 'app.js missing ?q= search support');
+// Tester 11 Dec 2026: theme toggle handler must be IN app.js (it was dropped
+// as a separate <script>), and SharedUtils.fail must clear stale results.
+check(appJs.includes("document.getElementById('themeToggle')"), 'app.js missing theme toggle handler (dead Dark button)');
+check(appJs.includes("localStorage.setItem('tfh-theme'"), 'app.js missing tfh-theme persistence');
+check(appJs.includes('div[id$="Out"]'), 'app.js fail() must clear in-controls *Out results (stale medical result)');
 // 2 Dec 2026: favicon + social preview image + 404 page + contrast fix.
 check(fs.existsSync(path.join(SITE, 'assets', 'favicon.svg')), 'assets/favicon.svg missing');
 check(fs.existsSync(path.join(SITE, 'assets', 'favicon.ico')), 'assets/favicon.ico missing');
@@ -41,6 +46,8 @@ check(fs.existsSync(path.join(SITE, '404.html')), '404.html missing');
   check(nf.includes('https://xain1818.github.io/khansaab/assets/app.css'), '404.html must link app.css by absolute URL');
   check(nf.includes('https://xain1818.github.io/khansaab/'), '404.html must use absolute links');
   check(!nf.includes('<style>'), '404.html must not use an inline <style> block');
+  check(nf.includes("document.getElementById('themeToggle')"), '404.html theme toggle must have its handler inlined (no app.js on 404)');
+  check(nf.includes("localStorage.getItem('tfh-theme')"), '404.html must apply the saved theme before paint');
 }
 check(appCss.includes('--muted:#475569'), 'app.css muted colour not darkened to #475569');
 check(!appCss.includes('--muted:#64748b'), 'app.css still contains the old low-contrast muted #64748b');
@@ -137,7 +144,13 @@ async function render(relPath, url) {
   const dom = new JSDOM(inlined, {
     url, runScripts: 'dangerously', pretendToBeVisual: true,
     virtualConsole: vc,
-    beforeParse(window) { window.scrollTo = () => {}; }, // jsdom lacks scrollTo; browsers have it
+    beforeParse(window) {
+      window.scrollTo = () => {}; // jsdom lacks scrollTo; browsers have it
+      // jsdom lacks URL.createObjectURL/revokeObjectURL; browsers have them.
+      // Stub so download-result (SharedUtils.done) can be verified here.
+      window.URL.createObjectURL = () => 'blob:tfh-test';
+      window.URL.revokeObjectURL = () => {};
+    },
   });
   await new Promise(r => setTimeout(r, 300));
   return { dom, errors };
@@ -203,6 +216,30 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
   }
+  // Tester 11 Dec 2026: dark/light toggle must actually work (was dead on
+  // every standalone page). Click -> dark + persisted + aria/label flip;
+  // click again -> light; label follows the site language.
+  {
+    const btn = doc.querySelector('#themeToggle');
+    check(!!btn, 'theme toggle button missing');
+    check(doc.documentElement.getAttribute('data-theme') === 'light', 'theme should start light, got ' + doc.documentElement.getAttribute('data-theme'));
+    btn.click();
+    check(doc.documentElement.getAttribute('data-theme') === 'dark', 'theme toggle click should switch to dark');
+    check(dom.window.localStorage.getItem('tfh-theme') === 'dark', "theme choice should persist as tfh-theme='dark'");
+    check(btn.getAttribute('aria-pressed') === 'true', 'theme toggle aria-pressed should be true in dark');
+    check(btn.getAttribute('aria-label') === 'Switch to light mode', 'theme toggle aria-label should offer light mode in dark, got ' + btn.getAttribute('aria-label'));
+    check(text(doc, '#themeToggleText') === 'Light', 'theme toggle label should read Light in dark, got ' + text(doc, '#themeToggleText'));
+    check(doc.documentElement.style.colorScheme === 'dark', 'colorScheme should be dark');
+    btn.click();
+    check(doc.documentElement.getAttribute('data-theme') === 'light', 'second theme toggle click should switch back to light');
+    check(dom.window.localStorage.getItem('tfh-theme') === 'light', "theme choice should persist as tfh-theme='light'");
+    check(btn.getAttribute('aria-pressed') === 'false', 'theme toggle aria-pressed should be false in light');
+    check(text(doc, '#themeToggleText') === 'Dark', 'theme toggle label should read Dark in light');
+    const sel = doc.querySelector('#langSelect');
+    sel.value = 'es';
+    sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    check(text(doc, '#themeToggleText') === 'Oscuro', 'theme toggle label should follow language (es: Oscuro), got ' + text(doc, '#themeToggleText'));
+  }
   dom.window.close();
 }
 
@@ -258,6 +295,65 @@ for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {
   const doc = dom.window.document;
   if (errors.length) fails.push(info + ' JS errors: ' + errors.join(' | '));
   if (!doc.querySelector('#view-' + info)?.classList.contains('on')) fails.push(info + ': view not active on load');
+  dom.window.close();
+}
+
+// Tester 11 Dec 2026: invalid input must not leave the previous result
+// visible (medical safety on CBC/BP; same shared fail() path for every
+// calculator with an in-controls *Out area). Also confirms the
+// download-result link is produced on a valid run.
+async function runToolPage(slug) {
+  const { dom, errors } = await render(slug + '/index.html', 'https://example.com/khansaab/' + slug + '/');
+  const doc = dom.window.document;
+  const set = (id, v) => { doc.querySelector('#' + id).value = v; };
+  const run = async () => {
+    doc.querySelector('#runBtn').click();
+    await new Promise(r => setTimeout(r, 150));
+  };
+  return { dom, doc, errors, set, run };
+}
+{
+  const { dom, doc, errors, set, run } = await runToolPage('blood-pressure-checker-by-age');
+  set('bpSys', '118'); set('bpDia', '76'); set('bpAge', '45');
+  await run();
+  check(doc.querySelector('#bpOut').innerHTML.includes('Normal'), 'BP 118/76 should show Normal result');
+  check(doc.querySelector('#resultBox').classList.contains('show'), 'BP valid run should show download result box');
+  check((doc.querySelector('#dlBtn').getAttribute('href') || '').startsWith('blob:'), 'BP valid run should set a blob download link');
+  set('bpSys', '80'); set('bpDia', '120');
+  await run();
+  check(text(doc, '#status').includes('top number'), 'BP inverted reading should show the friendly error, got ' + text(doc, '#status'));
+  check(doc.querySelector('#bpOut').innerHTML === '', 'BP invalid run must clear the previous Normal result');
+  check(!doc.querySelector('#resultBox').classList.contains('show'), 'BP invalid run must hide the previous download box');
+  check(!doc.querySelector('#dlBtn').getAttribute('href'), 'BP invalid run must remove the previous download link');
+  check(errors.length === 0, 'BP page JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+{
+  const { dom, doc, errors, set, run } = await runToolPage('cbc-report-normal-range-checker');
+  set('cbcSex', 'f'); set('cbcHb', '13.5');
+  await run();
+  check(doc.querySelector('#cbcOut').innerHTML.includes('Normal'), 'CBC Hb 13.5 (female) should show Normal result');
+  check((doc.querySelector('#dlBtn').getAttribute('href') || '').startsWith('blob:'), 'CBC valid run should set a blob download link');
+  set('cbcHb', '-5');
+  await run();
+  check(doc.querySelector('#cbcOut').innerHTML === '', 'CBC invalid run must clear the previous result table');
+  check(text(doc, '#status').includes('cannot be zero or negative'), 'CBC Hb -5 should show the friendly error, got ' + text(doc, '#status'));
+  set('cbcHb', '<script>alert(1)</' + 'script>');
+  await run();
+  check(doc.querySelector('#cbcOut').innerHTML === '', 'CBC script-tag input must leave no result (and no injected markup)');
+  check(errors.length === 0, 'CBC page JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+{
+  // Same stale-result pattern on a non-medical calculator (shared fix).
+  const { dom, doc, errors, set, run } = await runToolPage('running-pace-calculator');
+  set('rpDist', '10'); set('rpTimeH', '0'); set('rpTimeM', '50'); set('rpTimeS', '0');
+  await run();
+  check(doc.querySelector('#rpOut').innerHTML.length > 0, 'Running pace 10km/50min should show a result');
+  set('rpDist', '-1');
+  await run();
+  check(doc.querySelector('#rpOut').innerHTML === '', 'Running pace invalid run must clear the previous result');
+  check(errors.length === 0, 'Running pace page JS errors: ' + errors.join(' | '));
   dom.window.close();
 }
 
