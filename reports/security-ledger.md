@@ -148,3 +148,28 @@ Kept by Security Agent. Each day: check new areas, re-check previous fixes, do n
 - Node logic tests of the shipped guard expressions all pass (Infinity triggers fail, normal values pass; 2000-page PDF → 200 thumbnails; PMI 1e400 → 0; age 200 blocked).
 - Inline script passes node --check. F1–F12 spot re-check all still present (100 MB cap, CSV sanitizer ×2, 3 SRI hashes, 7× revokeObjectURL, isEncrypted). innerHTML count unchanged (42 = 42, earlier "40" was a line-count artifact). No titles/descriptions/SEO/translations/colours/layout changed.
 - F13–F19 CLOSED. Live-browser verification of the fixes still blocked (no public preview URL) — same standing blocker.
+
+## 2026-12-11 (fourth run, 12:27 PKT) — 67-tool build (46 + 21 new since 4 Dec)
+
+### Audit scope (source: ts-spaces/toolforgehub/index.html, 2.63 MB, 67 registry entries)
+- Re-verified F1–F19 spot checks: ALL PRESENT — 100 MB cap, CSV sanitizer ×2, now 4 SRI hashes (pdf-lib, pdf.js, pptxgenjs + NEW tesseract.js 5.1.1), 7× revokeObjectURL, esc() with quotes, isEncrypted throw, delete-pages 200-thumbnail cap, PasswordException ×4. No eval/document.write/insertAdjacentHTML/outerHTML/window.open/target=_blank/XHR. Only fetch is the signature dataURL. Only localStorage key 'tfh-lang'. No analytics/tracking.
+- Audited 21 new tools (401k, income-tax, weeks-pregnant, rent-vs-buy, mortgage-refinance, pregnancy-due-date, ovulation, period, GPA, split-pdf-by-size, compress-pdf-50kb, remove-background, image-to-text OCR, sleep, work-hours, running-pace, sales-tax, ROI, profit-margin, investment, hourly-wage) + new shared features: Report-a-bug form (built today), copy toast, native share.
+- New innerHTML (64 total): user-influenced values esc()'d (GPA course names/grades, OCR recognised text into textarea, dates, money). Rent-vs-buy stay capped 1–50 (loop safe). Remove-background scales to 1600px max before pixel loops (bounded ~2.56M px). Bug form: encodeURIComponent mailto, textContent thank-you/file name, honeypot + 1.5s timing check, attachment never uploaded — as Zain approved.
+- Privacy page updated for OCR (Tesseract.js + language data disclosed as jsDelivr). NOTE: the library itself loads its worker/core/language sub-files internally without SRI (same class as D2 pdf.js worker); exact hosts not independently verified this run — verify live network hosts next run and correct the disclosure if any host differs.
+
+### Issues found — FIXED this run (artifact.edit, source-verified + node --check OK, builder probe-tested investment guard live)
+- F20 [MED-LOW] Image-to-text passed the file straight to Tesseract.recognize(), bypassing loadImg's 16,000px/100MP guard — a decompression-bomb image could exhaust OCR worker memory. FIX: await U.loadImg(f) before OCR engine download.
+- F21 [LOW] Split-pdf-by-size: custom target unvalidated (1e400 → Infinity, near-zero targets) and unbounded page count with a trial build+save per page (tab freeze on thousand-page PDFs). FIX: custom MB finite 1–100, target finite >0, PDFs >1,000 pages refused with Extract Pages guidance.
+- F22 [LOW] addFiles: multiple-file tools (merge, jpg-to-pdf, resize-instagram) had no file-count or total-size cap. FIX: max 50 files and 200 MB total, clear message; single-file behaviour unchanged.
+- F23 [LOW] Overflow $∞: 401k ages/return unbounded, investment years unbounded, hourly-wage hours/overtime/multiplier unbounded. FIX: 401k age/retAge ≤120, return ≤100%; investment years ≤100; hourly hours/overtime ≤168, multiplier ≤10.
+- F24 [LOW] Bug-report mailto unbounded length (email apps can silently truncate/fail) + optional email unvalidated. FIX: truncate fields (100/254/2000/1000/1000), validate non-empty email with new UI_EN bugEmailErr string (English fallback in other languages).
+
+### Open / needs Zain's decision (unchanged D1–D4, plus)
+- D1 No CSP on static host (inline handlers). D2 pdf.js worker no SRI. D3 Google Fonts + CDN libraries by design (disclosed). D4 contact email plaintext, accepted. Zain accepted D1–D4 as-is on 2 Dec.
+- D5 (new, same class as D2): Tesseract worker/core/language sub-files load inside the library without SRI; self-hosting would fix D2+D5 together — needs Zain's decision, not done silently.
+- Fixes are in the artifact source; they go live with the next standalone rebuild + 16:00 GitHub sync (Zain's Approve tap).
+
+### Re-check list for next run
+- Verify F20–F24 on the live site after sync (oversized-dimension image in OCR, >1,000-page split refusal, 51-file add, bug-form bad email).
+- Verify actual OCR sub-resource hosts live; correct Privacy disclosure if needed.
+- Check next new tools (5/day from 14 Dec, hardware tests coming: keyboard/mouse/webcam/mic — permission prompts + device data must never leave the device; audit each).
