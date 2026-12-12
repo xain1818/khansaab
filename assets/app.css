@@ -516,6 +516,33 @@ html[data-theme] footer a:hover{color:var(--brand)}
 @media print{html[data-theme="dark"]{--bg:#ffffff;--surface:#ffffff;--surface2:#f4efeb;--ink:#000000;--muted:#333333;--line:#cccccc;--brand:#bc3f21;--brandDeep:#9a3315;--brandSoft:#fdeee7}.themeToggle{display:none!important}}
 
 
+/* Tools #73-#77 (12 Dec 2026): mic level meter, webcam preview,
+   fasting-sugar scale, touch grid, speaker volume row. Theme
+   variables only, so light/dark and RTL follow the site. */
+.hwIntro{margin:0;font-size:15.5px}
+.hwMsg{margin:0;color:var(--muted);font-size:15px}
+.hwMeter{direction:ltr;height:22px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.hwMeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#ca8a04 72%,#dc2626);transition:width .08s linear}
+.hwVideo{background:#0f172a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hwVideo video{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;transform:scaleX(-1);background:#0f172a}
+.sgScale{direction:ltr;position:relative;display:flex;height:44px;border-radius:10px;overflow:hidden;margin:18px 0 6px;border:1px solid var(--line)}
+.sgSeg{flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.sgMarker{position:absolute;top:-2px;bottom:-2px;width:4px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--surface)}
+.sgCap{color:var(--muted);font-size:13.5px;margin:6px 0 0}
+.tcWrap{position:relative}
+.tcGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:crosshair}
+.tcCell{aspect-ratio:1/1;min-height:24px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.tcCell.lit{background:var(--brand);border-color:var(--brand)}
+.tcCell.tcCursor{outline:2px solid var(--ink);outline-offset:-2px}
+#tcDots{position:absolute;inset:0;pointer-events:none}
+.tcDot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(188,63,33,.32);border:2px solid var(--brand)}
+.tcWrap:fullscreen{background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center}
+.tcWrap:fullscreen .tcGrid{width:100%}
+.hwVol{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14.5px}
+.hwVol input[type=range]{flex:1;min-width:160px;min-height:44px;width:auto}
+@media(max-width:640px){.tcCell{min-height:20px}.hwVideo video{max-height:56vh}}
+@media(prefers-reduced-motion:reduce){.hwMeter i{transition:none}}
+
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}
 .prose .infoH1{font-size:clamp(27px,4.4vw,34px);letter-spacing:-.018em;line-height:1.2;font-weight:700;color:var(--ink);margin:.67em 0}
