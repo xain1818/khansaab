@@ -46,7 +46,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 77) throw new Error('expected 77 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 80) throw new Error('expected 80 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
