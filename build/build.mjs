@@ -111,6 +111,36 @@ js = js.replace(/href=(\\?")#\/([^"\\]+)(\\?")/g, function (m, q1, slug, q2) {
   return 'href=' + q1 + '../' + slug + '/' + q2;
 });
 
+// ---- split app JS into ordered parts (12 Dec 2026, permanent 413 fix) ----
+// assets/app.js reached 5.60MB and the GitHub push connector rejects files
+// over ~5.14MB (HTTP 413), leaving live Pages with new pages + old JS.
+// Split the SAME code, in the SAME order, at top-level statement boundaries
+// (acorn ranges, so strings/templates/comments can never be cut) into
+// assets/app-1.js, app-2.js, ... each ~1.4MB. Classic scripts loaded in
+// order at end of body: identical execution semantics (top-level let/const
+// share the global lexical scope across scripts; order preserved, so no
+// TDZ change). Auto-scales as tools are added — no part can approach the
+// push limit unless a single statement exceeds it, which fails loudly.
+const APP_PART_TARGET = 1400000;
+const APP_PART_MAX = 4500000;
+const APP_PARTS = (() => {
+  const tree = acorn.parse(js, { ecmaVersion: 2022 });
+  const parts = [];
+  let cur = '', curBytes = 0, pos = 0;
+  for (const st of tree.body) {
+    const chunk = js.slice(pos, st.end); // includes comments/space before stmt
+    const bytes = Buffer.byteLength(chunk);
+    if (bytes > APP_PART_MAX) throw new Error('single top-level statement exceeds push-safe size: ' + bytes + ' bytes at offset ' + st.start);
+    if (cur && curBytes + bytes > APP_PART_TARGET) { parts.push(cur); cur = ''; curBytes = 0; }
+    cur += chunk; curBytes += bytes; pos = st.end;
+  }
+  cur += js.slice(pos);
+  if (cur) parts.push(cur);
+  if (parts.join('') !== js) throw new Error('app split does not reassemble to original js');
+  return parts.map((code, i) => ({ name: 'app-' + (i + 1) + '.js', code, bytes: Buffer.byteLength(code) }));
+})();
+console.log('app JS split:', APP_PARTS.map(p => p.name + ' ' + (p.bytes / 1048576).toFixed(2) + 'MB').join(', '));
+
 // ---- page helpers ----
 function headMeta({ title, meta, path: relPath, jsonLd }) {
   const abs = BASE + relPath;
@@ -161,8 +191,9 @@ function transformPage(html, opts) {
   const boot = opts.pageSlug === null
     ? `<script>window.__PAGE_SLUG='';</script>`
     : `<script>window.__PAGE_SLUG='${opts.pageSlug}';</script>`;
+  const appScripts = APP_PARTS.map(p => `<script src="${opts.rel}assets/${p.name}"></script>`).join('\n');
   out = out.replace(/<script>\n\/\* =+[\s\S]*?<\/script>\n<\/body>/,
-    `${boot}\n<script src="${opts.rel}assets/app.js"></script>\n</body>`);
+    `${boot}\n${appScripts}\n</body>`);
   // --- hash links -> relative pretty links ---
   const rewriteHashLinks = (html) => html.replace(/href="#\/([^"]*)"/g, (m, target) => {
     const t = target.replace(/\/$/, '');
@@ -277,7 +308,7 @@ const homePrefill = (out) => out.replace('<div id="toolsGrid"></div>', `<div id=
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets', 'app.css'), css);
-fs.writeFileSync(path.join(OUT, 'assets', 'app.js'), js);
+for (const p of APP_PARTS) fs.writeFileSync(path.join(OUT, 'assets', p.name), p.code);
 // 2 Dec 2026: favicon + social preview image (sources in assets-src/).
 for (const f of ['favicon.svg', 'favicon.ico', 'og-image.png']) {
   fs.copyFileSync(path.join(__dirname, 'assets-src', f), path.join(OUT, 'assets', f));

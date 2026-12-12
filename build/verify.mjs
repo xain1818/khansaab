@@ -11,7 +11,20 @@ const fails = [];
 const notes = [];
 function check(cond, msg) { if (!cond) fails.push(msg); }
 
-const appJs = fs.readFileSync(path.join(SITE, 'assets', 'app.js'), 'utf8');
+// 12 Dec 2026: app JS is split into ordered assets/app-N.js parts (~1.4MB
+// each) so no file approaches the ~5.14MB GitHub push limit (HTTP 413).
+const appPartNames = fs.readdirSync(path.join(SITE, 'assets'))
+  .filter(f => /^app-\d+\.js$/.test(f))
+  .sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)));
+check(appPartNames.length >= 2, 'expected split app-N.js parts, got ' + appPartNames.length);
+check(!fs.existsSync(path.join(SITE, 'assets', 'app.js')), 'assets/app.js must not exist (split into app-N.js parts)');
+const appParts = appPartNames.map(f => fs.readFileSync(path.join(SITE, 'assets', f), 'utf8'));
+appPartNames.forEach((f, i) => {
+  const bytes = Buffer.byteLength(appParts[i]);
+  check(bytes < 4500000, f + ' too large for GitHub push: ' + bytes + ' bytes');
+  notes.push(f + ': ' + (bytes / 1048576).toFixed(2) + 'MB');
+});
+const appJs = appParts.join('');
 const appCss = fs.readFileSync(path.join(SITE, 'assets', 'app.css'), 'utf8');
 check(appJs.includes('routeFromPath'), 'app.js missing routeFromPath patch');
 check(appJs.includes('__goTool'), 'app.js missing __goTool patch');
@@ -114,7 +127,8 @@ for (const p of allPages) {
   check(!html.includes('href="#/'), p + ' still contains hash links');
   check(!html.includes('href=""'), p + ' still contains empty href="" links (L3)');
   check(!html.includes('<style>'), p + ' still has inline <style>');
-  check(html.includes('assets/app.js'), p + ' missing app.js reference');
+  const partTags = [...html.matchAll(/assets\/(app-\d+\.js)/g)].map(m => m[1]);
+  check(JSON.stringify(partTags) === JSON.stringify(appPartNames), p + ' must load all app parts in order, got ' + partTags.join(','));
   check(html.includes('assets/app.css'), p + ' missing app.css reference');
   check(html.includes('<link rel="canonical"'), p + ' missing canonical');
   check(html.includes('property="og:image" id="ogImage" content="https://xain1818.github.io/khansaab/assets/og-image.png"'), p + ' missing absolute og:image');
@@ -135,8 +149,10 @@ for (const p of allPages) {
 async function render(relPath, url) {
   const html = fs.readFileSync(path.join(SITE, relPath), 'utf8');
   // inline the app script so jsdom runs it (external src files are not fetched)
-  const inlined = html.replace(/<script src="[^"]*assets\/app\.js"><\/script>/,
-    () => `<script>${appJs.replace(/<\/script>/g, '<\\/script>')}</script>`);
+  // inline each part as its OWN script tag, in order — proves cross-script
+  // global lexical scope (let/const) works exactly as in the browser
+  const inlined = html.replace(/<script src="[^"]*assets\/(app-\d+\.js)"><\/script>/g,
+    (m, f) => `<script>${appParts[appPartNames.indexOf(f)].replace(/<\/script>/g, '<\\/script>')}</script>`);
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push('jsdomError: ' + (e.detail?.message || e.message || e)));
@@ -361,8 +377,10 @@ async function runToolPage(slug) {
 {
   let html = fs.readFileSync(path.join(SITE, 'bmr-calculator/index.html'), 'utf8');
   html = html.replace(`<script>window.__PAGE_SLUG='bmr-calculator';</script>`, `<script>window.__PAGE_SLUG='';</script>`);
-  const inlined = html.replace(/<script src="[^"]*assets\/app\.js"><\/script>/,
-    () => `<script>${appJs.replace(/<\/script>/g, '<\\/script>')}</script>`);
+  // inline each part as its OWN script tag, in order — proves cross-script
+  // global lexical scope (let/const) works exactly as in the browser
+  const inlined = html.replace(/<script src="[^"]*assets\/(app-\d+\.js)"><\/script>/g,
+    (m, f) => `<script>${appParts[appPartNames.indexOf(f)].replace(/<\/script>/g, '<\\/script>')}</script>`);
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push('jsdomError: ' + (e.detail?.message || e.message || e)));
