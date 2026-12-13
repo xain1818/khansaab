@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 import * as acorn from 'acorn';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-12';
+const TODAY = '2026-12-13';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -46,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 80) throw new Error('expected 80 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 85) throw new Error('expected 85 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -59,7 +60,395 @@ css += '\na.card{color:inherit}a.card:hover{text-decoration:none}\n';
 // .hero h1, .infoH1 mirrors .prose h1 (including the browser-default h1 margin).
 css += '.hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}\n';
 css += '.prose .infoH1{font-size:clamp(27px,4.4vw,34px);letter-spacing:-.018em;line-height:1.2;font-weight:700;color:var(--ink);margin:.67em 0}\n';
-let js = mainScript;
+// ---- Stage A language split (13 Dec 2026, Zain approved 12 Dec) ----
+// Translations were ~79% of the JS and every English page downloaded and
+// parsed all 24 non-English languages. The generator now re-slices the
+// translation packs BY LANGUAGE into assets/lang/<code>.js; the core keeps
+// English only and lazy-loads one language file when that language is
+// chosen (switcher, saved tfh-lang, or ?lang=). The artifact source stays
+// the single source of truth — new packs added there in the established
+// patterns below are split automatically; anything unrecognised in the
+// pack region FAILS the build loudly instead of silently shipping heavy
+// or half-translated. Parity is proven below by simulating the original
+// packs and the generated per-language files and deep-comparing the
+// materialised UI/tool/howto/SEO data for every language.
+const LANG_LOAD_STRINGS = {
+  es: ['Cargando idioma…', 'No se pudo cargar ese idioma. Comprueba tu conexión e inténtalo de nuevo.'],
+  hi: ['भाषा लोड हो रही है…', 'वह भाषा लोड नहीं हो सकी — अपना कनेक्शन जांचें और फिर कोशिश करें।'],
+  zh: ['正在加载语言…', '无法加载该语言 — 请检查网络连接后重试。'],
+  ar: ['جارٍ تحميل اللغة…', 'تعذّر تحميل تلك اللغة — تحقق من اتصالك وحاول مرة أخرى.'],
+  pt: ['Carregando idioma…', 'Não foi possível carregar esse idioma — verifique sua conexão e tente novamente.'],
+  bn: ['ভাষা লোড হচ্ছে…', 'ওই ভাষা লোড করা যায়নি — সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।'],
+  ru: ['Загрузка языка…', 'Не удалось загрузить этот язык — проверьте соединение и попробуйте ещё раз.'],
+  ja: ['言語を読み込んでいます…', 'その言語を読み込めませんでした。接続を確認して、もう一度お試しください。'],
+  de: ['Sprache wird geladen…', 'Diese Sprache konnte nicht geladen werden — bitte Verbindung prüfen und erneut versuchen.'],
+  fr: ['Chargement de la langue…', 'Impossible de charger cette langue — vérifiez votre connexion et réessayez.'],
+  ur: ['زبان لوڈ ہو رہی ہے…', 'وہ زبان لوڈ نہیں ہو سکی — اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔'],
+  id: ['Memuat bahasa…', 'Bahasa itu tidak dapat dimuat — periksa koneksi Anda dan coba lagi.'],
+  tr: ['Dil yükleniyor…', 'O dil yüklenemedi — bağlantınızı kontrol edip tekrar deneyin.'],
+  it: ['Caricamento della lingua…', 'Impossibile caricare quella lingua — controlla la connessione e riprova.'],
+  nl: ['Taal laden…', 'Die taal kon niet worden geladen — controleer uw verbinding en probeer het opnieuw.'],
+  ko: ['언어를 불러오는 중…', '해당 언어를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.'],
+  vi: ['Đang tải ngôn ngữ…', 'Không thể tải ngôn ngữ đó — hãy kiểm tra kết nối và thử lại.'],
+  th: ['กำลังโหลดภาษา…', 'โหลดภาษานั้นไม่ได้ — โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง'],
+  pl: ['Ładowanie języka…', 'Nie udało się wczytać tego języka — sprawdź połączenie i spróbuj ponownie.'],
+  fa: ['در حال بارگذاری زبان…', 'آن زبان بارگذاری نشد — اتصال خود را بررسی کنید و دوباره تلاش کنید.'],
+  ta: ['மொழி ஏற்றப்படுகிறது…', 'அந்த மொழியை ஏற்ற முடியவில்லை — இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'],
+  te: ['భాష లోడ్ అవుతోంది…', 'ఆ భాషను లోడ్ చేయలేకపోయాము — మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.'],
+  mr: ['भाषा लोड होत आहे…', 'ती भाषा लोड होऊ शकली नाही — तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.'],
+  gu: ['ભાષા લોડ થઈ રહી છે…', 'તે ભાષા લોડ થઈ શકી નહીં — તમારું કનેક્શન તપાસો અને ફરી પ્રયત્ન કરો.'],
+};
+const NON_EN_LANGS = LANGS.filter(l => l !== 'en');
+for (const l of NON_EN_LANGS) if (!LANG_LOAD_STRINGS[l]) throw new Error('Stage A: missing langLoading/langLoadFailed strings for ' + l);
+
+const stageA = (() => {
+  const stmts = ast.body;
+  const stmtText = (st) => mainScript.slice(st.start, st.end);
+  const keyName = (p) => (p.computed ? null : (p.key.name !== undefined ? p.key.name : p.key.value));
+  const varName = (st) => (st.type === 'VariableDeclaration' && st.declarations.length === 1 ? st.declarations[0].id.name : null);
+  const findVar = (name) => stmts.findIndex(st => varName(st) === name);
+  const regionStart = findVar('UI_PACKS');
+  const regionEnd = findVar('SharedUtils'); // exclusive
+  if (regionStart < 0 || regionEnd < 0 || regionEnd <= regionStart)
+    throw new Error('Stage A: translation pack region (UI_PACKS..SharedUtils) not found — source changed');
+
+  const isLangKeyed = (init) => init && init.type === 'ObjectExpression' && init.properties.length > 0 &&
+    init.properties.every(p => p.type === 'Property' && NON_EN_LANGS.includes(keyName(p)));
+  const isSeoShaped = (init) => init && init.type === 'ObjectExpression' && init.properties.length > 0 &&
+    init.properties.every(p => p.type === 'Property' && p.value.type === 'ObjectExpression' &&
+      p.value.properties.length > 0 &&
+      p.value.properties.every(q => q.type === 'Property' && NON_EN_LANGS.includes(keyName(q))));
+
+  // A lang-keyed / SEO-shaped top-level pack OUTSIDE the region would stay
+  // in the English core — fail loudly so the classifier is extended
+  // deliberately (GUIDE_H/DETAILS_H/NEW_NOTE are handled explicitly).
+  stmts.forEach((st, i) => {
+    if (i >= regionStart && i < regionEnd) return;
+    const name = varName(st);
+    if (!name || ['GUIDE_H', 'DETAILS_H', 'NEW_NOTE', 'RTL_LANGS'].includes(name)) return;
+    const init = st.declarations[0].init;
+    if (isLangKeyed(init) || isSeoShaped(init))
+      throw new Error('Stage A: translation pack ' + name + ' is outside the UI_PACKS..SharedUtils region — move it into the region or extend the Stage A classifier in build.mjs');
+  });
+
+  const CORE_KEEP_VARS = new Set(['RTL_LANGS', 'LANG_LIST', 'TOP10_IDS', 'HOWTO_PACKS', 'T11_IDS', 'SEO_HOME', 'TOOL_PACKS', 'PHASE2_DONE']);
+  const langChunks = {}; // lang -> [code chunks in original order]
+  for (const l of NON_EN_LANGS) langChunks[l] = [];
+  const packNames = [];
+  const phase2DoneStmts = [];
+  let stubsEmitted = false;
+  let duplicateKeys = 0;
+
+  // First pass: collect pack names (for core stubs) without emitting.
+  const classified = [];
+  for (let i = regionStart; i < regionEnd; i++) {
+    const st = stmts[i];
+    const text = stmtText(st);
+    const name = varName(st);
+    if (name && CORE_KEEP_VARS.has(name)) { classified.push({ i, kind: 'core' }); continue; }
+    if (name === 'NEW_NOTE') { classified.push({ i, kind: 'newNote' }); continue; }
+    if (name) {
+      const init = st.declarations[0].init;
+      if (isLangKeyed(init)) { classified.push({ i, kind: 'langPack', name }); packNames.push(name); continue; }
+      if (isSeoShaped(init)) {
+        if (!name.includes('SEO')) throw new Error('Stage A: ' + name + ' is SEO-shaped (id -> lang -> entry) but its name has no SEO — review before splitting');
+        classified.push({ i, kind: 'seoPack', name }); packNames.push(name); continue;
+      }
+      throw new Error('Stage A: unrecognised var ' + name + ' in translation region — extend the classifier in build.mjs, do not ship it unsplit');
+    }
+    if (/^LANG_LIST\.forEach\(/.test(text)) { classified.push({ i, kind: 'core' }); continue; }
+    if (/^Object\.assign\(PHASE2_DONE,/.test(text)) { classified.push({ i, kind: 'core' }); phase2DoneStmts.push(text); continue; }
+    if (/^Object\.assign\(UI_PACKS,UI_PACKS\d+\);$/.test(text)) { classified.push({ i, kind: 'langStmt' }); continue; }
+    if (/^Object\.keys\((UI_PACKS|TOOL_PACKS|HOWTO_PACKS)\)\.forEach\(/.test(text)) { classified.push({ i, kind: 'langStmt' }); continue; }
+    const seoWrap = text.match(/^Object\.keys\(([A-Z0-9_]+)\)\.forEach\(function\(id\)\{SEO_I18N\[id\]=\1\[id\]\}\);$/);
+    if (seoWrap) { classified.push({ i, kind: 'seoWrap', name: seoWrap[1] }); continue; }
+    throw new Error('Stage A: unrecognised statement in translation region at index ' + i + ': ' + text.slice(0, 120));
+  }
+  if (new Set(packNames).size !== packNames.length) throw new Error('Stage A: duplicate pack var names: ' + packNames.join(','));
+  for (const c of classified) if (c.kind === 'seoWrap' && !packNames.includes(c.name))
+    throw new Error('Stage A: SEO wrapper references unknown pack ' + c.name);
+
+  const stubBlock = '/* Stage A (13 Dec 2026): translation packs live in assets/lang/<code>.js,\n' +
+    '   loaded only when that language is chosen. These stubs keep every pack\n' +
+    '   name defined in the English core; a language file redeclares its packs\n' +
+    '   with that language only and materialises them immediately on load. */\n' +
+    packNames.map(n => 'var ' + n + '={};').join('\n') + '\n';
+
+  const propByLang = (objExpr) => {
+    const m = {};
+    for (const p of objExpr.properties) {
+      const k = keyName(p);
+      if (m[k]) duplicateKeys++;
+      m[k] = p; // last wins, exactly as JS object semantics in the source
+    }
+    return m;
+  };
+
+  // Emit per-language chunks for one classified statement.
+  function emitLang(c) {
+    const st = stmts[c.i];
+    const text = stmtText(st);
+    if (c.kind === 'langStmt') {
+      for (const l of NON_EN_LANGS) langChunks[l].push(text);
+      return;
+    }
+    if (c.kind === 'seoWrap') return; // seoPack emission already merges into SEO_I18N per language
+    if (c.kind === 'newNote') {
+      const byLang = propByLang(st.declarations[0].init);
+      for (const l of NON_EN_LANGS) {
+        if (byLang[l]) langChunks[l].push('NEW_NOTE[' + JSON.stringify(l) + ']=' + mainScript.slice(byLang[l].value.start, byLang[l].value.end) + ';');
+      }
+      return;
+    }
+    const init = st.declarations[0].init;
+    if (c.kind === 'langPack') {
+      const byLang = propByLang(init);
+      for (const l of NON_EN_LANGS) {
+        const p = byLang[l];
+        langChunks[l].push(p
+          ? 'var ' + c.name + '={' + JSON.stringify(l) + ':' + mainScript.slice(p.value.start, p.value.end) + '};'
+          : 'var ' + c.name + '={};');
+      }
+      return;
+    }
+    if (c.kind === 'seoPack') {
+      // id -> {lang: entry} becomes, per language file, a merge of just
+      // that language's entries into the core SEO_I18N, in original order
+      // (a later batch for the same id still wins, as in the source).
+      const byId = propByLang(init);
+      for (const l of NON_EN_LANGS) {
+        const entries = [];
+        for (const id of Object.keys(byId)) {
+          const byLang = propByLang(byId[id].value);
+          if (byLang[l]) entries.push(JSON.stringify(id) + ':' + mainScript.slice(byLang[l].value.start, byLang[l].value.end));
+        }
+        langChunks[l].push('(function(){var d={' + entries.join(',') + '};Object.keys(d).forEach(function(id){SEO_I18N[id]=SEO_I18N[id]||{};SEO_I18N[id][' + JSON.stringify(l) + ']=d[id];});})();');
+      }
+    }
+  }
+  for (const c of classified) if (c.kind !== 'core') emitLang(c);
+
+  // ---- rebuild the English core ----
+  const loaderCode = [
+    '/* Stage A (13 Dec 2026): per-language files in assets/lang/<code>.js,',
+    '   loaded only when that language is chosen. CUR_LANG changes only after',
+    '   the file has loaded and materialised — never a half-translated page.',
+    '   On failure the previous language stays and a clear message shows. */',
+    'var TFH_LANG_LOADED={en:1};',
+    'var TFH_LANG_PROMISES={};',
+    'var TFH_LANG_REQ=0;',
+    'function tfhAssetBase(){try{var ss=document.getElementsByTagName(\'script\');for(var i=ss.length-1;i>=0;i--){var src=ss[i].getAttribute(\'src\')||\'\';var m=src.match(/^(.*assets\\/)app-\\d+\\.js(?:\\?.*)?$/);if(m)return m[1];}}catch(e){}return (window.__PAGE_SLUG?\'../assets/\':\'assets/\');}',
+    'function tfhLangReady(lang){return lang===\'en\'||!!TFH_LANG_LOADED[lang]||!!(UI_STRINGS[lang]&&TOOL_I18N[lang]&&HOWTO_I18N[lang]);}',
+    'function loadLangPack(lang){',
+    '  if(lang===\'en\')return;',
+    '  if(UI_PACKS[lang]&&!UI_STRINGS[lang])UI_STRINGS[lang]=UI_PACKS[lang]();',
+    '  if(TOOL_PACKS[lang]&&!TOOL_I18N[lang])TOOL_I18N[lang]=TOOL_PACKS[lang]();',
+    '  if(HOWTO_PACKS[lang]&&!HOWTO_I18N[lang])HOWTO_I18N[lang]=HOWTO_PACKS[lang]();',
+    '}',
+    'window.__tfhMaterialiseLang=function(lang){loadLangPack(lang);};',
+    'function ensureLangPack(lang){',
+    '  if(tfhLangReady(lang)){TFH_LANG_LOADED[lang]=1;return Promise.resolve(true);}',
+    '  if(TFH_LANG_PROMISES[lang])return TFH_LANG_PROMISES[lang];',
+    '  TFH_LANG_PROMISES[lang]=new Promise(function(resolve){',
+    '    var settled=false;',
+    '    function done(ok){if(ok)TFH_LANG_LOADED[lang]=1;if(settled)return;settled=true;if(!ok)delete TFH_LANG_PROMISES[lang];resolve(ok);}',
+    '    var sc=document.createElement(\'script\');',
+    '    sc.src=tfhAssetBase()+\'lang/\'+lang+\'.js\';',
+    '    sc.async=true;',
+    '    sc.onload=function(){done(window.__TFH_LANG_FILE===lang);};',
+    '    sc.onerror=function(){done(false);};',
+    '    setTimeout(function(){done(false);},15000);',
+    '    (document.head||document.documentElement).appendChild(sc);',
+    '  });',
+    '  return TFH_LANG_PROMISES[lang];',
+    '}',
+  ].join('\n');
+  const applyWrapper = [
+    'function applyLanguage(lang,skipRoute){',
+    '  if(LANG_LIST.indexOf(lang)<0)lang=\'en\';',
+    '  if(tfhLangReady(lang)){TFH_LANG_REQ++;applyLanguageNow(lang,skipRoute);return;}',
+    '  var req=++TFH_LANG_REQ;',
+    '  var sel=$(\'langSelect\');',
+    '  if(sel){sel.value=lang;sel.disabled=true;sel.setAttribute(\'aria-busy\',\'true\');}',
+    '  try{if(window.tfhToast)tfhToast(T(\'langLoading\'),4000);}catch(e){}',
+    '  ensureLangPack(lang).then(function(ok){',
+    '    if(req!==TFH_LANG_REQ)return;',
+    '    if(sel){sel.disabled=false;sel.removeAttribute(\'aria-busy\');}',
+    '    if(!ok){if(sel)sel.value=CUR_LANG;try{if(window.tfhToast)tfhToast(T(\'langLoadFailed\'),6000);}catch(e){}return;}',
+    '    /* skipRoute is only safe when synchronous (init, route() follows).',
+    '       After an async load the current view must re-render translated. */',
+    '    applyLanguageNow(lang,false);',
+    '  });',
+    '}',
+  ].join('\n');
+
+  const coreChunks = [];
+  let prevEnd = 0;
+  stmts.forEach((st, i) => {
+    const trivia = mainScript.slice(prevEnd, st.start);
+    prevEnd = st.end;
+    const text = stmtText(st);
+    const name = varName(st);
+    const inRegion = i >= regionStart && i < regionEnd;
+    if (inRegion) {
+      const c = classified[i - regionStart];
+      if (c.kind === 'core') { coreChunks.push(trivia + text); return; }
+      if (!stubsEmitted) { coreChunks.push('\n' + stubBlock); stubsEmitted = true; }
+      if (c.kind === 'newNote') {
+        const byLang = propByLang(st.declarations[0].init);
+        const en = byLang.en ? mainScript.slice(byLang.en.value.start, byLang.en.value.end)
+          : "'<strong>New tool:</strong> this page was added as a single module through our registry.'";
+        coreChunks.push('var NEW_NOTE={en:' + en + '};');
+      }
+      return; // moved to per-language files (trivia/comments dropped)
+    }
+    if (name === 'GUIDE_H' || name === 'DETAILS_H') {
+      coreChunks.push(trivia + 'var ' + name + '={}; /* Stage A: filled by assets/lang/<code>.js */');
+      const byLang = propByLang(st.declarations[0].init);
+      for (const l of NON_EN_LANGS) {
+        if (byLang[l]) langChunks[l].unshift(name + '[' + JSON.stringify(l) + ']=' + mainScript.slice(byLang[l].value.start, byLang[l].value.end) + ';');
+      }
+      return;
+    }
+    if (name === 'UI_EN') {
+      if (!text.startsWith('var UI_EN={')) throw new Error('Stage A: UI_EN shape changed — cannot inject langLoading/langLoadFailed');
+      coreChunks.push(trivia + text.replace('var UI_EN={',
+        "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',"));
+      return;
+    }
+    if (st.type === 'FunctionDeclaration' && st.id.name === 'loadLangPack') { coreChunks.push(trivia + loaderCode); return; }
+    if (st.type === 'FunctionDeclaration' && st.id.name === 'applyLanguage') {
+      coreChunks.push(trivia + text.replace('function applyLanguage(', 'function applyLanguageNow(') + '\n' + applyWrapper);
+      return;
+    }
+    coreChunks.push(trivia + text);
+  });
+  coreChunks.push(mainScript.slice(prevEnd));
+  const coreJs = coreChunks.join('');
+  if (!stubsEmitted) throw new Error('Stage A: pack stubs were never emitted');
+
+  // No moved pack may be referenced by remaining core code (comments aside):
+  // such a reference would read the empty stub instead of real data.
+  acorn.parse(coreJs, { ecmaVersion: 2022 }); // core must parse standalone
+  // Stubs themselves declare the names; a declaration is not a use. Count
+  // uses in the ORIGINAL core statements instead: any pack identifier in a
+  // statement that stayed in core (outside the region, or core-kept).
+  const coreUse = new Set();
+  stmts.forEach((st, i) => {
+    const inRegion = i >= regionStart && i < regionEnd;
+    if (inRegion && classified[i - regionStart].kind !== 'core') return;
+    (function walk(node) {
+      if (!node || typeof node.type !== 'string') return;
+      if (node.type === 'Identifier' && packNames.includes(node.name)) coreUse.add(node.name);
+      for (const k of Object.keys(node)) {
+        const v = node[k];
+        if (Array.isArray(v)) v.forEach(walk);
+        else if (v && typeof v.type === 'string') walk(v);
+      }
+    })(st);
+  });
+  // Known safe core uses: loadLangPack reads UI_PACKS; the TOOL_PACKS base
+  // factory reads SEO_I18N and T11_TITLES — all materialised by the time a
+  // language is applied, and all covered by the parity simulation below.
+  const SAFE_CORE_USE = new Set(['UI_PACKS', 'SEO_I18N', 'T11_TITLES']);
+  const unsafe = [...coreUse].filter(n => !SAFE_CORE_USE.has(n));
+  if (unsafe.length) throw new Error('Stage A: core code references moved pack(s) ' + unsafe.join(', ') + ' — review before splitting');
+
+  // ---- assemble language files ----
+  const langFiles = {};
+  for (const l of NON_EN_LANGS) {
+    const [loading, failed] = LANG_LOAD_STRINGS[l];
+    langFiles[l] =
+      '/* ToolForgeHub language file: ' + l + ' — generated by build.mjs (Stage A,\n' +
+      '   13 Dec 2026) from the artifact source. Loaded only when this language\n' +
+      '   is chosen. Do not edit by hand; edit the source packs and rebuild. */\n' +
+      langChunks[l].join('\n') + '\n' +
+      'if(UI_PACKS[' + JSON.stringify(l) + ']){var __tfhOrigUi=UI_PACKS[' + JSON.stringify(l) + '];UI_PACKS[' + JSON.stringify(l) +
+      ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) + ';return o;};}\n' +
+      'if(window.__tfhMaterialiseLang)window.__tfhMaterialiseLang(' + JSON.stringify(l) + ');\n' +
+      'window.__TFH_LANG_FILE=' + JSON.stringify(l) + ';\n';
+    acorn.parse(langFiles[l], { ecmaVersion: 2022 }); // must parse standalone
+  }
+
+  // ---- parity proof: original packs vs generated files, deep-compared ----
+  const stmtByVar = (n) => stmtText(stmts[findVar(n)]);
+  const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
+  const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={',
+    "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',");
+  const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;' +
+    'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
+  const counts = (json) => {
+    const o = JSON.parse(json);
+    return { ui: Object.keys(o.ui).length, tool: o.tool ? Object.keys(o.tool).length : 0,
+      howto: o.howto ? Object.keys(o.howto).length : 0, seo: Object.keys(o.seo).length };
+  };
+  // Original: shell stubs + the whole pack region verbatim.
+  const origCtx = vm.createContext({ console });
+  const origShell = [fnText('esc'), uiEnText, stmtByVar('GUIDE_H'), stmtByVar('DETAILS_H'),
+    stmtByVar('UI_STRINGS'), stmtByVar('TOOL_I18N'), fnText('loadLangPack'), stmtByVar('HOWTO_I18N'), fnText('U')].join('\n');
+  vm.runInContext(origShell, origCtx, { timeout: 10000 });
+  vm.runInContext(stmts.slice(regionStart, regionEnd).map(stmtText).join('\n'), origCtx, { timeout: 10000 });
+  const origCapture = {};
+  for (const l of NON_EN_LANGS) {
+    vm.runInContext('loadLangPack(' + JSON.stringify(l) + ')', origCtx, { timeout: 10000 });
+    origCapture[l] = vm.runInContext(capture(l), origCtx, { timeout: 10000 });
+  }
+  // Generated: core stubs + base factories, then each language file in
+  // sequence in ONE context — exactly like a visitor switching through
+  // every language in a single page session.
+  const genCtx = vm.createContext({ console });
+  genCtx.window = genCtx;
+  const newNoteEn = (() => {
+    const byLang = propByLang(stmts[findVar('NEW_NOTE')].declarations[0].init);
+    return byLang.en ? mainScript.slice(byLang.en.value.start, byLang.en.value.end) : "''";
+  })();
+  const genShell = [fnText('esc'), uiEnText, 'var GUIDE_H={};', 'var DETAILS_H={};',
+    stmtByVar('UI_STRINGS'), stmtByVar('TOOL_I18N'), fnText('loadLangPack'),
+    'window.__tfhMaterialiseLang=function(lang){loadLangPack(lang);};',
+    stmtByVar('HOWTO_I18N'), fnText('U'), stubBlock,
+    stmtByVar('RTL_LANGS'), stmtByVar('LANG_LIST'), stmtByVar('TOP10_IDS'),
+    stmtByVar('HOWTO_PACKS'), stmtText(stmts[regionStart + classified.findIndex(c => c.kind === 'core' && /^LANG_LIST\.forEach/.test(stmtText(stmts[c.i])))]),
+    stmtByVar('T11_IDS'), stmtByVar('SEO_HOME'), stmtByVar('TOOL_PACKS'),
+    // second LANG_LIST.forEach (TOOL_PACKS base factory)
+    stmtText(stmts.filter((st, i) => i >= regionStart && i < regionEnd && /^LANG_LIST\.forEach/.test(stmtText(st)))[1]),
+    stmtByVar('PHASE2_DONE'), ...phase2DoneStmts,
+    'var NEW_NOTE={en:' + newNoteEn + '};',
+  ].join('\n');
+  vm.runInContext(genShell, genCtx, { timeout: 10000 });
+  const parity = {};
+  for (const l of NON_EN_LANGS) {
+    vm.runInContext(langFiles[l], genCtx, { timeout: 10000 });
+    const got = vm.runInContext(capture(l), genCtx, { timeout: 10000 });
+    if (got !== origCapture[l]) {
+      const a = JSON.parse(origCapture[l]), b = JSON.parse(got);
+      const diffs = Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+      throw new Error('Stage A parity FAILED for ' + l + ' — differing sections: ' + diffs.join(', ') +
+        ' (original counts ' + JSON.stringify(counts(origCapture[l])) + ', generated ' + JSON.stringify(counts(got)) + ')');
+    }
+    parity[l] = counts(got);
+  }
+  // Switching back to the first language after all others loaded must still
+  // serve its cached, complete data.
+  const backAgain = vm.runInContext(capture(NON_EN_LANGS[0]), genCtx, { timeout: 10000 });
+  if (backAgain !== origCapture[NON_EN_LANGS[0]])
+    throw new Error('Stage A parity FAILED switching back to ' + NON_EN_LANGS[0] + ' after loading every language');
+
+  const gzipLen = (s) => zlib.gzipSync(s).length;
+  const stats = {
+    beforeRaw: Buffer.byteLength(mainScript), beforeGzip: gzipLen(mainScript),
+    coreRaw: Buffer.byteLength(coreJs), coreGzip: gzipLen(coreJs),
+    duplicateKeys, parity,
+    lang: Object.fromEntries(NON_EN_LANGS.map(l => [l, { raw: Buffer.byteLength(langFiles[l]), gzip: gzipLen(langFiles[l]) }])),
+  };
+  console.log('Stage A language split: core ' + stats.coreRaw + ' raw / ' + stats.coreGzip + ' gzip' +
+    ' (was ' + stats.beforeRaw + ' / ' + stats.beforeGzip + '); ' +
+    NON_EN_LANGS.length + ' language files, parity deep-equal for every language' +
+    (duplicateKeys ? '; ' + duplicateKeys + ' duplicate source keys kept last-wins' : ''));
+  return { coreJs, langFiles, stats };
+})();
+let js = stageA.coreJs;
+const LANG_FILES = stageA.langFiles;
 // Tester 11 Dec 2026 (dead theme toggle): the dark/light handler once lived
 // in a SECOND <script> after the main one. Only the main script is copied
 // to assets/app.js and transformPage() swallowed the second script, so the
@@ -110,6 +499,16 @@ js = routePatch + js;
 js = js.replace(/href=(\\?")#\/([^"\\]+)(\\?")/g, function (m, q1, slug, q2) {
   return 'href=' + q1 + '../' + slug + '/' + q2;
 });
+// Stage A: translated how-to text in the language files carries the same
+// hash links — rewrite them the same way, or a translated page would link
+// to '#/slug' instead of the real page.
+for (const l of Object.keys(LANG_FILES)) {
+  LANG_FILES[l] = LANG_FILES[l].replace(/href=(\\?")#\/([^"\\]+)(\\?")/g, function (m, q1, slug, q2) {
+    return 'href=' + q1 + '../' + slug + '/' + q2;
+  });
+  if (LANG_FILES[l].includes('href="#/') || LANG_FILES[l].includes('href=\\"#/'))
+    throw new Error('Stage A: hash link survived in assets/lang/' + l + '.js');
+}
 
 // ---- split app JS into ordered parts (12 Dec 2026, permanent 413 fix) ----
 // assets/app.js reached 5.60MB and the GitHub push connector rejects files
@@ -309,6 +708,11 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets', 'app.css'), css);
 for (const p of APP_PARTS) fs.writeFileSync(path.join(OUT, 'assets', p.name), p.code);
+// Stage A: per-language files, loaded only when that language is chosen.
+fs.mkdirSync(path.join(OUT, 'assets', 'lang'), { recursive: true });
+for (const [l, code] of Object.entries(LANG_FILES)) {
+  fs.writeFileSync(path.join(OUT, 'assets', 'lang', l + '.js'), code);
+}
 // 2 Dec 2026: favicon + social preview image (sources in assets-src/).
 for (const f of ['favicon.svg', 'favicon.ico', 'og-image.png']) {
   fs.copyFileSync(path.join(__dirname, 'assets-src', f), path.join(OUT, 'assets', f));
@@ -472,5 +876,8 @@ console.log(JSON.stringify({
   tools: REGISTRY.length, pages: pages.length,
   toolSlugs: slugs,
   jsBytes: js.length, cssBytes: css.length,
+  stageA: { coreRaw: stageA.stats.coreRaw, coreGzip: stageA.stats.coreGzip,
+    beforeRaw: stageA.stats.beforeRaw, beforeGzip: stageA.stats.beforeGzip,
+    langFiles: stageA.stats.lang, parityCounts: stageA.stats.parity },
   outDir: OUT, baseUrl: BASE,
 }, null, 2));

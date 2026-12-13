@@ -25,6 +25,39 @@ appPartNames.forEach((f, i) => {
   notes.push(f + ': ' + (bytes / 1048576).toFixed(2) + 'MB');
 });
 const appJs = appParts.join('');
+// Stage A (13 Dec 2026): translations split into assets/lang/<code>.js,
+// loaded only when that language is chosen. English core must stay light;
+// every non-English language must have exactly one file, push-safe, with
+// its completion marker, and no hash links left in translated text.
+const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
+const NON_EN_LANGS = LANGS.filter(l => l !== 'en');
+const langDir = path.join(SITE, 'assets', 'lang');
+check(fs.existsSync(langDir), 'assets/lang/ missing (Stage A language split)');
+const langFileNames = fs.existsSync(langDir) ? fs.readdirSync(langDir).sort() : [];
+check(JSON.stringify(langFileNames) === JSON.stringify(NON_EN_LANGS.map(l => l + '.js').sort()),
+  'assets/lang must contain exactly the 24 non-English files, got ' + langFileNames.join(','));
+const langCode = {};
+for (const l of NON_EN_LANGS) {
+  const f = path.join(langDir, l + '.js');
+  if (!fs.existsSync(f)) continue;
+  langCode[l] = fs.readFileSync(f, 'utf8');
+  const bytes = Buffer.byteLength(langCode[l]);
+  check(bytes < 4500000, 'lang/' + l + '.js too large for GitHub push: ' + bytes);
+  check(bytes > 50000, 'lang/' + l + '.js suspiciously small: ' + bytes);
+  check(langCode[l].includes('window.__TFH_LANG_FILE="' + l + '"'), 'lang/' + l + '.js missing completion marker');
+  check(!langCode[l].includes('href="#/'), 'lang/' + l + '.js still contains hash links');
+  check(!langCode[l].includes('href=\\"#/'), 'lang/' + l + '.js still contains escaped hash links');
+  try { new Function(langCode[l]); } catch (e) { check(false, 'lang/' + l + '.js does not parse: ' + e.message); }
+}
+const coreBytes = appParts.reduce((a, c) => a + Buffer.byteLength(c), 0);
+notes.push('English core JS: ' + coreBytes + ' bytes raw (Stage A; was ~6.87MB with all languages)');
+check(coreBytes < 2600000, 'English core JS must stay light after Stage A (<2.6MB), got ' + coreBytes);
+check(appJs.includes('ensureLangPack'), 'core missing ensureLangPack lazy loader (Stage A)');
+check(appJs.includes("'lang/'+lang+'.js'"), 'core loader must fetch assets/lang/<code>.js (Stage A)');
+check(appJs.includes('__TFH_LANG_FILE'), 'core loader must verify the language file marker (Stage A)');
+check(appJs.includes('langLoadFailed'), 'core missing language-load failure message (Stage A)');
+check(!appJs.includes('PHASE2_HOWTO10={\"es\"'), 'core still contains PHASE2_HOWTO10 translation data (Stage A)');
+check(!appJs.includes('T81_HOWTO={\"es\"'), 'core still contains T81_HOWTO translation data (Stage A)');
 const appCss = fs.readFileSync(path.join(SITE, 'assets', 'app.css'), 'utf8');
 check(appJs.includes('routeFromPath'), 'app.js missing routeFromPath patch');
 check(appJs.includes('__goTool'), 'app.js missing __goTool patch');
@@ -85,11 +118,11 @@ for (const id of ['salary-take-home-uk', 'simple-interest', 'credit-card-payoff'
   check(appJs.includes("TFH_RESULT_TEXT['" + id + "']"), 'app.js missing TFH_RESULT_TEXT for ' + id + ' (F-COPY2)');
   check(appJs.includes("resultActions('" + id + "'"), 'app.js missing resultActions call for ' + id + ' (F-COPY2)');
 }
-check(appJs.includes('UI_T8'), 'app.js missing UI_T8 translation patch (T8)');
-check(appJs.includes('UI_T9'), 'app.js missing UI_T9 translation patch (T9)');
+check((langCode.es || '').includes('UI_T8'), 'lang/es.js missing UI_T8 translation patch (T8, Stage A)');
+check((langCode.es || '').includes('UI_T9'), 'lang/es.js missing UI_T9 translation patch (T9, Stage A)');
 check(appJs.includes('filterModal'), 'app.js missing More filters modal (T9)');
 check(appJs.includes('moreFiltersBtn'), 'app.js missing More filters button (T9)');
-check(appJs.includes('T1719_I18N'), 'app.js missing T1719 title translations (I11)');
+check((langCode.zh || '').includes('T1719_I18N'), 'lang/zh.js missing T1719 title translations (I11, Stage A)');
 check(appJs.includes("$('sec2H')"), 'applyLanguage must set sec2H (T8)');
 check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
 // C1b (4 Dec 2026): static (no-JS) category-checkbox counts on the homepage
@@ -105,7 +138,7 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 80, 'static checkbox counts must total 80 tools, got ' + total + ' (C1b)');
+  check(total === 85, 'static checkbox counts must total 85 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -117,7 +150,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 86, 'sitemap should list 86 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 91, 'sitemap should list 91 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -130,6 +163,7 @@ for (const p of allPages) {
   const partTags = [...html.matchAll(/assets\/(app-\d+\.js)/g)].map(m => m[1]);
   check(JSON.stringify(partTags) === JSON.stringify(appPartNames), p + ' must load all app parts in order, got ' + partTags.join(','));
   check(html.includes('assets/app.css'), p + ' missing app.css reference');
+  check(!html.includes('assets/lang/'), p + ' must not preload a language file (Stage A: load on choice only)');
   check(html.includes('<link rel="canonical"'), p + ' missing canonical');
   check(html.includes('property="og:image" id="ogImage" content="https://xain1818.github.io/khansaab/assets/og-image.png"'), p + ' missing absolute og:image');
   check(html.includes('name="twitter:image" id="twImage" content="https://xain1818.github.io/khansaab/assets/og-image.png"'), p + ' missing absolute twitter:image');
@@ -180,7 +214,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 80, 'homepage grid should have 80 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 85, 'homepage grid should have 85 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(doc.querySelectorAll('.catOpt').length === 17, 'homepage should have 17 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
@@ -199,16 +233,16 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 80, 'clearing search should show all 80 tools');
+    check(runSearch('') === 85, 'clearing search should show all 85 tools');
   }
   // T9 (8 Dec 2026): More filters modal + one icon per category on cards
   {
     check(doc.querySelectorAll('.modalCheck').length === 17, 'filter modal should have 17 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
     check(doc.querySelectorAll('.catOptExtra').length === 9, '9 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
     check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
-    check(doc.querySelectorAll('#view-home .card .ic svg').length === 80, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 85, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
     const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
-    check(icons.size === 80, 'cards should use 80 distinct per-tool icons, got ' + icons.size);
+    check(icons.size === 85, 'cards should use 85 distinct per-tool icons, got ' + icons.size);
     const btn = doc.querySelector('#moreFiltersBtn');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
@@ -222,12 +256,12 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
     doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
-    check(doc.querySelectorAll('#view-home .card').length === 80, 'modal Clear all + Apply should restore all 80 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 85, 'modal Clear all + Apply should restore all 85 tools, got ' + doc.querySelectorAll('#view-home .card').length);
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('.modalCheck[value="math"]').checked = true;
     doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
-    check(doc.querySelectorAll('#view-home .card').length === 80, 'Escape should not apply modal changes');
+    check(doc.querySelectorAll('#view-home .card').length === 85, 'Escape should not apply modal changes');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
@@ -252,9 +286,24 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(btn.getAttribute('aria-pressed') === 'false', 'theme toggle aria-pressed should be false in light');
     check(text(doc, '#themeToggleText') === 'Dark', 'theme toggle label should read Dark in light');
     const sel = doc.querySelector('#langSelect');
+    // Stage A: jsdom does not fetch external scripts, so inject the real
+    // generated lang/es.js exactly as the browser loader would execute it,
+    // then switch. The network loader itself is covered by the ?lang=
+    // tests below and the device-emulator language checks.
+    const sc = doc.createElement('script');
+    sc.textContent = langCode.es;
+    doc.head.appendChild(sc);
     sel.value = 'es';
     sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
     check(text(doc, '#themeToggleText') === 'Oscuro', 'theme toggle label should follow language (es: Oscuro), got ' + text(doc, '#themeToggleText'));
+    check(doc.documentElement.lang === 'es', 'document lang should be es after switch');
+    check(doc.documentElement.dir === 'ltr', 'Spanish should be ltr');
+    check((text(doc, '.hero h1') || '').includes('herramientas'), 'hero H1 should be Spanish after switch, got ' + text(doc, '.hero h1'));
+    check(doc.querySelectorAll('#view-home .card').length === 85, 'grid should still show 85 cards in Spanish');
+    sel.value = 'en';
+    sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    check(doc.documentElement.lang === 'en', 'switching back to English should work');
+    check(text(doc, '#themeToggleText') === 'Dark', 'theme label should return to English (Dark)');
   }
   dom.window.close();
 }
@@ -303,7 +352,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/80`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/85`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer']) {
@@ -370,6 +419,120 @@ async function runToolPage(slug) {
   await run();
   check(doc.querySelector('#rpOut').innerHTML === '', 'Running pace invalid run must clear the previous result');
   check(errors.length === 0, 'Running pace page JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+
+
+// Stage A (13 Dec 2026): every language file, switched through in ONE
+// page session exactly like a visitor using the switcher — document
+// lang/dir, selector, grid and chrome must follow each time, then
+// English must come back clean. jsdom fetches no external scripts, so
+// each generated file is injected as the browser loader would run it;
+// the loader/fetch path itself is tested in the ?lang= blocks below and
+// in the device emulator against a real local server.
+{
+  const { dom, errors } = await render('index.html', 'https://example.com/khansaab/');
+  const doc = dom.window.document;
+  const sel = doc.querySelector('#langSelect');
+  const RTL = new Set(['ur', 'ar', 'fa']);
+  for (const l of NON_EN_LANGS) {
+    const sc = doc.createElement('script');
+    sc.textContent = langCode[l];
+    doc.head.appendChild(sc);
+    sel.value = l;
+    sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+    check(doc.documentElement.lang === l, 'Stage A: document lang should be ' + l + ', got ' + doc.documentElement.lang);
+    check(doc.documentElement.dir === (RTL.has(l) ? 'rtl' : 'ltr'), 'Stage A: dir wrong for ' + l + ': ' + doc.documentElement.dir);
+    check(sel.value === l, 'Stage A: selector should show ' + l);
+    check((text(doc, '.hero h1') || '').length > 5, 'Stage A: hero H1 empty in ' + l);
+    check(doc.querySelectorAll('#view-home .card').length === 85, 'Stage A: grid should show 85 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
+    check((doc.querySelector('#search')?.getAttribute('aria-label') || '').length > 3, 'Stage A: search label empty in ' + l);
+    check(dom.window.localStorage.getItem('tfh-lang') === l, 'Stage A: tfh-lang should persist ' + l);
+  }
+  sel.value = 'en';
+  sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  check(doc.documentElement.lang === 'en' && doc.documentElement.dir === 'ltr', 'Stage A: back to English should restore en/ltr');
+  check((text(doc, '.hero h1') || '').includes('Every free online tool'), 'Stage A: English hero H1 should return, got ' + text(doc, '.hero h1'));
+  // Switching again to an already-loaded language is instant and complete.
+  sel.value = 'es';
+  sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  check((text(doc, '.hero h1') || '').includes('herramientas'), 'Stage A: re-switch to Spanish should still be complete');
+  check(errors.length === 0, 'Stage A all-language switch JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+
+// Stage A failure path: a language file that cannot load must leave the
+// current language fully in place (never half-translated), re-enable the
+// selector, revert it, and show the clear failure message.
+{
+  const { dom, errors } = await render('index.html', 'https://example.com/khansaab/');
+  const doc = dom.window.document;
+  const sel = doc.querySelector('#langSelect');
+  sel.value = 'gu';
+  sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
+  const loader = doc.querySelector('script[src="assets/lang/gu.js"]');
+  check(!!loader, 'Stage A: switching should request assets/lang/gu.js');
+  check(sel.disabled, 'Stage A: selector should be disabled while the language loads');
+  check((text(doc, '.hero h1') || '').includes('Every free online tool'), 'Stage A: page must stay English while loading (no half-translated page)');
+  if (loader) loader.dispatchEvent(new dom.window.Event('error'));
+  await new Promise(r => setTimeout(r, 100));
+  check(!sel.disabled, 'Stage A: selector should re-enable after a failed load');
+  check(sel.value === 'en', 'Stage A: selector should revert to English after a failed load, got ' + sel.value);
+  check(doc.documentElement.lang === 'en', 'Stage A: document lang should stay en after a failed load');
+  check((text(doc, '#tfhToast') || '').includes('could not be loaded'), 'Stage A: failure toast should show, got ' + text(doc, '#tfhToast'));
+  check(errors.length === 0, 'Stage A failure-path JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+
+// Stage A ?lang= deep link (hreflang URLs): homepage loads es on arrival;
+// a tool subpage loads ur from ../assets/lang/ and renders RTL, with the
+// dark/light switch still working.
+{
+  const { dom, errors } = await render('index.html', 'https://example.com/khansaab/?lang=es');
+  const doc = dom.window.document;
+  const loader = doc.querySelector('script[src="assets/lang/es.js"]');
+  check(!!loader, 'Stage A: ?lang=es should request assets/lang/es.js on load');
+  check((text(doc, '.hero h1') || '').includes('Every free online tool'), 'Stage A: ?lang=es page stays English until the file arrives');
+  if (loader) {
+    const sc = doc.createElement('script');
+    sc.textContent = langCode.es;
+    doc.head.appendChild(sc);
+    loader.dispatchEvent(new dom.window.Event('load'));
+    await new Promise(r => setTimeout(r, 100));
+  }
+  check(doc.documentElement.lang === 'es', 'Stage A: ?lang=es should apply Spanish after load');
+  check((text(doc, '.hero h1') || '').includes('herramientas'), 'Stage A: ?lang=es hero should be Spanish after load');
+  check(doc.querySelector('#langSelect').value === 'es', 'Stage A: ?lang=es selector should show es');
+  check(!doc.querySelector('#langSelect').disabled, 'Stage A: ?lang=es selector should re-enable after load');
+  check(errors.length === 0, 'Stage A ?lang=es JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+{
+  const { dom, errors } = await render('cbc-report-normal-range-checker/index.html',
+    'https://example.com/khansaab/cbc-report-normal-range-checker/?lang=ur');
+  const doc = dom.window.document;
+  const loader = doc.querySelector('script[src="../assets/lang/ur.js"]');
+  check(!!loader, 'Stage A: tool page ?lang=ur should request ../assets/lang/ur.js');
+  if (loader) {
+    const sc = doc.createElement('script');
+    sc.textContent = langCode.ur;
+    doc.head.appendChild(sc);
+    loader.dispatchEvent(new dom.window.Event('load'));
+    await new Promise(r => setTimeout(r, 100));
+  }
+  check(doc.documentElement.lang === 'ur', 'Stage A: tool page should apply Urdu after load');
+  check(doc.documentElement.dir === 'rtl', 'Stage A: Urdu tool page should be RTL');
+  check(doc.querySelector('#view-tool')?.classList.contains('on'), 'Stage A: Urdu tool view should be active');
+  check((text(doc, '#tTitle') || '').length > 3, 'Stage A: Urdu tool title empty');
+  check(!(text(doc, '#tTitle') || '').includes('CBC Report'), 'Stage A: Urdu tool title should be translated, got ' + text(doc, '#tTitle'));
+  check((doc.querySelector('#tHowto')?.innerHTML || '').length > 50, 'Stage A: Urdu how-to missing');
+  check(doc.querySelectorAll('#tFaq details').length >= 3, 'Stage A: Urdu FAQs missing');
+  const btn = doc.querySelector('#themeToggle');
+  btn.click();
+  check(doc.documentElement.getAttribute('data-theme') === 'dark', 'Stage A: dark/light switch must still work in Urdu RTL');
+  btn.click();
+  check(doc.documentElement.getAttribute('data-theme') === 'light', 'Stage A: dark/light switch must flip back in Urdu RTL');
+  check(errors.length === 0, 'Stage A ?lang=ur tool JS errors: ' + errors.join(' | '));
   dom.window.close();
 }
 
