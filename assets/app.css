@@ -309,9 +309,9 @@ footer a:hover{color:#ffffff}
 @media(max-width:640px){.medRow{grid-template-columns:1fr auto}.medRow .medRange{grid-column:1/-1}}
 .chip{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
 .chipOk{background:#dcfce7;color:#166534}
-.chipLow{background:#fbd9c9;color:#9a3315}
+.chipLow{background:#fee2e2;color:#991b1b}
 .chipHigh{background:#fee2e2;color:#991b1b}
-@media(prefers-color-scheme:dark){.chipOk{background:#14532d;color:#bbf7d0}.chipLow{background:#1e3a8a;color:#bfdbfe}.chipHigh{background:#7f1d1d;color:#fecaca}}
+@media(prefers-color-scheme:dark){.chipOk{background:#14532d;color:#bbf7d0}.chipLow{background:#7f1d1d;color:#fecaca}.chipHigh{background:#7f1d1d;color:#fecaca}}
 .alertBox{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;border-radius:12px;padding:16px 18px;margin:14px 0;font-size:15px}
 @media(prefers-color-scheme:dark){.alertBox{background:#450a0a;border-color:#991b1b;color:#fecaca}}
 .bpScale{position:relative;display:flex;height:44px;border-radius:10px;overflow:hidden;margin:18px 0 6px;border:1px solid var(--line)}
@@ -497,10 +497,10 @@ html[data-theme="dark"] .kbSwTyped{background:#123c36;border-color:#2e8a7d}
 html[data-theme="light"] .kbSwTapped{background:#fdf3d7;border-color:#e3c878}
 html[data-theme="dark"] .kbSwTapped{background:#3d2f0e;border-color:#a97e2c}
 html[data-theme="light"] .chipOk{background:#e2f2e7;color:#1d5c3a}
-html[data-theme="light"] .chipLow{background:#dff0ec;color:#14554c}
+html[data-theme="light"] .chipLow{background:#fee2e2;color:#991b1b}
 html[data-theme="light"] .chipHigh{background:#fbe7e4;color:#8c2b1f}
 html[data-theme="dark"] .chipOk{background:#173d28;color:#a9dfba}
-html[data-theme="dark"] .chipLow{background:#123c36;color:#93d8ca}
+html[data-theme="dark"] .chipLow{background:#7f1d1d;color:#fecaca}
 html[data-theme="dark"] .chipHigh{background:#4d1f1a;color:#f3b8ae}
 html[data-theme="light"] .alertBox{background:#fdf0ef;border-color:#eec4bf;color:#7a271c}
 html[data-theme="dark"] .alertBox{background:#3a1712;border-color:#8c3a2f;color:#f3c6bd}
@@ -542,6 +542,67 @@ html[data-theme] footer a:hover{color:var(--brand)}
 .hwVol input[type=range]{flex:1;min-width:160px;min-height:44px;width:auto}
 @media(max-width:640px){.tcCell{min-height:20px}.hwVideo video{max-height:56vh}}
 @media(prefers-reduced-motion:reduce){.hwMeter i{transition:none}}
+
+/* ================================================================
+   MEDICAL DANGER COLOURS + SHARE/PRINT SHEETS (13 Dec 2026, Zain).
+   Low = RED danger, High = RED danger, Normal = GREEN safe, in
+   light AND dark, never teal/green for Low. Chip is a compact pill
+   with symbol + word (never colour alone); value and card edge are
+   coloured too. Share sheet + print/save view are shared popups in
+   the calm neutral + warm coral theme.
+   ================================================================ */
+.chip{display:inline-flex;align-items:center;gap:5px;width:auto;justify-self:start;white-space:nowrap}
+html[data-theme="light"] .chipOk,.chipOk{background:#dcfce7;color:#14532d}
+html[data-theme="light"] .chipLow,.chipLow{background:#fee2e2;color:#991b1b}
+html[data-theme="light"] .chipHigh,.chipHigh{background:#fee2e2;color:#991b1b}
+html[data-theme="dark"] .chipOk{background:#14532d;color:#bbf7d0}
+html[data-theme="dark"] .chipLow{background:#7f1d1d;color:#fecaca}
+html[data-theme="dark"] .chipHigh{background:#7f1d1d;color:#fecaca}
+.medRow.low,.medRow.high{border-inline-start:5px solid #dc2626;background:#fef2f2}
+.medRow.ok{border-inline-start:5px solid #16a34a;background:#f0fdf4}
+html[data-theme="dark"] .medRow.low,html[data-theme="dark"] .medRow.high{background:#2a1210;border-color:#7f1d1d;border-inline-start-color:#ef4444}
+html[data-theme="dark"] .medRow.ok{background:#0f2417;border-color:#14532d;border-inline-start-color:#22c55e}
+.medVal.low,.medVal.high{color:#b91c1c}
+.medVal.ok{color:#15803d}
+html[data-theme="dark"] .medVal.low,html[data-theme="dark"] .medVal.high{color:#fca5a5}
+html[data-theme="dark"] .medVal.ok{color:#86efac}
+.medVal small{font-size:13px;font-weight:700;color:var(--muted)}
+.medBar{grid-column:1/-1;position:relative;height:10px;border-radius:99px;background:#fecaca;border:1px solid var(--line);direction:ltr}
+.medBar i{position:absolute;top:0;bottom:0;background:#22c55e;border-radius:99px}
+.medBar b{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--surface)}
+html[data-theme="dark"] .medBar{background:#7f1d1d}
+.stat b.medBad{color:#b91c1c}.stat b.medGood{color:#15803d}
+html[data-theme="dark"] .stat b.medBad{color:#fca5a5}
+html[data-theme="dark"] .stat b.medGood{color:#86efac}
+.medField{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;align-items:end}
+.medField label{min-width:0}
+@media(max-width:380px){.medField{grid-template-columns:minmax(0,1fr) 116px}}
+.medBrief{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;font-size:14.5px;margin:14px 0}
+.tfhSheetOverlay{position:fixed;inset:0;z-index:1200;display:none;align-items:flex-end;justify-content:center;background:rgba(20,12,8,.55)}
+.tfhSheetOverlay.open{display:flex}
+.tfhSheet{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:var(--shadow)}
+@media(min-width:641px){.tfhSheetOverlay{align-items:center}.tfhSheet{border-radius:18px}}
+.tfhSheet h2{margin:0 0 4px;font-size:20px}
+.tfhSheet p{margin:0 0 14px;color:var(--muted);font-size:14.5px;overflow-wrap:anywhere}
+.tfhShareGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.tfhShareOpt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;min-height:86px;justify-content:center;font:inherit}
+.tfhShareOpt:hover{border-color:var(--brand);background:var(--brandSoft)}
+.tfhShareOpt svg{width:26px;height:26px}
+.tfhSheetBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:sticky;bottom:0;background:var(--surface);padding:10px 0 2px}
+.tfhSheetBtns .btn{flex:1 1 140px;min-height:50px}
+.txtDrop{border:1.5px dashed var(--line);background:var(--surface2);border-radius:12px;padding:18px;text-align:center;display:grid;gap:8px;justify-items:center}
+.txtDrop.over{border-color:var(--brand);background:var(--brandSoft)}
+.txtDrop span{color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){.tfhSheet{transition:none}}
+@media print{
+  .tfhSheetOverlay{display:none!important}
+  body.tfhPrintingBrief header,body.tfhPrintingBrief footer,body.tfhPrintingBrief main,body.tfhPrintingBrief #tfhToast{display:none!important}
+  body.tfhPrintingBrief .tfhSheetOverlay{display:block!important;position:static;background:#fff}
+  body.tfhPrintingBrief .tfhSheet{box-shadow:none;max-height:none;width:100%;padding:0}
+  body.tfhPrintingBrief .tfhSheetBtns,body.tfhPrintingBrief .tfhSheet p{display:none!important}
+  .chip,.medRow,.medBar,.medBar i,.alertBox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .medRow{break-inside:avoid}
+}
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}
