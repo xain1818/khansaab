@@ -6410,5 +6410,461 @@ var TOOL_MODULES={
   howto:"<ol><li>Choose a test length — 5 seconds is the standard.</li><li>Click or tap the big pad to start, then keep clicking as fast as you can.</li><li>Read your clicks per second when the timer ends, then try again or press the summary button.</li></ol><p>Most people score about 6–8 CPS over 5 seconds with normal clicking; trained gamers using jitter or butterfly clicking reach 10–14 CPS. Example: 40 clicks in 5 seconds is exactly 8.0 CPS. Touchscreens count taps the same way, and multi-touch tapping with two fingers is allowed here — your score is honest either way because every tap is counted once.</p>",
   faqs:[["What is a good clicks per second score?", "Around 6–8 CPS is average for normal clicking over 5 seconds. 8–10 is fast, and above 10 usually means a technique like jitter or butterfly clicking. Compare scores over the same test length."], ["Does the CPS test work on a phone?", "Yes — tap the pad with one or two fingers. The timer starts on the first tap and every tap counts once. A phone score and a mouse score are both real, just different skills."], ["Why did my score drop on a longer test?", "Speed fades with fatigue. Almost everyone scores lower over 10 or 30 seconds than in a 1 or 5 second burst, so compare like with like."], ["Is double-clicking or an autoclicker counted?", "Every real click or tap the browser receives is counted, including double-clicks. Software autoclickers would inflate the score and prove nothing about your hand — and many games ban them."]],
   related:['mouse-test-online','keyboard-test-online','gamepad-test-online']
+},
+
+/* — Module: hemoglobin-normal-range-checker (14 Dec 2026, Batch 4)
+   Medical standard: name/date, unit selectors with exact conversion,
+   complete brief on screen/copy/share/print/download, red/green
+   status with symbol + words. Shared engine above. Never a diagnosis. — */
+'hemoglobin-normal-range-checker':{
+  cfg:{"kind": "range", "prefix": "hgb", "sex": "required", "age": "optional", "fileBase": "Hemoglobin-Report", "fields": [{"id": "hgbVal", "key": "hb", "name": 1, "rangeF": [12, 16], "rangeM": [13, 18], "cap": 25, "minStd": 2, "units": [["g/dL", 1, "e.g. 13.5"], ["g/L", 0.1, "e.g. 135"], ["mmol/L", 1.611, "e.g. 8.4"]], "low": 2, "norm": 3, "high": 4}], "err": {"sex": 5, "required": 6, "none": 6, "notNumber": 7, "positive": 8, "outside": 9, "age": 10}, "childNote": 11, "urgent": 12, "urgentCheck": [7, 20], "source": 13, "disclaimer": 14, "done": 15, "extraNote": 16, "id": "hemoglobin-normal-range-checker", "slug": "hemoglobin-normal-range-checker", "title": "Hemoglobin Normal Range Checker"},
+  i18n:{"en": ["Information only — not a diagnosis. Hemoglobin (Hb) carries oxygen in your red blood cells. Typical adult ranges follow MedlinePlus; the range printed on your lab report and your doctor always come first. Pregnancy and altitude change the range.", "Hemoglobin (Hb)", "Your hemoglobin is below the typical adult range. Low hemoglobin is called anaemia and can cause tiredness, paleness and breathlessness. Common causes include iron deficiency, blood loss, pregnancy and long-term illness — your doctor will look for the cause, not just the number.", "Your hemoglobin is inside the typical adult range. Keep up regular checks as your doctor advises, especially if you feel unwell despite a normal result.", "Your hemoglobin is above the typical adult range. Causes include dehydration, smoking, living at high altitude, lung or heart conditions and, less often, a blood disorder. A repeat test and your doctor's review are the next step.", "Choose Female or Male first — hemoglobin ranges differ by sex.", "Enter your hemoglobin value first — for example 13.5.", "{name}: that does not look like a number. Use digits and one decimal point, for example 13.5.", "{name}: the value must be above zero.", "{name}: {raw} looks outside the possible range. Check the number and the unit on your report.", "Age must be a whole number between 1 and 120, or leave it blank.", "Adult ranges are used here. Children and teenagers have different hemoglobin ranges — ask your doctor to interpret this result.", "⚠ This hemoglobin level needs prompt medical attention, especially with breathlessness, chest pain, fainting or bleeding. Contact a doctor or urgent care today.", "Source: MedlinePlus (US National Library of Medicine) typical adult hemoglobin ranges — females 12–16 g/dL, males 13–18 g/dL. 1 g/dL = 10 g/L = 0.6206 mmol/L.", "Disclaimer: information only, not a diagnosis and not medical advice. Confirm results with your laboratory and doctor; seek urgent care for severe breathlessness, chest pain, fainting or bleeding.", "Your hemoglobin result is ready — see the full brief above.", "In pregnancy, hemoglobin below 11 g/dL is generally treated as anaemia, so a value that looks normal here may still need treatment in pregnancy. Tell your doctor or midwife."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['hemoglobin-normal-range-checker']:null;return (h&&h.strings)||this.i18n.en},
+  state:null,
+  controls:function(){return tfhMedRangeControls(this)},
+  unitChange:function(id,sel){tfhMedUnitChange(this,id,sel)},
+  resetState:function(){tfhMedReset(this)},
+  run:function(files,U){tfhMedRangeRun(this,files,U)},
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your name and report date</dt><dd>Optional, at the top. The date defaults to today. Name and date stay in your browser and only appear in your downloaded or printed report.</dd><dt>Sex and age</dt><dd>Hemoglobin ranges differ for females and males, so sex is required. Age is optional; under-18 ranges differ from the adult ranges used here.</dd><dt>Hemoglobin value and unit</dt><dd>Copy the Hb number exactly as printed, then pick its unit: g/dL, g/L or mmol/L. Examples: 13.5 g/dL, 135 g/L and 8.4 mmol/L are the same level.</dd></dl></div>",
+  howto:"<ol><li>Choose Female or Male, and add age if you wish.</li><li>Enter your hemoglobin value and pick the unit printed on your report.</li><li>Press “Check my hemoglobin” and read your value against the typical adult range.</li></ol><p>Typical adult ranges (MedlinePlus): females 12–16 g/dL, males 13–18 g/dL. Worked example: a female with Hb 105 g/L converts to 10.5 g/dL — below 12, so Low. One low value does not say why; doctors check iron, B12, blood loss and other causes before treating.</p>",
+  faqs:[["What is a normal hemoglobin level?", "For adults, typically 12–16 g/dL for females and 13–18 g/dL for males (MedlinePlus). Your laboratory's printed range is the one that counts, and pregnancy and altitude shift it."], ["What does low hemoglobin mean?", "Low hemoglobin is anaemia: your blood carries less oxygen, which can cause tiredness, paleness, breathlessness and a fast heartbeat. It is a sign, not a diagnosis — the cause (often iron deficiency or blood loss) must be found."], ["How do I convert g/L or mmol/L to g/dL?", "Divide g/L by 10 (135 g/L = 13.5 g/dL). Multiply mmol/L by about 1.611 (8.4 mmol/L ≈ 13.5 g/dL). This checker converts exactly and shows both values."], ["Can this checker diagnose anaemia?", "No. It compares one number with typical ranges and explains it. Diagnosis needs a clinician, your history, and usually iron and other blood tests."], ["Are my values stored or sent anywhere?", "No. Everything is calculated in your browser; nothing is uploaded, stored or shared. Close the tab and the values are gone."]],
+  related:["cbc-report-normal-range-checker", "fasting-blood-sugar-normal-range-checker", "hba1c-calculator-average-blood-sugar"]
+},
+
+/* — Module: lipid-profile-normal-range-checker (14 Dec 2026, Batch 4)
+   Medical standard: name/date, unit selectors with exact conversion,
+   complete brief on screen/copy/share/print/download, red/green
+   status with symbol + words. Shared engine above. Never a diagnosis. — */
+'lipid-profile-normal-range-checker':{
+  cfg:{"kind": "lipid", "prefix": "lip", "sex": "optional", "age": "optional", "fileBase": "Lipid-Profile-Report", "fields": [{"id": "lipTc", "key": "tc", "name": 1, "optional": true, "range": [0, 200], "rangeText": "<200 mg/dL", "bar": [0, 200], "cap": 1500, "minStd": 20, "units": [["mg/dL", 1, "e.g. 180"], ["mmol/L", 38.67, "e.g. 4.7"]], "norm": 15, "high": 16}, {"id": "lipLdl", "key": "ldl", "name": 2, "optional": true, "range": [0, 100], "rangeText": "<100 mg/dL", "bar": [0, 100], "cap": 1000, "minStd": 5, "units": [["mg/dL", 1, "e.g. 95"], ["mmol/L", 38.67, "e.g. 2.5"]], "norm": 17, "high": 18}, {"id": "lipHdl", "key": "hdl", "name": 3, "optional": true, "range": [40, 100], "bar": [40, 100], "cap": 300, "minStd": 5, "units": [["mg/dL", 1, "e.g. 55"], ["mmol/L", 38.67, "e.g. 1.4"]], "low": 19, "norm": 20}, {"id": "lipTg", "key": "tg", "name": 4, "optional": true, "range": [0, 150], "rangeText": "<150 mg/dL", "bar": [0, 150], "cap": 5000, "minStd": 10, "units": [["mg/dL", 1, "e.g. 120"], ["mmol/L", 88.57, "e.g. 1.4"]], "norm": 21, "high": 22}], "catIdx": {"desirable": 6, "borderline": 7, "high": 8, "veryhigh": 9, "optimal": 10, "near": 11, "low": 12, "protective": 13, "normal": 14}, "nonHdlName": 5, "nonHdlNorm": 23, "nonHdlHigh": 24, "err": {"required": 25, "none": 25, "notNumber": 26, "positive": 27, "outside": 28, "age": 29}, "childNote": 30, "urgent": 31, "source": 32, "disclaimer": 33, "done": 34, "extraNote": 35, "id": "lipid-profile-normal-range-checker", "slug": "lipid-profile-normal-range-checker", "title": "Lipid Profile Normal Range Checker"},
+  i18n:{"en": ["Information only — not a diagnosis. Healthy levels follow MedlinePlus / National Heart, Lung, and Blood Institute guidance for adults. Your personal target can be lower if you have heart disease or diabetes — your doctor sets it. The range on your lab report comes first.", "Total cholesterol", "LDL cholesterol", "HDL cholesterol", "Triglycerides", "Non-HDL cholesterol (calculated)", "Desirable", "Borderline high", "High", "Very high", "Optimal", "Near optimal", "Low", "Protective level", "Normal", "Your total cholesterol is below 200 mg/dL, the desirable level for most adults.", "Your total cholesterol is above the desirable level. Look at LDL, HDL and triglycerides below to see which part is driving it, and discuss diet, activity and overall heart risk with your doctor.", "Your LDL is below 100 mg/dL, the optimal level for most adults. People at high heart risk often aim even lower, as their doctor advises.", "Your LDL is above the optimal level. LDL is the cholesterol most linked to artery plaque; food, activity, weight and sometimes medicine lower it. Ask your doctor what your personal LDL target is.", "Your HDL is below the healthy level (under 40 mg/dL for males, under 50 for females). Low HDL is one heart-risk factor among many; regular activity, not smoking and healthy weight help raise it.", "Your HDL is at or above the healthy level. HDL helps carry cholesterol away from arteries; 60 mg/dL or higher is considered protective.", "Your triglycerides are below 150 mg/dL, the normal fasting level for adults.", "Your triglycerides are above the normal level. Sugar, alcohol, excess calories, diabetes and some medicines raise them. Very high levels (500 mg/dL or more) need prompt medical care because of pancreas risk.", "Non-HDL is total cholesterol minus HDL — all the artery-clogging cholesterol in one number. Below 130 mg/dL is the usual healthy level; yours is in that zone.", "Non-HDL is total cholesterol minus HDL — all the artery-clogging cholesterol in one number. Below 130 mg/dL is the usual healthy level; yours is above it, so discuss it with your doctor.", "Enter at least one value from your lipid profile — for example total cholesterol 180.", "{name}: that does not look like a number. Use digits and one decimal point.", "{name}: the value must be above zero.", "{name}: {raw} looks outside the possible range. Check the number and the unit on your report.", "Age must be a whole number between 1 and 120, or leave it blank.", "Adult levels are used here. Children and teenagers have different cholesterol levels — ask your doctor to interpret this result.", "⚠ Triglycerides of 500 mg/dL or more can inflame the pancreas. Contact a doctor promptly, and seek urgent care for severe stomach pain, nausea or vomiting.", "Source: MedlinePlus / NHLBI healthy adult levels — total cholesterol below 200 mg/dL, LDL below 100, HDL 60 or higher best (low under 40 males / 50 females), triglycerides below 150, non-HDL below 130. Cholesterol mg/dL ÷ 38.67 = mmol/L; triglycerides mg/dL ÷ 88.57 = mmol/L.", "Disclaimer: information only, not a diagnosis and not medical advice. Cholesterol is only one part of heart risk; confirm results and targets with your laboratory and doctor.", "Your lipid profile result is ready — see the full brief above.", "Fasting note: triglycerides are most reliable after 9–12 hours without food. If you did not fast, a high triglyceride result may need a fasting repeat."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['lipid-profile-normal-range-checker']:null;return (h&&h.strings)||this.i18n.en},
+  state:null,
+  controls:function(){return tfhMedRangeControls(this)},
+  unitChange:function(id,sel){tfhMedUnitChange(this,id,sel)},
+  resetState:function(){tfhMedReset(this)},
+  run:function(files,U){tfhMedRangeRun(this,files,U)},
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your name and report date</dt><dd>Optional, at the top. The date defaults to today. Name and date stay in your browser and only appear in your downloaded or printed report.</dd><dt>Values from your report</dt><dd>Copy total cholesterol, LDL, HDL and triglycerides exactly as printed — only the ones you have. Pick mg/dL or mmol/L, the unit on your report; every value uses that one unit.</dd><dt>Sex and age</dt><dd>Optional. Sex matters for HDL: low is under 40 mg/dL for males and under 50 for females. If you skip sex, 40 is used.</dd></dl></div>",
+  howto:"<ol><li>Enter the values from your lipid profile and pick mg/dL or mmol/L.</li><li>Add sex and age if you wish — sex sets the HDL level.</li><li>Press “Check my lipid profile” and read each value against healthy adult levels.</li></ol><p>Healthy adult levels: total below 200 mg/dL, LDL below 100, HDL 60 or higher best, triglycerides below 150, non-HDL below 130. Worked example: total 5.2 mmol/L converts to about 201 mg/dL — just above desirable, so check which part (usually LDL) is high.</p>",
+  faqs:[["What are normal lipid profile values?", "For most adults: total cholesterol below 200 mg/dL, LDL below 100, HDL 60 or higher is best (low is under 40 for males, under 50 for females), triglycerides below 150, non-HDL below 130. Your doctor may set lower targets if your heart risk is high."], ["What is non-HDL cholesterol?", "Total cholesterol minus HDL. It captures all the cholesterol that can clog arteries in one number and works even when you did not fast. Below 130 mg/dL is the usual healthy level."], ["Do I need to fast for a lipid profile?", "Total cholesterol, LDL and HDL are reliable without fasting. Triglycerides rise after food, so a high triglyceride result is often repeated after 9–12 hours without food."], ["How do I convert mmol/L to mg/dL?", "Multiply cholesterol values by 38.67 and triglycerides by 88.57. Example: LDL 2.6 mmol/L ≈ 100 mg/dL. This checker converts exactly and shows both."], ["Are my values stored or sent anywhere?", "No. Everything is calculated in your browser; nothing is uploaded, stored or shared."]],
+  related:["blood-pressure-category-calculator", "hba1c-calculator-average-blood-sugar", "bmr-calculator"]
+},
+
+/* — Module: egfr-calculator-creatinine (14 Dec 2026, Batch 4)
+   Medical standard: name/date, unit selectors with exact conversion,
+   complete brief on screen/copy/share/print/download, red/green
+   status with symbol + words. Shared engine above. Never a diagnosis. — */
+'egfr-calculator-creatinine':{
+  cfg:{"kind": "egfr", "prefix": "egfr", "sex": "required", "age": "required", "ageMin": 18, "ageExample": 50, "fileBase": "eGFR-Report", "fields": [{"id": "egfrScr", "key": "scr", "name": 1, "rangeF": [0.5, 1.1], "rangeM": [0.7, 1.3], "cap": 25, "minStd": 0.1, "units": [["mg/dL", 1, "e.g. 0.9"], ["µmol/L", 0.011312, "e.g. 80"]], "low": 13, "norm": 13, "high": 13}], "egfrName": 2, "gCat": [3, 4, 5, 6, 7, 8], "gWhy": [9, 10, 11, 12], "nextStep": 24, "err": {"sex": 14, "ageReq": 15, "age": 16, "required": 17, "none": 17, "notNumber": 18, "positive": 19, "outside": 20}, "source": 21, "disclaimer": 22, "done": 23, "id": "egfr-calculator-creatinine", "slug": "egfr-calculator-creatinine", "title": "eGFR Calculator Creatinine"},
+  i18n:{"en": ["Information only — not a diagnosis. eGFR estimates how well your kidneys filter blood, using the race-free CKD-EPI 2021 creatinine equation for adults (18+). One result never diagnoses kidney disease: doctors repeat it and check urine albumin over at least 3 months. Your lab report and doctor come first.", "Serum creatinine", "Estimated GFR (eGFR)", "G1 — normal or high", "G2 — mildly decreased", "G3a — mildly to moderately decreased", "G3b — moderately to severely decreased", "G4 — severely decreased", "G5 — kidney failure range", "Your eGFR is 90 or higher, the normal-or-high category. Kidney disease can still be present with urine albumin or other damage signs, which is why doctors check urine too.", "Your eGFR is 60–89, mildly decreased. On its own this is not kidney disease — it counts only with urine albumin or other damage signs lasting 3 months or more. Keep routine checks.", "Your eGFR is below 60. If it stays below 60 for 3 months or more, it meets the definition of chronic kidney disease. See your doctor for a repeat test, urine albumin, blood pressure and medicine review.", "Your eGFR is in the kidney-failure range (below 15). This needs specialist kidney care promptly — contact your doctor today, or urgent care if you feel very unwell, breathless or cannot pass urine.", "Creatinine is a waste product from muscles. Higher creatinine generally means lower filtration, but muscle mass, meat meals, dehydration and some medicines also move it — that is why eGFR adjusts for age and sex.", "Choose Female or Male first — the CKD-EPI 2021 equation uses sex.", "Enter your age first — the equation needs it. Adults 18 and over only.", "Age must be a whole number between 18 and 120 for this adult equation.", "Enter your creatinine value first — for example 0.9.", "{name}: that does not look like a number. Use digits and one decimal point, for example 0.9.", "{name}: the value must be above zero.", "{name}: {raw} looks outside the possible range. Check the number and the unit on your report — µmol/L values are about 88 times larger than mg/dL.", "Source: CKD-EPI 2021 creatinine equation (Inker et al., New England Journal of Medicine 2021; recommended by NKF-ASN and NIDDK): eGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^−1.200 × 0.9938^age × 1.012 if female; κ 0.7 female / 0.9 male, α −0.241 / −0.302. Categories: KDIGO G1–G5. Creatinine µmol/L ÷ 88.4 = mg/dL.", "Disclaimer: information only, not a diagnosis and not medical advice. eGFR is an estimate; confirm with your laboratory and doctor, especially in pregnancy, muscle disease, amputation or acute illness.", "Your eGFR result is ready — see the full brief above.", "What to do next: if eGFR is below 60, or urine albumin is raised, book a doctor review. Protect kidneys by controlling blood pressure and blood sugar, not smoking, and asking before long-term anti-inflammatory painkillers."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['egfr-calculator-creatinine']:null;return (h&&h.strings)||this.i18n.en},
+  state:null,
+  controls:function(){return tfhMedRangeControls(this)},
+  unitChange:function(id,sel){tfhMedUnitChange(this,id,sel)},
+  resetState:function(){tfhMedReset(this)},
+  run:function(files,U){tfhMedRangeRun(this,files,U)},
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your name and report date</dt><dd>Optional, at the top. The date defaults to today. Name and date stay in your browser and only appear in your downloaded or printed report.</dd><dt>Creatinine and unit</dt><dd>Copy serum creatinine exactly as printed, then pick mg/dL or µmol/L. Examples: 0.9 mg/dL and 80 µmol/L are about the same level.</dd><dt>Age and sex</dt><dd>Both are required — the CKD-EPI 2021 equation uses them. Adults 18 and over only; children use a different equation.</dd></dl></div>",
+  howto:"<ol><li>Enter your serum creatinine and pick mg/dL or µmol/L.</li><li>Enter age and choose Female or Male.</li><li>Press “Calculate my eGFR” to see the estimate and its G1–G5 category.</li></ol><p>Worked example: a 50-year-old male with creatinine 0.9 mg/dL has eGFR about 104 mL/min/1.73 m² (G1). The same creatinine at age 80 gives about 86 (G2), because filtration falls with age. eGFR below 60 for 3 months or more, or raised urine albumin, defines chronic kidney disease.</p>",
+  faqs:[["What is a normal eGFR?", "90 or higher is normal-or-high (G1) and 60–89 is mildly decreased (G2); neither alone is kidney disease without urine albumin or other damage. Below 60 for 3 months or more is chronic kidney disease, and below 15 is the kidney-failure range."], ["Which formula does this calculator use?", "The race-free CKD-EPI 2021 creatinine equation recommended by NKF-ASN and NIDDK. It uses creatinine, age and sex only — no race term. Result is in mL/min/1.73 m²."], ["How do I convert µmol/L to mg/dL?", "Divide by 88.4. Example: 80 µmol/L ÷ 88.4 ≈ 0.9 mg/dL. This calculator converts exactly and shows both values."], ["Can one low eGFR diagnose kidney disease?", "No. Dehydration, illness, a meat-heavy meal and some medicines temporarily lower eGFR. Diagnosis needs repeat testing over at least 3 months plus urine albumin."], ["Are my values stored or sent anywhere?", "No. Everything is calculated in your browser; nothing is uploaded, stored or shared."]],
+  related:["blood-pressure-checker-by-age", "fasting-blood-sugar-normal-range-checker", "cbc-report-normal-range-checker"]
+},
+
+/* — Module: thyroid-tsh-normal-range-checker (14 Dec 2026, Batch 4)
+   Medical standard: name/date, unit selectors with exact conversion,
+   complete brief on screen/copy/share/print/download, red/green
+   status with symbol + words. Shared engine above. Never a diagnosis. — */
+'thyroid-tsh-normal-range-checker':{
+  cfg:{"kind": "thyroid", "prefix": "tsh", "sex": "optional", "age": "optional", "fileBase": "Thyroid-TSH-Report", "fields": [{"id": "tshVal", "key": "tsh", "name": 1, "range": [0.4, 4.5], "cap": 500, "minStd": 0.01, "units": [["mIU/L", 1, "e.g. 2.5"]], "low": 3, "norm": 4, "high": 5}, {"id": "tshFt4", "key": "ft4", "name": 2, "optional": true, "range": [0.8, 1.8], "cap": 10, "minStd": 0.1, "units": [["ng/dL", 1, "e.g. 1.2"], ["pmol/L", 0.0777, "e.g. 15"]], "low": 6, "norm": 7, "high": 8}], "pattern": [9, 10, 11, 12, 13], "err": {"required": 14, "none": 14, "notNumber": 15, "positive": 16, "outside": 17, "age": 18}, "childNote": 19, "source": 20, "disclaimer": 21, "done": 22, "extraNote": 23, "id": "thyroid-tsh-normal-range-checker", "slug": "thyroid-tsh-normal-range-checker", "title": "Thyroid TSH Normal Range Checker"},
+  i18n:{"en": ["Information only — not a diagnosis. TSH is the pituitary signal that tells your thyroid how much hormone to make: high TSH usually means an underactive thyroid, low TSH an overactive one. Typical adult ranges follow MedlinePlus; your lab's printed range, age and pregnancy status come first.", "TSH", "Free T4 (optional)", "Your TSH is below the typical adult range. A low TSH usually means the thyroid is overactive (hyperthyroidism) or that thyroid medicine dose is too high. Causes include Graves' disease and thyroid inflammation — your doctor will check free T4/T3 and antibodies.", "Your TSH is inside the typical adult range, which usually means thyroid hormone levels are right for your body. If you still have symptoms, tell your doctor — TSH is one piece, not the whole picture.", "Your TSH is above the typical adult range. A high TSH usually means an underactive thyroid (hypothyroidism), most often Hashimoto's thyroiditis. Mild rises are often repeated in 6–12 weeks before treatment, as your doctor advises.", "Your free T4 is below the typical adult range. With a high TSH this pattern fits an underactive thyroid that needs treatment discussion; with a normal or low TSH it needs specialist review.", "Your free T4 is inside the typical adult range. Read it together with TSH: normal free T4 with abnormal TSH is often an early or mild (subclinical) pattern that doctors monitor or repeat.", "Your free T4 is above the typical adult range. With a low TSH this pattern fits an overactive thyroid. Seek prompt care for a racing or irregular heartbeat, chest pain, severe tremor or fever.", "Pattern: high TSH with low free T4 — the classic underactive-thyroid pattern. Book a doctor review to discuss treatment.", "Pattern: high TSH with normal free T4 — often called subclinical hypothyroidism. Doctors usually repeat it and decide by level, symptoms, pregnancy plans and antibodies.", "Pattern: low TSH with high free T4 — the classic overactive-thyroid pattern. Book a prompt doctor review.", "Pattern: low TSH with normal free T4 — often called subclinical hyperthyroidism. Doctors usually repeat it and check heart and bone risk.", "Pattern: TSH and free T4 are both inside typical ranges — usually reassuring. Keep routine checks as your doctor advises.", "Enter your TSH value first — for example 2.5.", "{name}: that does not look like a number. Use digits and one decimal point, for example 2.5.", "{name}: the value must be above zero.", "{name}: {raw} looks outside the possible range. Check the number and the unit on your report.", "Age must be a whole number between 1 and 120, or leave it blank.", "Adult ranges are used here. Children, teenagers and pregnancy have different TSH ranges — ask your doctor or midwife to interpret this result.", "Source: MedlinePlus typical adult ranges — TSH about 0.4–4.5 mIU/L (µIU/mL is the same number), free T4 about 0.8–1.8 ng/dL. Free T4 ng/dL × 12.87 = pmol/L.", "Disclaimer: information only, not a diagnosis and not medical advice. Biotin supplements, illness and some medicines distort thyroid tests; confirm with your laboratory and doctor.", "Your thyroid result is ready — see the full brief above.", "Testing tip: take thyroid blood tests at a consistent time of day, tell the lab about biotin (vitamin B7) supplements, and if you take levothyroxine ask whether to take it before or after the test."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['thyroid-tsh-normal-range-checker']:null;return (h&&h.strings)||this.i18n.en},
+  state:null,
+  controls:function(){return tfhMedRangeControls(this)},
+  unitChange:function(id,sel){tfhMedUnitChange(this,id,sel)},
+  resetState:function(){tfhMedReset(this)},
+  run:function(files,U){tfhMedRangeRun(this,files,U)},
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your name and report date</dt><dd>Optional, at the top. The date defaults to today. Name and date stay in your browser and only appear in your downloaded or printed report.</dd><dt>TSH value</dt><dd>Copy TSH exactly as printed. mIU/L and µIU/mL are the same number, so no conversion is needed. Example: 2.5.</dd><dt>Free T4 (optional)</dt><dd>If your report has free T4, add it and pick ng/dL or pmol/L. Together, TSH and free T4 show the pattern much more clearly than TSH alone.</dd></dl></div>",
+  howto:"<ol><li>Enter your TSH value in mIU/L.</li><li>Add free T4 if you have it, with its unit.</li><li>Press “Check my TSH” and read each value and the combined pattern.</li></ol><p>Typical adult ranges: TSH about 0.4–4.5 mIU/L, free T4 about 0.8–1.8 ng/dL (10–23 pmol/L). Worked example: TSH 8.2 with free T4 0.6 ng/dL is high TSH + low free T4 — the classic underactive pattern. Mild single abnormalities are usually repeated before treatment.</p>",
+  faqs:[["What is a normal TSH level?", "For most non-pregnant adults, about 0.4–4.5 mIU/L, though each laboratory sets its own range and older adults run slightly higher. The range printed on your report counts."], ["What does high TSH mean?", "Usually an underactive thyroid: the pituitary is shouting louder because thyroid hormone is low. Hashimoto's thyroiditis is the most common cause. Free T4 shows how severe it is."], ["What does low TSH mean?", "Usually an overactive thyroid or too much thyroid medicine. Graves' disease and thyroid inflammation are common causes; free T4 and free T3 confirm severity."], ["Is mIU/L the same as µIU/mL for TSH?", "Yes — for TSH they are numerically identical, so enter the number as printed. Free T4 converts with ×12.87 between ng/dL and pmol/L."], ["Are my values stored or sent anywhere?", "No. Everything is calculated in your browser; nothing is uploaded, stored or shared."]],
+  related:["cbc-report-normal-range-checker", "bmr-calculator", "hemoglobin-normal-range-checker"]
+},
+
+/* — Module: liver-function-test-normal-range-checker (14 Dec 2026, Batch 4)
+   Medical standard: name/date, unit selectors with exact conversion,
+   complete brief on screen/copy/share/print/download, red/green
+   status with symbol + words. Shared engine above. Never a diagnosis. — */
+'liver-function-test-normal-range-checker':{
+  cfg:{"kind": "lft", "prefix": "lft", "sex": "optional", "age": "optional", "fileBase": "Liver-Function-Report", "fields": [{"id": "lftAlt", "key": "alt", "name": 1, "optional": true, "range": [4, 36], "cap": 10000, "units": [["U/L", 1, "e.g. 25"]], "low": 7, "norm": 8, "high": 9}, {"id": "lftAst", "key": "ast", "name": 2, "optional": true, "range": [8, 33], "cap": 10000, "units": [["U/L", 1, "e.g. 24"]], "low": 10, "norm": 11, "high": 12}, {"id": "lftAlp", "key": "alp", "name": 3, "optional": true, "range": [40, 129], "cap": 5000, "units": [["U/L", 1, "e.g. 80"]], "low": 13, "norm": 14, "high": 15}, {"id": "lftGgt", "key": "ggt", "name": 4, "optional": true, "range": [5, 40], "cap": 5000, "units": [["U/L", 1, "e.g. 22"]], "low": 16, "norm": 17, "high": 18}, {"id": "lftBili", "key": "bili", "name": 5, "optional": true, "range": [0.1, 1.2], "cap": 60, "minStd": 0.01, "units": [["mg/dL", 1, "e.g. 0.8"], ["µmol/L", 0.0585, "e.g. 14"]], "low": 19, "norm": 20, "high": 21}, {"id": "lftAlb", "key": "alb", "name": 6, "optional": true, "range": [3.4, 5.4], "cap": 10, "minStd": 0.5, "units": [["g/dL", 1, "e.g. 4.4"], ["g/L", 0.1, "e.g. 44"]], "low": 22, "norm": 23, "high": 24}], "err": {"required": 25, "none": 25, "notNumber": 26, "positive": 27, "outside": 28, "age": 29}, "childNote": 30, "urgent": 31, "source": 32, "disclaimer": 33, "done": 34, "id": "liver-function-test-normal-range-checker", "slug": "liver-function-test-normal-range-checker", "title": "Liver Function Test Normal Range Checker"},
+  i18n:{"en": ["Information only — not a diagnosis. Liver tests measure enzymes and proteins the liver makes or processes. Typical adult ranges follow MedlinePlus; laboratories differ, so the range printed on your report and your doctor always come first. Children and pregnancy have higher ALP.", "ALT (SGPT)", "AST (SGOT)", "ALP", "GGT", "Total bilirubin", "Albumin", "Your ALT is below the typical adult range. A low ALT is rarely a problem by itself; your doctor reads it with the rest of the panel.", "Your ALT is inside the typical adult range. ALT is the most liver-specific enzyme, so a normal ALT is reassuring, though it does not rule out every liver condition.", "Your ALT is above the typical adult range, a sign of liver-cell irritation or injury. Common causes include fatty liver, alcohol, viral hepatitis and medicines. How high it is, and whether it stays high, guides your doctor.", "Your AST is below the typical adult range. A low AST is rarely a problem by itself.", "Your AST is inside the typical adult range. AST also lives in muscle and heart, so it is always read beside ALT.", "Your AST is above the typical adult range. Liver injury is one cause; hard exercise, muscle injury and red-cell breakdown also raise AST. Your doctor compares it with ALT to find the source.", "Your ALP is below the typical adult range. Low ALP is uncommon and can occur with malnutrition or an underactive thyroid; your doctor will judge whether it matters.", "Your ALP is inside the typical adult range. ALP comes from bile ducts and bone, so a normal value helps narrow down other abnormal results.", "Your ALP is above the typical adult range. Causes include slowed bile flow, bone conditions, healing fractures, growth in teenagers and pregnancy. GGT helps show whether the source is liver or bone.", "Your GGT is below the typical adult range. A low GGT is not a concern by itself.", "Your GGT is inside the typical adult range, which makes bile-duct disease less likely and helps interpret ALP.", "Your GGT is above the typical adult range. Alcohol, fatty liver, bile-flow problems and some medicines raise GGT; it is sensitive but not specific, so your doctor reads the whole panel.", "Your bilirubin is below the typical adult range. A low bilirubin is not a concern by itself.", "Your bilirubin is inside the typical adult range. Bilirubin is the pigment from old red blood cells that the liver clears; normal levels mean clearance is keeping up.", "Your bilirubin is above the typical adult range. Above about 2 mg/dL, eyes and skin can yellow (jaundice). Causes include Gilbert syndrome, red-cell breakdown, liver disease and blocked bile ducts — book a doctor review.", "Your albumin is below the typical adult range. Albumin is the main protein the liver makes; low levels occur with longer-standing liver disease, kidney protein loss, poor nutrition or serious illness and need doctor review.", "Your albumin is inside the typical adult range, a reassuring sign that the liver is making protein normally over recent weeks.", "Your albumin is above the typical adult range, most often simply dehydration. It is rarely a liver problem by itself.", "Enter at least one value from your liver report — for example ALT 30.", "{name}: that does not look like a number. Use digits and one decimal point.", "{name}: the value must be above zero.", "{name}: {raw} looks outside the possible range. Check the number and the unit on your report.", "Age must be a whole number between 1 and 120, or leave it blank.", "Adult ranges are used here. Children and teenagers normally have much higher ALP while growing — ask your doctor to interpret this result.", "⚠ Seek prompt medical care for yellowing eyes or skin with fever or severe stomach pain, confusion, vomiting blood, black stools, or severe itching with pale stools and dark urine.", "Source: MedlinePlus typical adult ranges — ALT 4–36 U/L, AST 8–33 U/L, ALP 40–129 U/L, GGT 5–40 U/L, total bilirubin 0.1–1.2 mg/dL, albumin 3.4–5.4 g/dL. Bilirubin mg/dL × 17.1 = µmol/L; albumin g/dL × 10 = g/L; enzymes U/L = IU/L.", "Disclaimer: information only, not a diagnosis and not medical advice. Confirm results with your laboratory and doctor; one abnormal enzyme rarely tells the whole story.", "Your liver result is ready — see the full brief above."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['liver-function-test-normal-range-checker']:null;return (h&&h.strings)||this.i18n.en},
+  state:null,
+  controls:function(){return tfhMedRangeControls(this)},
+  unitChange:function(id,sel){tfhMedUnitChange(this,id,sel)},
+  resetState:function(){tfhMedReset(this)},
+  run:function(files,U){tfhMedRangeRun(this,files,U)},
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your name and report date</dt><dd>Optional, at the top. The date defaults to today. Name and date stay in your browser and only appear in your downloaded or printed report.</dd><dt>Values from your report</dt><dd>Copy ALT, AST, ALP, GGT, total bilirubin and albumin exactly as printed — only the ones you have. SGPT is ALT and SGOT is AST.</dd><dt>Units</dt><dd>Enzymes are in U/L (same as IU/L). Bilirubin can be mg/dL or µmol/L, albumin g/dL or g/L — pick the unit printed beside each value.</dd></dl></div>",
+  howto:"<ol><li>Enter the values from your liver function report — only the ones you have.</li><li>Pick the unit printed beside bilirubin and albumin.</li><li>Press “Check my liver values” and read each value against typical adult ranges.</li></ol><p>Typical adult ranges (MedlinePlus): ALT 4–36 U/L, AST 8–33, ALP 40–129, GGT 5–40, bilirubin 0.1–1.2 mg/dL, albumin 3.4–5.4 g/dL. Worked example: ALT 72 U/L is about twice the upper limit — a mild rise doctors often recheck after reviewing alcohol, medicines and fatty-liver risk.</p>",
+  faqs:[["What are normal liver function test values?", "Typical adult ranges: ALT 4–36 U/L, AST 8–33, ALP 40–129, GGT 5–40, total bilirubin 0.1–1.2 mg/dL, albumin 3.4–5.4 g/dL. Laboratories differ — your report's printed range counts."], ["What does high ALT mean?", "ALT leaks from irritated or injured liver cells. Fatty liver, alcohol, viral hepatitis and medicines are common causes. Doctors judge the level, the pattern with AST/ALP/GGT, and whether it persists on repeat."], ["Why is ALP high but GGT normal?", "ALP also comes from bone. A normal GGT points away from the liver and toward bone, growth, healing fracture or pregnancy as the ALP source."], ["What bilirubin level causes jaundice?", "Eyes and skin often start to yellow above about 2 mg/dL (34 µmol/L). Gilbert syndrome is a common harmless cause, but new jaundice always deserves a doctor review."], ["Are my values stored or sent anywhere?", "No. Everything is calculated in your browser; nothing is uploaded, stored or shared."]],
+  related:["cbc-report-normal-range-checker", "lipid-profile-normal-range-checker", "egfr-calculator-creatinine"]
+},
+
+/* — Module: compress-pdf-1mb (14 Dec 2026, Rank 39)
+   Keyword: compress pdf to 1mb online free. UI strings translated via T91_HOWTO. — */
+'compress-pdf-1mb':{
+  i18n:{"en": ["Target: under 1 MB — the limit many email services and upload portals set. The tool re-saves the PDF in its most compact form and reports the real before/after size. If a file still can't reach 1 MB in-browser (common for long scanned PDFs), it will say so rather than pretend.", "Before", "After", "🎉 Under 1 MB — ready to email or upload.", "Still over 1 MB at {size}. Browser-only compression re-saves the PDF compactly, but it cannot shrink scanned or image-heavy PDFs further. Next steps: remove pages you do not need with the Extract Pages tool, split the PDF into parts, or rebuild it from the original document with smaller images.", "Saved {pct}%", "Your file was already under 1 MB ({size}) — the compact copy is ready below.", "That file could not be read as a PDF. Check it opens normally, is not password-protected, and try again."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['compress-pdf-1mb']:null;return (h&&h.strings)||this.i18n.en},
+  controls:function(){var L=this.L();return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'},
+run:async function(files,U){
+    var L=this.L();
+    var doc;
+    try{doc=await U.loadPDF(files[0])}catch(e){U.fail(L[7]);return}
+    U.setProg(60);
+    var bytes=await U.saveCompact(doc);
+    var under=bytes.length<=1048576;
+    var pct=files[0].size>0?Math.max(0,Math.round((1-bytes.length/files[0].size)*100)):0;
+    var note;
+    if(files[0].size<=1048576&&under)note=L[6].replace('{size}',U.fmt(files[0].size));
+    else if(under)note=L[3]+' '+L[5].replace('{pct}',pct)+'.';
+    else note=L[4].replace('{size}',U.fmt(bytes.length));
+    var info=L[1]+': '+U.fmt(files[0].size)+' → '+L[2]+': '+U.fmt(bytes.length)+'. '+note;
+    TFH_RESULT_TEXT['compress-pdf-1mb']=info;
+    U.done(new Blob([bytes],{type:'application/pdf'}),files[0].name.replace(/\.pdf$/i,'')+'-under-1mb.pdf',info);
+    tfhFileResultActions('compress-pdf-1mb','compress-pdf-to-1mb-online-free');
+  },
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop one PDF in the box above, or tap Upload file — under 100 MB. Works best on PDFs exported from Word, Google Docs, Canva or a scanner app, which often carry wasted space.</dd><dt>Target</dt><dd>Under 1 MB, fixed for this page — the limit most email attachments and application portals use. For stricter limits, use our 500KB or 100KB pages instead.</dd></dl></div>",
+  howto:"<ol><li>Add your PDF with the Upload button or drag &amp; drop.</li><li>Press “Compress to 1MB” and watch the progress bar.</li><li>Check the before/after size, then download the compressed PDF.</li></ol><p><strong>Why 1MB?</strong> Many inboxes reject attachments over a few megabytes once encoding is added, and job, visa and university portals commonly cap each upload at 1MB. Getting under 1MB keeps the file attachable everywhere without splitting it. <strong>Worked example:</strong> a 2.40 MB report exported from Word often re-saves at around 0.90 MB — under the limit, with the text still selectable and sharp, because typed text is stored as text, not as a picture.</p><p><strong>If it stays over 1MB:</strong> the file is almost certainly scanned pages or large photos. The tool reports the real size instead of pretending; remove unneeded pages or split the PDF, then compress each part.</p>",
+  faqs:[["How do I compress a PDF to 1MB for free?", "Add the PDF above and press “Compress to 1MB”. The file is re-saved in its most compact form in your browser and you download the result — no signup, no watermark, and the file is never uploaded to a server."], ["Will the compressed PDF still be readable?", "Yes. Typed text stays as text, so it remains sharp and selectable at any size. Only embedded photos and scanned pages can lose sharpness, and this tool does not re-encode them — it removes wasted space from the file structure."], ["What if my PDF is still over 1MB after compressing?", "Then it is usually a long scanned or image-heavy file. Remove pages you do not need, split it into parts with our split tools, or rebuild it from the original document with smaller images. The result message tells you the real size so you know how far you still have to go."], ["Is 1MB the same as 1000KB?", "Close enough for upload limits: 1MB is 1024KB in the binary measure most portals use, and this tool aims under that. If a portal states its limit in KB, use the matching page — 500KB or 100KB — to be safe."], ["Are my files uploaded or stored?", "No. Compression runs entirely in your browser; your PDF stays on your device and is gone when you close the tab."]],
+  related:["compress-pdf", "reduce-pdf-500kb", "merge-pdf-for-visa-application"]
+},
+
+/* — Module: resize-linkedin (14 Dec 2026, Rank 40)
+   Keyword: resize image for linkedin. UI strings translated via T91_HOWTO. — */
+'resize-linkedin':{
+  i18n:{"en": ["Tick the LinkedIn sizes you need — every ticked size is made for every photo you add above. Sizes checked Dec 2026. No LinkedIn account is needed: the resized files simply save to your device.", "LinkedIn sizes", "Profile photo · 400 × 400", "Banner (background photo) · 1584 × 396", "Post image · 1200 × 627", "Company logo · 300 × 300", "Fit mode", "Crop to fill — fills the whole frame, edges may be cut off", "Fit whole photo — nothing cut off, blurred background fills the rest", "Photo position (for crop to fill)", "Centre", "Top", "Bottom", "Left", "Right", "Download format", "JPG (smaller file)", "PNG (sharper text and logos)", "Tick at least one LinkedIn size first.", "That image could not be read. Use a JPG, PNG or WebP photo and check it opens normally.", "Made {n} resized image(s) from {files} photo(s). The first is the main download button; the rest are the extra buttons next to it.", "Done — {n} image(s) ready to download.", "Note: a photo was smaller than {size}, so it was enlarged to fit — it may look soft. A larger original gives a sharper result."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['resize-linkedin']:null;return (h&&h.strings)||this.i18n.en},
+  controls:function(){
+    var L=this.L();
+    function box(v,label,checked){return '<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;margin-bottom:6px"><input class="li-size" type="checkbox" value="'+v+'" data-label="'+v+'"'+(checked?' checked':'')+' style="width:auto;min-height:20px"/> '+esc(label)+'</label>'}
+    return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'
+    +'<div><span style="font-weight:700;font-size:14.5px;display:block;margin-bottom:6px">'+esc(L[1])+'</span>'
+    +box('400x400',L[2],true)
+    +box('1584x396',L[3],true)
+    +box('1200x627',L[4],false)
+    +box('300x300',L[5],false)+'</div>'
+    +'<label>'+esc(L[6])+'<select id="opt-limode"><option value="fill">'+esc(L[7])+'</option><option value="blur">'+esc(L[8])+'</option></select></label>'
+    +'<label>'+esc(L[9])+'<select id="opt-lipos"><option value="centre">'+esc(L[10])+'</option><option value="top">'+esc(L[11])+'</option><option value="bottom">'+esc(L[12])+'</option><option value="left">'+esc(L[13])+'</option><option value="right">'+esc(L[14])+'</option></select></label>'
+    +'<label>'+esc(L[15])+'<select id="opt-lifmt"><option value="jpg">'+esc(L[16])+'</option><option value="png">'+esc(L[17])+'</option></select></label>';
+  },
+run:async function(files,U){
+    var L=this.L();
+    var boxes=document.querySelectorAll('#tControls .li-size:checked');
+    if(!boxes.length){U.fail(L[18]);return}
+    var mode=U.optVal('opt-limode')||'fill';
+    var pos=U.optVal('opt-lipos')||'centre';
+    var fmt=U.optVal('opt-lifmt')||'jpg';
+    var mime=fmt==='png'?'image/png':'image/jpeg';
+    var totalJobs=files.length*boxes.length,made=0,first=true,upscaleNote='';
+    for(var fi=0;fi<files.length;fi++){
+      var f=files[fi];
+      var img;
+      try{img=await U.loadImg(f)}catch(e){U.fail(L[19]);return}
+      for(var bi=0;bi<boxes.length;bi++){
+        var parts=boxes[bi].value.split('x');var W=parseInt(parts[0]),H=parseInt(parts[1]);
+        var label=boxes[bi].getAttribute('data-label');
+        if((img.naturalWidth<W||img.naturalHeight<H)&&!upscaleNote)upscaleNote=L[22].replace('{size}',W+' × '+H);
+        var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+        var ctx=cv.getContext('2d');
+        var sr=img.naturalWidth/img.naturalHeight,tr=W/H;
+        if(mode==='fill'){
+          var sw=img.naturalWidth,sh=img.naturalHeight,sx=0,sy=0;
+          if(sr>tr){sw=img.naturalHeight*tr;sx=pos==='left'?0:(pos==='right'?img.naturalWidth-sw:(img.naturalWidth-sw)/2)}
+          else{sh=img.naturalWidth/tr;sy=pos==='top'?0:(pos==='bottom'?img.naturalHeight-sh:(img.naturalHeight-sh)/2)}
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+          ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
+        }else{
+          ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);
+          var bs=Math.max(W/img.naturalWidth,H/img.naturalHeight)*1.18;
+          ctx.save();
+          try{ctx.filter='blur(28px)'}catch(e){}
+          ctx.drawImage(img,(W-img.naturalWidth*bs)/2,(H-img.naturalHeight*bs)/2,img.naturalWidth*bs,img.naturalHeight*bs);
+          ctx.restore();
+          var fs=Math.min(W/img.naturalWidth,H/img.naturalHeight);
+          ctx.drawImage(img,(W-img.naturalWidth*fs)/2,(H-img.naturalHeight*fs)/2,img.naturalWidth*fs,img.naturalHeight*fs);
+        }
+        var blob=await new Promise(function(r){cv.toBlob(r,mime,0.92)});
+        if(!blob){U.fail(L[19]);return}
+        var name=f.name.replace(/\.[^.]+$/,'')+'-linkedin-'+label+'.'+fmt;
+        if(first){U.done(blob,name,'');first=false}
+        else U.extraDownload(blob,name,'⬇ '+label);
+        made++;
+        if(made<totalJobs)U.setProg(15+Math.round((made/totalJobs)*80));
+      }
+    }
+    U.setProg(100);
+    var info=L[20].replace('{n}',made).replace('{files}',files.length)+(upscaleNote?' '+upscaleNote:'');
+    TFH_RESULT_TEXT['resize-linkedin']=info;
+    $('resultInfo').textContent=info;
+    $('status').textContent=L[21].replace('{n}',made);
+    tfhFileResultActions('resize-linkedin','resize-image-for-linkedin');
+  },
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Files</dt><dd>Drop JPG, PNG or WebP images in the box above — add several at once for batch resizing, each under 100 MB. Start from the largest original you have.</dd><dt>LinkedIn sizes</dt><dd>Tick what you need: profile photo 400×400, banner 1584×396, post image 1200×627, company logo 300×300 (sizes checked Dec 2026). Every ticked size is made for every photo.</dd><dt>Fit mode and position</dt><dd>Crop to fill fills the frame and may cut edges — use Photo position to keep the subject in frame. Fit whole photo keeps everything and fills the rest with a blurred background.</dd><dt>Format</dt><dd>JPG for photos, PNG for logos and images with text.</dd></dl></div>",
+  howto:"<ol><li>Add your photo with the Upload button or drag &amp; drop.</li><li>Tick the LinkedIn sizes you need and choose a fit mode.</li><li>Press “Resize for LinkedIn” and download each size.</li></ol><p><strong>Which size for what:</strong> your profile photo displays as a circle but uploads as a 400×400 square — keep your face centred with space around it. The banner is a wide 1584×396 strip; on phones the sides are trimmed, so keep text and faces in the middle. Post images at 1200×627 fill the feed without cropping, and a 300×300 logo stays sharp on company pages. <strong>Worked example:</strong> one 3000×2000 photo with profile and banner ticked gives you a 400×400 profile photo and a 1584×396 banner in one run.</p><p><strong>Crop or fit?</strong> Crop to fill looks cleanest when the photo's shape is close to the target. If cropping would cut off a head or text, choose fit whole photo — or set Photo position to Top so heads survive the crop.</p>",
+  faqs:[["What are the correct LinkedIn image sizes?", "Profile photo 400×400 px, banner (background photo) 1584×396, post image 1200×627 and company logo 300×300 — sizes checked Dec 2026. This page makes all four from one photo; tick the ones you need."], ["Why does my LinkedIn banner look cropped on mobile?", "LinkedIn trims the sides of the 1584×396 banner on narrow screens, and your profile photo covers the lower-left corner. Keep important text and faces in the centre-right area and leave the edges as background."], ["How do I resize a photo for LinkedIn without cropping it?", "Choose the “Fit whole photo” mode. Your entire picture stays in the frame and the empty space is filled with a blurred version of the same photo, so nothing is cut off and the image still fills the full LinkedIn frame."], ["JPG or PNG for LinkedIn?", "JPG for photographs — smaller files at the same look. PNG for company logos and graphics with text, where JPG edges can look fuzzy. LinkedIn accepts both."], ["Can I resize several photos at once?", "Yes — add all the photos in the upload box, tick the sizes, and press the button. Every size is produced for every photo, each with its own download button. No account and no signup are needed."]],
+  related:["resize-instagram", "passport-photo", "compress-image"]
+},
+
+/* — Module: heart-rate-zone-calculator (14 Dec 2026, Rank 41)
+   Keyword: heart rate zone calculator. UI strings translated via T91_HOWTO. — */
+'heart-rate-zone-calculator':{
+  i18n:{"en": ["Your age (years)", "Resting heart rate (bpm) — optional", "Method", "Simple — 220 minus age", "Karvonen — uses resting heart rate", "Estimate only: true max heart rate varies by about ±10 bpm between people of the same age. This is not medical advice — see a doctor before intense exercise, especially with a heart condition.", "Enter your age as a whole number between 10 and 100, e.g. 30.", "Resting heart rate must be a whole number between 30 and 120 bpm — or leave it blank.", "Your resting heart rate must be below your estimated max heart rate ({max} bpm). Check both numbers and try again.", "Karvonen needs your resting heart rate — enter it above, or choose the simple method.", "Estimated max heart rate", "bpm", "Zone", "Recovery", "Very light — warm-up, cool-down and easy recovery days.", "Fat burn / base", "Light and steady — builds your aerobic base; most easy training lives here.", "Cardio / aerobic", "Moderate — improves endurance and aerobic fitness.", "Threshold", "Hard — improves speed and lactate threshold; use for short efforts.", "Peak", "Maximum effort — short intervals only, for experienced athletes.", "Method: simple (220 − age). Max HR = 220 − {age} = {max} bpm. Each zone is a percentage of max HR.", "Method: Karvonen (heart-rate reserve). Max HR = 220 − {age} = {max} bpm; reserve = {max} − {rest} = {hrr} bpm. Each zone adds a percentage of the reserve to your resting rate.", "Estimate only (±10 bpm) — not medical advice. See a doctor before intense exercise, especially if you have a heart condition, chest pain, dizziness or breathlessness.", "Zone 2 is highlighted: it is the base-building zone most training plans use most.", "Age {age}", "Resting heart rate {rest} bpm"]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['heart-rate-zone-calculator']:null;return (h&&h.strings)||this.i18n.en},
+  controls:function(){
+    var L=this.L();
+    return '<label>'+esc(L[0])+'<input id="hrAge" type="number" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 30"/></label>'
+    +'<label>'+esc(L[1])+'<input id="hrRest" type="number" min="30" max="120" step="1" inputmode="numeric" placeholder="e.g. 60"/></label>'
+    +'<label>'+esc(L[2])+'<select id="hrMethod"><option value="simple">'+esc(L[3])+'</option><option value="karvonen">'+esc(L[4])+'</option></select></label>'
+    +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[5])+'</p>'
+    +'<div id="hrOut"></div>';
+  },
+run:async function(files,U){
+    var L=this.L();
+    var ageRaw=String(U.optVal('hrAge')||'').trim();
+    var age=Number(ageRaw);
+    if(ageRaw===''||!isFinite(age)||Math.floor(age)!==age||age<10||age>100){U.fail(L[6]);return}
+    var restRaw=String(U.optVal('hrRest')||'').trim();
+    var rest=restRaw===''?null:Number(restRaw);
+    if(rest!==null&&(!isFinite(rest)||Math.floor(rest)!==rest||rest<30||rest>120)){U.fail(L[7]);return}
+    var method=U.optVal('hrMethod')||'simple';
+    var max=220-age;
+    if(method==='karvonen'&&rest===null){U.fail(L[9]);return}
+    if(rest!==null&&rest>=max){U.fail(L[8].replace('{max}',max));return}
+    var hrr=rest!==null?max-rest:null;
+    var zones=[[50,60,13,14],[60,70,15,16],[70,80,17,18],[80,90,19,20],[90,100,21,22]];
+    function bound(pct){
+      if(method==='karvonen')return rest+Math.round(hrr*pct/100);
+      return Math.round(max*pct/100);
+    }
+    var lines=[];
+    lines.push(L[27].replace('{age}',age)+(rest!==null?' · '+L[28].replace('{rest}',rest):''));
+    lines.push(L[10]+': '+max+' '+L[11]);
+    var rows='';
+    zones.forEach(function(z,i){
+      var lo=bound(z[0]),hi=bound(z[1]);
+      lines.push(L[12]+' '+(i+1)+' — '+L[z[2]]+' ('+z[0]+'–'+z[1]+'%): '+lo+'–'+hi+' '+L[11]+'. '+L[z[3]]);
+      var hl=i===1?'background:var(--brandSoft);border:1px solid var(--brand);':'background:var(--surface2);border:1px solid var(--line);';
+      rows+='<div style="'+hl+'border-radius:10px;padding:12px;margin-bottom:8px">'
+        +'<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>'+esc(L[12])+' '+(i+1)+' — '+esc(L[z[2]])+'</strong>'
+        +'<strong>'+lo+'–'+hi+' '+esc(L[11])+'</strong></div>'
+        +'<div style="color:var(--muted);font-size:14px;margin-top:4px">'+z[0]+'–'+z[1]+'% · '+esc(L[z[3]])+'</div></div>';
+    });
+    var methodLine=method==='karvonen'
+      ?L[24].replace('{age}',age).replace('{max}',max).replace('{max}',max).replace('{rest}',rest).replace('{hrr}',hrr)
+      :L[23].replace('{age}',age).replace('{max}',max);
+    lines.push(methodLine);
+    lines.push(L[26]);
+    lines.push(L[25]);
+    TFH_RESULT_TEXT['heart-rate-zone-calculator']=lines.join('\n');
+    var html='<div class="statGrid" style="margin-bottom:12px"><div class="stat"><b>'+max+' '+esc(L[11])+'</b><span>'+esc(L[10])+'</span></div></div>'
+      +rows
+      +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px">'+esc(L[27].replace('{age}',age)+(rest!==null?' · '+L[28].replace('{rest}',rest):''))+'</p>'
+      +'<p style="margin:6px 0 0;color:var(--muted);font-size:14px">'+esc(methodLine)+'</p>'
+      +'<p style="margin:6px 0 0;color:var(--muted);font-size:14px">'+esc(L[26])+'</p>'
+      +'<p style="margin:6px 0 0;color:var(--muted);font-size:14px">'+esc(L[25])+'</p>';
+    $('hrOut').innerHTML=html+resultActions('heart-rate-zone-calculator','heart-rate-zone-calculator',true);
+    U.done(new Blob([TFH_RESULT_TEXT['heart-rate-zone-calculator']],{type:'text/plain'}),'heart-rate-zones.txt',L[10]+': '+max+' '+L[11]+' · '+L[12]+' 2: '+bound(60)+'–'+bound(70)+' '+L[11]);
+  },
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Your age</dt><dd>Whole years, e.g. 30. Required — max heart rate is estimated as 220 minus age.</dd><dt>Resting heart rate — optional</dt><dd>Your pulse in bpm first thing in the morning, e.g. 60. Needed only for the Karvonen method; leave blank for the simple method.</dd><dt>Method</dt><dd>Simple uses percentages of max heart rate. Karvonen uses heart-rate reserve (max minus resting), which personalises the zones to your fitness.</dd></dl></div>",
+  howto:"<ol><li>Enter your age, and your resting heart rate if you know it.</li><li>Choose the simple method or Karvonen.</li><li>Press “Calculate my zones” and read your five zones.</li></ol><p><strong>How it works:</strong> estimated max heart rate is 220 − age. The simple method takes each zone as a percentage of that max; Karvonen adds a percentage of your heart-rate reserve (max − resting) to your resting rate. <strong>Worked example:</strong> age 30 gives max HR 190 bpm. Zone 2 (60–70%) is 114–133 bpm and Zone 4 (80–90%) is 152–171 bpm. With a resting rate of 60, Karvonen Zone 2 is 60 + 60–70% of 130 = 138–151 bpm — higher, because it accounts for fitness.</p><p><strong>Using the zones:</strong> most weekly training should feel easy in Zone 2; Zone 4–5 work is short and hard. Treat every number as an estimate (±10 bpm) and let effort and breathing be your cross-check.</p>",
+  faqs:[["How are heart rate zones calculated?", "Max heart rate is estimated as 220 − age, then split into five zones: Zone 1 at 50–60% of max, Zone 2 at 60–70%, Zone 3 at 70–80%, Zone 4 at 80–90% and Zone 5 at 90–100%. Karvonen instead applies those percentages to your heart-rate reserve and adds your resting rate."], ["What is Zone 2 training?", "Zone 2 (60–70% of max) is light, steady effort where you can still speak in full sentences. It builds your aerobic base and fat-burning capacity and is where most endurance training time should be spent."], ["Simple or Karvonen — which method should I use?", "Use simple if you do not know your resting heart rate. Karvonen is more personal because two people of the same age with different fitness get different zones; measure resting rate on waking, before getting up, for a few mornings and average it."], ["How accurate is 220 minus age?", "It is a population average: your true max can be about ±10 bpm higher or lower. A lab test or a carefully supervised max effort measures it directly, but that is intense exercise — get medical advice first, especially with any heart condition."], ["Is this calculator medical advice?", "No. It estimates training zones for generally healthy adults. It does not diagnose or treat anything. See a doctor before intense exercise if you have a heart condition, chest pain, dizziness or unusual breathlessness."]],
+  related:["bmr-calculator", "tdee-calculator", "running-pace-calculator"]
+},
+
+/* — Module: ev-charging-cost-calculator (14 Dec 2026, Rank 42)
+   Keyword: ev charging cost calculator. UI strings translated via T91_HOWTO. — */
+'ev-charging-cost-calculator':{
+  i18n:{"en": ["Battery size (kWh)", "Charge from (%)", "Charge to (%)", "Home price per kWh", "Public price per kWh", "Currency", "Efficiency — optional", "miles per kWh", "km per kWh", "Distance per month — optional", "Charges per month — optional", "Charger power (kW) — optional, for charging time", "Add ~10% charging losses (wall to battery)", "Petrol comparison — optional: consumption", "mpg (miles per gallon)", "L/100km", "Fuel price (per gallon for mpg, per litre for L/100km)", "Charging losses: about 10% of the electricity from the wall is lost as heat before it reaches the battery. Tick the losses box to include that in cost and time.", "Enter your battery size in kWh, greater than 0 and at most 300, e.g. 75.", "Charge from must be between 0 and 100, e.g. 20.", "Charge to must be between 0 and 100, e.g. 80.", "Charge to must be higher than charge from — check the two percentages.", "Enter your home price per kWh, 0 or more, e.g. 0.17.", "Enter the public price per kWh, 0 or more, e.g. 0.43.", "Efficiency must be greater than 0, e.g. 3.5 — or leave it blank.", "Distance per month must be 0 or more — or leave it blank.", "Charges per month must be 0 or more — or leave it blank.", "Charger power must be greater than 0 kW, e.g. 7.4 — or leave it blank.", "Enter both petrol consumption and fuel price, or leave both blank.", "Petrol consumption and fuel price must both be greater than 0.", "Energy added", "Home cost per charge", "Public cost per charge", "You save at home", "Range added", "Home cost per {unit}", "Public cost per {unit}", "Monthly cost at home", "Monthly cost public", "Petrol for the same distance", "Charging time", "hours", "mile", "km", "Home {home} vs public {pub} per charge — charging at home saves {save} every charge.", "Monthly estimate is based on {basis}.", "{dist} {unit} a month", "{n} charges a month", "Including ~10% charging losses: you pay for {drawn} kWh from the wall to add {added} kWh to the battery.", "Add your efficiency to see cost per {unit} and range, and a monthly distance or charges per month to see monthly cost.", "Efficiency unit", "Petrol consumption unit"]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['ev-charging-cost-calculator']:null;return (h&&h.strings)||this.i18n.en},
+  controls:function(){
+    var L=this.L();
+    function num(id,label,ph){return '<label>'+esc(label)+'<input id="'+id+'" type="number" min="0" step="any" inputmode="decimal" placeholder="'+ph+'"/></label>'}
+    return num('evBatt',L[0],'e.g. 75')
+    +num('evFrom',L[1],'e.g. 20')
+    +num('evTo',L[2],'e.g. 80')
+    +num('evHome',L[3],'e.g. 0.17')
+    +num('evPub',L[4],'e.g. 0.43')
+    +'<label>'+esc(L[5])+'<select id="evCur"><option value="$" selected>USD $</option><option value="£">GBP £</option><option value="€">EUR €</option><option value="CA$">CAD CA$</option><option value="A$">AUD A$</option></select></label>'
+    +num('evEff',L[6],'e.g. 3.5')
+    +'<label>'+esc(L[50])+'<select id="evEffUnit"><option value="mile">'+esc(L[7])+'</option><option value="km">'+esc(L[8])+'</option></select></label>'
+    +num('evDistMonth',L[9],'e.g. 1000')
+    +num('evCharges',L[10],'e.g. 8')
+    +num('evKw',L[11],'e.g. 7.4')
+    +'<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px"><input id="evLoss" type="checkbox" style="width:auto;min-height:20px"/> '+esc(L[12])+'</label>'
+    +num('evPetrolUse',L[13],'e.g. 35')
+    +'<label>'+esc(L[51])+'<select id="evPetrolUnit"><option value="mpg">'+esc(L[14])+'</option><option value="l100">'+esc(L[15])+'</option></select></label>'
+    +num('evFuelPrice',L[16],'e.g. 3.50')
+    +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[17])+'</p>'
+    +'<div id="evOut"></div>';
+  },
+run:async function(files,U){
+    var L=this.L();
+    var cur=U.optVal('evCur')||'$';
+    function money(n){return cur+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+    function money3(n){return cur+n.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})}
+    function num(id){var r=String(U.optVal(id)||'').trim();return r===''?null:Number(r)}
+    var batt=num('evBatt');
+    if(batt===null||!isFinite(batt)||batt<=0||batt>300){U.fail(L[18]);return}
+    var from=num('evFrom');
+    if(from===null||!isFinite(from)||from<0||from>100){U.fail(L[19]);return}
+    var to=num('evTo');
+    if(to===null||!isFinite(to)||to<0||to>100){U.fail(L[20]);return}
+    if(to<=from){U.fail(L[21]);return}
+    var homeP=num('evHome');
+    if(homeP===null||!isFinite(homeP)||homeP<0||homeP>100){U.fail(L[22]);return}
+    var pubP=num('evPub');
+    if(pubP===null||!isFinite(pubP)||pubP<0||pubP>100){U.fail(L[23]);return}
+    var eff=num('evEff');
+    if(eff!==null&&(!isFinite(eff)||eff<=0||eff>50)){U.fail(L[24]);return}
+    var distMonth=num('evDistMonth');
+    if(distMonth!==null&&(!isFinite(distMonth)||distMonth<0||distMonth>100000)){U.fail(L[25]);return}
+    var charges=num('evCharges');
+    if(charges!==null&&(!isFinite(charges)||charges<0||charges>1000)){U.fail(L[26]);return}
+    var kw=num('evKw');
+    if(kw!==null&&(!isFinite(kw)||kw<=0||kw>1000)){U.fail(L[27]);return}
+    var petrolUse=num('evPetrolUse'),fuelPrice=num('evFuelPrice');
+    if((petrolUse===null)!==(fuelPrice===null)){U.fail(L[28]);return}
+    if(petrolUse!==null&&(!isFinite(petrolUse)||petrolUse<=0||!isFinite(fuelPrice)||fuelPrice<=0)){U.fail(L[29]);return}
+    var unit=U.optVal('evEffUnit')||'mile';
+    var unitWord=unit==='km'?L[43]:L[42];
+    var lossEl=$('evLoss');
+    var losses=!!(lossEl&&lossEl.checked);
+    var added=batt*(to-from)/100;
+    var drawn=losses?added*1.10:added;
+    var homeCost=drawn*homeP,pubCost=drawn*pubP,save=pubCost-homeCost;
+    var lines=[],stats=[];
+    function stat(label,val){stats.push('<div class="stat"><b>'+esc(val)+'</b><span>'+esc(label)+'</span></div>');lines.push(label+': '+val)}
+    stat(L[30],added.toFixed(1)+' kWh');
+    stat(L[31],money(homeCost));
+    stat(L[32],money(pubCost));
+    stat(L[33],money(save));
+    var range=null;
+    if(eff!==null){
+      range=added*eff;
+      stat(L[34],Math.round(range)+' '+unitWord);
+      stat(L[35].replace('{unit}',unitWord),money3(drawn*homeP/range));
+      stat(L[36].replace('{unit}',unitWord),money3(drawn*pubP/range));
+    }
+    var monthlyBasis=null,monthlyHome=null,monthlyPub=null;
+    if(distMonth!==null&&distMonth>0&&eff!==null){
+      var kwhMonth=distMonth/eff*(losses?1.10:1);
+      monthlyHome=kwhMonth*homeP;monthlyPub=kwhMonth*pubP;
+      monthlyBasis=L[46].replace('{dist}',distMonth).replace('{unit}',unitWord);
+    }else if(charges!==null&&charges>0){
+      monthlyHome=homeCost*charges;monthlyPub=pubCost*charges;
+      monthlyBasis=L[47].replace('{n}',charges);
+    }
+    if(monthlyHome!==null){
+      stat(L[37],money(monthlyHome));
+      stat(L[38],money(monthlyPub));
+    }
+    if(petrolUse!==null){
+      var distForPetrol=range!==null?range:(distMonth!==null&&distMonth>0?distMonth:null);
+      if(distForPetrol!==null){
+        var pUnit=U.optVal('evPetrolUnit')||'mpg';
+        var petrolCost;
+        if(pUnit==='mpg'){
+          var miles=unit==='km'?distForPetrol*0.621371:distForPetrol;
+          petrolCost=miles/petrolUse*fuelPrice;
+        }else{
+          var km=unit==='km'?distForPetrol:distForPetrol*1.60934;
+          petrolCost=km/100*petrolUse*fuelPrice;
+        }
+        stat(L[39]+' ('+Math.round(distForPetrol)+' '+unitWord+')',money(petrolCost));
+      }
+    }
+    if(kw!==null){
+      var hrs=drawn/kw;
+      stat(L[40],hrs.toFixed(1)+' '+L[41]);
+    }
+    var notes=[];
+    notes.push(L[44].replace('{home}',money(homeCost)).replace('{pub}',money(pubCost)).replace('{save}',money(save)));
+    if(monthlyBasis)notes.push(L[45].replace('{basis}',monthlyBasis));
+    if(losses)notes.push(L[48].replace('{drawn}',drawn.toFixed(1)).replace('{added}',added.toFixed(1)));
+    if(eff===null||monthlyHome===null)notes.push(L[49].replace('{unit}',unitWord));
+    notes.forEach(function(n){lines.push(n)});
+    TFH_RESULT_TEXT['ev-charging-cost-calculator']=lines.join('\n');
+    var html='<div class="statGrid">'+stats.join('')+'</div>'
+      +notes.map(function(n){return '<p style="margin:10px 0 0;color:var(--muted);font-size:14px">'+esc(n)+'</p>'}).join('');
+    $('evOut').innerHTML=html+resultActions('ev-charging-cost-calculator','ev-charging-cost-calculator',true);
+    U.done(new Blob([TFH_RESULT_TEXT['ev-charging-cost-calculator']],{type:'text/plain'}),'ev-charging-cost.txt',L[31]+': '+money(homeCost)+' · '+L[32]+': '+money(pubCost));
+  },
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Battery and charge</dt><dd>Usable battery size in kWh (e.g. 75) and the charge window, e.g. from 20% to 80% — the everyday window most drivers use.</dd><dt>Prices per kWh</dt><dd>Your home electricity price (e.g. 0.17) and the public fast-charging price (e.g. 0.43), in your chosen currency. Check your bill for the home rate; off-peak rates can be far lower.</dd><dt>Optional extras</dt><dd>Efficiency (miles or km per kWh) unlocks cost per distance and range. Distance or charges per month unlocks monthly cost. Charger power (kW) estimates charging time. Petrol consumption plus fuel price compares the same distance on petrol.</dd></dl></div>",
+  howto:"<ol><li>Enter battery size and the from/to charge percentages.</li><li>Enter home and public prices per kWh and pick your currency.</li><li>Add efficiency, monthly distance, charger power or petrol figures if you want those comparisons, then press “Calculate charging cost”.</li></ol><p><strong>How it works:</strong> energy added = battery × (to − from)%. Cost = energy × price per kWh. <strong>Worked example:</strong> a 75 kWh battery charged 20% → 80% adds 45 kWh. At a home price of $0.17/kWh that is $7.65; at a public price of $0.43/kWh it is $19.35 — home charging saves $11.70 on that one charge. At 3.5 miles per kWh, 45 kWh adds about 158 miles, so home cost is about $0.049 per mile.</p><p><strong>Charging losses:</strong> roughly 10% of wall electricity is lost as heat, so you pay for about 49.5 kWh to add 45 kWh. Tick the losses box to include this; the worked example above is without losses.</p>",
+  faqs:[["How much does it cost to charge an electric car at home?", "Multiply the kWh you add by your home price per kWh. Adding 45 kWh (a 75 kWh battery from 20% to 80%) at $0.17/kWh costs $7.65. Your own bill's rate — especially an off-peak EV rate — is the number to use."], ["Why is public fast charging so much more expensive?", "Public chargers bundle expensive hardware, grid connection fees, land and maintenance into the per-kWh price, so $0.43/kWh against $0.17/kWh at home is typical. That is why most charging is done at home and public charging is for trips."], ["How do I work out cost per mile?", "Divide your price per kWh by your car's efficiency in miles per kWh. At $0.17/kWh and 3.5 miles/kWh, home cost is about $0.049 per mile. Enter your efficiency above and the calculator does it for home and public prices."], ["How long will charging take?", "Energy divided by charger power: 45 kWh on a 7.4 kW home charger takes about 6.1 hours. Real charging slows near full and in cold weather, so treat it as an estimate and enter your charger power above."], ["Is an EV cheaper to run than petrol?", "Usually by a wide margin at home prices. Enter your petrol car's mpg (or L/100km) and fuel price above: the calculator prices the same distance on petrol next to the electric cost so you can compare directly."]],
+  related:["car-loan", "loan-emi", "roi-calculator"]
+},
+
+/* — Module: jpg-to-webp (14 Dec 2026, Rank 43)
+   Keyword: jpg to webp converter. UI strings translated via T91_HOWTO. — */
+'jpg-to-webp':{
+  i18n:{"en": ["Convert JPG photos to WebP — usually much smaller at the same look, so web pages load faster. Add several JPGs at once; each one gets its own download.", "WebP quality", "80 is a good balance for websites. Higher is sharper but bigger; lower is smaller but softer.", "“{name}” is not a JPG image — this tool converts JPG/JPEG files only, so it was skipped.", "“{name}” could not be read as an image, so it was skipped. Check the file opens normally.", "This browser cannot save WebP images, so conversion is not possible here. Try a current Chrome, Edge or Firefox — your JPG files are unchanged.", "{name}: {before} → {after} ({pct}% smaller)", "{name}: {before} → {after} ({pct}% larger — try a lower quality)", "Total: {before} → {after} ({pct}% smaller)", "Converted {n} image(s) to WebP at quality {q}. The first is the main download button; the rest are the extra buttons next to it.", "Done — {n} WebP image(s) ready to download.", "Download all", "No JPG images were converted. Add JPG/JPEG files and try again."]},
+  L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['jpg-to-webp']:null;return (h&&h.strings)||this.i18n.en},
+  setQ:function(v){var o=$('opt-webpqVal');if(o)o.textContent=v},
+downloadAll:function(){
+    var links=[];
+    var d=$('dlBtn');if(d&&d.getAttribute('href'))links.push(d);
+    document.querySelectorAll('#extraDl a.btn').forEach(function(a){links.push(a)});
+    links.forEach(function(a,i){setTimeout(function(){a.click()},i*400)});
+  },
+controls:function(){
+    var L=this.L();
+    return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'
+    +'<label>'+esc(L[1])+' · <span id="opt-webpqVal">80</span><input id="opt-webpq" type="range" min="10" max="100" step="1" value="80" oninput="TOOL_MODULES[\'jpg-to-webp\'].setQ(this.value)"/></label>'
+    +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[2])+'</p>';
+  },
+run:async function(files,U){
+    var L=this.L();
+    var qEl=$('opt-webpq');
+    var q=qEl?parseInt(qEl.value,10):80;
+    if(!isFinite(q))q=80;
+    var made=0,first=true,lines=[],totBefore=0,totAfter=0,skipped=[];
+    for(var fi=0;fi<files.length;fi++){
+      var f=files[fi];
+      if(!/\.jpe?g$/i.test(f.name)&&(f.type!=='image/jpeg')){skipped.push(L[3].replace('{name}',f.name));continue}
+      var img;
+      try{img=await U.loadImg(f)}catch(e){skipped.push(L[4].replace('{name}',f.name));continue}
+      var canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+      var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+      var blob=await new Promise(function(r){canvas.toBlob(r,'image/webp',q/100)});
+      if(!blob||blob.type!=='image/webp'){U.fail(L[5]);return}
+      var pct=f.size>0?Math.round(Math.abs(1-blob.size/f.size)*100):0;
+      var line=(blob.size<=f.size?L[6]:L[7]).replace('{name}',f.name).replace('{before}',U.fmt(f.size)).replace('{after}',U.fmt(blob.size)).replace('{pct}',pct);
+      lines.push(line);
+      totBefore+=f.size;totAfter+=blob.size;
+      var name=f.name.replace(/\.jpe?g$/i,'')+'.webp';
+      if(first){U.done(blob,name,'');first=false}
+      else U.extraDownload(blob,name,'⬇ '+name);
+      made++;
+      if(made<files.length)U.setProg(15+Math.round((made/files.length)*80));
+    }
+    if(!made){U.fail(skipped.length?skipped.join(' '):L[12]);return}
+    U.setProg(100);
+    var totPct=totBefore>0?Math.round(Math.abs(1-totAfter/totBefore)*100):0;
+    if(made>1)lines.push(L[8].replace('{before}',U.fmt(totBefore)).replace('{after}',U.fmt(totAfter)).replace('{pct}',totPct));
+    var info=L[9].replace('{n}',made).replace('{q}',q)+' '+lines.join(' ');
+    if(skipped.length)info+=' '+skipped.join(' ');
+    TFH_RESULT_TEXT['jpg-to-webp']=info;
+    $('resultInfo').textContent=info;
+    $('status').textContent=L[10].replace('{n}',made);
+    if(made>1){
+      var box=$('extraDl');
+      var b=document.createElement('button');b.type='button';b.className='sbtn';b.style.marginRight='8px';
+      b.setAttribute('onclick',"TOOL_MODULES['jpg-to-webp'].downloadAll()");
+      b.textContent=L[11];box.appendChild(b);
+    }
+    tfhFileResultActions('jpg-to-webp','jpg-to-webp-converter');
+  },
+  guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Files</dt><dd>Drop JPG or JPEG images in the box above — several at once, each under 100 MB. Other formats are skipped with a clear message.</dd><dt>WebP quality</dt><dd>80 by default, a good balance for websites. Raise it for hero images where sharpness matters; lower it for thumbnails where size matters most.</dd></dl></div>",
+  howto:"<ol><li>Add your JPG images with the Upload button or drag &amp; drop.</li><li>Set the WebP quality — 80 suits most websites.</li><li>Press “Convert to WebP”, check the size saved on each file, and download.</li></ol><p><strong>Why WebP?</strong> WebP compresses photos roughly 25–35% smaller than JPG at the same visual quality, and every modern browser displays it. Smaller images mean faster pages, better Core Web Vitals and less mobile data for your visitors. <strong>Worked example:</strong> a 400 KB product photo at quality 80 typically becomes a WebP of about 260–300 KB — the result line shows your real before/after sizes and the percentage saved.</p><p><strong>Choosing quality:</strong> 80 is the sweet spot for most web photos. Above 90 the file grows quickly for little visible gain; below 60, skies and skin tones can show banding. If a result comes out larger than the JPG, the tool says so — lower the quality and run it again.</p>",
+  faqs:[["How do I convert JPG to WebP for free?", "Add your JPG images above, keep quality at 80 or adjust it, and press “Convert to WebP”. Each image converts in your browser and downloads as a .webp file — no signup, no watermark, nothing uploaded."], ["How much smaller is WebP than JPG?", "Typically 25–35% smaller at the same visual quality for photographs. The exact saving depends on the image and the quality you choose; this tool shows the real before/after size and percentage for every file."], ["What quality should I use?", "80 for most website photos. Use 85–90 for large hero images, 65–75 for thumbnails and galleries. If the WebP comes out larger than the JPG, lower the quality — the result message will tell you."], ["Will WebP work in every browser?", "All modern browsers — Chrome, Edge, Firefox and Safari 14+ — display WebP. Very old software may not open .webp files; for those cases keep the JPG, or use our WebP to JPG converter to go back."], ["Can I convert several JPGs at once?", "Yes — add them all in the upload box and convert in one run. Each file gets its own download button, plus a Download all button, and a size line so you can check every saving."]],
+  related:["webp-to-jpg", "compress-image", "heic-to-jpg"]
 }
 };

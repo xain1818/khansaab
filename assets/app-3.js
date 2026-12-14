@@ -183,6 +183,18 @@ var TOOL_ICON={
 "gamepad-test-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.5 8h9a5 5 0 0 1 4.9 6l-.7 3.2a2.6 2.6 0 0 1-4.4 1.3L14.6 16H9.4l-1.7 2.5a2.6 2.6 0 0 1-4.4-1.3L2.6 14A5 5 0 0 1 7.5 8z\"/><path d=\"M7 11.5v3M5.5 13h3\"/><circle cx=\"16\" cy=\"11.8\" r=\".6\" fill=\"currentColor\"/><circle cx=\"18.2\" cy=\"14\" r=\".6\" fill=\"currentColor\"/></svg>",
 "blood-pressure-category-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 17a8 8 0 1 1 16 0\"/><path d=\"M12 17l4.2-5.2\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\"/><path d=\"M4.5 17h2M17.5 17h2M12 9.5v-2\"/></svg>",
 "clicks-per-second-test":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 4.5l6.5 8-4.2.4 2 4.6-2.2 1-2-4.6-3 3.2z\"/><path d=\"M4.5 4.5l1.6 1.6M3.5 9h2.4M6 3v2.4\"/></svg>"
+,
+"hemoglobin-normal-range-checker":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.2c2.9 4 5.8 7.3 5.8 10.6a5.8 5.8 0 1 1-11.6 0C6.2 10.5 9.1 7.2 12 3.2z\"/><path d=\"M12 10.5v6M9 13.5h6\"/></svg>",
+"lipid-profile-normal-range-checker":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20.5S4 15.6 4 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.7-8 10.6-8 10.6z\"/><path d=\"M6.5 12h3l1.2-2.2 1.8 4 1.2-1.8h3.8\"/></svg>",
+"egfr-calculator-creatinine":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15.5 3.5c3.6 1.6 5.5 4.8 5.5 8.5s-1.9 6.9-5.5 8.5c-2.2 1-4.5.2-5.5-1.7-.8-1.5-.3-3 .8-4.3.9-1 .9-2.9 0-4-.9-1-1.4-2.4-.8-3.8.9-2.2 3.3-4.2 5.5-3.2z\"/><path d=\"M10.8 12h4.5M13 9.8v4.4\"/></svg>",
+"thyroid-tsh-normal-range-checker":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v16\"/><path d=\"M12 9.5c-2.8-2.6-6.5-3-8-1.2-1.3 1.6-.6 4.4 1.4 6 2.2 1.8 5 1.6 6.6-.2\"/><path d=\"M12 9.5c2.8-2.6 6.5-3 8-1.2 1.3 1.6.6 4.4-1.4 6-2.2 1.8-5 1.6-6.6-.2\"/></svg>",
+"liver-function-test-normal-range-checker":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 9.5c4-3 10-4.2 15-2.6 1.8.6 2.4 2.4 1.4 4-1.8 3-6 5.1-10.4 5.4-3 .2-5.4-1-6.2-3-.5-1.3-.3-3 .2-3.8z\"/><path d=\"M10 16.3c-.6 1.8-1.8 3.2-3.5 4M13.5 15.8c.4 1.6 1.4 2.8 3 3.4\"/></svg>"
+,
+"compress-pdf-1mb":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3.5h7L18.5 8v12.5h-11.5z\"/><path d=\"M14 3.5V8h4.5\"/><path d=\"M9.5 12.5h6M12.5 10v5M10.2 12.7l2.3 2.3 2.3-2.3\"/></svg>",
+"resize-linkedin":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18\"/><circle cx=\"8\" cy=\"14.5\" r=\"2\"/><path d=\"M13.5 13.5h5M13.5 16.5h3.5\"/><path d=\"M17.5 2.8v3M15.8 4.3h3.4\"/></svg>",
+"heart-rate-zone-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 17a8.5 8.5 0 1 1 16 0\"/><path d=\"M12 17l4.2-5.2\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\"/><path d=\"M4.5 20.5h15\"/><path d=\"M7 8.5l1.6-1.6M17 8.5l-1.6-1.6\"/></svg>",
+"ev-charging-cost-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 16.5 6.4 9.8A2 2 0 0 1 8.4 8.2h7.2a2 2 0 0 1 2 1.6L19 16.5\"/><path d=\"M4 16.5h16v3h-2.5M4 19.5h2.5\"/><circle cx=\"7.5\" cy=\"19.5\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"19.5\" r=\"1.6\"/><path d=\"M12.8 10.2 10.6 13.4h2.2l-1 2.8 2.8-3.6h-2.3z\"/></svg>",
+"jpg-to-webp":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"5\" width=\"10.5\" height=\"14\" rx=\"1.6\"/><circle cx=\"6.2\" cy=\"9.2\" r=\"1.3\"/><path d=\"M3.2 17.2 7 13l2.6 2.6 2-2 1.2 1.2\"/><path d=\"M15 12h3.2M16.6 10.4 18.2 12l-1.6 1.6\"/><rect x=\"19\" y=\"8.5\" width=\"2.6\" height=\"7\" rx=\"1\"/></svg>"
 };
 /* Colourful card icons (11 Dec 2026, Zain): every tool gets its own solid
    colour from this controlled palette (white glyph, contrast >= 4.6:1 on
@@ -277,7 +289,17 @@ var TOOL_COLOR={
 "hba1c-calculator-average-blood-sugar":"#b83a52",
 "gamepad-test-online":"#6658b8",
 "blood-pressure-category-calculator":"#a63a2c",
-"clicks-per-second-test":"#2e7d64"
+"clicks-per-second-test":"#2e7d64",
+"hemoglobin-normal-range-checker":"#b83a52",
+"lipid-profile-normal-range-checker":"#2e7d64",
+"egfr-calculator-creatinine":"#6658b8",
+"thyroid-tsh-normal-range-checker":"#b45a2d",
+"liver-function-test-normal-range-checker":"#35707e",
+"compress-pdf-1mb":"#a63a2c",
+"resize-linkedin":"#2f857c",
+"heart-rate-zone-calculator":"#b83a52",
+"ev-charging-cost-calculator":"#6a8a3f",
+"jpg-to-webp":"#7a5aa6"
 };
 function toolColor(t){
   if(TOOL_COLOR[t.id])return TOOL_COLOR[t.id];

@@ -290,6 +290,12 @@ var PHASE2_SEO10={};
 var T81_I18N={};
 var T81_HOWTO={};
 var T81_SEO={};
+var T86_I18N={};
+var T86_HOWTO={};
+var T86_SEO={};
+var T91_I18N={};
+var T91_HOWTO={};
+var T91_SEO={};
 
 var RTL_LANGS={ur:1,ar:1,fa:1};
 var LANG_LIST=['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
@@ -339,8 +345,8 @@ Object.assign(PHASE2_DONE,{'microphone-test-online':1,'webcam-test-online':1,'fa
 Object.assign(PHASE2_DONE,{'split-bill-calculator':1,'merge-pdf-for-visa-application':1,'split-pdf-every-page-online-free':1});
 Object.assign(PHASE2_DONE,{'salary-take-home-uk':1,'simple-interest':1,'credit-card-payoff':1});
 Object.assign(PHASE2_DONE,{'headphone-test-online':1,'hba1c-calculator-average-blood-sugar':1,'gamepad-test-online':1,'blood-pressure-category-calculator':1,'clicks-per-second-test':1});
-
-
+Object.assign(PHASE2_DONE,{'hemoglobin-normal-range-checker':1,'lipid-profile-normal-range-checker':1,'egfr-calculator-creatinine':1,'thyroid-tsh-normal-range-checker':1,'liver-function-test-normal-range-checker':1});
+Object.assign(PHASE2_DONE,{'compress-pdf-1mb':1,'resize-linkedin':1,'heart-rate-zone-calculator':1,'ev-charging-cost-calculator':1,'jpg-to-webp':1});
 
 
 /* =====================================================================
@@ -757,6 +763,225 @@ function tfhMedReportButtons(id){
   return '<div class="btnRow"><button type="button" class="sbtn on" onclick="tfhDownloadReport(\''+id+'\')">'+esc(T('downloadReport'))+'</button>'
     +'<button type="button" class="sbtn" onclick="tfhViewReport(\''+id+'\')">'+esc(T('viewReport'))+'</button></div>';
 }
+/* Shared medical range-checker engine (14 Dec 2026, Batch 4): ONE
+   controls/run implementation for hemoglobin, lipid profile, eGFR,
+   thyroid TSH and liver function tools, built on the 13 Dec medical
+   standard template above (name/date, unit selectors with exact
+   conversion, Low/High = red danger, Normal = green, symbol + words,
+   identical complete brief on screen/Copy/Share/Print/Download,
+   named download + view-report fallback). Each module below is a
+   plain literal holding only its config + translated strings, so the
+   standalone generator can still evaluate TOOL_MODULES. Information
+   only, never a diagnosis; manual entry only — medical report OCR
+   upload stays staged in the queue, not shipped half-working. */
+function tfhMedParse(raw){
+  var s=String(raw||'').trim();if(!s)return null;
+  if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
+  else if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');
+  var v=Number(s);return isFinite(v)?v:NaN;
+}
+function tfhMedFmt(v){
+  if(!isFinite(v))return String(v);
+  var a=Math.abs(v);
+  if(a>=1000)return String(Math.round(v));
+  if(a>=100)return String(Math.round(v*10)/10);
+  return String(Math.round(v*100)/100);
+}
+function tfhMedRangeControls(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix;
+  if(!mod.state)mod.state={units:{}};
+  var h='<input type="hidden" id="'+p+'ResetHook" oninput="TOOL_MODULES[\''+cfg.id+'\'].resetState()"/>'
+    +'<div class="note" style="margin:0">'+esc(L[0])+'</div>'
+    +tfhMedNameDate(p);
+  if(cfg.sex!=='none'){
+    h+='<label>'+esc(T('sexLabel'))+(cfg.sex==='optional'?' ('+esc(T('optionalLabel'))+')':'')
+      +'<select id="'+p+'Sex"><option value="" selected>'+esc(T('chooseLabel'))+'</option>'
+      +'<option value="f">'+esc(T('femaleLabel'))+'</option><option value="m">'+esc(T('maleLabel'))+'</option></select></label>';
+  }
+  h+='<label>'+esc(T('ageLabel'))+(cfg.age==='optional'?' ('+esc(T('optionalLabel'))+')':'')
+    +'<input id="'+p+'Age" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. '+(cfg.ageExample||45)+'"/></label>';
+  cfg.fields.forEach(function(f){
+    var name=L[f.name];
+    var label=esc(name)+(f.optional?' ('+esc(T('optionalLabel'))+')':'');
+    if(f.units.length>1){
+      h+='<div class="medField"><label>'+label
+        +'<input id="'+f.id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+esc(f.units[0][2])+'"/></label>'
+        +'<label>'+esc(T('unitLabel'))+'<select id="'+f.id+'Unit" aria-label="'+esc(T('unitLabel'))+' — '+esc(name)+'" onchange="TOOL_MODULES[\''+cfg.id+'\'].unitChange(\''+f.id+'\',this)">'
+        +f.units.map(function(u,ui){return '<option value="'+ui+'"'+(ui===0?' selected':'')+'>'+esc(u[0])+'</option>'}).join('')
+        +'</select></label></div>';
+    }else{
+      h+='<label>'+label+' — '+esc(f.units[0][0])
+        +'<input id="'+f.id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+esc(f.units[0][2])+'"/></label>';
+    }
+  });
+  if(cfg.extraNote!=null)h+='<p class="hwMsg">'+esc(L[cfg.extraNote])+'</p>';
+  return h+'<div id="'+p+'Out"></div>';
+}
+function tfhMedUnitChange(mod,id,sel){
+  var cfg=mod.cfg;
+  if(!mod.state)mod.state={units:{}};
+  var f=null;cfg.fields.forEach(function(x){if(x.id===id)f=x});
+  if(!f||!sel)return;
+  var next=parseInt(sel.value,10)||0,prev=mod.state.units[id]||0;
+  if(next===prev)return;
+  var inp=$(id),v=tfhMedParse(inp?inp.value:'');
+  if(v!==null&&!isNaN(v)&&v>0){
+    var out=(v*f.units[prev][1])/f.units[next][1];
+    inp.value=String(Math.round(out*1000)/1000);
+  }
+  if(inp)inp.placeholder=f.units[next][2];
+  mod.state.units[id]=next;
+}
+function tfhMedReset(mod){
+  var cfg=mod.cfg;mod.state={units:{}};
+  var o=$(cfg.prefix+'Out');if(o)o.innerHTML='';
+  cfg.fields.forEach(function(f){var inp=$(f.id);if(inp)inp.placeholder=f.units[0][2]});
+  var d=$(cfg.prefix+'Date');if(d&&!d.value)d.value=tfhMedToday();
+}
+function tfhMedLipidCat(f,v,sex){
+  /* Returns [categoryStringIndexOffsetKey, status]; offsets resolved
+     by caller from cfg.catIdx. Healthy cut-offs, MedlinePlus/NHLBI. */
+  if(f.key==='tc')return v<200?['desirable','Normal']:(v<240?['borderline','High']:['high','High']);
+  if(f.key==='ldl')return v<100?['optimal','Normal']:(v<130?['near','High']:(v<160?['borderline','High']:(v<190?['high','High']:['veryhigh','High'])));
+  if(f.key==='hdl'){var lo=(sex==='f'?50:40);return v<lo?['low','Low']:(v>=60?['protective','Normal']:['normal','Normal'])}
+  if(f.key==='tg')return v<150?['normal','Normal']:(v<200?['borderline','High']:(v<500?['high','High']:['veryhigh','High']));
+  if(f.key==='nonhdl')return v<130?['desirable','Normal']:['high','High'];
+  return ['normal','Normal'];
+}
+function tfhMedRangeRun(mod,files,U){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,E=cfg.err;
+  var sex=cfg.sex==='none'?'':($(p+'Sex')?$(p+'Sex').value:'');
+  if(cfg.sex==='required'&&!sex){U.fail(L[E.sex]);return}
+  var ageRaw=$(p+'Age')?$(p+'Age').value.trim():'';
+  var age=null;
+  if(cfg.age==='required'&&ageRaw===''){U.fail(L[E.ageReq]);return}
+  if(ageRaw!==''){
+    if(!/^\d+$/.test(ageRaw)){U.fail(L[E.age]);return}
+    age=parseInt(ageRaw,10);
+    if(age<(cfg.ageMin||1)||age>120){U.fail(L[E.age]);return}
+  }
+  var rows=[],errors=[],byKey={};
+  cfg.fields.forEach(function(f){
+    var name=L[f.name],raw=$(f.id)?$(f.id).value:'',entered=tfhMedParse(raw);
+    if(entered===null){
+      if(!f.optional)errors.push(L[E.required]);
+      return;
+    }
+    if(isNaN(entered)){errors.push(L[E.notNumber].replace('{name}',name));return}
+    if(entered<=0){errors.push(L[E.positive].replace('{name}',name));return}
+    var unitIdx=f.units.length>1?(parseInt(($(f.id+'Unit')||{}).value,10)||0):0;
+    var unit=f.units[unitIdx],v=entered*unit[1];
+    if(v>f.cap||(f.minStd!=null&&v<f.minStd)){
+      errors.push(L[E.outside].replace('{name}',name).replace('{raw}',String(raw).trim()+' '+unit[0]));return;
+    }
+    var range=f.rangeF?(sex==='f'?f.rangeF:f.rangeM):f.range;
+    var status,cat=null,why;
+    if(cfg.kind==='lipid'){
+      var c=tfhMedLipidCat(f,v,sex);cat=L[cfg.catIdx[c[0]]];status=c[1];
+      why=status==='Normal'?L[f.norm]:L[f.key==='hdl'?f.low:f.high];
+      if(f.key==='hdl'&&status==='Normal')why=L[f.norm];
+    }else{
+      status=v<range[0]?'Low':(v>range[1]?'High':'Normal');
+      why=status==='Low'?L[f.low]:(status==='High'?L[f.high]:L[f.norm]);
+    }
+    var rangeText=f.rangeText||(tfhMedFmt(range[0])+'–'+tfhMedFmt(range[1])+' '+f.units[0][0]);
+    if(f.key==='hdl')rangeText='≥'+(sex==='f'?50:40)+' mg/dL';
+    var row={f:f,name:name,entered:entered,unit:unit[0],stdUnit:f.units[0][0],v:v,range:range,
+      rangeText:rangeText,status:status,cat:cat,why:why,bar:f.bar||range};
+    rows.push(row);if(f.key)byKey[f.key]=row;
+  });
+  if(errors.length){U.fail(errors.join(' '));return}
+  if(!rows.length){U.fail(L[E.none]);return}
+  var urgent='',summaryExtra='';
+  /* Calculated rows / patterns, per kind. */
+  if(cfg.kind==='lipid'&&byKey.tc&&byKey.hdl){
+    var nh=byKey.tc.v-byKey.hdl.v;
+    if(nh>0){
+      var c2=tfhMedLipidCat({key:'nonhdl'},nh,sex);
+      var nhRow={f:{key:'nonhdl'},name:L[cfg.nonHdlName],entered:nh,unit:'mg/dL',stdUnit:'mg/dL',v:nh,
+        range:[0,130],rangeText:'<130 mg/dL',status:c2[1],cat:L[cfg.catIdx[c2[0]]],
+        why:c2[1]==='Normal'?L[cfg.nonHdlNorm]:L[cfg.nonHdlHigh],bar:[0,130],calculated:true};
+      rows.push(nhRow);byKey.nonhdl=nhRow;
+    }
+  }
+  if(cfg.kind==='lipid'&&byKey.tg&&byKey.tg.v>=500)urgent=L[cfg.urgent];
+  if(cfg.kind==='range'&&cfg.urgentCheck){
+    var r0=rows[0];
+    if(r0&&(r0.v<cfg.urgentCheck[0]||r0.v>cfg.urgentCheck[1]))urgent=L[cfg.urgent];
+  }
+  if(cfg.kind==='lft'&&cfg.urgent!=null){
+    var bad=rows.some(function(r){return (r.f.key==='bili'&&r.v>=10)||((r.f.key==='alt'||r.f.key==='ast')&&r.v>=1000)||(r.f.key==='alb'&&r.v<2)});
+    if(bad)urgent=L[cfg.urgent];
+  }
+  if(cfg.kind==='thyroid'&&byKey.tsh&&byKey.ft4){
+    var ts=byKey.tsh.status,fs=byKey.ft4.status,pi=null;
+    if(ts==='High'&&fs==='Low')pi=cfg.pattern[0];
+    else if(ts==='High'&&fs==='Normal')pi=cfg.pattern[1];
+    else if(ts==='Low'&&fs==='High')pi=cfg.pattern[2];
+    else if(ts==='Low'&&fs==='Normal')pi=cfg.pattern[3];
+    else if(ts==='Normal'&&fs==='Normal')pi=cfg.pattern[4];
+    if(pi!=null)summaryExtra=L[pi];
+  }
+  var egfr=null;
+  if(cfg.kind==='egfr'){
+    var scr=rows[0].v,k=(sex==='f'?0.7:0.9),a=(sex==='f'?-0.241:-0.302),ratio=scr/k;
+    egfr=142*Math.pow(Math.min(ratio,1),a)*Math.pow(Math.max(ratio,1),-1.2)*Math.pow(0.9938,age)*(sex==='f'?1.012:1);
+    var gi=egfr>=90?0:(egfr>=60?1:(egfr>=45?2:(egfr>=30?3:(egfr>=15?4:5))));
+    var gStatus=egfr>=60?'Normal':'Low';
+    var gWhy=egfr>=90?L[cfg.gWhy[0]]:(egfr>=60?L[cfg.gWhy[1]]:(egfr>=15?L[cfg.gWhy[2]]:L[cfg.gWhy[3]]));
+    if(egfr<15)urgent=L[cfg.gWhy[3]];
+    rows.push({f:{key:'egfr'},name:L[cfg.egfrName],entered:Math.round(egfr),unit:'mL/min/1.73 m²',
+      stdUnit:'mL/min/1.73 m²',v:egfr,range:[60,120],rangeText:'≥60 mL/min/1.73 m²',
+      status:gStatus,cat:L[cfg.gCat[gi]],why:gWhy,bar:[60,120],calculated:true});
+    summaryExtra=L[cfg.gCat[gi]]+' — eGFR '+Math.round(egfr)+' mL/min/1.73 m²';
+  }
+  var normal=rows.filter(function(r){return r.status==='Normal'}).length;
+  var outside=rows.length-normal;
+  var person=tfhMedPerson(p);
+  var summary=rows.length+' '+T('valuesChecked').toLowerCase()+' — '+normal+' '
+    +T('withinRange').toLowerCase()+', '+outside+' '+T('outsideRange').toLowerCase()+'.'
+    +(summaryExtra?' '+summaryExtra+'.':'');
+  var briefRows=rows.map(function(r){
+    var conv=r.unit!==r.stdUnit?' (= '+tfhMedFmt(r.v)+' '+r.stdUnit+')':'';
+    return r.name+': '+tfhMedFmt(r.entered)+' '+r.unit+conv+' — '+tfhStatusWord(r.status)
+      +(r.cat?' · '+r.cat:'')+' · '+T('typicalRange')+': '+r.rangeText
+      +'\n  '+T('explanationLabel')+': '+r.why;
+  });
+  if(cfg.nextStep!=null)briefRows.push('',L[cfg.nextStep]);
+  var extra=[];
+  if(sex)extra.push(T('sexLabel')+': '+(sex==='f'?T('femaleLabel'):T('maleLabel')));
+  if(age!==null)extra.push(T('ageLabel')+': '+age);
+  var text=tfhMedBrief({title:cfg.title,slug:cfg.slug,name:person.name,date:person.date,
+    extra:extra,summary:summary,rows:briefRows,urgent:urgent,
+    source:L[cfg.source],disclaimer:L[cfg.disclaimer]});
+  var html='<div class="statGrid"><div class="stat"><b>'+rows.length+'</b><span>'+esc(T('valuesChecked'))+'</span></div>'
+    +'<div class="stat"><b class="medGood">'+normal+'</b><span>'+esc(T('withinRange'))+'</span></div>'
+    +'<div class="stat"><b class="medBad">'+outside+'</b><span>'+esc(T('outsideRange'))+'</span></div></div>';
+  if(age!==null&&age<18&&cfg.childNote!=null)html+='<div class="note">'+esc(L[cfg.childNote])+'</div>';
+  if(summaryExtra)html+='<div class="note">'+esc(summaryExtra)+'</div>';
+  if(urgent)html+='<div class="alertBox"><strong>'+esc(urgent)+'</strong></div>';
+  html+='<div class="medTable">';
+  rows.forEach(function(r){
+    var cls=r.status==='Normal'?'ok':(r.status==='Low'?'low':'high');
+    var conv=r.unit!==r.stdUnit?' <small>= '+esc(tfhMedFmt(r.v))+' '+esc(r.stdUnit)+'</small>':'';
+    html+='<div class="medRow '+cls+'"><b>'+esc(r.name)+(r.cat?' — '+esc(r.cat):'')+'</b>'
+      +'<span class="medVal '+cls+'">'+esc(tfhMedFmt(r.entered))+' <small>'+esc(r.unit)+'</small>'+conv+'</span>'
+      +'<span class="medRange">'+esc(T('typicalRange'))+': '+esc(r.rangeText)+'</span>'
+      +tfhStatusChip(r.status)
+      +tfhMedRangeBar(r.v,r.bar[0],r.bar[1])
+      +'<p class="medWhy">'+esc(r.why)+'</p></div>';
+  });
+  html+='</div><pre class="medBrief">'+esc(text)+'</pre>'
+    +tfhMedReportButtons(cfg.id)
+    +resultActions(cfg.id,cfg.slug,true);
+  $(p+'Out').innerHTML=html;
+  TFH_RESULT_TEXT[cfg.id]=text;
+  var fname=tfhMedFileName(cfg.fileBase,person.name,person.date);
+  TFH_REPORT[cfg.id]={text:text,filename:fname,msg:T('reportDownloaded')};
+  U.done(new Blob([text],{type:'text/plain'}),fname,L[cfg.done]);
+  $('status').textContent=L[cfg.done];
+  var d=$('dlBtn');if(d)d.textContent=T('downloadReport');
+}
 /* Text-file upload (13 Dec 2026, upload audit group B): drag & drop
    AND a clear Upload button together for text tools. The file is read
    in the browser into the textarea for the visitor to check/edit —
@@ -949,7 +1174,21 @@ var TOOL_REGISTRY=[
 {"id": "hba1c-calculator-average-blood-sugar", "slug": "hba1c-calculator-average-blood-sugar", "keyword": "hba1c calculator average blood sugar", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my average blood sugar", "title": "HbA1c Calculator Average Blood Sugar", "desc": "HbA1c calculator average blood sugar — convert HbA1c (%) or mmol/mol to estimated average glucose in mg/dL and mmol/L, or work back from average glucose to HbA1c. ADA formula, private, in your browser.", "meta": "HbA1c calculator average blood sugar — convert HbA1c % or mmol/mol to estimated average glucose (mg/dL and mmol/L), and back. Free and private.", "accept": "", "hint": ""},
 {"id": "gamepad-test-online", "slug": "gamepad-test-online", "keyword": "gamepad test online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my gamepad summary", "title": "Gamepad Test Online", "desc": "Gamepad test online — connect a controller and press every button, move both sticks and pull the triggers to see them respond live, with vibration test and a clear summary. Free, no signup, in your browser.", "meta": "Gamepad test online — press buttons, move sticks and triggers and see your controller respond live, with vibration test. Free, no signup.", "accept": "", "hint": ""},
 {"id": "blood-pressure-category-calculator", "slug": "blood-pressure-category-calculator", "keyword": "blood pressure category calculator", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my blood pressure category", "title": "Blood Pressure Category Calculator", "desc": "Blood pressure category calculator — enter systolic and diastolic to see your category on the American Heart Association scale, with pulse pressure and mean arterial pressure. Free, private, in your browser.", "meta": "Blood pressure category calculator — enter systolic and diastolic and see your AHA category, pulse pressure and MAP. Free, private, no signup.", "accept": "", "hint": ""},
-{"id": "clicks-per-second-test", "slug": "clicks-per-second-test", "keyword": "clicks per second test", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my CPS summary", "title": "Clicks Per Second Test", "desc": "Clicks per second test — pick 1, 5, 10 or 30 seconds, click or tap the big pad as fast as you can, and get your CPS score with best score and attempt history. Free, no signup, works with mouse and touch.", "meta": "Clicks per second test — choose 1, 5, 10 or 30 seconds and click the pad as fast as you can to measure your CPS. Free, mouse and touch.", "accept": "", "hint": ""}
+{"id": "clicks-per-second-test", "slug": "clicks-per-second-test", "keyword": "clicks per second test", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my CPS summary", "title": "Clicks Per Second Test", "desc": "Clicks per second test — pick 1, 5, 10 or 30 seconds, click or tap the big pad as fast as you can, and get your CPS score with best score and attempt history. Free, no signup, works with mouse and touch.", "meta": "Clicks per second test — choose 1, 5, 10 or 30 seconds and click the pad as fast as you can to measure your CPS. Free, mouse and touch.", "accept": "", "hint": ""},
+/* Tools #86-#90 (14 Dec 2026, hardware+medical Batch 4, modular
+   process: one registry entry + one module each below). */
+{"id": "hemoglobin-normal-range-checker", "slug": "hemoglobin-normal-range-checker", "keyword": "hemoglobin normal range checker", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my hemoglobin", "title": "Hemoglobin Normal Range Checker", "desc": "Hemoglobin normal range checker — enter your hemoglobin (Hb) in g/dL, g/L or mmol/L and see whether it is low, normal or high for an adult female or male, with a clear explanation and a printable report. Free, private, in your browser.", "meta": "Hemoglobin normal range checker — check Hb in g/dL, g/L or mmol/L against typical adult ranges for females and males. Free, private, no signup.", "accept": "", "hint": ""},
+{"id": "lipid-profile-normal-range-checker", "slug": "lipid-profile-normal-range-checker", "keyword": "lipid profile normal range checker", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my lipid profile", "title": "Lipid Profile Normal Range Checker", "desc": "Lipid profile normal range checker — enter total cholesterol, LDL, HDL and triglycerides in mg/dL or mmol/L and see each value against healthy adult levels, plus your calculated non-HDL cholesterol. Free, private, in your browser.", "meta": "Lipid profile normal range checker — check total cholesterol, LDL, HDL and triglycerides in mg/dL or mmol/L against healthy adult levels. Free and private.", "accept": "", "hint": ""},
+{"id": "egfr-calculator-creatinine", "slug": "egfr-calculator-creatinine", "keyword": "egfr calculator creatinine", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my eGFR", "title": "eGFR Calculator Creatinine", "desc": "eGFR calculator creatinine — enter serum creatinine in mg/dL or µmol/L with age and sex to estimate kidney filtration (eGFR) with the race-free CKD-EPI 2021 equation and see the KDIGO G1–G5 category. Free, private, in your browser.", "meta": "eGFR calculator creatinine — estimate kidney function with the CKD-EPI 2021 equation from creatinine, age and sex, with G1–G5 category. Free and private.", "accept": "", "hint": ""},
+{"id": "thyroid-tsh-normal-range-checker", "slug": "thyroid-tsh-normal-range-checker", "keyword": "thyroid tsh normal range checker", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my TSH", "title": "Thyroid TSH Normal Range Checker", "desc": "Thyroid TSH normal range checker — enter TSH in mIU/L and, if you have it, free T4 in ng/dL or pmol/L, and see each value against typical adult ranges with a plain explanation of the pattern. Free, private, in your browser.", "meta": "Thyroid TSH normal range checker — check TSH (mIU/L) and free T4 (ng/dL or pmol/L) against typical adult ranges. Free, private, no signup.", "accept": "", "hint": ""},
+{"id": "liver-function-test-normal-range-checker", "slug": "liver-function-test-normal-range-checker", "keyword": "liver function test normal range checker", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my liver values", "title": "Liver Function Test Normal Range Checker", "desc": "Liver function test normal range checker — enter ALT, AST, ALP, GGT, bilirubin and albumin in U/L, mg/dL or µmol/L and g/dL or g/L, and see each value against typical adult ranges with plain explanations. Free, private, in your browser.", "meta": "Liver function test normal range checker — check ALT, AST, ALP, GGT, bilirubin and albumin against typical adult ranges. Free, private, no signup.", "accept": "", "hint": ""},
+/* Tools #91-#95 (14 Dec 2026, Ranks 39-43, modular process:
+   one registry entry + one module each below). */
+{"id": "compress-pdf-1mb", "slug": "compress-pdf-to-1mb-online-free", "keyword": "compress pdf to 1mb online free", "cat": "pdf-compress", "partial": false, "isNew": true, "cta": "Compress to 1MB", "title": "Compress PDF to 1MB Online Free", "desc": "Compress PDF to 1MB online free — shrink a large PDF under the 1MB limit that email services, job portals and application forms so often set. The tool re-saves your PDF in its most compact form in your browser and reports the real before/after size honestly: if the file still cannot reach 1MB, it says so and tells you the next step. No signup, and your file never leaves your device.", "meta": "Compress a PDF to 1MB online free: shrink a large PDF under 1MB for email and uploads. Free, no signup, files stay on your device.", "accept": ".pdf", "hint": "PDF files only"},
+{"id": "resize-linkedin", "slug": "resize-image-for-linkedin", "keyword": "resize image for linkedin", "cat": "image-resize", "partial": false, "isNew": true, "multiple": true, "cta": "Resize for LinkedIn", "title": "Resize Image for LinkedIn", "desc": "Resize image for LinkedIn — make a profile photo (400×400), banner (1584×396), post image (1200×627) or company logo (300×300) at exactly the size LinkedIn expects, so nothing is cropped awkwardly or stretched. Tick the sizes you need, choose crop-to-fill or fit-the-whole-photo, and download JPG or PNG. Free, no signup, and your photo never leaves your device. Sizes checked Dec 2026.", "meta": "Resize image for LinkedIn: make a profile photo, banner or post image at the right size. Free, no signup, runs on your device.", "accept": ".jpg,.jpeg,.png,.webp", "hint": "JPG, PNG or WebP images — add several for batch resizing"},
+{"id": "heart-rate-zone-calculator", "slug": "heart-rate-zone-calculator", "keyword": "heart rate zone calculator", "cat": "health-fitness", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my zones", "title": "Heart Rate Zone Calculator", "desc": "Heart rate zone calculator — find your five training zones from your age and, if you know it, your resting heart rate. Choose the simple 220-minus-age method or the Karvonen heart-rate-reserve method, and see each zone's bpm range and what it is for, with Zone 2 highlighted. Estimate only, not medical advice. Free, no signup, nothing is stored.", "meta": "Heart rate zone calculator: find your five training zones from your age and resting heart rate, and train at the right effort. Free, no signup.", "accept": "", "hint": ""},
+{"id": "ev-charging-cost-calculator", "slug": "ev-charging-cost-calculator", "keyword": "ev charging cost calculator", "cat": "loan-finance", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate charging cost", "title": "EV Charging Cost Calculator", "desc": "EV charging cost calculator — what it costs to charge an electric car at home versus public fast charging versus petrol. Enter battery size, charge from and to percentages, and your price per kWh to see cost per charge, cost per mile or km, estimated monthly cost, charging time and the petrol equivalent for the same distance. Free, no signup, in USD, GBP, EUR, CAD or AUD.", "meta": "EV charging cost calculator: cost to charge an electric car at home vs public fast charging vs petrol, per charge, per mile and per month. Free, no signup.", "accept": "", "hint": ""},
+{"id": "jpg-to-webp", "slug": "jpg-to-webp-converter", "keyword": "jpg to webp converter", "cat": "image-convert", "partial": false, "isNew": true, "multiple": true, "cta": "Convert to WebP", "title": "JPG to WebP Converter", "desc": "JPG to WebP converter — convert JPG images to WebP online free, usually 25–35% smaller at the same visual quality, so your website loads faster. Add several JPGs at once, choose a quality (80 is a good balance), and see the before/after size and percentage saved for every file before downloading. No signup, and your images never leave your device.", "meta": "JPG to WebP converter: convert JPG images to WebP online free, smaller files for faster websites. Free, no signup, files stay on your device.", "accept": ".jpg,.jpeg", "hint": "JPG/JPEG images only — add several at once"}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
