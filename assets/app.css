@@ -166,6 +166,10 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:10p
 .limRow{margin:9px 0}.limRow .limTop{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600}.limBar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:4px}.limBar i{display:block;height:100%;background:var(--brand)}
 canvas.stage{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
 .btnRow{display:flex;gap:8px;flex-wrap:wrap}
+/* Hacker night 1 (14 Dec 2026): stale-result banner + disabled stale actions. */
+.tfhStale{font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+a[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .bugModal{position:fixed;inset:0;display:none;z-index:60}
 .bugModal.open{display:block}
 .bugModalBackdrop{position:absolute;inset:0;background:rgba(15,23,42,.55)}
@@ -521,6 +525,42 @@ html[data-theme] footer a:hover{color:var(--brand)}
    variables only, so light/dark and RTL follow the site. */
 .hwIntro{margin:0;font-size:15.5px}
 .hwMsg{margin:0;color:var(--muted);font-size:15px}
+/* Hardware state alert (15 Dec 2026, Zain): bold warning box with sign +
+   explanation + next step, stays until fixed/Start; toast at same time.
+   Red error / amber warning / green tick recovered / brand info.
+   Never colour alone: sign + bold heading + words. */
+.hwAlert{display:none;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:0}
+.hwAlert.show{display:flex}
+.hwAlert .hwSign{font-size:24px;line-height:1.15;font-weight:900;flex:0 0 auto}
+.hwAlert .hwAlertTitle{font-weight:900;font-size:16.5px;line-height:1.3}
+.hwAlert .hwAlertBody{font-size:15px;line-height:1.45;margin-top:3px}
+.hwAlertErr{background:#fdecea;border-color:#b91c1c;color:#7f1d1d}
+.hwAlertWarn{background:#fdf6e9;border-color:#b45309;color:#7c4a03}
+.hwAlertOk{background:#e7f6ec;border-color:#15803d;color:#14532d}
+.hwAlertInfo{background:var(--brandSoft);border-color:var(--brand);color:var(--ink)}
+html[data-theme="dark"] .hwAlertErr{background:#3a1712;border-color:#f87171;color:#fecaca}
+html[data-theme="dark"] .hwAlertWarn{background:#2b2110;border-color:#e3b341;color:#fde68a}
+html[data-theme="dark"] .hwAlertOk{background:#12291a;border-color:#4ade80;color:#bbf7d0}
+@media print{.hwAlert{display:none!important}}
+/* Touch grid whole-surface (15 Dec 2026): grid fills its stage; stage is
+   tall in-page and edge-to-edge in full-screen/fallback overlay. */
+.tcStage{position:relative;width:100%}
+.tcWrap{width:100%;min-width:0;justify-self:stretch}
+.tcGrid{width:100%;box-sizing:border-box}
+.tcBar{display:none}
+.tcWrap.tcFs{position:fixed;inset:0;z-index:9998;background:var(--bg);display:flex;flex-direction:column}
+.tcWrap:fullscreen{background:var(--bg);padding:0;display:flex;flex-direction:column}
+.tcWrap.tcFs .tcBar,.tcWrap:fullscreen .tcBar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.tcBarCov{font-weight:900;font-size:18px;flex:0 0 auto}
+.tcHint{font-size:13.5px;line-height:1.3;color:var(--muted);transition:opacity .7s ease;flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcWrap.tcHintFade .tcHint{opacity:.28}
+.tcExitBtn{margin-inline-start:auto;flex:0 0 auto;min-height:50px;padding:10px 18px;font-size:15.5px;font-weight:800;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+html[data-theme="dark"] .tcExitBtn{color:#2a1208}
+.tcWrap.tcFs .tcStage,.tcWrap:fullscreen .tcStage{flex:1;min-height:0}
+.tcWrap.tcFs .tcGrid,.tcWrap:fullscreen .tcGrid{height:100%;min-height:0;border:0;border-radius:0;padding:0;gap:2px}
+body.tcLock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.tcHint{transition:none}}
+
 .hwMeter{direction:ltr;height:22px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .hwMeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#ca8a04 72%,#dc2626);transition:width .08s linear}
 .hwVideo{background:#0f172a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -530,17 +570,17 @@ html[data-theme] footer a:hover{color:var(--brand)}
 .sgMarker{position:absolute;top:-2px;bottom:-2px;width:4px;background:var(--ink);border-radius:2px;box-shadow:0 0 0 2px var(--surface)}
 .sgCap{color:var(--muted);font-size:13.5px;margin:6px 0 0}
 .tcWrap{position:relative}
-.tcGrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:crosshair}
-.tcCell{aspect-ratio:1/1;min-height:24px;background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.tcGrid{display:grid;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:6px;cursor:crosshair;height:min(56vh,560px);min-height:300px}
+.tcCell{min-height:0;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:4px}
 .tcCell.lit{background:var(--brand);border-color:var(--brand)}
 .tcCell.tcCursor{outline:2px solid var(--ink);outline-offset:-2px}
 #tcDots{position:absolute;inset:0;pointer-events:none}
 .tcDot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(188,63,33,.32);border:2px solid var(--brand)}
-.tcWrap:fullscreen{background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center}
-.tcWrap:fullscreen .tcGrid{width:100%}
+.tcWrapOldFs{}
+.tcWrapOldFsGrid{}
 .hwVol{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-weight:600;font-size:14.5px}
 .hwVol input[type=range]{flex:1;min-width:160px;min-height:44px;width:auto}
-@media(max-width:640px){.tcCell{min-height:20px}.hwVideo video{max-height:56vh}}
+@media(max-width:640px){.tcCell{min-height:0}.hwVideo video{max-height:56vh}}
 @media(prefers-reduced-motion:reduce){.hwMeter i{transition:none}}
 
 /* ================================================================
@@ -603,6 +643,14 @@ html[data-theme="dark"] .stat b.medGood{color:#86efac}
   .chip,.medRow,.medBar,.medBar i,.alertBox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .medRow{break-inside:avoid}
 }
+.card{position:relative}
+.favStar{position:absolute;top:8px;inset-inline-end:8px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;border-radius:50%;color:var(--muted);z-index:2;padding:0}
+.favStar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .18s ease,filter .18s ease}
+.favStar.on{color:#d98a16}.favStar.on svg{fill:#f5b942;stroke:#d98a16;filter:drop-shadow(0 0 6px rgba(245,185,66,.9))}
+.favStar:active svg{transform:scale(1.3)}
+.favStar:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.personalNote{color:var(--muted);font-size:13.5px;margin:-8px 0 14px}
+@media (prefers-reduced-motion:reduce){.favStar svg{transition:none}}
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}

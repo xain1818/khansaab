@@ -194,7 +194,18 @@ var TOOL_ICON={
 "resize-linkedin":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 10h18\"/><circle cx=\"8\" cy=\"14.5\" r=\"2\"/><path d=\"M13.5 13.5h5M13.5 16.5h3.5\"/><path d=\"M17.5 2.8v3M15.8 4.3h3.4\"/></svg>",
 "heart-rate-zone-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 17a8.5 8.5 0 1 1 16 0\"/><path d=\"M12 17l4.2-5.2\"/><circle cx=\"12\" cy=\"17\" r=\"1.4\"/><path d=\"M4.5 20.5h15\"/><path d=\"M7 8.5l1.6-1.6M17 8.5l-1.6-1.6\"/></svg>",
 "ev-charging-cost-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 16.5 6.4 9.8A2 2 0 0 1 8.4 8.2h7.2a2 2 0 0 1 2 1.6L19 16.5\"/><path d=\"M4 16.5h16v3h-2.5M4 19.5h2.5\"/><circle cx=\"7.5\" cy=\"19.5\" r=\"1.6\"/><circle cx=\"16.5\" cy=\"19.5\" r=\"1.6\"/><path d=\"M12.8 10.2 10.6 13.4h2.2l-1 2.8 2.8-3.6h-2.3z\"/></svg>",
-"jpg-to-webp":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"5\" width=\"10.5\" height=\"14\" rx=\"1.6\"/><circle cx=\"6.2\" cy=\"9.2\" r=\"1.3\"/><path d=\"M3.2 17.2 7 13l2.6 2.6 2-2 1.2 1.2\"/><path d=\"M15 12h3.2M16.6 10.4 18.2 12l-1.6 1.6\"/><rect x=\"19\" y=\"8.5\" width=\"2.6\" height=\"7\" rx=\"1\"/></svg>"
+"jpg-to-webp":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"5\" width=\"10.5\" height=\"14\" rx=\"1.6\"/><circle cx=\"6.2\" cy=\"9.2\" r=\"1.3\"/><path d=\"M3.2 17.2 7 13l2.6 2.6 2-2 1.2 1.2\"/><path d=\"M15 12h3.2M16.6 10.4 18.2 12l-1.6 1.6\"/><rect x=\"19\" y=\"8.5\" width=\"2.6\" height=\"7\" rx=\"1\"/></svg>",
+"responsive-design-tester-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"5\" width=\"13\" height=\"10\" rx=\"1.6\"/><path d=\"M6 18.5h6M9 15v3.5\"/><rect x=\"16.5\" y=\"9\" width=\"5\" height=\"10.5\" rx=\"1.4\"/><path d=\"M18.2 16.8h1.6\"/></svg>",
+"screen-size-tester-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4.5\" width=\"18\" height=\"12\" rx=\"1.8\"/><path d=\"M3 19.5h18M6 19.5v-2M10 19.5v-2M14 19.5v-2M18 19.5v-2\"/><path d=\"M7 10.5h10M14.8 8.3 17 10.5l-2.2 2.2\"/></svg>",
+"website-screen-resolution-tester":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"4.5\" width=\"15\" height=\"11\" rx=\"1.8\"/><path d=\"M7.8 4.5v11M12.8 4.5v11M2.8 10h15\"/><circle cx=\"17.2\" cy=\"16.8\" r=\"3.6\"/><path d=\"m19.9 19.5 2 2\"/></svg>",
+"viewport-size-checker-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18\"/><circle cx=\"5.8\" cy=\"6\" r=\".6\" fill=\"currentColor\"/><rect x=\"7\" y=\"11\" width=\"10\" height=\"6\" rx=\"1\" stroke-dasharray=\"2.4 2\"/><path d=\"M7 14h10M14.8 12 17 14l-2.2 2\"/></svg>",
+"tv-screen-size-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.8\" y=\"5\" width=\"18.4\" height=\"12\" rx=\"1.8\"/><path d=\"m5 15 14-8M5 11.5V15h3.5M19 12.5V7h-3.5\"/><path d=\"M9 20.5h6M12 17v3.5\"/></svg>"
+,
+"act-score-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"3.5\" width=\"16\" height=\"17\" rx=\"2\"/><path d=\"M8 8h8M8 12h5\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"3.2\"/><path d=\"M15.2 16.5l1 1 1.8-2\"/></svg>",
+"quadratic-equation-solver":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4v16h16\"/><path d=\"M5.5 5c3 8 5 11 7 11s4-3 6.5-11\"/><circle cx=\"12.5\" cy=\"16\" r=\"1.3\"/></svg>",
+"heic-to-png-converter":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"11\" height=\"14\" rx=\"1.6\"/><circle cx=\"6.5\" cy=\"9.5\" r=\"1.3\"/><path d=\"M3.5 17l3.5-3.8 2.5 2.5\"/><path d=\"M15.5 12h2.8M17 10.5l1.5 1.5-1.5 1.5\"/><rect x=\"19.3\" y=\"7\" width=\"2.4\" height=\"10\" rx=\"1\"/></svg>",
+"solar-panel-savings-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"17.5\" cy=\"6.5\" r=\"2.6\"/><path d=\"M17.5 1.8v1.6M22.2 6.5h-1.6M20.8 3.2l-1.1 1.1\"/><path d=\"M3 20l2.2-8h11L18.5 20z\"/><path d=\"M6.4 12L5 20M10.7 12L10 20M15 12l.8 8M4 16h13.6\"/></svg>",
+"pythagorean-theorem-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19V6l14 13z\"/><path d=\"M5 15h4v4\"/><path d=\"M5 6l14 13\"/></svg>"
 };
 /* Colourful card icons (11 Dec 2026, Zain): every tool gets its own solid
    colour from this controlled palette (white glyph, contrast >= 4.6:1 on
@@ -299,19 +310,84 @@ var TOOL_COLOR={
 "resize-linkedin":"#2f857c",
 "heart-rate-zone-calculator":"#b83a52",
 "ev-charging-cost-calculator":"#6a8a3f",
-"jpg-to-webp":"#7a5aa6"
+"jpg-to-webp":"#7a5aa6",
+"responsive-design-tester-online":"#35707e",
+"screen-size-tester-online":"#b45a2d",
+"website-screen-resolution-tester":"#6658b8",
+"viewport-size-checker-online":"#2e7d64",
+"tv-screen-size-calculator":"#a63a2c",
+"act-score-calculator":"#8a5aa6",
+"quadratic-equation-solver":"#2f7d8c",
+"heic-to-png-converter":"#b85c38",
+"solar-panel-savings-calculator":"#c98a1b",
+"pythagorean-theorem-calculator":"#5a7d3c"
 };
 function toolColor(t){
   if(TOOL_COLOR[t.id])return TOOL_COLOR[t.id];
   var h=0;for(var i=0;i<t.id.length;i++)h=(h*31+t.id.charCodeAt(i))>>>0;
   return TOOL_COLOR_PALETTE[h%TOOL_COLOR_PALETTE.length];
 }
-function cardHTML(t){var lt=toolText(t);var IC={'pdf-compress':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M8.6 12.6h2M10 11.4l1.2 1.2-1.2 1.2M15.4 12.6h-2M14 11.4l-1.2 1.2 1.2 1.2"/><path d="M9.8 16.4h4.4"/></svg>','pdf-convert':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 12.2h5M13 10.8l1.5 1.4L13 13.6"/><path d="M14.5 16.2h-5M11 14.8l-1.5 1.4L11 17.6"/></svg>','pdf-edit':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 15.8l4-4 1.6 1.6-4 4-2.1.5z"/></svg>','image-compress':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4.5 16.5l3.5-2.8 2.5 2 1.6-1.3"/><path d="M17.8 12v5M15.9 15.1l1.9 1.9 1.9-1.9"/></svg>','image-resize':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="7" width="11" height="10" rx="2"/><path d="M3.5 8.5v-3h3M20.5 8.5v-3h-3M3.5 15.5v3h3M20.5 15.5v3h-3"/></svg>','image-convert':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="12" rx="2.5"/><circle cx="9.2" cy="9" r="1.4"/><path d="M4.5 14.5l4-3.2 2.8 2.2 2.6-2 3.6 2.8"/><path d="M7 19.5h9.5M14 18l2 1.5-2 1.5"/></svg>','image-edit':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M8.5 16.8l4.3-4.3 2 2-4.3 4.3-2.5.5z"/></svg>','loan-finance':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5.5 9.5V17M9.8 9.5V17M14.2 9.5V17M18.5 9.5V17"/><path d="M3.5 17h17M3.5 20h17"/></svg>','income-tax':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg>','saving-investing':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5v14h16"/><path d="M7.5 14.5l3.5-3.5 2.5 2.5 4-4.5"/><path d="M15.5 9h2v2"/></svg>','student-education':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L2.5 9.5 12 14l9.5-4.5z"/><path d="M6.5 11.8V16c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2"/><path d="M20.5 9.5V15"/></svg>','health-fitness':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7.6 3.8 3.8 0 0 1 19 10.5C19 15.7 12 20 12 20z"/><path d="M7.5 12h2.2l1.2-2.2 1.8 4 1.2-1.8h2.6"/></svg>','math':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="8.6" r="1.05" fill="currentColor" stroke="none"/><path d="M8.5 12h7"/><circle cx="12" cy="15.4" r="1.05" fill="currentColor" stroke="none"/></svg>','text-tools':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2h14M5 10h14M5 13.8h8.5M5 17.6h11.5"/></svg>','time-date':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>','hardware-tests':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9.5 20h5M12 16.5V20"/><path d="M7 13.5l2.5-3 2 2 3.5-4"/></svg>','medical-tests':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>','text':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2h14M5 10h14M5 13.8h8.5M5 17.6h11.5"/></svg>'};Object.assign(IC,TOOL_ICON);return '<article class="card" tabindex="0" onclick="__goTool(\''+t.slug+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();__goTool(\''+t.slug+'\')}"><div class="ic" style="--ic:'+toolColor(t)+'">'+(TOOL_ICON[t.id]||IC[CAT_ICON[t.cat]||t.cat]||IC.text)+'</div><h3>'+esc(lt.title)+'</h3><p>'+esc(lt.desc.split('.')[0])+'.</p>'+badgeHTML(t)+'<span class="slug">/'+t.slug+'</span></article>'}
+
+/* Favourites star + Recently used + Frequently used (Zain, 12 Dec 2026;
+   built 15 Dec). Device-only localStorage, no account, no tracking.
+   Star sits top-right (inline-end, so RTL mirrors) on every card —
+   homepage, search results, related tools and the personal sections —
+   and on the tool page title. Tapping it never opens the tool. */
+function tfhStore(key,fallback){try{var v=JSON.parse(localStorage.getItem(key)||'null');return v===null?fallback:v}catch(e){return fallback}}
+function tfhSave(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
+function tfhFavs(){var f=tfhStore('tfh-favs',[]);return Array.isArray(f)?f:[]}
+function tfhUse(){var u=tfhStore('tfh-use',{});return (u&&typeof u==='object')?u:{}}
+function tfhIsFav(id){return tfhFavs().indexOf(id)>=0}
+function tfhStarHTML(t){
+  var on=tfhIsFav(t.id);
+  return '<button type="button" class="favStar'+(on?' on':'')+'" data-fav="'+t.id+'" aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(T(on?'favRemove':'favAdd'))+'" onclick="tfhToggleFav(event,\''+t.id+'\')">'
+    +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button>';
+}
+function tfhToggleFav(ev,id){
+  if(ev){ev.stopPropagation();ev.preventDefault()}
+  var favs=tfhFavs(),i=favs.indexOf(id),added;
+  if(i>=0){favs.splice(i,1);added=false}else{favs.unshift(id);added=true}
+  tfhSave('tfh-favs',favs);
+  document.querySelectorAll('[data-fav="'+id+'"]').forEach(function(b){
+    b.classList.toggle('on',added);b.setAttribute('aria-pressed',added?'true':'false');
+    b.setAttribute('aria-label',T(added?'favRemove':'favAdd'));
+  });
+  tfhToast(T(added?'favAdded':'favRemoved'));
+  renderPersonal();
+}
+function tfhRecordUse(id){
+  var u=tfhUse();var e=u[id]||{n:0,last:0};e.n=(e.n||0)+1;e.last=Date.now();u[id]=e;tfhSave('tfh-use',u);
+}
+function tfhClearRecent(){tfhSave('tfh-use',{});renderPersonal()}
+function renderPersonal(){
+  var box=$('personalSections');if(!box)return;
+  var q=($('search')?$('search').value:'').trim();
+  var cats=(typeof checkedCats==='function')?checkedCats():[];
+  if(q||cats.length){box.innerHTML='';return}
+  function byId(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
+  var favs=tfhFavs().map(byId).filter(Boolean);
+  var use=tfhUse();
+  var used=Object.keys(use).map(function(id){return{id:id,n:use[id].n||0,last:use[id].last||0,t:byId(id)}}).filter(function(x){return x.t});
+  var recent=used.slice().sort(function(a,b){return b.last-a.last}).slice(0,8).map(function(x){return x.t});
+  var frequent=used.filter(function(x){return x.n>1}).sort(function(a,b){return b.n-a.n||b.last-a.last}).slice(0,8).map(function(x){return x.t});
+  var html='';
+  function section(title,list,extra){
+    if(!list.length)return;
+    html+='<section class="catGroup"><h2 class="catH">'+esc(title)+' <span class="catN">'+list.length+'</span>'+(extra||'')+'</h2>'
+      +'<p class="personalNote">'+esc(T('favNote'))+'</p><div class="grid">'+list.map(cardHTML).join('')+'</div></section>';
+  }
+  section(T('favTitle'),favs);
+  section(T('recentTitle'),recent,recent.length?' <button type="button" class="sbtn" style="margin-inline-start:8px" onclick="tfhClearRecent()">'+esc(T('clearRecent'))+'</button>':'');
+  section(T('frequentTitle'),frequent);
+  box.innerHTML=html;
+}
+function cardHTML(t){var lt=toolText(t);var IC={'pdf-compress':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M8.6 12.6h2M10 11.4l1.2 1.2-1.2 1.2M15.4 12.6h-2M14 11.4l-1.2 1.2 1.2 1.2"/><path d="M9.8 16.4h4.4"/></svg>','pdf-convert':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 12.2h5M13 10.8l1.5 1.4L13 13.6"/><path d="M14.5 16.2h-5M11 14.8l-1.5 1.4L11 17.6"/></svg>','pdf-edit':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 15.8l4-4 1.6 1.6-4 4-2.1.5z"/></svg>','image-compress':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4.5 16.5l3.5-2.8 2.5 2 1.6-1.3"/><path d="M17.8 12v5M15.9 15.1l1.9 1.9 1.9-1.9"/></svg>','image-resize':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="7" width="11" height="10" rx="2"/><path d="M3.5 8.5v-3h3M20.5 8.5v-3h-3M3.5 15.5v3h3M20.5 15.5v3h-3"/></svg>','image-convert':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="12" rx="2.5"/><circle cx="9.2" cy="9" r="1.4"/><path d="M4.5 14.5l4-3.2 2.8 2.2 2.6-2 3.6 2.8"/><path d="M7 19.5h9.5M14 18l2 1.5-2 1.5"/></svg>','image-edit':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="9.5" r="1.6"/><path d="M8.5 16.8l4.3-4.3 2 2-4.3 4.3-2.5.5z"/></svg>','loan-finance':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 12 4l8.5 5.5"/><path d="M5.5 9.5V17M9.8 9.5V17M14.2 9.5V17M18.5 9.5V17"/><path d="M3.5 17h17M3.5 20h17"/></svg>','income-tax':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3"/></svg>','saving-investing':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5v14h16"/><path d="M7.5 14.5l3.5-3.5 2.5 2.5 4-4.5"/><path d="M15.5 9h2v2"/></svg>','student-education':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5L2.5 9.5 12 14l9.5-4.5z"/><path d="M6.5 11.8V16c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2"/><path d="M20.5 9.5V15"/></svg>','health-fitness':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 7.6 3.8 3.8 0 0 1 19 10.5C19 15.7 12 20 12 20z"/><path d="M7.5 12h2.2l1.2-2.2 1.8 4 1.2-1.8h2.6"/></svg>','math':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="8.6" r="1.05" fill="currentColor" stroke="none"/><path d="M8.5 12h7"/><circle cx="12" cy="15.4" r="1.05" fill="currentColor" stroke="none"/></svg>','text-tools':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2h14M5 10h14M5 13.8h8.5M5 17.6h11.5"/></svg>','time-date':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>','hardware-tests':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9.5 20h5M12 16.5V20"/><path d="M7 13.5l2.5-3 2 2 3.5-4"/></svg>','medical-tests':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>','text':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.2h14M5 10h14M5 13.8h8.5M5 17.6h11.5"/></svg>'};Object.assign(IC,TOOL_ICON);return '<article class="card" tabindex="0" onclick="__goTool(\''+t.slug+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();__goTool(\''+t.slug+'\')}"><div class="ic" style="--ic:'+toolColor(t)+'">'+(TOOL_ICON[t.id]||IC[CAT_ICON[t.cat]||t.cat]||IC.text)+'</div><h3>'+esc(lt.title)+'</h3><p>'+esc(lt.desc.split('.')[0])+'.</p>'+badgeHTML(t)+tfhStarHTML(t)+'<span class="slug">/'+t.slug+'</span></article>'}
 var CAT_ICON={'pdf-compress':'pdf-compress','pdf-convert':'pdf-convert','pdf-edit':'pdf-edit','image-compress':'image-compress','image-resize':'image-resize','image-convert':'image-convert','image-edit':'image-edit','loan-finance':'loan-finance','income-tax':'income-tax','saving-investing':'saving-investing','student-education':'student-education','health-fitness':'health-fitness','math':'math','text-tools':'text-tools','time-date':'time-date','hardware-tests':'hardware-tests','medical-tests':'medical-tests'};
 var CAT_ORDER=['pdf-compress','pdf-convert','pdf-edit','image-compress','image-resize','image-convert','image-edit','loan-finance','income-tax','saving-investing','student-education','health-fitness','math','text-tools','time-date','hardware-tests','medical-tests'];var CAT_LABEL={'pdf-compress':'catPdfCompress','pdf-convert':'catPdfConvert','pdf-edit':'catPdfEdit','image-compress':'catImageCompress','image-resize':'catImageResize','image-convert':'catImageConvert','image-edit':'catImageEdit','loan-finance':'catLoanFinance','income-tax':'catIncomeTax','saving-investing':'catSavingInvesting','student-education':'catStudentEducation','health-fitness':'catHealthFitness','math':'catMath','text-tools':'catTextTools','time-date':'catTimeDate','hardware-tests':'catHardwareTests','medical-tests':'catMedicalTests'};
 function renderGrid(list){$('noResults').style.display=list.length?'none':'block';if(!list.length){$('toolsGrid').innerHTML='';return}var seen={},html='';CAT_ORDER.forEach(function(c){var items=list.filter(function(x){return x.cat===c});if(!items.length)return;seen[c]=1;html+='<section class="catGroup" data-cat="'+c+'"><h2 class="catH">'+esc(T(CAT_LABEL[c]))+' <span class="catN">'+items.length+'</span></h2><div class="grid">'+items.map(cardHTML).join('')+'</div></section>'});var rest=list.filter(function(x){return !seen[x.cat]});if(rest.length)html+='<div class="grid">'+rest.map(cardHTML).join('')+'</div>';$('toolsGrid').innerHTML=html}
 /* homepage: initial render + search + filters — all registry-driven */
 renderGrid(TOOL_REGISTRY);
+renderPersonal();
 /* Category checkbox filters — the ONE filter system on the homepage
    (30 Nov 2026: replaced the old single-select category chips; two
    competing filter systems would be a mess). Nothing ticked = all
@@ -371,6 +447,7 @@ function applyFilters(){
   });
   var cb=$('clearFilters');if(cb)cb.disabled=!cats.length;
   renderGrid(list);
+  if(window.renderPersonal)renderPersonal();
 }
 window.updateCatFilterLabels=updateCatFilterLabels;
 window.applyFilters=applyFilters;
@@ -530,6 +607,8 @@ function fileGuide(t){
 }
 function openTool(t){
   cur=t;SharedUtils.reset();
+  if(window.tfhRecordUse)tfhRecordUse(t.id);
+  (function(){var h=$('tTitle');if(h&&h.parentNode){var old=h.parentNode.querySelector('.favStar');if(old)old.remove();var w=document.createElement('div');w.innerHTML=tfhStarHTML(t);var b=w.firstChild;b.style.position='static';b.style.float='inline-end';h.parentNode.insertBefore(b,h)}})();
   var mod=TOOL_MODULES[t.id];
   var seo=SEO_CONTENT[t.id]||{};
   var lt=toolText(t);var si=seoFor(t.id);
@@ -605,6 +684,22 @@ if(uploadBtnEl)uploadBtnEl.addEventListener('click',function(ev){ev.stopPropagat
 drop.addEventListener('drop',function(ev){SharedUtils.addFiles(ev.dataTransfer.files)});
 fi.addEventListener('change',function(){SharedUtils.addFiles(fi.files);fi.value=''});
 
+/* Stale-result guard wiring (14 Dec 2026, Hacker night 1): any change
+   to a tool input/option after a result marks that result out of date
+   (SharedUtils.markStale). Changes inside a result area itself, hidden
+   reset hooks, and the language/search/bug-form fields never trigger
+   it; file add/remove is handled in addFiles/removeFile. */
+['input','change'].forEach(function(evName){
+  document.addEventListener(evName,function(ev){
+    if(!SharedUtils._resultLive||SharedUtils._stale||SharedUtils._suppressStale)return;
+    var el=ev.target;
+    if(!el||!el.closest)return;
+    if(el.type==='hidden'||el.type==='file')return;
+    if(el.closest('div[id$="Out"]'))return;
+    if(el.closest('#tControls'))SharedUtils.markStale();
+  },true);
+});
+
 /* run button: dispatch to the CURRENT tool's module only */
 $('runBtn').addEventListener('click',async function(){
   if(!cur)return;
@@ -612,11 +707,22 @@ $('runBtn').addEventListener('click',async function(){
   if(!cur.noFile&&!files.length){SharedUtils.fail('Add a file first — drag & drop it or tap the box above.');return}
   var mod=TOOL_MODULES[cur.id];
   if(!mod){SharedUtils.fail('This tool’s module is missing — please report it from the Contact page.');return}
+  /* Medical report date can never be in the future (Hacker night 1):
+     checked once here for every medical tool, shared-template and
+     standalone alike, so a future date never reaches a brief or a
+     download filename. */
+  if(cur.cat==='medical-tests'){
+    var dateEls=document.querySelectorAll('#tControls input[type="date"]');
+    for(var di=0;di<dateEls.length;di++){
+      if(dateEls[di].value&&dateEls[di].value>tfhMedToday()){SharedUtils.fail(T('medFutureDate'));return}
+    }
+  }
+  SharedUtils._resultLive=false;SharedUtils._clearStale();SharedUtils._showReset(false);
   $('resultBox').classList.remove('show');$('extraDl').innerHTML='';
   SharedUtils.setProg(15);$('status').textContent=T('working');
   var btn=$('runBtn');btn.disabled=true;
   try{await mod.run(files,SharedUtils)}
-  catch(err){if(err&&(err.name==='PasswordException'||err.message==='No password given'))SharedUtils.fail('This PDF is encrypted or password-protected, so it cannot be processed here. If it is your file, remove the password or restrictions first (for example in Adobe Acrobat, or with qpdf --decrypt).');else SharedUtils.fail('Something went wrong with that file: '+(err.message||err)+'. Check it opens normally and try again.')}
+  catch(err){if(err&&err.tfhLibLoad)SharedUtils.fail(err.message);else if(err&&(err.name==='PasswordException'||err.message==='No password given'))SharedUtils.fail('This PDF is encrypted or password-protected, so it cannot be processed here. If it is your file, remove the password or restrictions first (for example in Adobe Acrobat, or with qpdf --decrypt).');else SharedUtils.fail('Something went wrong with that file: '+(err.message||err)+'. Check it opens normally and try again.')}
   finally{btn.disabled=false}
 });
 initI18n();

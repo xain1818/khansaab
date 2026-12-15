@@ -49,6 +49,7 @@ window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;els
    start a duplicate load/process.
    ===================================================================== */
 var _libPromises={};
+function tfhLibError(){var e=new Error(typeof T==='function'?T('libLoadFail'):'Could not load the tool library — check your internet connection and press the tool button again.');e.tfhLibLoad=true;return e}
 function loadScriptOnce(key,src,integrity){
   if(_libPromises[key])return _libPromises[key];
   if(key==='pdflib'&&window.PDFLib)return _libPromises[key]=Promise.resolve();
@@ -57,7 +58,7 @@ function loadScriptOnce(key,src,integrity){
     var el=document.createElement('script');el.src=src;el.async=true;
     if(integrity){el.integrity=integrity;el.crossOrigin='anonymous'}
     el.onload=function(){res()};
-    el.onerror=function(){delete _libPromises[key];rej(new Error('The PDF library could not be loaded — check your connection and try again.'))};
+    el.onerror=function(){delete _libPromises[key];var e=new Error(typeof T==='function'?T('libLoadFail'):'Could not load the tool library — check your internet connection and press the tool button again.');e.tfhLibLoad=true;rej(e)};
     document.head.appendChild(el);
   });
   return _libPromises[key];
@@ -65,13 +66,13 @@ function loadScriptOnce(key,src,integrity){
 function ensurePdfLib(){
   if(window.PDFLib)return Promise.resolve();
   $('status').textContent='Loading PDF library… first use only — your file stays on your device.';
-  return loadScriptOnce('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI').then(function(){if(!window.PDFLib)throw new Error('The PDF library could not be loaded — check your connection and try again.')});
+  return loadScriptOnce('pdflib','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI').then(function(){if(!window.PDFLib)throw tfhLibError()});
 }
 function ensurePdfJs(){
   if(window.pdfjsLib)return Promise.resolve();
   $('status').textContent='Loading PDF reader library… first use only — your file stays on your device.';
   return loadScriptOnce('pdfjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e').then(function(){
-    if(!window.pdfjsLib)throw new Error('The PDF reader library could not be loaded — check your connection and try again.');
+    if(!window.pdfjsLib)throw tfhLibError();
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   });
 }
@@ -80,7 +81,7 @@ function ensurePdfJs(){
 function ensurePptx(){
   if(window.PptxGenJS)return Promise.resolve();
   $('status').textContent='Loading PowerPoint library… first use only — your file stays on your device.';
-  return loadScriptOnce('pptx','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ').then(function(){if(!window.PptxGenJS)throw new Error('The PowerPoint library could not be loaded — check your connection and try again.')});
+  return loadScriptOnce('pptx','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','sha384-Cck14aA9cifjYolcnjebXRfWGkz5ltHMBiG4px/j8GS+xQcb7OhNQWZYyWjQ+UwQ').then(function(){if(!window.PptxGenJS)throw tfhLibError()});
 }
 
 function $(id){return document.getElementById(id)}
@@ -103,7 +104,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
    (see the internal builder notes).
    ===================================================================== */
 var CUR_LANG='en';
-var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low'};
+var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',favTitle:'Favourite tools',recentTitle:'Recently used',frequentTitle:'Frequently used',favAdd:'Add to favourites',favRemove:'Remove from favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',clearRecent:'Clear recent',favNote:'Saved on this device only — no account, no tracking.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low',staleResult:'⚠️ You changed something after the result was made, so the result below is out of date. Press the tool button again to update it before you copy, share, print or download.',libLoadFail:'Could not load the tool library — check your internet connection and press the tool button again. Your file was not read yet, so this does not mean your file is damaged.',medFutureDate:'The report date cannot be in the future — please check the date and try again.',lipidSexNeeded:'HDL healthy level depends on sex: 40 mg/dL or more for males, 50 mg/dL or more for females. Choose Female or Male above so this value can be judged — until then it is not counted as normal or low.',lipidSexCheck:'Choose sex to judge',lipidInconsistent:'⚠️ These numbers do not add up: LDL + HDL is more than total cholesterol, which cannot be right. Check for a typing or unit mistake and run again. The values below are shown as entered — this is not a diagnosis.',evDiffHome:'Home vs public difference',evSaveNoneNote:'Home {home} vs public {pub} per charge — the same cost, so charging at home saves nothing on this charge.',evSaveNegativeNote:'Home {home} vs public {pub} per charge — public charging is cheaper here, by {extra} every charge.',wrongFileType:'“{name}” was not added — this tool accepts {types} files only.'};
 /* Standalone-layout labels (29 Nov 2026): heading of the bottom guide zone on every tool page, translated for all 25 languages. */
 var GUIDE_H={}; /* Stage A: filled by assets/lang/<code>.js */
 var DETAILS_H={}; /* Stage A: filled by assets/lang/<code>.js */
@@ -172,6 +173,7 @@ function applyLanguageNow(lang,skipRoute){
   var ub=$('uploadBtn');if(ub)ub.textContent=T('uploadBtn');
   var rh=$('resultH');if(rh)rh.textContent=T('resultH');
   var ab=$('againBtn');if(ab)ab.textContent=(typeof cur!=='undefined'&&cur&&cur.noFile)?T('resetBtn'):T('againBtn');
+  var rb2=$('resetBtn');if(rb2)rb2.textContent=(typeof cur!=='undefined'&&cur&&cur.noFile)?T('resetBtn'):T('againBtn');
   var dl=$('dlBtn');if(dl&&!dl.getAttribute('href'))dl.textContent=T('downloadResult');
   /* re-render the grid from the current checkbox + search state (ticks and
      search text are left untouched, so both survive a language switch) */
@@ -221,6 +223,7 @@ var UI_T9={};
 var UI_T10={};
 var UI_T11={};
 var UI_T12={};
+var UI_T13={};
 var T11_TITLES={};
 var SEO_I18N={};
 var T32_I18N={};
@@ -296,6 +299,13 @@ var T86_SEO={};
 var T91_I18N={};
 var T91_HOWTO={};
 var T91_SEO={};
+var T96_I18N={};
+var T96_HOWTO={};
+var T96_SEO={};
+var T97_I18N={};
+var T97_HOWTO={};
+var T97_SEO={};
+var UI_T14={};
 
 var RTL_LANGS={ur:1,ar:1,fa:1};
 var LANG_LIST=['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
@@ -347,6 +357,8 @@ Object.assign(PHASE2_DONE,{'salary-take-home-uk':1,'simple-interest':1,'credit-c
 Object.assign(PHASE2_DONE,{'headphone-test-online':1,'hba1c-calculator-average-blood-sugar':1,'gamepad-test-online':1,'blood-pressure-category-calculator':1,'clicks-per-second-test':1});
 Object.assign(PHASE2_DONE,{'hemoglobin-normal-range-checker':1,'lipid-profile-normal-range-checker':1,'egfr-calculator-creatinine':1,'thyroid-tsh-normal-range-checker':1,'liver-function-test-normal-range-checker':1});
 Object.assign(PHASE2_DONE,{'compress-pdf-1mb':1,'resize-linkedin':1,'heart-rate-zone-calculator':1,'ev-charging-cost-calculator':1,'jpg-to-webp':1});
+Object.assign(PHASE2_DONE,{'responsive-design-tester-online':1,'screen-size-tester-online':1,'website-screen-resolution-tester':1,'viewport-size-checker-online':1,'tv-screen-size-calculator':1});
+Object.assign(PHASE2_DONE,{'act-score-calculator':1,'quadratic-equation-solver':1,'heic-to-png-converter':1,'solar-panel-savings-calculator':1,'pythagorean-theorem-calculator':1});
 
 
 /* =====================================================================
@@ -358,6 +370,54 @@ var SharedUtils={
   files:[],
   _dlUrl:null,_extraUrls:[],_prevUrls:[],
   fmt:function(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB'},
+  /* Stale-result guard (14 Dec 2026, Real-User Hacker night 1): once a
+     result exists (done()), ANY later change to an input, option or
+     file marks it out of date — visible warning banner + status, and
+     copy/share/print/download of the stale result disabled — until the
+     tool is run again. Shared once here so medical briefs, calculators
+     and file tools all behave the same; a careless visitor can no
+     longer download/share the previous run's brief or file by mistake. */
+  _resultLive:false,_stale:false,_suppressStale:false,
+  _showReset:function(show){
+    var rb=$('resetBtn');if(!rb)return;
+    rb.style.display=show?'inline-block':'none';
+    rb.textContent=(typeof cur!=='undefined'&&cur&&cur.noFile)?T('resetBtn'):T('againBtn');
+  },
+  _clearStale:function(){
+    SharedUtils._stale=false;
+    document.querySelectorAll('.tfhStale').forEach(function(el){el.remove()});
+    var d=$('dlBtn');
+    if(d){d.removeAttribute('aria-disabled');d.removeAttribute('tabindex')}
+  },
+  markStale:function(){
+    if(!SharedUtils._resultLive||SharedUtils._stale||SharedUtils._suppressStale)return;
+    SharedUtils._stale=true;
+    var msg=T('staleResult');
+    var st=$('status');if(st)st.textContent=msg;
+    /* Banner directly above each on-page result and above the download
+       box, so the warning sits with the stale result wherever it is. */
+    function banner(){
+      var b=document.createElement('div');
+      b.className='alertBox tfhStale';b.setAttribute('role','alert');
+      b.textContent=msg;return b;
+    }
+    var ctl=$('tControls'),placed=false;
+    if(ctl)ctl.querySelectorAll('div[id$="Out"]').forEach(function(el){
+      if(el.innerHTML.trim()){el.insertBefore(banner(),el.firstChild);placed=true}
+    });
+    var rb=$('resultBox');
+    if(rb&&rb.classList.contains('show')&&rb.parentNode)rb.parentNode.insertBefore(banner(),rb);
+    else if(!placed&&rb&&rb.parentNode)rb.parentNode.insertBefore(banner(),rb);
+    /* Disable every action that would copy/share/print/download the
+       stale result. Reset / Upload-another stays usable. */
+    document.querySelectorAll('#tControls div[id$="Out"] button, #extraDl button').forEach(function(b){b.disabled=true});
+    document.querySelectorAll('#tControls div[id$="Out"] a[download], #extraDl a').forEach(function(a){
+      a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');
+    });
+    var d=$('dlBtn');
+    if(d&&d.getAttribute('href')){d.setAttribute('aria-disabled','true');d.setAttribute('tabindex','-1')}
+    SharedUtils._showReset(true);
+  },
   /* — file list UI — */
   renderFiles:function(){
     $('fileList').innerHTML=SharedUtils.files.map(function(f,i){return '<div class="fileRow"><span>📄 '+esc(f.name)+' <span style="color:var(--muted)">('+SharedUtils.fmt(f.size)+')</span></span><button onclick="removeFile('+i+')">'+esc(typeof T==='function'?T('removeBtn'):'Remove')+'</button></div>'}).join('');
@@ -374,7 +434,7 @@ var SharedUtils={
         var exts=cur.accept.split(',').map(function(s){return s.trim().toLowerCase()});
         var dot=f.name.lastIndexOf('.');
         var ext=dot>=0?f.name.slice(dot).toLowerCase():'';
-        if(exts.indexOf(ext)<0){msgs.push('“'+f.name+'” was not added — this tool accepts '+(cur.hint||cur.accept)+' only.');continue}
+        if(exts.indexOf(ext)<0){var types=exts.map(function(e){return e.replace(/^\./,'').toUpperCase()}).join('/');msgs.push(T('wrongFileType').replace('{name}',f.name).replace('{types}',types));continue}
       }
       if(multi&&SharedUtils.files.length>=50){
         if(!countCapped){msgs.push('Only 50 files can be added at a time (200 MB in total) — extra files were not added.');countCapped=true}
@@ -392,6 +452,11 @@ var SharedUtils={
     }
     SharedUtils.renderFiles();
     if(msgs.length)$('status').textContent='⚠️ '+msgs.join(' ');
+    /* A changed file list after a result makes that result stale;
+       a rejected file (or files waiting with no result yet) must
+       always leave a visible Reset / Upload-another-file button. */
+    if(SharedUtils._resultLive)SharedUtils.markStale();
+    else if(msgs.length||SharedUtils.files.length)SharedUtils._showReset(true);
   },
   /* Full clear (10 Dec 2026, Zain's Reset rule): files, hidden file
      input, download links, progress, status, result text/box, AND
@@ -401,6 +466,7 @@ var SharedUtils={
      preview canvases are cleared too. Shared once, so every tool's
      Reset / Upload-another-file button behaves the same. */
   reset:function(){
+    SharedUtils._resultLive=false;SharedUtils._clearStale();SharedUtils._showReset(false);
     SharedUtils.files=[];SharedUtils.renderFiles();
     var fi=$('fileInput');if(fi)fi.value='';
     if(SharedUtils._dlUrl){URL.revokeObjectURL(SharedUtils._dlUrl);SharedUtils._dlUrl=null}
@@ -426,9 +492,11 @@ var SharedUtils={
       });
       /* Let live-updating tools (character counter, mode switchers)
          return to their starting state with the cleared values. */
+      SharedUtils._suppressStale=true;
       fields.forEach(function(el){
         try{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
       });
+      SharedUtils._suppressStale=false;
       ctl.querySelectorAll('div[id$="Out"],#ccStats,#ccBars').forEach(function(el){el.innerHTML=''});
       ctl.querySelectorAll('canvas').forEach(function(cv){
         try{var cx=cv.getContext&&cv.getContext('2d');if(cx)cx.clearRect(0,0,cv.width,cv.height)}catch(e){}
@@ -438,6 +506,7 @@ var SharedUtils={
   /* — progress + result / download — */
   setProg:function(p){$('prog').style.display='block';$('progBar').style.width=p+'%'},
   done:function(blob,name,info){
+    SharedUtils._clearStale();SharedUtils._resultLive=true;SharedUtils._showReset(false);
     var url=URL.createObjectURL(blob);var d=$('dlBtn');
     if(SharedUtils._dlUrl)URL.revokeObjectURL(SharedUtils._dlUrl);
     SharedUtils._dlUrl=url;d.href=url;d.setAttribute('download',name);
@@ -460,6 +529,10 @@ var SharedUtils={
      (div[id$="Out"]) instead of #resultBox. Clear the old result,
      its download links and copy text here, once, for every tool. */
   fail:function(msg){
+    SharedUtils._resultLive=false;SharedUtils._clearStale();
+    /* After any error the visitor must always have a visible way to
+       clear everything (corrupt file included) — never hunt for Remove. */
+    SharedUtils._showReset(true);
     var st=$('status');st.textContent='⚠️ '+msg;SharedUtils.setProg(0);
     var rb=$('resultBox');if(rb)rb.classList.remove('show');
     var ex=$('extraDl');if(ex)ex.innerHTML='';
@@ -513,7 +586,11 @@ var SharedUtils={
   }
 };
 /* thin global wrappers kept for the shared template's inline handlers */
-function removeFile(i){SharedUtils.files.splice(i,1);SharedUtils.renderFiles()}
+function removeFile(i){
+  SharedUtils.files.splice(i,1);SharedUtils.renderFiles();
+  if(SharedUtils._resultLive)SharedUtils.markStale();
+  else SharedUtils._showReset(SharedUtils.files.length>0);
+}
 function resetTool(){
   SharedUtils.reset();
   var panel=document.querySelector('.toolPanel');
@@ -545,6 +622,28 @@ function tfhToast(msg,ms){
   if(_tfhToastTimer)clearTimeout(_tfhToastTimer);
   _tfhToastTimer=setTimeout(function(){el.classList.remove('show');el.setAttribute('aria-hidden','true')},ms||2000);
 }
+
+/* Shared hardware state communication (15 Dec 2026, Zain): ONE pattern for
+   webcam/mic/gamepad/speaker/headphone/keyboard/mouse/touch. Bold alert
+   box (sign + heading + plain explanation + next step) that STAYS until
+   the problem is fixed or the user retries, AND a toast at the same time
+   so it is noticed wherever the user is looking. kind: err|warn|ok|info.
+   Screen-reader announced via role=alert (err/warn) or status (ok/info). */
+function tfhHwAlert(id,kind,title,body,toast){
+  var el=$(id);if(!el)return;
+  var sign=kind==='ok'?'\u2713':(kind==='info'?'\u2139':'\u26a0');
+  el.className='hwAlert show '+(kind==='err'?'hwAlertErr':kind==='warn'?'hwAlertWarn':kind==='ok'?'hwAlertOk':'hwAlertInfo');
+  el.setAttribute('role',(kind==='err'||kind==='warn')?'alert':'status');
+  el.innerHTML='<span class="hwSign" aria-hidden="true">'+sign+'</span><span><span class="hwAlertTitle">'+esc(title)+'</span>'+(body?'<span class="hwAlertBody" style="display:block">'+esc(body)+'</span>':'')+'</span>';
+  if(toast!==false)tfhToast(sign+' '+title,6000);
+}
+function tfhHwClear(id){var el=$(id);if(el){el.className='hwAlert';el.innerHTML='';el.removeAttribute('role')}}
+/* In-app browsers (WhatsApp/Facebook/Instagram/…) often block camera/mic
+   and fullscreen with no useful error. Detect so tools can say plainly:
+   open in Chrome/Safari. */
+function tfhInAppBrowser(){
+  try{return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly/i.test(navigator.userAgent||'')}catch(e){return false}
+}
 function tfhCopyText(text,btn,toastKey){
   function ok(){tfhToast(T(toastKey||'copied'));if(btn){var old=btn.textContent;btn.textContent=T('copied');setTimeout(function(){btn.textContent=old},1800)}}
   function fail(){tfhToast(T('copyFailed'),4500)}
@@ -562,7 +661,11 @@ function tfhCopyText(text,btn,toastKey){
     try{navigator.clipboard.writeText(text).then(ok,fallback)}catch(e){fallback()}
   }else fallback();
 }
-function tfhCopyResult(btn,id){tfhCopyText(TFH_RESULT_TEXT[id]||'',btn)}
+function tfhStaleGuard(){
+  if(typeof SharedUtils!=='undefined'&&SharedUtils._stale){tfhToast(T('staleResult'),5000);return true}
+  return false;
+}
+function tfhCopyResult(btn,id){if(tfhStaleGuard())return;tfhCopyText(TFH_RESULT_TEXT[id]||'',btn)}
 function tfhToolLink(slug){
   try{
     var href=String(location.href||'');
@@ -638,6 +741,7 @@ function tfhResultTextFor(id,slug){
   return 'ToolForgeHub — '+title+'\n'+tfhToolLink(slug||(typeof cur!=='undefined'&&cur?cur.slug:''))+'\n'+T('dateLabel')+': '+date+'\n\n'+body+'\n\n'+T('generatedWith')+' — '+date;
 }
 function tfhPrintResult(id,slug){
+  if(tfhStaleGuard())return;
   var text=tfhResultTextFor(id,slug);
   var old=$('tfhPrintView');if(old)old.remove();
   var d=new Date(),date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -698,6 +802,7 @@ function resultActions(id,slug,showPrint){
    other in-app browsers). Copy/Share/Print carry the identical text. */
 var TFH_REPORT={};
 function tfhDownloadReport(id){
+  if(tfhStaleGuard())return;
   var r=TFH_REPORT[id];if(!r)return;
   try{
     var url=URL.createObjectURL(new Blob([r.text],{type:'text/plain'}));
@@ -708,6 +813,7 @@ function tfhDownloadReport(id){
   tfhToast(r.msg,5000);
 }
 function tfhViewReport(id){
+  if(tfhStaleGuard())return;
   var r=TFH_REPORT[id];if(!r)return;
   try{
     var url=URL.createObjectURL(new Blob([r.text],{type:'text/plain'}));
@@ -724,12 +830,16 @@ function tfhViewReport(id){
 function tfhMedToday(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function tfhMedNameDate(prefix){
   return '<label>'+esc(T('medName'))+'<input type="text" id="'+prefix+'Name" autocomplete="name" maxlength="60"/></label>'
-    +'<label>'+esc(T('medDate'))+'<input type="date" id="'+prefix+'Date" value="'+tfhMedToday()+'"/></label>'
+    +'<label>'+esc(T('medDate'))+'<input type="date" id="'+prefix+'Date" value="'+tfhMedToday()+'" max="'+tfhMedToday()+'"/></label>'
     +'<p class="hwMsg">'+esc(T('medPrivacy'))+'</p>';
 }
 function tfhMedPerson(prefix){
   var nameEl=$(prefix+'Name'),dateEl=$(prefix+'Date');
-  return {name:nameEl?nameEl.value.trim().slice(0,60):'',date:(dateEl&&dateEl.value)||tfhMedToday()};
+  var date=(dateEl&&dateEl.value)||tfhMedToday();
+  /* Belt and braces with the run-button check: a future report date
+     never reaches a brief or download filename. */
+  if(date>tfhMedToday())date=tfhMedToday();
+  return {name:nameEl?nameEl.value.trim().slice(0,60):'',date:date};
 }
 function tfhMedFileName(base,name,date){
   var clean=name?name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,''):'';
@@ -738,9 +848,11 @@ function tfhMedFileName(base,name,date){
 function tfhStatusChip(status){
   if(status==='Normal')return '<span class="chip chipOk">✓ '+esc(T('normalLabel'))+'</span>';
   if(status==='Low')return '<span class="chip chipLow">⚠ '+esc(T('lowLabel'))+'</span>';
+  if(status==='Unknown')return '<span class="chip chipHigh">⚠ '+esc(T('lipidSexCheck'))+'</span>';
   return '<span class="chip chipHigh">⚠ '+esc(T('highLabel'))+'</span>';
 }
 function tfhStatusWord(status){
+  if(status==='Unknown')return '⚠ '+T('lipidSexCheck');
   return status==='Normal'?('✓ '+T('normalLabel')):(status==='Low'?('⚠ '+T('lowLabel')):('⚠ '+T('highLabel')));
 }
 function tfhMedRangeBar(v,lo,hi){
@@ -876,7 +988,16 @@ function tfhMedRangeRun(mod,files,U){
     }
     var range=f.rangeF?(sex==='f'?f.rangeF:f.rangeM):f.range;
     var status,cat=null,why;
-    if(cfg.kind==='lipid'){
+    if(cfg.kind==='lipid'&&f.key==='hdl'&&!sex){
+      /* HDL healthy level is sex-dependent (Hacker night 1): with no
+         sex chosen, never silently apply the male 40 threshold — a
+         woman at 45 would get false reassurance. Below 40 is low for
+         everyone and 50+ is healthy for everyone; 40-49 cannot be
+         judged until sex is chosen and is counted as neither. */
+      if(v<40){status='Low';cat=L[cfg.catIdx.low];why=L[f.low]}
+      else if(v>=50){status='Normal';cat=L[cfg.catIdx[v>=60?'protective':'normal']];why=L[f.norm]}
+      else{status='Unknown';cat=T('lipidSexCheck');why=T('lipidSexNeeded')}
+    }else if(cfg.kind==='lipid'){
       var c=tfhMedLipidCat(f,v,sex);cat=L[cfg.catIdx[c[0]]];status=c[1];
       why=status==='Normal'?L[f.norm]:L[f.key==='hdl'?f.low:f.high];
       if(f.key==='hdl'&&status==='Normal')why=L[f.norm];
@@ -885,7 +1006,7 @@ function tfhMedRangeRun(mod,files,U){
       why=status==='Low'?L[f.low]:(status==='High'?L[f.high]:L[f.norm]);
     }
     var rangeText=f.rangeText||(tfhMedFmt(range[0])+'–'+tfhMedFmt(range[1])+' '+f.units[0][0]);
-    if(f.key==='hdl')rangeText='≥'+(sex==='f'?50:40)+' mg/dL';
+    if(f.key==='hdl')rangeText=sex?('≥'+(sex==='f'?50:40)+' mg/dL'):('≥40 mg/dL '+T('maleLabel')+' / ≥50 mg/dL '+T('femaleLabel'));
     var row={f:f,name:name,entered:entered,unit:unit[0],stdUnit:f.units[0][0],v:v,range:range,
       rangeText:rangeText,status:status,cat:cat,why:why,bar:f.bar||range};
     rows.push(row);if(f.key)byKey[f.key]=row;
@@ -905,6 +1026,18 @@ function tfhMedRangeRun(mod,files,U){
     }
   }
   if(cfg.kind==='lipid'&&byKey.tg&&byKey.tg.v>=500)urgent=L[cfg.urgent];
+  /* Inconsistent panel sanity check (Hacker night 1): LDL + HDL can
+     never exceed total cholesterol (non-HDL = TC - HDL must cover
+     LDL). Small rounding/direct-assay differences are tolerated;
+     a gross mismatch is almost certainly a typing or unit mistake.
+     Values are still shown as entered — warning only, no diagnosis. */
+  var panelWarn='';
+  if(cfg.kind==='lipid'&&byKey.tc&&byKey.ldl&&byKey.hdl){
+    var tol=Math.max(5,byKey.tc.v*0.05);
+    if(byKey.ldl.v+byKey.hdl.v>byKey.tc.v+tol)panelWarn=T('lipidInconsistent');
+  }else if(cfg.kind==='lipid'&&byKey.tc&&byKey.hdl&&byKey.hdl.v>byKey.tc.v+Math.max(5,byKey.tc.v*0.05)){
+    panelWarn=T('lipidInconsistent');
+  }
   if(cfg.kind==='range'&&cfg.urgentCheck){
     var r0=rows[0];
     if(r0&&(r0.v<cfg.urgentCheck[0]||r0.v>cfg.urgentCheck[1]))urgent=L[cfg.urgent];
@@ -936,7 +1069,7 @@ function tfhMedRangeRun(mod,files,U){
     summaryExtra=L[cfg.gCat[gi]]+' — eGFR '+Math.round(egfr)+' mL/min/1.73 m²';
   }
   var normal=rows.filter(function(r){return r.status==='Normal'}).length;
-  var outside=rows.length-normal;
+  var outside=rows.filter(function(r){return r.status==='Low'||r.status==='High'}).length;
   var person=tfhMedPerson(p);
   var summary=rows.length+' '+T('valuesChecked').toLowerCase()+' — '+normal+' '
     +T('withinRange').toLowerCase()+', '+outside+' '+T('outsideRange').toLowerCase()+'.'
@@ -947,6 +1080,7 @@ function tfhMedRangeRun(mod,files,U){
       +(r.cat?' · '+r.cat:'')+' · '+T('typicalRange')+': '+r.rangeText
       +'\n  '+T('explanationLabel')+': '+r.why;
   });
+  if(panelWarn)briefRows.push('',panelWarn);
   if(cfg.nextStep!=null)briefRows.push('',L[cfg.nextStep]);
   var extra=[];
   if(sex)extra.push(T('sexLabel')+': '+(sex==='f'?T('femaleLabel'):T('maleLabel')));
@@ -960,6 +1094,7 @@ function tfhMedRangeRun(mod,files,U){
   if(age!==null&&age<18&&cfg.childNote!=null)html+='<div class="note">'+esc(L[cfg.childNote])+'</div>';
   if(summaryExtra)html+='<div class="note">'+esc(summaryExtra)+'</div>';
   if(urgent)html+='<div class="alertBox"><strong>'+esc(urgent)+'</strong></div>';
+  if(panelWarn)html+='<div class="alertBox" role="alert"><strong>'+esc(panelWarn)+'</strong></div>';
   html+='<div class="medTable">';
   rows.forEach(function(r){
     var cls=r.status==='Normal'?'ok':(r.status==='Low'?'low':'high');
@@ -1018,6 +1153,343 @@ function tfhFileResultActions(id,slug){
   b1.setAttribute('onclick',"tfhCopyResult(this,'"+id+"')");b1.textContent=T('copyResult');box.appendChild(b1);
   var b2=document.createElement('button');b2.type='button';b2.className='sbtn';b2.style.marginRight='8px';
   b2.setAttribute('onclick',"tfhShareTool(this,'"+slug+"')");b2.textContent=T('shareLink');box.appendChild(b2);
+}
+
+/* Screen-size tools shared engine (15 Dec 2026): responsive design
+   tester, screen size tester and website screen resolution tester share
+   one frame-preview engine (duplicate-tool rule: own exact-keyword page,
+   guide, FAQs and strings each); viewport checker and TV calculator use
+   the helpers below. Pasted HTML runs in a sandboxed frame WITHOUT
+   allow-same-origin, so it cannot reach this page, its storage or its
+   cookies. Sites that block framing stay blank — we never proxy or
+   bypass X-Frame-Options / CSP frame-ancestors. */
+var TFH_SCR_PRESETS={
+'responsive-design-tester-online':[['iPhone SE',375,667],['iPhone 14/15',390,844],['iPhone 15 Pro Max',430,932],['Galaxy S23/S24',360,780],['Pixel 8',412,915],['iPad Mini',768,1024],['iPad Air',820,1180],['iPad Pro 11″',834,1194],['Small laptop',1024,768],['Laptop',1366,768],['Desktop Full HD',1920,1080],['Desktop QHD',2560,1440]],
+'screen-size-tester-online':[['Small phone',320,568],['Galaxy S23/S24',360,780],['iPhone 14/15',390,844],['Pixel 8',412,915],['iPad Mini',768,1024],['iPad Air',820,1180],['Small laptop',1024,768],['Laptop',1366,768],['Laptop 1440 × 900',1440,900],['Desktop Full HD',1920,1080],['Desktop QHD',2560,1440],['TV / large desktop 4K',3840,2160]],
+'website-screen-resolution-tester':[['720p HD',1280,720],['1080p Full HD',1920,1080],['1440p QHD',2560,1440],['4K UHD',3840,2160],['Ultrawide 21:9',2560,1080],['Ultrawide QHD 21:9',3440,1440],['Super ultrawide 32:9',5120,1440],['Laptop',1366,768],['MacBook 1440 × 900',1440,900],['Tablet',768,1024],['Phone',390,844],['TV 720p',1280,720]]
+};
+var TFH_SCR_PREFIX={'responsive-design-tester-online':'rdt','screen-size-tester-online':'sst','website-screen-resolution-tester':'wsr'};
+function tfhScrGcd(a,b){while(b){var t=a%b;a=b;b=t}return a||1}
+function tfhScrAspect(w,h){var g=tfhScrGcd(w,h);return (w/g)+' : '+(h/g)+' ('+(w/h).toFixed(2)+' : 1)'}
+function tfhScrClass(L,w){return w<640?L[40]:(w<1024?L[41]:(w<1600?L[42]:(w<2560?L[43]:L[44])))}
+function tfhScrOptions(id,selected){
+  return TFH_SCR_PRESETS[id].map(function(p,i){
+    return '<option value="'+i+'"'+(i===selected?' selected':'')+'>'+esc(p[0])+' — '+p[1]+' × '+p[2]+'</option>';
+  }).join('');
+}
+function tfhScrControls(id,L,defIdx){
+  var p=TFH_SCR_PREFIX[id],d=TFH_SCR_PRESETS[id][defIdx];
+  return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'
+  +'<label>'+esc(L[1])+'<input id="'+p+'Url" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://example.com"/></label>'
+  +'<label>'+esc(L[2])+'<textarea id="'+p+'Html" rows="5" spellcheck="false" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;"></textarea></label>'
+  +'<label>'+esc(L[3])+'<select id="'+p+'Preset" onchange="tfhScrPreset(\''+id+'\')">'+tfhScrOptions(id,defIdx)+'<option value="-1">'+esc(L[4])+'</option></select></label>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+  +'<label>'+esc(L[5])+'<input id="'+p+'W" type="number" min="200" max="5000" step="1" inputmode="numeric" value="'+d[1]+'" oninput="tfhScrCustom(\''+id+'\')"/></label>'
+  +'<label>'+esc(L[6])+'<input id="'+p+'H" type="number" min="200" max="5000" step="1" inputmode="numeric" value="'+d[2]+'" oninput="tfhScrCustom(\''+id+'\')"/></label></div>'
+  +'<label>'+esc(L[7])+'<select id="'+p+'Compare"><option value="-1" selected>'+esc(L[8])+'</option>'+tfhScrOptions(id,-2)+'</select></label>'
+  +'<div class="btnRow"><button type="button" class="sbtn" onclick="tfhScrRotate(\''+id+'\')">'+esc(L[9])+'</button>'
+  +'<button type="button" class="sbtn" onclick="tfhScrPopup(\''+id+'\')">'+esc(L[10])+'</button></div>'
+  +'<p style="margin:0;color:var(--muted);font-size:14px">'+esc(L[11])+'</p>'
+  +'<div id="'+p+'Out"></div>';
+}
+function tfhScrPreset(id){
+  var p=TFH_SCR_PREFIX[id],sel=$(p+'Preset');if(!sel)return;
+  var i=parseInt(sel.value,10);
+  if(i>=0&&TFH_SCR_PRESETS[id][i]){$(p+'W').value=TFH_SCR_PRESETS[id][i][1];$(p+'H').value=TFH_SCR_PRESETS[id][i][2]}
+}
+function tfhScrCustom(id){var p=TFH_SCR_PREFIX[id],sel=$(p+'Preset');if(sel)sel.value='-1'}
+function tfhScrDims(id,L,U){
+  var p=TFH_SCR_PREFIX[id];
+  var wRaw=String(U.optVal(p+'W')||'').trim(),hRaw=String(U.optVal(p+'H')||'').trim();
+  if(!/^\d+$/.test(wRaw)||+wRaw<200||+wRaw>5000){U.fail(L[15]);return null}
+  if(!/^\d+$/.test(hRaw)||+hRaw<200||+hRaw>5000){U.fail(L[16]);return null}
+  return {w:+wRaw,h:+hRaw};
+}
+function tfhScrUrl(raw,L,U){
+  var s=String(raw||'').trim();
+  if(!s)return null;
+  if(/^[a-z][a-z0-9+.-]*:/i.test(s)&&!/^https?:\/\//i.test(s)){U.fail(L[14]);return false}
+  if(!/^https?:\/\//i.test(s))s='https://'+s;
+  var u;
+  try{u=new URL(s)}catch(e){U.fail(L[13]);return false}
+  if(u.protocol!=='http:'&&u.protocol!=='https:'){U.fail(L[14]);return false}
+  if(!u.hostname||(u.hostname.indexOf('.')<0&&u.hostname!=='localhost')){U.fail(L[13]);return false}
+  return u.href;
+}
+function tfhScrName(id,L,w,h,presetIdx){
+  if(presetIdx>=0&&TFH_SCR_PRESETS[id][presetIdx])return TFH_SCR_PRESETS[id][presetIdx][0];
+  for(var i=0;i<TFH_SCR_PRESETS[id].length;i++){
+    var p=TFH_SCR_PRESETS[id][i];
+    if(p[1]===w&&p[2]===h)return p[0];
+  }
+  return L[34];
+}
+function tfhScrRotate(id){
+  var p=TFH_SCR_PREFIX[id],mod=TOOL_MODULES[id],L=mod.L();
+  var w=$(p+'W'),h=$(p+'H');if(!w||!h)return;
+  var t=w.value;w.value=h.value;h.value=t;
+  tfhScrCustom(id);
+  var out=$(p+'Out');
+  if(out&&out.innerHTML.trim()&&SharedUtils._resultLive){mod.run([],SharedUtils)}
+  else tfhToast(L[38]);
+}
+function tfhScrPopup(id){
+  var p=TFH_SCR_PREFIX[id],mod=TOOL_MODULES[id],L=mod.L(),U=SharedUtils;
+  var dims=tfhScrDims(id,L,U);if(!dims)return;
+  var urlRaw=String(U.optVal(p+'Url')||'').trim();
+  var html=String(U.optVal(p+'Html')||'').trim();
+  if(!urlRaw){U.fail(html?L[39]:L[12]);return}
+  var url=tfhScrUrl(urlRaw,L,U);if(!url)return;
+  var win=null;
+  try{win=window.open(url,'_blank','width='+dims.w+',height='+dims.h+',resizable=yes,scrollbars=yes')}catch(e){win=null}
+  var msg=win?L[21].replace('{w}',dims.w).replace('{h}',dims.h):L[20];
+  var st=$('status');if(st)st.textContent=msg;
+  tfhToast(msg,6000);
+}
+function tfhScrReload(id){
+  var p=TFH_SCR_PREFIX[id],L=TOOL_MODULES[id].L(),out=$(p+'Out');
+  if(!out)return;
+  out.querySelectorAll('iframe').forEach(function(f){
+    if(f.hasAttribute('srcdoc')){var d=f.getAttribute('srcdoc');f.removeAttribute('srcdoc');f.setAttribute('srcdoc',d)}
+    else if(f.getAttribute('src'))f.setAttribute('src',f.getAttribute('src'));
+  });
+  tfhToast(L[36]);
+}
+function tfhScrFrame(id,L,label,w,h,src,html,title,avail){
+  var scale=Math.min(1,avail/w,900/h);
+  var pct=Math.max(1,Math.round(scale*100));
+  var dw=Math.round(w*scale),dh=Math.round(h*scale);
+  var frame='<iframe title="'+esc(title)+'" width="'+w+'" height="'+h+'" sandbox="allow-scripts allow-forms allow-popups allow-modals" referrerpolicy="strict-origin-when-cross-origin" style="border:0;display:block;background:#fff;transform:scale('+scale+');transform-origin:top left" '
+    +(html!==null?'srcdoc="'+esc(html)+'"':'src="'+esc(src)+'"')+'></iframe>';
+  var htmlOut='<p style="margin:14px 0 8px;font-weight:700">'+esc(label)+'</p>'
+    +'<div style="width:'+dw+'px;max-width:100%;height:'+dh+'px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.08)">'+frame+'</div>'
+    +'<p style="margin:8px 0 0;color:var(--muted);font-size:13.5px">'+esc(L[35].replace('{pct}',pct).replace('{w}',w))+'</p>';
+  return {html:htmlOut,pct:pct};
+}
+function tfhScrRun(id,files,U){
+  var p=TFH_SCR_PREFIX[id],L=TOOL_MODULES[id].L();
+  var dims=tfhScrDims(id,L,U);if(!dims)return;
+  var htmlRaw=String(U.optVal(p+'Html')||'');
+  var html=htmlRaw.trim()?htmlRaw:null;
+  var urlRaw=String(U.optVal(p+'Url')||'').trim();
+  var url=null;
+  if(html===null){
+    if(!urlRaw){U.fail(L[12]);return}
+    url=tfhScrUrl(urlRaw,L,U);if(!url)return;
+  }else if(urlRaw){
+    url=tfhScrUrl(urlRaw,L,U);if(url===false)return;
+  }
+  var presetIdx=parseInt(U.optVal(p+'Preset'),10);
+  var name=tfhScrName(id,L,dims.w,dims.h,presetIdx);
+  var cmpIdx=parseInt(U.optVal(p+'Compare'),10);
+  var cmp=(cmpIdx>=0&&TFH_SCR_PRESETS[id][cmpIdx])?TFH_SCR_PRESETS[id][cmpIdx]:null;
+  var out=$(p+'Out');
+  var avail=Math.max(260,Math.min((out&&out.clientWidth)||360,920));
+  var label=L[17].replace('{name}',name).replace('{w}',dims.w).replace('{h}',dims.h);
+  var main=tfhScrFrame(id,L,label,dims.w,dims.h,url,html,L[45],avail);
+  var frames=main.html,cmpLabel='';
+  if(cmp){
+    cmpLabel=L[18].replace('{name}',cmp[0]).replace('{w}',cmp[1]).replace('{h}',cmp[2]);
+    frames+=tfhScrFrame(id,L,cmpLabel,cmp[1],cmp[2],url,html,L[46],avail).html;
+  }
+  var orient=dims.w>=dims.h?L[31]:L[30];
+  var stats=[[dims.w+' × '+dims.h+' CSS px',L[22]],[tfhScrAspect(dims.w,dims.h),L[23]],[tfhScrClass(L,dims.w),L[24]],[main.pct+'%',L[25]],[window.innerWidth+' × '+window.innerHeight+' CSS px',L[26]],[(window.screen?window.screen.width+' × '+window.screen.height:'—'),L[27]],['×'+(window.devicePixelRatio||1),L[28]],[orient,L[29]]];
+  var lines=[];
+  var reg=registryById(id);
+  lines.push('ToolForgeHub — '+((typeof toolText==='function'&&reg)?toolText(reg).title:(reg?reg.title:id)));
+  lines.push((html!==null?L[33]:L[32]+': '+url));
+  if(html!==null&&url)lines.push(L[47]);
+  lines.push(label);
+  if(cmp)lines.push(cmpLabel);
+  stats.forEach(function(s){lines.push(s[1]+': '+s[0])});
+  if(id==='website-screen-resolution-tester'){
+    var mp=(dims.w*dims.h/1000000).toFixed(2)+' MP';
+    var common={'1280x720':'720p HD','1920x1080':'1080p Full HD','2560x1440':'1440p QHD','3840x2160':'4K UHD','2560x1080':'Ultrawide 21:9','3440x1440':'Ultrawide QHD 21:9','5120x1440':'Super ultrawide 32:9'}[dims.w+'x'+dims.h]||L[50];
+    stats.push([mp,L[48]],[common,L[49]]);
+    lines.push(L[48]+': '+mp);lines.push(L[49]+': '+common);
+  }
+  lines.push(L[35].replace('{pct}',main.pct).replace('{w}',dims.w));
+  lines.push(L[19]);
+  TFH_RESULT_TEXT[id]=lines.join('\n');
+  var statHtml='<div class="statGrid" style="margin-top:14px">'+stats.map(function(s){
+    return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';
+  }).join('')+'</div>';
+  var buttons='<div class="btnRow" style="margin-top:14px"><button type="button" class="sbtn" onclick="tfhScrReload(\''+id+'\')">'+esc(L[36])+'</button>'
+    +(url?'<a class="sbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(L[37])+'</a>':'')
+    +'</div>';
+  out.innerHTML=((html!==null&&url)?'<p style="margin:0;color:var(--muted);font-size:14px">'+esc(L[47])+'</p>':'')
+    +frames+statHtml
+    +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px">'+esc(L[19])+'</p>'
+    +buttons+resultActions(id,id,true);
+  U.done(new Blob([TFH_RESULT_TEXT[id]],{type:'text/plain'}),id+'-preview.txt',label);
+}
+/* Viewport checker */
+function tfhVpRun(id,files,U){
+  var L=TOOL_MODULES[id].L();
+  var vv=window.visualViewport;
+  var layoutW=window.innerWidth,layoutH=window.innerHeight;
+  var visualW=vv?Math.round(vv.width):layoutW,visualH=vv?Math.round(vv.height):layoutH;
+  var scale=vv?vv.scale:1;
+  var scr=window.screen||{};
+  var orient=layoutW>=layoutH?L[9]:L[8];
+  var orientType=(window.screen&&window.screen.orientation&&window.screen.orientation.type)?window.screen.orientation.type:orient;
+  var pointerFine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
+  var hover=window.matchMedia&&window.matchMedia('(hover:hover)').matches;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var cls=layoutW<640?L[11]:(layoutW<1024?L[12]:(layoutW<1600?L[13]:(layoutW<2560?L[14]:L[15])));
+  var rows=[
+    [L[1],layoutW+' × '+layoutH+' '+L[31]],
+    [L[2],visualW+' × '+visualH+' '+L[31]],
+    [L[3],'×'+scale.toFixed(2)],
+    [L[4],(scr.width||'—')+' × '+(scr.height||'—')+' ('+L[32]+')'],
+    [L[5],(scr.availWidth||'—')+' × '+(scr.availHeight||'—')],
+    [L[6],'×'+(window.devicePixelRatio||1)],
+    [L[10],cls],
+    [L[16],tfhScrAspect(layoutW,layoutH)],
+    [L[17],(scr.colorDepth?scr.colorDepth+' '+L[30]:L[29])],
+    [L[18],String(navigator.maxTouchPoints||0)],
+    [L[19],pointerFine?L[20]:L[21]],
+    [L[22],hover?L[23]:L[24]],
+    [L[25],reduced?L[23]:L[24]],
+    [L[26],dark?L[23]:L[24]],
+    [L[33],(window.outerWidth||layoutW)+' × '+(window.outerHeight||layoutH)]
+  ];
+  var chromeW=Math.max(0,(window.outerWidth||layoutW)-layoutW);
+  var chromeH=Math.max(0,(window.outerHeight||layoutH)-layoutH);
+  var time=new Date().toLocaleString();
+  var lines=['ToolForgeHub — '+toolText(registryById(id)).title];
+  rows.forEach(function(r){lines.push(r[0]+': '+r[1])});
+  lines.push(L[6]+' note: '+L[32]);
+  if(chromeW||chromeH)lines.push(L[34].replace('{w}',chromeW).replace('{h}',chromeH));
+  lines.push(L[28].replace('{time}',time));
+  TFH_RESULT_TEXT[id]=lines.join('\n');
+  var statHtml='<div class="statGrid">'+rows.slice(0,7).map(function(r){
+    return '<div class="stat"><b>'+esc(r[1])+'</b><span>'+esc(r[0])+'</span></div>';
+  }).join('')+'</div>';
+  var detail='<div style="margin-top:12px;display:grid;gap:7px">'+rows.slice(7).map(function(r){
+    return '<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px"><span style="color:var(--muted)">'+esc(r[0])+'</span><strong>'+esc(r[1])+'</strong></div>';
+  }).join('')+'</div>';
+  $('vpOut').innerHTML=statHtml+detail
+    +'<p style="margin:12px 0 0;color:var(--muted);font-size:14px">'+esc(L[27])+'</p>'
+    +'<p style="margin:6px 0 0;color:var(--muted);font-size:14px">'+esc(L[28].replace('{time}',time))+'</p>'
+    +((chromeW||chromeH)?'<p style="margin:6px 0 0;color:var(--muted);font-size:14px">'+esc(L[34].replace('{w}',chromeW).replace('{h}',chromeH))+'</p>':'')
+    +resultActions(id,id,true);
+  U.done(new Blob([TFH_RESULT_TEXT[id]],{type:'text/plain'}),'viewport-size.txt',L[1]+': '+layoutW+' × '+layoutH+' '+L[31]+' · DPR ×'+(window.devicePixelRatio||1));
+}
+var _tfhVpTimer=null;
+function tfhVpLive(){
+  if(typeof cur==='undefined'||!cur||cur.id!=='viewport-size-checker-online')return;
+  var out=$('vpOut');
+  if(!out||!out.innerHTML.trim()||!SharedUtils._resultLive||SharedUtils._stale)return;
+  clearTimeout(_tfhVpTimer);
+  _tfhVpTimer=setTimeout(function(){
+    if(cur&&cur.id==='viewport-size-checker-online'&&$('vpOut')&&$('vpOut').innerHTML.trim()&&!SharedUtils._stale){
+      TOOL_MODULES['viewport-size-checker-online'].run([],SharedUtils);
+    }
+  },250);
+}
+window.addEventListener('resize',tfhVpLive);
+window.addEventListener('orientationchange',tfhVpLive);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',tfhVpLive);
+/* TV screen size calculator */
+function tfhTvMode(){
+  var mode=$('tvMode'),size=$('tvSize');
+  if(!mode||!size)return;
+  size.disabled=(mode.value==='distance');
+}
+function tfhTvFmt(v,dp){
+  var s=Number(v).toFixed(dp===undefined?1:dp);
+  return s.replace(/\.0+$/,'').replace(/(\.\d*?)0+$/,'$1');
+}
+function tfhTvControls(L){
+  return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'
+  +'<label>'+esc(L[1])+'<select id="tvMode" onchange="tfhTvMode()"><option value="diagonal" selected>'+esc(L[2])+'</option><option value="width">'+esc(L[3])+'</option><option value="height">'+esc(L[4])+'</option><option value="distance">'+esc(L[5])+'</option></select></label>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+  +'<label>'+esc(L[6])+'<input id="tvSize" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 65"/></label>'
+  +'<label>'+esc(L[7])+'<select id="tvUnit"><option value="in" selected>'+esc(L[8])+'</option><option value="cm">'+esc(L[9])+'</option></select></label></div>'
+  +'<label>'+esc(L[10])+'<select id="tvAspect"><option value="16:9" selected>16:9</option><option value="21:9">21:9</option><option value="4:3">4:3</option><option value="32:9">32:9</option></select></label>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
+  +'<label>'+esc(L[11])+'<input id="tvDist" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 9"/></label>'
+  +'<label>'+esc(L[12])+'<select id="tvDistUnit"><option value="ft" selected>'+esc(L[13])+'</option><option value="m">'+esc(L[14])+'</option></select></label></div>'
+  +'<label>'+esc(L[15])+'<select id="tvRes"><option value="" selected>'+esc(L[16])+'</option><option value="1280x720">1280 × 720 (720p)</option><option value="1920x1080">1920 × 1080 (1080p)</option><option value="2560x1440">2560 × 1440 (1440p)</option><option value="3840x2160">3840 × 2160 (4K)</option><option value="7680x4320">7680 × 4320 (8K)</option></select></label>'
+  +'<div id="tvOut"></div>';
+}
+function tfhTvRun(id,files,U){
+  var L=TOOL_MODULES[id].L();
+  var mode=U.optVal('tvMode')||'diagonal';
+  var aspectParts=String(U.optVal('tvAspect')||'16:9').split(':');
+  var ar=(+aspectParts[0])/(+aspectParts[1]);
+  var diagFactor=Math.sqrt(ar*ar+1);
+  var distRaw=String(U.optVal('tvDist')||'').trim();
+  var distFt=null;
+  if(distRaw!==''){
+    var dv=Number(distRaw);
+    if(!isFinite(dv)||dv<=0){U.fail(L[18]);return}
+    distFt=U.optVal('tvDistUnit')==='m'?dv*3.28084:dv;
+    if(distFt>100){U.fail(L[18]);return}
+  }
+  var diag=null,rec30=null,rec40=null;
+  if(mode==='distance'){
+    if(distFt===null){U.fail(L[19]);return}
+    rec30=(2*distFt*12*Math.tan(Math.PI/12))*diagFactor/ar;
+    rec40=(2*distFt*12*Math.tan(Math.PI/9))*diagFactor/ar;
+    diag=rec30;
+  }else{
+    var sizeRaw=String(U.optVal('tvSize')||'').trim();
+    var sv=Number(sizeRaw);
+    if(sizeRaw===''||!isFinite(sv)||sv<=0){U.fail(L[17]);return}
+    var sizeIn=U.optVal('tvUnit')==='cm'?sv/2.54:sv;
+    if(mode==='diagonal')diag=sizeIn;
+    else if(mode==='width')diag=sizeIn*diagFactor/ar;
+    else diag=sizeIn*diagFactor;
+    if(diag>300){U.fail(L[17]);return}
+  }
+  var width=diag*ar/diagFactor,height=diag/diagFactor;
+  var areaFt=width*height/144,areaM=areaFt*0.092903;
+  var dist30=(width/2)/Math.tan(Math.PI/12)/12;
+  var dist40=(width/2)/Math.tan(Math.PI/9)/12;
+  function sizePair(inches){return tfhTvFmt(inches,1)+' '+L[39]+' ('+tfhTvFmt(inches*2.54,1)+' '+L[40]+')'}
+  function distPair(ft){return tfhTvFmt(ft,1)+' '+L[37]+' ('+tfhTvFmt(ft*0.3048,2)+' '+L[38]+')'}
+  var stats=[
+    [sizePair(diag),L[20]],
+    [sizePair(width),L[21]],
+    [sizePair(height),L[22]],
+    [tfhTvFmt(areaFt,1)+' '+L[24]+' ('+tfhTvFmt(areaM,2)+' '+L[25]+')',L[23]]
+  ];
+  var lines=['ToolForgeHub — '+toolText(registryById(id)).title];
+  var detail=[];
+  if(rec30!==null){
+    stats.push([sizePair(rec30),L[29]],[sizePair(rec40),L[30]]);
+    detail.push(L[35].replace('{dist}',distPair(distFt)).replace('{d30}',sizePair(rec30)).replace('{d40}',sizePair(rec40)));
+  }
+  stats.push([distPair(dist30),L[27]],[distPair(dist40),L[28]]);
+  if(distFt!==null&&mode!=='distance'){
+    var angle=2*Math.atan((width/2)/(distFt*12))*180/Math.PI;
+    stats.push([tfhTvFmt(angle,1)+'°',L[26]]);
+    detail.push(L[34].replace('{angle}',tfhTvFmt(angle,1)));
+  }
+  var res=String(U.optVal('tvRes')||'');
+  if(res){
+    var rp=res.split('x'),pxDiag=Math.sqrt((+rp[0])*(+rp[0])+(+rp[1])*(+rp[1]));
+    var ppi=pxDiag/diag,pitchMm=25.4/ppi,pixelFt=(3438/ppi)/12;
+    stats.push([tfhTvFmt(ppi,1),L[31]],[tfhTvFmt(pitchMm,2)+' '+L[41],L[32]],[distPair(pixelFt),L[33]]);
+  }
+  detail.push(L[36]);
+  stats.forEach(function(s){lines.push(s[1]+': '+s[0])});
+  detail.forEach(function(d){lines.push(d)});
+  TFH_RESULT_TEXT[id]=lines.join('\n');
+  var rectW=Math.min(520,Math.max(220,ar*180));
+  var visual='<div style="margin:4px auto 12px;max-width:560px;text-align:center">'
+    +'<div role="img" aria-label="'+esc(L[42]+': '+sizePair(diag))+'" style="width:'+rectW+'px;max-width:100%;aspect-ratio:'+ar+';margin:0 auto;border:3px solid var(--ink);border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px">'+esc(tfhTvFmt(diag,1)+'″')+'</div>'
+    +'<div style="color:var(--muted);font-size:13.5px;margin-top:6px">'+esc(L[21]+' '+sizePair(width)+' · '+L[22]+' '+sizePair(height))+'</div></div>';
+  $('tvOut').innerHTML=visual
+    +'<div class="statGrid">'+stats.map(function(s){
+      return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';
+    }).join('')+'</div>'
+    +detail.map(function(d){return '<p style="margin:10px 0 0;color:var(--muted);font-size:14px">'+esc(d)+'</p>'}).join('')
+    +resultActions(id,id,true);
+  U.done(new Blob([TFH_RESULT_TEXT[id]],{type:'text/plain'}),'tv-screen-size.txt',L[20]+': '+sizePair(diag)+' · '+L[21]+' '+sizePair(width));
 }
 
 /* =====================================================================
@@ -1188,7 +1660,21 @@ var TOOL_REGISTRY=[
 {"id": "resize-linkedin", "slug": "resize-image-for-linkedin", "keyword": "resize image for linkedin", "cat": "image-resize", "partial": false, "isNew": true, "multiple": true, "cta": "Resize for LinkedIn", "title": "Resize Image for LinkedIn", "desc": "Resize image for LinkedIn — make a profile photo (400×400), banner (1584×396), post image (1200×627) or company logo (300×300) at exactly the size LinkedIn expects, so nothing is cropped awkwardly or stretched. Tick the sizes you need, choose crop-to-fill or fit-the-whole-photo, and download JPG or PNG. Free, no signup, and your photo never leaves your device. Sizes checked Dec 2026.", "meta": "Resize image for LinkedIn: make a profile photo, banner or post image at the right size. Free, no signup, runs on your device.", "accept": ".jpg,.jpeg,.png,.webp", "hint": "JPG, PNG or WebP images — add several for batch resizing"},
 {"id": "heart-rate-zone-calculator", "slug": "heart-rate-zone-calculator", "keyword": "heart rate zone calculator", "cat": "health-fitness", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my zones", "title": "Heart Rate Zone Calculator", "desc": "Heart rate zone calculator — find your five training zones from your age and, if you know it, your resting heart rate. Choose the simple 220-minus-age method or the Karvonen heart-rate-reserve method, and see each zone's bpm range and what it is for, with Zone 2 highlighted. Estimate only, not medical advice. Free, no signup, nothing is stored.", "meta": "Heart rate zone calculator: find your five training zones from your age and resting heart rate, and train at the right effort. Free, no signup.", "accept": "", "hint": ""},
 {"id": "ev-charging-cost-calculator", "slug": "ev-charging-cost-calculator", "keyword": "ev charging cost calculator", "cat": "loan-finance", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate charging cost", "title": "EV Charging Cost Calculator", "desc": "EV charging cost calculator — what it costs to charge an electric car at home versus public fast charging versus petrol. Enter battery size, charge from and to percentages, and your price per kWh to see cost per charge, cost per mile or km, estimated monthly cost, charging time and the petrol equivalent for the same distance. Free, no signup, in USD, GBP, EUR, CAD or AUD.", "meta": "EV charging cost calculator: cost to charge an electric car at home vs public fast charging vs petrol, per charge, per mile and per month. Free, no signup.", "accept": "", "hint": ""},
-{"id": "jpg-to-webp", "slug": "jpg-to-webp-converter", "keyword": "jpg to webp converter", "cat": "image-convert", "partial": false, "isNew": true, "multiple": true, "cta": "Convert to WebP", "title": "JPG to WebP Converter", "desc": "JPG to WebP converter — convert JPG images to WebP online free, usually 25–35% smaller at the same visual quality, so your website loads faster. Add several JPGs at once, choose a quality (80 is a good balance), and see the before/after size and percentage saved for every file before downloading. No signup, and your images never leave your device.", "meta": "JPG to WebP converter: convert JPG images to WebP online free, smaller files for faster websites. Free, no signup, files stay on your device.", "accept": ".jpg,.jpeg", "hint": "JPG/JPEG images only — add several at once"}
+{"id": "jpg-to-webp", "slug": "jpg-to-webp-converter", "keyword": "jpg to webp converter", "cat": "image-convert", "partial": false, "isNew": true, "multiple": true, "cta": "Convert to WebP", "title": "JPG to WebP Converter", "desc": "JPG to WebP converter — convert JPG images to WebP online free, usually 25–35% smaller at the same visual quality, so your website loads faster. Add several JPGs at once, choose a quality (80 is a good balance), and see the before/after size and percentage saved for every file before downloading. No signup, and your images never leave your device.", "meta": "JPG to WebP converter: convert JPG images to WebP online free, smaller files for faster websites. Free, no signup, files stay on your device.", "accept": ".jpg,.jpeg", "hint": "JPG/JPEG images only — add several at once"},
+/* Tools #96-#100 (15 Dec 2026, hardware+medical extra run, screen-size
+   group from the living queue, modular process: one registry entry +
+   one module each below, shared screen engine above). */
+{"id": "responsive-design-tester-online", "slug": "responsive-design-tester-online", "keyword": "responsive design tester online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Preview responsive design", "title": "Responsive Design Tester Online", "desc": "Responsive design tester online — preview a website or pasted HTML at exact phone, tablet, laptop and desktop CSS widths, compare two sizes, rotate, use a custom size, or open a sized popup. Free, no signup. Honest limit: some sites block framing and stay blank; this tests viewport size, not a real phone engine.", "meta": "Responsive design tester online: preview a website at phone, tablet and desktop widths, compare sizes and rotate. Free, no signup.", "accept": "", "hint": ""},
+{"id": "screen-size-tester-online", "slug": "screen-size-tester-online", "keyword": "screen size tester online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Test this screen size", "title": "Screen Size Tester Online", "desc": "Screen size tester online — see how a website looks at common phone, tablet, laptop, desktop and TV screen sizes, enter any custom size, rotate it, or open the site in a popup window requested at that exact size. Free, no signup, with your own screen size shown for comparison.", "meta": "Screen size tester online: preview a website at phone, tablet, laptop, desktop and TV sizes, or open a sized popup. Free, no signup.", "accept": "", "hint": ""},
+{"id": "website-screen-resolution-tester", "slug": "website-screen-resolution-tester", "keyword": "website screen resolution tester", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Test this resolution", "title": "Website Screen Resolution Tester", "desc": "Website screen resolution tester — preview your website at 720p, 1080p, 1440p, 4K, ultrawide and TV resolutions, or any custom resolution, and see the aspect ratio, megapixels and layout class. Free, no signup. Sites that block framing can be opened in a sized popup instead.", "meta": "Website screen resolution tester: preview a website at 720p, 1080p, 1440p, 4K and ultrawide resolutions. Free, no signup.", "accept": "", "hint": ""},
+{"id": "viewport-size-checker-online", "slug": "viewport-size-checker-online", "keyword": "viewport size checker online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my viewport", "title": "Viewport Size Checker Online", "desc": "Viewport size checker online — instantly see your layout viewport, visual viewport, screen resolution, available screen area, device pixel ratio, orientation, breakpoint class, touch points and pointer type. Resize or rotate and it updates live. Copy a ready-made bug-report summary. Free, private, in your browser.", "meta": "Viewport size checker online: see layout and visual viewport, screen size, DPR, orientation and breakpoint. Free and private.", "accept": "", "hint": ""},
+{"id": "tv-screen-size-calculator", "slug": "tv-screen-size-calculator", "keyword": "tv screen size calculator", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate TV size", "title": "TV Screen Size Calculator", "desc": "TV screen size calculator — convert diagonal, width or height for 16:9, 21:9, 4:3 and 32:9 screens, see width and height in inches and centimetres, screen area, PPI and pixel pitch for 720p to 8K, recommended viewing distances, and the TV size that fits your seating distance. Free, no signup.", "meta": "TV screen size calculator: diagonal, width, height, PPI and viewing distance for 16:9 and ultrawide TVs. Free, no signup.", "accept": "", "hint": ""},
+/* Tools #101-#105 (15 Dec 2026, Ranks 44-48). */
+{"id": "act-score-calculator", "slug": "act-score-calculator", "keyword": "act score calculator", "cat": "student-education", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my ACT score", "title": "ACT Score Calculator", "desc": "ACT score calculator for the Enhanced ACT: enter your English, Math and Reading section scores (1–36) to get your composite score, with optional Science for your STEM score, College Readiness Benchmark checks and how many more section points you need for a target composite. Legacy four-section mode included for tests before September 2025. Free, no signup.", "meta": "ACT score calculator: estimate your composite ACT score from English, maths, reading and science section scores. Free, no signup.", "accept": "", "hint": ""},
+{"id": "quadratic-equation-solver", "slug": "quadratic-equation-solver", "keyword": "quadratic equation solver", "cat": "math", "partial": false, "isNew": true, "noFile": true, "cta": "Solve the equation", "title": "Quadratic Equation Solver", "desc": "Quadratic equation solver with full step-by-step working: enter a, b and c for ax² + bx + c = 0 to get the discriminant, both roots (real or complex), the vertex, axis of symmetry, sum and product of roots, and a graph of the parabola. Free, no signup, made for students checking homework.", "meta": "Quadratic equation solver: solve ax²+bx+c=0 step by step with roots, discriminant and graph. Free, no signup, for students.", "accept": "", "hint": ""},
+{"id": "heic-to-png-converter", "slug": "heic-to-png-converter", "keyword": "heic to png converter", "cat": "image-convert", "partial": true, "isNew": true, "multiple": true, "cta": "Convert to PNG", "title": "HEIC to PNG Converter", "desc": "HEIC to PNG converter: turn iPhone HEIC photos into lossless PNG files in your browser, several at once, with no signup and nothing uploaded. Honest limit: your browser must be able to decode HEIC (Safari can; most desktop Chrome/Edge cannot) — if it cannot, this tool says so plainly instead of giving you a broken file, and shows workarounds that work today.", "meta": "HEIC to PNG converter: convert iPhone HEIC photos to PNG online free, batch supported. No signup, files stay on your device.", "accept": ".heic,.heif,image/heic,image/heif", "hint": "HEIC or HEIF photo"},
+{"id": "solar-panel-savings-calculator", "slug": "solar-panel-savings-calculator", "keyword": "solar panel savings calculator", "cat": "saving-investing", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate solar savings", "title": "Solar Panel Savings Calculator", "desc": "Solar panel savings calculator: estimate payback time, first-year savings and 25-year benefit for rooftop solar from system size, cost, generation, how much you use yourself, import and export prices, incentives, price rises and panel degradation. An honest estimate with every assumption shown — not a sales quote. Free, no signup.", "meta": "Solar panel savings calculator: estimate payback, yearly savings and 25-year benefit for rooftop solar. Free, estimate not a quote.", "accept": "", "hint": ""},
+{"id": "pythagorean-theorem-calculator", "slug": "pythagorean-theorem-calculator", "keyword": "pythagorean theorem calculator", "cat": "math", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate", "title": "Pythagorean Theorem Calculator", "desc": "Pythagorean theorem calculator with step-by-step working: find the hypotenuse from two legs, find a missing leg, check whether three sides make a right triangle, calculate a 3D box diagonal, or find the distance between two points — with exact radical answers where they exist, decimals, angles and a diagram. Free, no signup.", "meta": "Pythagorean theorem calculator: find the missing side, check right triangles and 3D diagonals step by step. Free, no signup.", "accept": "", "hint": ""}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
