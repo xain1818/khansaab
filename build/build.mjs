@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-14';
+const TODAY = '2026-12-15';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 95) throw new Error('expected 95 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 105) throw new Error('expected 105 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -732,12 +732,18 @@ const pages = []; // {path, file}
   // recomputed from TOOL_REGISTRY at build time, so the static fallback
   // can never go stale again when tools are added — the artifact source
   // once said Image (4) / Calculators (5) for a 46-tool registry.
+  // Hacker night 1 (14 Dec 2026): the replace was NOT global, so only
+  // the inline filter row was refreshed and the "More filters" popup
+  // kept stale counts (PDF Compress 4 vs inline 5, Medical Tests 5 vs
+  // 10). Both lists now come from the same registry counts, and the
+  // build fails unless BOTH occurrences were rewritten.
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const c of CAT_ORDER_S) {
     const label = UI_EN[CAT_LABEL_S[c]];
     const n = REGISTRY.filter((t) => t.cat === c).length;
-    const re = new RegExp(escRe(label) + ' \\(\\d+\\)');
-    if (!re.test(html)) throw new Error('static category label not found for: ' + c);
+    const re = new RegExp(escRe(label) + ' \\(\\d+\\)', 'g');
+    const hits = (html.match(re) || []).length;
+    if (hits < 2) throw new Error('static category label should appear in inline filters AND More-filters popup for: ' + c + ' (found ' + hits + ')');
     html = html.replace(re, label + ' (' + n + ')');
   }
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
