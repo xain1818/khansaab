@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-15';
+const TODAY = '2026-12-16';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 105) throw new Error('expected 105 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 112) throw new Error('expected 112 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -471,8 +471,8 @@ try{var __q=new URLSearchParams(location.search).get('q');if(__q){var __s=$('sea
 if (!js.includes("$('search').addEventListener('input',applyFilters);")) throw new Error('search listener not found — source changed');
 js = js.replace("$('search').addEventListener('input',applyFilters);",
   "$('search').addEventListener('input',applyFilters);" + qPatch);
-const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
-window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
+const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
+window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
 `;
 if (!js.includes("var h=location.hash.replace(/^#\\//,'');")) throw new Error('route() signature not found — source changed');
 js = js.replace(
@@ -619,10 +619,11 @@ function transformPage(html, opts) {
   if (opts.pageSlug !== null) {
     out = out.replace(/<h1 id="heroH1">([\s\S]*?)<\/h1>/, '<p id="heroH1" class="heroH1">$1</p>');
   }
-  const INFO_H1 = { about: 'About ToolForgeHub', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms of Service', disclaimer: 'Disclaimer' };
+  const INFO_H1 = { about: 'About ToolForgeHub', contact: 'Contact', privacy: 'Privacy Policy', terms: 'Terms of Service', disclaimer: 'Disclaimer', 'verify-report': 'Verify this report' };
   for (const [slug, text] of Object.entries(INFO_H1)) {
     if (slug === opts.pageSlug) continue;
     out = out.replace(`<h1>${text}</h1>`, `<p class="infoH1">${text}</p>`);
+    if (slug === 'verify-report') out = out.replace(`<h1 data-i18n="verifyTitle">${text}</h1>`, `<p class="infoH1" data-i18n="verifyTitle">${text}</p>`);
   }
   const isToolPage = opts.pageSlug !== null && !INFO_H1[opts.pageSlug];
   if (!isToolPage) {
@@ -802,6 +803,7 @@ const INFO = [
   { slug: 'contact', title: 'Contact — ToolForgeHub', meta: 'Contact ToolForgeHub — a question, a tool that failed, or a tool you wish existed? Email us; your files stay on your device.' },
   { slug: 'privacy', title: 'Privacy Policy — ToolForgeHub', meta: 'ToolForgeHub Privacy Policy — your files are processed in your browser and never uploaded. No accounts, no signup, no tracking.' },
   { slug: 'terms', title: 'Terms of Service — ToolForgeHub', meta: 'ToolForgeHub Terms of Service — free tools provided as-is, files processed on your device, use only files you have the right to use.' },
+  { slug: 'verify-report', title: 'Verify this report — ToolForgeHub', meta: 'Verify a ToolForgeHub report: scan the QR code, paste the report text, and check the checksum on your device. Nothing is uploaded.' },
   { slug: 'disclaimer', title: 'Disclaimer — ToolForgeHub', meta: 'ToolForgeHub Disclaimer — results are provided as-is, calculator results are estimates, not financial, legal or medical advice.' },
 ];
 for (const info of INFO) {
