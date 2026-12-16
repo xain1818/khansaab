@@ -186,11 +186,33 @@
 </div>
 </div></main>
 
+<!-- VERIFY REPORT -->
+<main id="view-verify-report" class="view"><div class="wrap prose" style="padding:30px 18px;max-width:860px">
+<p class="infoH1" data-i18n="verifyTitle">Verify this report</p>
+<p data-i18n="verifyIntro">Check a ToolForgeHub report in 3 easy steps.</p>
+<div class="verifySteps">
+<div class="verifyStep"><span class="n">1</span><p data-i18n="verifyStep1">Scan the QR code on the report, or open this page.</p></div>
+<div class="verifyStep"><span class="n">2</span><p data-i18n="verifyStep2">Paste the full report text (Copy result or the .txt file).</p></div>
+<div class="verifyStep"><span class="n">3</span><p data-i18n="verifyStep3">Tap Verify. MATCH means the text is unchanged since its checksum was made.</p></div>
+</div>
+<div class="verifyBox">
+<label for="verifyId" data-i18n="reportIdLabel">Report ID</label>
+<input id="verifyId" autocomplete="off" placeholder="TFH-20261216-ABC123"/>
+<label for="verifyChecksum" data-i18n="checksumLabel">Checksum (SHA-256, first 16 characters)</label>
+<input id="verifyChecksum" autocomplete="off" placeholder="0123456789abcdef"/>
+<label for="verifyText" data-i18n="verifyPaste">Paste the full report text here</label>
+<textarea id="verifyText" rows="9"></textarea>
+<p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn" id="verifyBtn" data-i18n="verifyBtn" onclick="tfhVerifyReport()">Verify report</button><button type="button" class="btn ghost" data-i18n="verifyClear" onclick="tfhVerifyClear()">Clear</button></p>
+<div id="verifyResult" class="verifyResult" role="alert" aria-live="polite"></div>
+<p data-i18n="verifyPrivacy">Private: nothing leaves your device. There is no server or database of reports.</p>
+</div>
+<p><a href="../">← Browse all tools</a></p></div></main>
+
 <!-- ABOUT -->
 <main id="view-about" class="view"><div class="wrap prose" style="padding:30px 18px">
 <p class="infoH1">About ToolForgeHub</p>
 <p>ToolForgeHub is a free online tools hub being built for one simple idea: the small file jobs that block everyday life — a PDF that is too big to email, a photo the job portal keeps rejecting, pages stuck in the wrong order — should take thirty seconds, cost nothing, and never require an account.</p>
-<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 105 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
+<p>We started with 11 tools chosen from low-competition, long-tail keyword research, each built around one exact task, and the site now has 112 tools, still growing one independent tool module at a time — each new tool added the same way, without editing any earlier tool. Tools run in your browser wherever possible, so your documents — bank statements, ID photos, application forms — are not uploaded to a stranger’s server.</p>
 <p><strong>About this site:</strong> ToolForgeHub is a free online tools website. The brand name is ToolForgeHub. Some advanced conversions (OCR of scanned PDF documents, perfect bank-statement table extraction) need a server step that is not built yet — those tools say so clearly on their pages instead of pretending, and never fake a result. OCR of a single image is different: the Image to Text tool recognises text from photos and screenshots right in your browser.</p>
 <p><a href="../">← Browse all tools</a></p></div></main>
 
