@@ -206,6 +206,15 @@ var TOOL_ICON={
 "heic-to-png-converter":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"11\" height=\"14\" rx=\"1.6\"/><circle cx=\"6.5\" cy=\"9.5\" r=\"1.3\"/><path d=\"M3.5 17l3.5-3.8 2.5 2.5\"/><path d=\"M15.5 12h2.8M17 10.5l1.5 1.5-1.5 1.5\"/><rect x=\"19.3\" y=\"7\" width=\"2.4\" height=\"10\" rx=\"1\"/></svg>",
 "solar-panel-savings-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"17.5\" cy=\"6.5\" r=\"2.6\"/><path d=\"M17.5 1.8v1.6M22.2 6.5h-1.6M20.8 3.2l-1.1 1.1\"/><path d=\"M3 20l2.2-8h11L18.5 20z\"/><path d=\"M6.4 12L5 20M10.7 12L10 20M15 12l.8 8M4 16h13.6\"/></svg>",
 "pythagorean-theorem-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19V6l14 13z\"/><path d=\"M5 15h4v4\"/><path d=\"M5 6l14 13\"/></svg>"
+,
+"monitor-test-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.6\"/><path d=\"M3 12l5-4 4 3 4-5 5 4\"/><path d=\"M9 20h6M12 16v4\"/></svg>",
+"wbc-count-normal-range-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"3.4\"/><circle cx=\"8\" cy=\"8.5\" r=\"1\"/><circle cx=\"16\" cy=\"9\" r=\"1\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1\"/></svg>",
+"screen-test-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"13\" rx=\"1.6\"/><path d=\"M3 9.3h18M3 13.7h18M9 5v13M15 5v13\"/></svg>",
+"platelet-count-normal-range-checker":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"9\" r=\"3.6\"/><circle cx=\"16.5\" cy=\"7.5\" r=\"2.4\"/><circle cx=\"15\" cy=\"15.5\" r=\"3.2\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/></svg>",
+"keyboard-tester-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><path d=\"M6 9.5h.01M10 9.5h.01M14 9.5h.01M18 9.5h.01M6 13h.01M18 13h.01M9 15.8h6\"/></svg>"
+,
+"reorder-pdf-pages-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"8\" height=\"16\" rx=\"1.4\"/><rect x=\"13\" y=\"4\" width=\"8\" height=\"16\" rx=\"1.4\"/><path d=\"M7 9v6M5.2 11L7 9l1.8 2M17 15V9M15.2 13L17 15l1.8-2\"/></svg>",
+"add-watermark-to-pdf-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4\"/><path d=\"M8.5 16.5l7-7M8.5 12.5h.01M15.5 16.5h.01\"/></svg>"
 };
 /* Colourful card icons (11 Dec 2026, Zain): every tool gets its own solid
    colour from this controlled palette (white glyph, contrast >= 4.6:1 on
@@ -320,7 +329,14 @@ var TOOL_COLOR={
 "quadratic-equation-solver":"#2f7d8c",
 "heic-to-png-converter":"#b85c38",
 "solar-panel-savings-calculator":"#c98a1b",
-"pythagorean-theorem-calculator":"#5a7d3c"
+"pythagorean-theorem-calculator":"#5a7d3c",
+"monitor-test-online":"#3c6e91",
+"wbc-count-normal-range-calculator":"#7a4a8c",
+"screen-test-online":"#2e7d6b",
+"platelet-count-normal-range-checker":"#b04a5a",
+"keyboard-tester-online-free":"#8a6d1f",
+"reorder-pdf-pages-online-free":"#8c5a2e",
+"add-watermark-to-pdf-online-free":"#6b4a8c"
 };
 function toolColor(t){
   if(TOOL_COLOR[t.id])return TOOL_COLOR[t.id];
@@ -581,7 +597,7 @@ function setMeta(title,desc){
 /* routing — one shared tool template for every registry slug */
 function route(){
   var h=(window.__PAGE_SLUG||'')||location.hash.replace(/^#\//,'')||routeFromPath();
-  var views=['view-home','view-tool','view-about','view-contact','view-privacy','view-terms','view-disclaimer'];
+  var views=['view-home','view-tool','view-about','view-contact','view-privacy','view-terms','view-disclaimer','view-verify-report'];
   views.forEach(function(v){$(v).classList.remove('on')});
   var t=registryBySlug(h);
   if(t){openTool(t);$('view-tool').classList.add('on');}
@@ -589,6 +605,7 @@ function route(){
   else if(h==='contact'){$('view-contact').classList.add('on');setMeta('Contact — ToolForgeHub','Contact ToolForgeHub — a question, a tool that failed, or a tool you wish existed? Email us; your files stay on your device.');}
   else if(h==='privacy'){$('view-privacy').classList.add('on');setMeta('Privacy Policy — ToolForgeHub','ToolForgeHub Privacy Policy — files are processed in your browser and never uploaded. No accounts, no signup.');}
   else if(h==='terms'){$('view-terms').classList.add('on');setMeta('Terms of Service — ToolForgeHub','ToolForgeHub Terms of Service — free tools provided as-is, files processed on your device, use only files you have the right to use.');}
+  else if(h==='verify-report'){$('view-verify-report').classList.add('on');setMeta('Verify this report — ToolForgeHub','Verify a ToolForgeHub report: scan the QR code, paste the report text, and check the checksum on your device. Nothing is uploaded.');tfhVerifyPrefill();}
   else if(h==='disclaimer'){$('view-disclaimer').classList.add('on');setMeta('Disclaimer — ToolForgeHub','ToolForgeHub Disclaimer — results are provided as-is, calculator results are estimates, not financial, legal or medical advice.');}
   else{$('view-home').classList.add('on');var sh=seoFor('__home__');if(sh)setMeta(sh.title.indexOf('ToolForgeHub')===0?sh.title:sh.title+' — ToolForgeHub',sh.meta);else setMeta('ToolForgeHub — Every Free Online Tool You Need, in One Place','Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.');}
   if(!t){var oldLd=document.getElementById('faqJsonLd');if(oldLd)oldLd.remove();}

@@ -1,5 +1,5 @@
-function routeFromPath(){try{var p=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
-window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
+function routeFromPath(){try{var p=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
+window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
 /* =====================================================================
    TOOLFORGEHUB — MODULAR ARCHITECTURE (read this before editing)
 
@@ -104,7 +104,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
    (see the internal builder notes).
    ===================================================================== */
 var CUR_LANG='en';
-var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',favTitle:'Favourite tools',recentTitle:'Recently used',frequentTitle:'Frequently used',favAdd:'Add to favourites',favRemove:'Remove from favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',clearRecent:'Clear recent',favNote:'Saved on this device only — no account, no tracking.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low',staleResult:'⚠️ You changed something after the result was made, so the result below is out of date. Press the tool button again to update it before you copy, share, print or download.',libLoadFail:'Could not load the tool library — check your internet connection and press the tool button again. Your file was not read yet, so this does not mean your file is damaged.',medFutureDate:'The report date cannot be in the future — please check the date and try again.',lipidSexNeeded:'HDL healthy level depends on sex: 40 mg/dL or more for males, 50 mg/dL or more for females. Choose Female or Male above so this value can be judged — until then it is not counted as normal or low.',lipidSexCheck:'Choose sex to judge',lipidInconsistent:'⚠️ These numbers do not add up: LDL + HDL is more than total cholesterol, which cannot be right. Check for a typing or unit mistake and run again. The values below are shown as entered — this is not a diagnosis.',evDiffHome:'Home vs public difference',evSaveNoneNote:'Home {home} vs public {pub} per charge — the same cost, so charging at home saves nothing on this charge.',evSaveNegativeNote:'Home {home} vs public {pub} per charge — public charging is cheaper here, by {extra} every charge.',wrongFileType:'“{name}” was not added — this tool accepts {types} files only.'};
+var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',pdfReportTitle:"PDF report",reportIdLabel:"Report ID",checksumLabel:"Checksum (SHA-256, first 16 characters)",aboutLabel:"About ToolForgeHub",contactLabel:"Contact",pdfAbout:"ToolForgeHub is a free collection of online tools. This report was generated in your browser on your device — your data was not uploaded anywhere.",pdfContact:"Questions or a bug to report? Use the Contact page or the Report a Bug button on the tool page.",pdfFallback:"PDF reports are not ready in this language yet, so your report downloaded as a text file instead — the same complete brief, with no missing letters. The PDF version arrives once this language's font is proven.",pdfMaking:"Making your PDF report…",pdfFailed:"The PDF could not be made on this device, so your report downloaded as a text file instead — the same complete brief.",scanForTool:"Scan to open this tool",verifyBtn:"Verify report",verifyClear:"Clear",verifyIntro:"Check a ToolForgeHub report in 3 easy steps.",verifyMatch:"MATCH — report text unchanged",verifyMatchNote:"This checks the text against the checksum on your device. It does not prove who made the report.",verifyNeed:"Paste the report text and enter the checksum first.",verifyNoMatch:"NO MATCH — text or checksum differs",verifyNoMatchNote:"Check the paste is complete and exact, and the checksum is copied correctly. A changed value gives NO MATCH.",verifyPaste:"Paste the full report text here",verifyPrivacy:"Private: nothing leaves your device. There is no server or database of reports.",verifyStep1:"Scan the QR code on the report, or open this page.",verifyStep2:"Paste the full report text (Copy result or the .txt file).",verifyStep3:"Tap Verify. MATCH means the text is unchanged since its checksum was made.",verifyTitle:"Verify this report",generatedOn:"Generated {datetime} on your device. A PDF is harder to change than a text file, but it is not tamper-proof; the report ID and checksum help spot a changed copy.",favTitle:'Favourite tools',recentTitle:'Recently used',frequentTitle:'Frequently used',favAdd:'Add to favourites',favRemove:'Remove from favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',clearRecent:'Clear recent',favNote:'Saved on this device only — no account, no tracking.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low',staleResult:'⚠️ You changed something after the result was made, so the result below is out of date. Press the tool button again to update it before you copy, share, print or download.',libLoadFail:'Could not load the tool library — check your internet connection and press the tool button again. Your file was not read yet, so this does not mean your file is damaged.',medFutureDate:'The report date cannot be in the future — please check the date and try again.',lipidSexNeeded:'HDL healthy level depends on sex: 40 mg/dL or more for males, 50 mg/dL or more for females. Choose Female or Male above so this value can be judged — until then it is not counted as normal or low.',lipidSexCheck:'Choose sex to judge',lipidInconsistent:'⚠️ These numbers do not add up: LDL + HDL is more than total cholesterol, which cannot be right. Check for a typing or unit mistake and run again. The values below are shown as entered — this is not a diagnosis.',evDiffHome:'Home vs public difference',evSaveNoneNote:'Home {home} vs public {pub} per charge — the same cost, so charging at home saves nothing on this charge.',evSaveNegativeNote:'Home {home} vs public {pub} per charge — public charging is cheaper here, by {extra} every charge.',wrongFileType:'“{name}” was not added — this tool accepts {types} files only.'};
 /* Standalone-layout labels (29 Nov 2026): heading of the bottom guide zone on every tool page, translated for all 25 languages. */
 var GUIDE_H={}; /* Stage A: filled by assets/lang/<code>.js */
 var DETAILS_H={}; /* Stage A: filled by assets/lang/<code>.js */
@@ -306,6 +306,14 @@ var T97_I18N={};
 var T97_HOWTO={};
 var T97_SEO={};
 var UI_T14={};
+var T98_I18N={};
+var T98_HOWTO={};
+var T98_SEO={};
+var T99_I18N={};
+var T99_HOWTO={};
+var T99_SEO={};
+var UI_T15={};
+var UI_T16={};
 
 var RTL_LANGS={ur:1,ar:1,fa:1};
 var LANG_LIST=['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
@@ -359,6 +367,8 @@ Object.assign(PHASE2_DONE,{'hemoglobin-normal-range-checker':1,'lipid-profile-no
 Object.assign(PHASE2_DONE,{'compress-pdf-1mb':1,'resize-linkedin':1,'heart-rate-zone-calculator':1,'ev-charging-cost-calculator':1,'jpg-to-webp':1});
 Object.assign(PHASE2_DONE,{'responsive-design-tester-online':1,'screen-size-tester-online':1,'website-screen-resolution-tester':1,'viewport-size-checker-online':1,'tv-screen-size-calculator':1});
 Object.assign(PHASE2_DONE,{'act-score-calculator':1,'quadratic-equation-solver':1,'heic-to-png-converter':1,'solar-panel-savings-calculator':1,'pythagorean-theorem-calculator':1});
+Object.assign(PHASE2_DONE,{'monitor-test-online':1,'wbc-count-normal-range-calculator':1,'screen-test-online':1,'platelet-count-normal-range-checker':1,'keyboard-tester-online-free':1});
+Object.assign(PHASE2_DONE,{'reorder-pdf-pages-online-free':1,'add-watermark-to-pdf-online-free':1});
 
 
 /* =====================================================================
@@ -767,6 +777,7 @@ function tfhPrintResult(id,slug){
     },60);
   });
   $('tfhPrintDl').addEventListener('click',function(){
+    if(typeof TFH_REPORT!=='undefined'&&TFH_REPORT[id]){tfhDownloadReport(id);return}
     try{
       var url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
       var a=document.createElement('a');a.href=url;a.download=fname;
@@ -800,28 +811,706 @@ function resultActions(id,slug,showPrint){
    visitor what happened; View report opens the same brief in a new
    tab to save/share where blob downloads are blocked (WhatsApp and
    other in-app browsers). Copy/Share/Print carry the identical text. */
-var TFH_REPORT={};
-function tfhDownloadReport(id){
-  if(tfhStaleGuard())return;
-  var r=TFH_REPORT[id];if(!r)return;
+/* Branded PDF report — Stage 1, medical tools (16 Dec 2026).
+   ONE shared template for every medical report download: coral
+   ToolForgeHub header, tool title + link, report ID, date/time,
+   the identical brief that is on screen / Copy / Share / Print,
+   Low/High in red and Normal in green with words (never colour
+   alone), About + Contact, QR code to the tool page (link only,
+   never user data), SHA-256 checksum and page-number footer.
+   Generated in the browser with pdf-lib, lazy-loaded only when
+   Download report is tapped; nothing is uploaded. A PDF is harder
+   to change than a .txt file, NOT tamper-proof — the report says
+   so plainly.
+   LANGUAGE RULE (brief, 13 Dec): pdf-lib standard fonts are
+   Latin-only. Stage 1 serves the Latin-script languages whose
+   letters WinAnsi can really print (en es pt de fr id it nl).
+   Every other language — and any report whose text contains
+   letters WinAnsi cannot print, e.g. a name in another script —
+   keeps the complete .txt brief with a clear message, never a
+   PDF with missing letters. Script fonts are Stage 5, each
+   proven with a sample report before it goes live. */
+var TFH_PDF_LANGS={en:1,es:1,pt:1,de:1,fr:1,id:1,it:1,nl:1};
+function tfhPdfClean(s){
+  return String(s||'')
+    .replace(/✓/g,'[OK]').replace(/⚠/g,'[!]')
+    .replace(/≥/g,'>=').replace(/≤/g,'<=')
+    .replace(/→/g,'->').replace(/★/g,'*')
+    .replace(/×10⁹/g,'x10^9').replace(/×10³/g,'x10^3')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,function(ch){return '^'+ch.split('').map(function(c){return '0123456789'['⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)]}).join('')})
+    .replace(/[‘’]/g,"'").replace(/[“”]/g,'"')
+    .replace(/\t/g,'  ');
+}
+function tfhPdfEncodable(s){
+  /* WinAnsi printable range + the extra WinAnsi punctuation. */
+  for(var i=0;i<s.length;i++){
+    var c=s.charCodeAt(i);
+    if(c===10||c===13)continue;
+    if(c>=32&&c<=126)continue;
+    if(c>=160&&c<=255)continue;
+    if('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'.indexOf(s[i])>-1)continue;
+    return false;
+  }
+  return true;
+}
+function tfhPdfId(){
+  var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+  var rand='';
   try{
-    var url=URL.createObjectURL(new Blob([r.text],{type:'text/plain'}));
-    var a=document.createElement('a');a.href=url;a.download=r.filename;
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    var a=new Uint8Array(3);crypto.getRandomValues(a);
+    rand=Array.prototype.map.call(a,function(b){return b.toString(16).padStart(2,'0')}).join('').toUpperCase();
+  }catch(e){rand=Math.floor(Math.random()*16777215).toString(16).toUpperCase()}
+  return 'TFH-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+rand;
+}
+async function tfhPdfChecksum(text){
+  try{
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.digest))return '';
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    return Array.prototype.map.call(new Uint8Array(buf),function(b){
+      return b.toString(16).padStart(2,'0')}).join('').slice(0,16);
+  }catch(e){return ''}
+}
+/* --- QR code (byte mode, error level M, versions 1-9): written
+   for this template so the report needs no extra library or CDN.
+   The payload is only the tool page link. Verified by decoding
+   the generated matrix back to the URL in the build tests. --- */
+var TFH_QR_M=[null,
+ {ec:10,blocks:[[1,16]],align:[],rem:0},
+ {ec:16,blocks:[[1,28]],align:[6,18],rem:7},
+ {ec:26,blocks:[[1,44]],align:[6,22],rem:7},
+ {ec:18,blocks:[[2,32]],align:[6,26],rem:7},
+ {ec:24,blocks:[[2,43]],align:[6,30],rem:7},
+ {ec:16,blocks:[[4,27]],align:[6,34],rem:7},
+ {ec:18,blocks:[[4,31]],align:[6,22,38],rem:0},
+ {ec:22,blocks:[[2,38],[2,39]],align:[6,24,42],rem:0},
+ {ec:22,blocks:[[3,36],[2,37]],align:[6,26,46],rem:0}];
+var TFH_GF_EXP=[],TFH_GF_LOG=[];
+(function(){var x=1;for(var i=0;i<255;i++){TFH_GF_EXP[i]=x;TFH_GF_LOG[x]=i;x<<=1;if(x&256)x^=0x11d}
+ for(var j=255;j<512;j++)TFH_GF_EXP[j]=TFH_GF_EXP[j-255]})();
+function tfhGfMul(a,b){return(!a||!b)?0:TFH_GF_EXP[TFH_GF_LOG[a]+TFH_GF_LOG[b]]}
+function tfhRsGen(n){
+  var poly=[1];
+  for(var i=0;i<n;i++){
+    var next=new Array(poly.length+1).fill(0);
+    for(var j=0;j<poly.length;j++){
+      next[j]^=tfhGfMul(poly[j],TFH_GF_EXP[i]);
+      next[j+1]^=poly[j];
+    }
+    poly=next;
+  }
+  return poly; /* coefficients, lowest degree first */
+}
+function tfhRsEc(data,ecLen){
+  var gen=tfhRsGen(ecLen),res=new Array(ecLen).fill(0);
+  data.forEach(function(b){
+    var factor=b^res.shift();res.push(0);
+    if(factor)for(var i=0;i<ecLen;i++)res[i]^=tfhGfMul(gen[i],factor);
+  });
+  return res;
+}
+function tfhQrMatrix(text){
+  var bytes=Array.prototype.slice.call(new TextEncoder().encode(text));
+  var ver=0,spec=null,dataCw=0,i,j;
+  for(var v=1;v<=9;v++){
+    var dc=TFH_QR_M[v].blocks.reduce(function(a,b){return a+b[0]*b[1]},0);
+    if(4+8+bytes.length*8<=dc*8){ver=v;spec=TFH_QR_M[v];dataCw=dc;break}
+  }
+  if(!ver)return null;
+  /* data bitstream: byte mode 0100, 8-bit length (versions 1-9) */
+  var bits=[];
+  var push=function(val,len){for(var k=len-1;k>=0;k--)bits.push((val>>k)&1)};
+  push(4,4);push(bytes.length,8);
+  bytes.forEach(function(b){push(b,8)});
+  var cap=dataCw*8;
+  push(0,Math.min(4,cap-bits.length));
+  while(bits.length%8)bits.push(0);
+  var pad=[0xec,0x11],pi=0;
+  while(bits.length<cap){push(pad[pi++%2],8)}
+  var data=[];
+  for(i=0;i<bits.length;i+=8){
+    var byte=0;for(j=0;j<8;j++)byte=(byte<<1)|bits[i+j];data.push(byte);
+  }
+  /* split into blocks, EC per block, interleave */
+  var blocks=[],pos=0;
+  spec.blocks.forEach(function(g){
+    for(var n=0;n<g[0];n++){
+      var d=data.slice(pos,pos+g[1]);pos+=g[1];
+      blocks.push({data:d,ec:tfhRsEc(d,spec.ec)});
+    }
+  });
+  var codewords=[],maxLen=Math.max.apply(null,blocks.map(function(b){return b.data.length}));
+  for(i=0;i<maxLen;i++)blocks.forEach(function(b){if(i<b.data.length)codewords.push(b.data[i])});
+  for(i=0;i<spec.ec;i++)blocks.forEach(function(b){codewords.push(b.ec[i])});
+  var stream=[];
+  codewords.forEach(function(b){for(var k=7;k>=0;k--)stream.push((b>>k)&1)});
+  for(i=0;i<spec.rem;i++)stream.push(0);
+  var size=ver*4+17;
+  var mod=[],fn=[];
+  for(i=0;i<size;i++){mod.push(new Array(size).fill(0));fn.push(new Array(size).fill(false))}
+  var set=function(r,c,val){if(r>=0&&r<size&&c>=0&&c<size){mod[r][c]=val;fn[r][c]=true}};
+  var finder=function(r0,c0){
+    for(var r=-1;r<8;r++)for(var c=-1;c<8;c++){
+      var inside=r>=0&&r<7&&c>=0&&c<7;
+      var dark=inside&&(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4));
+      set(r0+r,c0+c,dark?1:0);
+    }
+  };
+  finder(0,0);finder(0,size-7);finder(size-7,0);
+  for(i=8;i<size-8;i++){set(6,i,i%2?0:1);set(i,6,i%2?0:1)}
+  spec.align.forEach(function(r){spec.align.forEach(function(c){
+    if(fn[r][c])return;
+    for(var dr=-2;dr<=2;dr++)for(var dc=-2;dc<=2;dc++)
+      set(r+dr,c+dc,(Math.max(Math.abs(dr),Math.abs(dc))!==1)?1:0);
+  })});
+  /* reserve format + version areas */
+  for(i=0;i<9;i++){if(!fn[8][i])set(8,i,0);if(!fn[i][8])set(i,8,0)}
+  for(i=0;i<8;i++){set(8,size-1-i,0);set(size-1-i,8,0)}
+  set(size-8,8,1); /* dark module */
+  if(ver>=7){
+    for(i=0;i<6;i++)for(j=0;j<3;j++){set(i,size-11+j,0);set(size-11+j,i,0)}
+  }
+  var placeData=function(mask){
+    var m=mod.map(function(row){return row.slice()}),idx=0;
+    var maskBit=function(r,c){
+      switch(mask){
+        case 0:return (r+c)%2===0;
+        case 1:return r%2===0;
+        case 2:return c%3===0;
+        case 3:return (r+c)%3===0;
+        case 4:return (Math.floor(r/2)+Math.floor(c/3))%2===0;
+        case 5:return ((r*c)%2)+((r*c)%3)===0;
+        case 6:return (((r*c)%2)+((r*c)%3))%2===0;
+        default:return (((r+c)%2)+((r*c)%3))%2===0;
+      }
+    };
+    for(var col=size-1;col>0;col-=2){
+      if(col===6)col=5;
+      for(var k=0;k<size;k++){
+        var row=((size-1-col)/2)%2===0?size-1-k:k;
+        /* upward when the column pair index is even from the right,
+           skipping the timing column — standard zigzag */
+        var pairIndex=(col>6)?(size-1-col)/2:(size-col)/2;
+        row=(pairIndex%2===0)?size-1-k:k;
+        for(var dc=0;dc<2;dc++){
+          var c=col-dc;
+          if(!fn[row][c]){
+            var bit=idx<stream.length?stream[idx++]:0;
+            if(maskBit(row,c))bit^=1;
+            m[row][c]=bit;
+          }
+        }
+      }
+    }
+    /* format information: EC level M indicator 00 + mask, BCH, xor */
+    var fmtData=mask,fmt=fmtData<<10,gen=0x537;
+    for(var b=14;b>=10;b--)if(fmt&(1<<b))fmt^=gen<<(b-10);
+    var fmtBits=((fmtData<<10)|fmt)^0x5412;
+    var fbit=function(n){return (fmtBits>>n)&1};
+    var coords1=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    coords1.forEach(function(rc,n){m[rc[0]][rc[1]]=fbit(14-n)});
+    for(var n2=0;n2<7;n2++)m[size-1-n2][8]=fbit(14-n2);
+    for(var n3=0;n3<8;n3++)m[8][size-8+n3]=fbit(7-n3);
+    m[size-8][8]=1;
+    if(ver>=7){
+      var vbits=ver<<12,rem=vbits;
+      for(var b2=17;b2>=12;b2--)if(rem&(1<<b2))rem^=0x1f25<<(b2-12);
+      var vinfo=vbits|rem;
+      for(var n4=0;n4<18;n4++){
+        var bit2=(vinfo>>n4)&1;
+        m[Math.floor(n4/3)][size-11+(n4%3)]=bit2;
+        m[size-11+(n4%3)][Math.floor(n4/3)]=bit2;
+      }
+    }
+    return m;
+  };
+  var penalty=function(m){
+    var score=0,r,c,run,last;
+    var lines=[];
+    for(r=0;r<size;r++)lines.push(m[r]);
+    for(c=0;c<size;c++){var col=[];for(r=0;r<size;r++)col.push(m[r][c]);lines.push(col)}
+    lines.forEach(function(line){
+      run=1;last=line[0];
+      for(var k=1;k<=size;k++){
+        if(k<size&&line[k]===last)run++;
+        else{if(run>=5)score+=3+(run-5);run=1;last=line[k]}
+      }
+      for(var k2=0;k2+11<=size;k2++){
+        var s=line.slice(k2,k2+11).join('');
+        if(s==='10111010000'||s==='00001011101')score+=40;
+      }
+    });
+    for(r=0;r<size-1;r++)for(c=0;c<size-1;c++)
+      if(m[r][c]===m[r][c+1]&&m[r][c]===m[r+1][c]&&m[r][c]===m[r+1][c+1])score+=3;
+    var dark=0;m.forEach(function(row){row.forEach(function(v){dark+=v})});
+    var pct=dark*100/(size*size);
+    score+=Math.floor(Math.abs(pct-50)/5)*10;
+    return score;
+  };
+  var best=null,bestScore=Infinity;
+  for(var mask=0;mask<8;mask++){
+    var cand=placeData(mask),sc=penalty(cand);
+    if(sc<bestScore){bestScore=sc;best=cand}
+  }
+  return best;
+}
+/* Parse the medical brief into structured pieces for the visual
+   template. Structured data from the shared runner (r.pdf) is
+   preferred; older custom tools (CBC, BP, sugar...) are parsed
+   from the same brief text that Copy/Share/Print use, so the PDF
+   always matches the on-screen brief. */
+function tfhPdfNum(s){
+  var m=String(s||'').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/);
+  return m?parseFloat(m[0]):null;
+}
+function tfhPdfParseBrief(clean,r){
+  if(r&&r.pdf&&r.pdf.rows&&r.pdf.rows.length){
+    var d=r.pdf,cl=tfhPdfClean;
+    return {title:cl(d.title),url:'https://xain1818.github.io/khansaab/'+d.slug+'/',
+      name:cl(d.name),date:d.date,extra:(d.extra||[]).map(cl),summary:cl(d.summary),
+      counts:d.counts,rows:d.rows.map(function(x){
+        return {name:cl(x.name),value:cl(x.value),conv:cl(x.conv||''),rangeText:cl(x.rangeText),
+          status:x.status,statusWord:cl(x.statusWord),cat:cl(x.cat||''),
+          why:cl(x.why||''),v:x.v,lo:x.lo,hi:x.hi};}),
+      urgent:cl(d.urgent||''),notes:(d.notes||[]).filter(Boolean).map(cl),
+      source:cl(d.source||''),disclaimer:cl(d.disclaimer||'')};
+  }
+  var lines=clean.split('\n');
+  var title=(lines[0]||'ToolForgeHub').replace(/^ToolForgeHub\s*[—-]\s*/,'');
+  var url=(lines[1]&&/^https?:\/\//.test(lines[1]))?lines[1]:'https://xain1818.github.io/khansaab/';
+  var body=lines.slice(2),meta=[],summary='',rows=[],notes=[],urgent='',
+      source='',disclaimer='',seenSummary=false,tail=[];
+  var sumP=T('summaryLabel')+':',rangeP=T('typicalRange')+':',
+      explP=T('explanationLabel')+':';
+  body.forEach(function(raw){
+    var ln=raw.trim();
+    if(!ln)return;
+    if(ln.indexOf(T('generatedWith'))===0)return;
+    if(!seenSummary&&ln.indexOf(sumP)===0){summary=ln.slice(sumP.length).trim();seenSummary=true;return}
+    if(!seenSummary){meta.push(ln);return}
+    var isRow=/ — \[(?:!|OK)\] /.test(ln);
+    if(isRow){
+      var ci=ln.indexOf(': '),name=ci>0?ln.slice(0,ci):ln,
+          rest=ci>0?ln.slice(ci+2):'';
+      var dash=rest.indexOf(' — '),value=dash>0?rest.slice(0,dash):rest,
+          after=dash>0?rest.slice(dash+3):'';
+      var parts=after.split(' · '),statusWord=parts[0]||'',cat='',rangeText='';
+      parts.slice(1).forEach(function(p){
+        if(p.indexOf(rangeP)===0)rangeText=p.slice(rangeP.length).trim();
+        else if(p)cat=p;
+      });
+      var conv='',cm=value.match(/^(.*?)\s*\(=\s*(.*?)\)\s*$/);
+      if(cm){value=cm[1];conv='= '+cm[2]}
+      var v=tfhPdfNum(value),nums=(rangeText.replace(/,/g,'').match(/-?\d+(?:\.\d+)?/g)||[])
+        .map(parseFloat),lo=null,hi=null;
+      if(nums.length>=2){lo=nums[0];hi=nums[1]}
+      else if(nums.length===1){
+        if(/^[<≤]/.test(rangeText)){lo=0;hi=nums[0]}
+        else{lo=nums[0];hi=nums[0]*1.5}
+      }
+      var status=statusWord.indexOf('[OK]')>-1?'Normal':
+        (statusWord.indexOf(T('lowLabel'))>-1||(v!==null&&lo!==null&&v<lo)?'Low':
+        (statusWord.indexOf(T('highLabel'))>-1||(v!==null&&hi!==null&&v>hi)?'High':'Unknown'));
+      rows.push({name:name,value:value,conv:conv,rangeText:rangeText,
+        status:status,statusWord:statusWord,cat:cat,why:'',v:v,lo:lo,hi:hi});
+      return;
+    }
+    if(/^\s{2,}/.test(raw)&&rows.length){
+      var ex=ln.indexOf(explP)===0?ln.slice(explP.length).trim():ln;
+      rows[rows.length-1].why=(rows[rows.length-1].why+' '+ex).trim();
+      return;
+    }
+    if(ln.indexOf('[!]')===0&&!urgent){urgent=ln;return}
+    tail.push(ln);
+  });
+  /* Tail order in the brief: notes/next-step, source, disclaimer. */
+  if(tail.length>=2){disclaimer=tail.pop();source=tail.pop();notes=tail}
+  else if(tail.length===1){disclaimer=tail[0]}
+  var name='',date='',extra=[];
+  meta.forEach(function(m){
+    if(m.indexOf(T('nameLabel')+':')===0)name=m.slice(T('nameLabel').length+1).trim();
+    else if(m.indexOf(T('dateLabel')+':')===0)date=m.slice(T('dateLabel').length+1).trim();
+    else extra.push(m);
+  });
+  var within=rows.filter(function(x){return x.status==='Normal'}).length;
+  return {title:title,url:url,name:name,date:date,extra:extra,summary:summary,
+    counts:{checked:rows.length,within:within,outside:rows.length-within},
+    rows:rows,urgent:urgent,notes:notes,source:source,disclaimer:disclaimer};
+}
+async function tfhMakePdfReport(r){
+  /* r: {text, filename, pdf?} — the complete medical brief.
+     Visual template v2 (Zain, 16 Dec 2026): graphics first,
+     minimal text — one-glance status banner, stat tiles, a clean
+     results TABLE with range bars and status chips, explanation
+     cards, and caution / disclaimer in their own separate boxes.
+     Returns {blob, filename} or null when this report must stay .txt. */
+  if(!TFH_PDF_LANGS[CUR_LANG])return null;
+  var clean=tfhPdfClean(r.text);
+  var ui=function(k){return tfhPdfClean(T(k))};
+  var extra=[ui('pdfAbout'),ui('pdfContact'),ui('verifyTitle'),ui('verifyStep1'),ui('verifyStep2'),ui('verifyStep3'),ui('verifyMatchNote')];
+  if(!tfhPdfEncodable(clean)||!tfhPdfEncodable(extra.join(' ')))return null;
+  await ensurePdfLib();
+  var d=tfhPdfParseBrief(clean,r);
+  var reportId=tfhPdfId();
+  var checksum=await tfhPdfChecksum(r.text);
+  var now=new Date();
+  var stamp=now.toLocaleString(CUR_LANG==='en'?'en-GB':CUR_LANG,
+    {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  var doc=await PDFLib.PDFDocument.create();
+  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+  var bold=await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  var C={
+    coral:PDFLib.rgb(0.85,0.36,0.18),coralD:PDFLib.rgb(0.72,0.28,0.13),
+    plum:PDFLib.rgb(0.42,0.25,0.50),plumD:PDFLib.rgb(0.32,0.18,0.40),
+    ink:PDFLib.rgb(0.13,0.14,0.17),muted:PDFLib.rgb(0.40,0.43,0.48),
+    red:PDFLib.rgb(0.72,0.10,0.10),redBg:PDFLib.rgb(0.98,0.91,0.90),
+    green:PDFLib.rgb(0.07,0.44,0.21),greenBg:PDFLib.rgb(0.89,0.95,0.90),
+    amber:PDFLib.rgb(0.62,0.38,0.04),amberBg:PDFLib.rgb(0.99,0.95,0.86),
+    card:PDFLib.rgb(0.97,0.96,0.95),rowAlt:PDFLib.rgb(0.96,0.94,0.97),
+    line:PDFLib.rgb(0.87,0.85,0.83),white:PDFLib.rgb(1,1,1),
+    track:PDFLib.rgb(0.90,0.89,0.88),zone:PDFLib.rgb(0.55,0.80,0.60)};
+  var W=595.28,H=841.89,M=42,CW=W-M*2;
+  var pages=[],page=null,y=0;
+  function newPage(){
+    page=doc.addPage([W,H]);pages.push(page);
+    page.drawRectangle({x:0,y:H-58,width:W,height:58,color:C.coral});
+    /* Logo mark: white disc, coral tick. */
+    page.drawCircle({x:M+13,y:H-29,size:13,color:C.white});
+    page.drawLine({start:{x:M+7,y:H-29},end:{x:M+11.5,y:H-34},thickness:2.6,color:C.coral});
+    page.drawLine({start:{x:M+11.5,y:H-34},end:{x:M+19.5,y:H-23},thickness:2.6,color:C.coral});
+    page.drawText('ToolForgeHub',{x:M+34,y:H-36,size:19,font:bold,color:C.white});
+    var rt=ui('pdfReportTitle').toUpperCase();
+    page.drawText(rt,{x:W-M-bold.widthOfTextAtSize(rt,10),y:H-34,size:10,font:bold,color:PDFLib.rgb(1,0.90,0.84)});
+    /* Medical category accent strip (coral brand kept). */
+    page.drawRectangle({x:0,y:H-63,width:W,height:5,color:C.plum});
+    y=H-88;
+  }
+  function ensure(h){if(y-h<54)newPage()}
+  function wrap(text,f,size,maxW){
+    var words=String(text||'').split(/\s+/).filter(Boolean),out=[],cur='';
+    words.forEach(function(w){
+      var trial=cur?cur+' '+w:w;
+      if(f.widthOfTextAtSize(trial,size)>maxW&&cur){out.push(cur);cur=w}
+      else cur=trial;
+      while(f.widthOfTextAtSize(cur,size)>maxW&&cur.length>1){
+        var cut=cur.length-1;
+        while(cut>1&&f.widthOfTextAtSize(cur.slice(0,cut),size)>maxW)cut--;
+        out.push(cur.slice(0,cut));cur=cur.slice(cut);
+      }
+    });
+    if(cur||!out.length)out.push(cur);
+    return out;
+  }
+  function text(str,x,yy,f,size,color){page.drawText(String(str),{x:x,y:yy,size:size,font:f,color:color||C.ink})}
+  function para(str,x,yy,f,size,color,maxW,lh){
+    wrap(str,f,size,maxW).forEach(function(ln){text(ln,x,yy,f,size,color);yy-=lh});
+    return yy;
+  }
+  function statusIcon(cx,cy,ok,rad,col,sym){
+    page.drawCircle({x:cx,y:cy,size:rad,color:col||(ok?C.green:C.red)});
+    if(ok){
+      page.drawLine({start:{x:cx-rad*0.45,y:cy},end:{x:cx-rad*0.12,y:cy-rad*0.42},thickness:2.2,color:C.white});
+      page.drawLine({start:{x:cx-rad*0.12,y:cy-rad*0.42},end:{x:cx+rad*0.5,y:cy+rad*0.45},thickness:2.2,color:C.white});
+    }else{
+      var sg=sym||'!';text(sg,cx-bold.widthOfTextAtSize(sg,rad*1.25)/2,cy-rad*0.45,bold,rad*1.25,C.white);
+    }
+  }
+  function chip(x,yy,label,ok){
+    var w=bold.widthOfTextAtSize(label,9.5)+22;
+    page.drawRectangle({x:x,y:yy-5,width:w,height:19,color:ok?C.greenBg:C.redBg,
+      borderColor:ok?C.green:C.red,borderWidth:0.8});
+    text(label,x+11,yy,bold,9.5,ok?C.green:C.red);
+    return w;
+  }
+  function rangeBar(x,yy,w,row){
+    if(row.v===null||row.v===undefined||row.lo===null||row.hi===null||row.lo===undefined||row.hi===undefined)return;
+    var lo=row.lo,hi=row.hi,span=(hi-lo)||Math.abs(hi)||1;
+    var min=lo-span*0.65,max=hi+span*0.65;
+    var px=function(v){return x+Math.max(0,Math.min(1,(v-min)/(max-min)))*w};
+    page.drawRectangle({x:x,y:yy,width:w,height:7,color:C.track});
+    page.drawRectangle({x:px(lo),y:yy,width:Math.max(2,px(hi)-px(lo)),height:7,color:C.zone});
+    var mx=px(row.v),ok=row.status==='Normal';
+    page.drawLine({start:{x:mx,y:yy-3.5},end:{x:mx,y:yy+10.5},thickness:2.4,color:ok?C.green:C.red});
+    page.drawCircle({x:mx,y:yy+3.5,size:4.2,color:ok?C.green:C.red,borderColor:C.white,borderWidth:1.2});
+    text(tfhPdfClean(String(lo)),px(lo)-6,yy-11,font,7,C.muted);
+    var hiS=tfhPdfClean(String(hi));
+    text(hiS,px(hi)-font.widthOfTextAtSize(hiS,7)/2,yy-11,font,7,C.muted);
+  }
+  newPage();
+  /* Title block */
+  y=para(d.title,M,y,bold,17,C.ink,CW,21)-1;
+  text(d.url,M,y,font,9,C.muted);y-=14;
+  /* Meta card: name / date / report ID (+ sex, age) */
+  var metaItems=[[ui('nameLabel'),d.name||ui('nameNotGiven')],
+                 [ui('dateLabel'),d.date||stamp]];
+  (d.extra||[]).forEach(function(e){
+    var i=e.indexOf(':');if(i>0)metaItems.push([e.slice(0,i),e.slice(i+1).trim()]);
+  });
+  metaItems.push([ui('reportIdLabel'),reportId]);
+  ensure(52);
+  page.drawRectangle({x:M,y:y-38,width:CW,height:46,color:C.card,borderColor:C.line,borderWidth:0.7});
+  var colW=CW/metaItems.length;
+  metaItems.forEach(function(it,i){
+    var x=M+14+i*colW;
+    text(it[0].toUpperCase(),x,y-4,bold,7.5,C.plum);
+    var val=String(it[1]),vs=10.5;
+    while(vs>7.5&&bold.widthOfTextAtSize(val,vs)>colW-20)vs-=0.5;
+    while(val.length>4&&bold.widthOfTextAtSize(val,vs)>colW-20)val=val.slice(0,-1);
+    text(val,x,y-20,bold,vs,C.ink);
+  });
+  y-=54;
+  /* One-glance summary banner + stat tiles */
+  var counts=d.counts||{checked:d.rows.length,within:0,outside:0};
+  var allOk=counts.outside===0;
+  ensure(84);
+  page.drawRectangle({x:M,y:y-68,width:CW,height:76,color:allOk?C.greenBg:C.redBg,
+    borderColor:allOk?C.green:C.red,borderWidth:1.1});
+  statusIcon(M+34,y-32,allOk,17);
+  var head=allOk?('[OK] '+counts.within+' / '+counts.checked+' '+ui('withinRange').toLowerCase())
+                :('[!] '+counts.outside+' / '+counts.checked+' '+ui('outsideRange').toLowerCase());
+  para(head,M+64,y-20,bold,15.5,allOk?C.green:C.red,CW-210,19);
+  if(d.summary)para(d.summary,M+64,y-52,font,9,C.ink,CW-210,12);
+  /* Stat tiles, right side of banner */
+  var tiles=[[counts.checked,ui('valuesChecked'),C.plum],
+             [counts.within,ui('withinRange'),C.green],
+             [counts.outside,ui('outsideRange'),C.red]];
+  tiles.forEach(function(t,i){
+    var tx=W-M-138+i*46;
+    page.drawRectangle({x:tx,y:y-60,width:42,height:52,color:C.white,borderColor:C.line,borderWidth:0.7});
+    page.drawRectangle({x:tx,y:y-12,width:42,height:4,color:t[2]});
+    var n=String(t[0]);
+    text(n,tx+21-bold.widthOfTextAtSize(n,17)/2,y-36,bold,17,t[2]);
+    wrap(t[1],font,6.3,38).slice(0,2).forEach(function(ln,j){
+      text(ln,tx+21-font.widthOfTextAtSize(ln,6.3)/2,y-47-j*7.5,font,6.3,C.muted);
+    });
+  });
+  y-=86;
+  /* Results table */
+  var colX=[M,M+168,M+292,M+408],colW2=[160,116,108,103];
+  function tableHead(){
+    ensure(30);
+    page.drawRectangle({x:M,y:y-20,width:CW,height:26,color:C.plumD});
+    [ui('catMedicalTests'),ui('yourValue'),ui('typicalRange'),ui('statusLabel')]
+      .forEach(function(h,i){text(h.toUpperCase(),colX[i]+10,y-12,bold,8,C.white)});
+    y-=26;
+  }
+  tableHead();
+  d.rows.forEach(function(row,idx){
+    var ok=row.status==='Normal',rowH=62;
+    if(y-rowH<54){newPage();tableHead()}
+    if(idx%2===1)page.drawRectangle({x:M,y:y-rowH,width:CW,height:rowH,color:C.rowAlt});
+    page.drawRectangle({x:M,y:y-rowH,width:4,height:rowH,color:ok?C.green:C.red});
+    page.drawLine({start:{x:M,y:y-rowH},end:{x:W-M,y:y-rowH},thickness:0.6,color:C.line});
+    var nameLines=wrap(row.name,bold,10.5,colW2[0]-16);
+    nameLines.slice(0,2).forEach(function(ln,i){text(ln,colX[0]+12,y-16-i*12,bold,10.5,C.ink)});
+    if(row.cat&&nameLines.length<2)para(row.cat,colX[0]+12,y-29,font,8,C.muted,colW2[0]-16,10);
+    para(row.value,colX[1]+10,y-16,bold,12,ok?C.green:C.red,colW2[1]-14,14);
+    if(row.conv)para(row.conv,colX[1]+10,y-29,font,8,C.muted,colW2[1]-14,10);
+    para(row.rangeText,colX[2]+10,y-16,font,10,C.ink,colW2[2]-14,13);
+    chip(colX[3]+8,y-18,row.statusWord,ok);
+    rangeBar(colX[0]+12,y-46,270,row);
+    y-=rowH;
+  });
+  y-=10;
+  /* Explanation cards */
+  var withWhy=d.rows.filter(function(r){return r.why});
+  if(withWhy.length){
+    ensure(26);
+    text(ui('explanationLabel').toUpperCase(),M,y,bold,10,C.plum);y-=8;
+    page.drawLine({start:{x:M,y:y},end:{x:W-M,y:y},thickness:1.4,color:C.plum});y-=14;
+    withWhy.forEach(function(row){
+      var ok=row.status==='Normal';
+      var lines=wrap(row.why,font,9.5,CW-56),cardH=Math.max(52,lines.length*13+38);
+      ensure(cardH+8);
+      page.drawRectangle({x:M,y:y-cardH+12,width:CW,height:cardH,color:C.card,
+        borderColor:C.line,borderWidth:0.7});
+      page.drawRectangle({x:M,y:y-cardH+12,width:4,height:cardH,color:ok?C.green:C.red});
+      statusIcon(M+22,y-8,ok,9);
+      text(row.name,M+40,y-12,bold,10,C.ink);
+      var yy=y-28;
+      lines.forEach(function(ln){text(ln,M+40,yy,font,9.5,C.ink);yy-=13});
+      y-=cardH+6;
+    });
+    y-=4;
+  }
+  /* Notes / next step — amber box, separate */
+  (d.notes||[]).forEach(function(note){
+    var lines=wrap(note,font,9.5,CW-52),h=lines.length*13+20;
+    ensure(h+8);
+    page.drawRectangle({x:M,y:y-h+12,width:CW,height:h,color:C.amberBg,
+      borderColor:C.amber,borderWidth:0.9});
+    statusIcon(M+22,y-8,false,9,C.amber);
+    var yy=y-12;
+    lines.forEach(function(ln){text(ln,M+40,yy,font,9.5,C.ink);yy-=13});
+    y-=h+8;
+  });
+  /* Caution / urgent — its own red box, never mixed into body */
+  if(d.urgent){
+    var uText=d.urgent.replace(/^\[!\]\s*/,'');
+    var ulines=wrap(uText,bold,10,CW-56),uh=ulines.length*14+22;
+    ensure(uh+8);
+    page.drawRectangle({x:M,y:y-uh+12,width:CW,height:uh,color:C.redBg,
+      borderColor:C.red,borderWidth:1.3});
+    statusIcon(M+24,y-10,false,12);
+    var uy=y-14;
+    ulines.forEach(function(ln){text(ln,M+46,uy,bold,10,C.red);uy-=14});
+    y-=uh+10;
+  }
+  /* Source — small separate strip */
+  if(d.source){
+    var slines=wrap(d.source,font,8.5,CW-28),sh=slines.length*11.5+16;
+    ensure(sh+8);
+    page.drawRectangle({x:M,y:y-sh+12,width:CW,height:sh,color:C.white,
+      borderColor:C.line,borderWidth:0.7});
+    page.drawRectangle({x:M,y:y-sh+12,width:4,height:sh,color:C.plum});
+    var sy=y-10;
+    slines.forEach(function(ln){text(ln,M+14,sy,font,8.5,C.muted);sy-=11.5});
+    y-=sh+8;
+  }
+  /* Disclaimer — its own clearly boxed section */
+  if(d.disclaimer){
+    var dlines=wrap(d.disclaimer,font,9,CW-56),dh=dlines.length*12.5+22;
+    ensure(dh+8);
+    page.drawRectangle({x:M,y:y-dh+12,width:CW,height:dh,color:C.card,
+      borderColor:C.plum,borderWidth:1.1});
+    statusIcon(M+24,y-10,false,10,C.plum,'i');
+    var dy=y-14;
+    dlines.forEach(function(ln){text(ln,M+44,dy,font,9,C.ink);dy-=12.5});
+    y-=dh+12;
+  }
+  /* Verify-this-report card: QR opens the verify page with only the
+     report ID + checksum (no personal/health data). Honest wording:
+     MATCH = text unchanged since checksum; never tamper-proof. */
+  var verifyUrl=d.url.replace(/[^/]+\/$/,'')+'verify-report/?id='+reportId+
+    (checksum?'&c='+checksum:'');
+  var qr=tfhQrMatrix(verifyUrl),qrCell=1.85;
+  var qrSize=qr?qr.length*qrCell:0,cardH2=Math.max(142,qrSize+30);
+  ensure(cardH2+10);
+  page.drawRectangle({x:M,y:y-cardH2+12,width:CW,height:cardH2,color:C.card,
+    borderColor:C.line,borderWidth:0.7});
+  page.drawRectangle({x:M,y:y+8,width:CW,height:4,color:C.coral});
+  var tx2=M+16;
+  if(qr){
+    var qx=M+16,qy=y-cardH2+26;
+    page.drawRectangle({x:qx-6,y:qy-6,width:qrSize+12,height:qrSize+12,color:C.white});
+    qr.forEach(function(row,rr){row.forEach(function(v,cc){
+      if(v)page.drawRectangle({x:qx+cc*qrCell,y:qy+qrSize-(rr+1)*qrCell,
+        width:qrCell,height:qrCell,color:C.ink});
+    })});
+    tx2=qx+qrSize+22;
+  }
+  var tw=W-M-tx2-14,ty=y-12;
+  statusIcon(tx2+9,ty-3,true,9,C.green,'ok');
+  text(extra[2],tx2+24,ty,bold,12.5,C.ink);ty-=17;
+  ty=para('1. '+extra[3],tx2,ty,font,8.8,C.ink,tw,11)-1;
+  ty=para('2. '+extra[4],tx2,ty,font,8.8,C.ink,tw,11)-1;
+  ty=para('3. '+extra[5],tx2,ty,font,8.8,C.ink,tw,11)-3;
+  ty=para(ui('reportIdLabel')+': '+reportId+(checksum?'   ·   '+ui('checksumLabel')+': '+checksum:''),
+    tx2,ty,bold,8.5,C.plumD,tw,11)-2;
+  ty=para(verifyUrl,tx2,ty,font,7.8,C.muted,tw,10)-2;
+  ty=para(extra[6],tx2,ty,font,8,C.muted,tw,10.5);
+  y-=cardH2+10;
+  /* Generated / tamper-evidence note, small and honest */
+  ensure(8);
+  para(ui('generatedOn').replace('{datetime}',stamp),M,y,font,8,C.muted,CW,10.5);
+  pages.forEach(function(pg,idx){
+    pg.drawLine({start:{x:M,y:40},end:{x:W-M,y:40},thickness:0.7,color:C.line});
+    var foot='ToolForgeHub · '+d.title+' · '+reportId;
+    pg.drawText(foot.slice(0,88),{x:M,y:27,size:8.5,font:font,color:C.muted});
+    var pn=(idx+1)+' / '+pages.length;
+    pg.drawText(pn,{x:W-M-font.widthOfTextAtSize(pn,8.5),y:27,
+      size:8.5,font:font,color:C.muted});
+  });
+  doc.setTitle(d.title+' — ToolForgeHub '+ui('pdfReportTitle'));
+  doc.setAuthor('ToolForgeHub');
+  doc.setSubject(reportId);
+  var bytes=await doc.save();
+  return {blob:new Blob([bytes],{type:'application/pdf'}),
+          filename:r.filename.replace(/\.txt$/i,'')+'.pdf',
+          reportId:reportId};
+}
+/* Verify-report page (16 Dec 2026, Zain): reports are made on the
+   visitor's device with no server/database, so verification honestly
+   recomputes the SHA-256 checksum from the pasted report text and
+   compares it with the checksum printed on the PDF. MATCH = text
+   unchanged since checksum was made; it never proves who made it. */
+function tfhVerifyPrefill(){
+  try{var q=new URLSearchParams(location.search);
+    if(q.get('id')&&$('verifyId'))$('verifyId').value=q.get('id');
+    if(q.get('c')&&$('verifyChecksum'))$('verifyChecksum').value=q.get('c');
   }catch(e){}
-  tfhToast(r.msg,5000);
 }
-function tfhViewReport(id){
+function tfhVerifyClear(){
+  ['verifyId','verifyChecksum','verifyText'].forEach(function(id){if($(id))$(id).value=''});
+  var r=$('verifyResult');if(r){r.className='verifyResult';r.textContent=''}
+}
+async function tfhVerifyReport(){
+  var out=$('verifyResult'),txt=($('verifyText')||{}).value||'',
+      want=(($('verifyChecksum')||{}).value||'').trim().toLowerCase();
+  function show(ok,head,note){out.className='verifyResult '+(ok?'ok':'bad');
+    out.textContent='';var b=document.createElement('span');
+    b.textContent=(ok?'\u2713 ':'[!] ')+head;out.appendChild(b);
+    var sm=document.createElement('small');sm.textContent=note;out.appendChild(sm);}
+  if(!txt.trim()||!want){show(false,T('verifyNeed'),T('verifyPrivacy'));return}
+  var got=await tfhPdfChecksum(txt);
+  if(got&&got===want)show(true,T('verifyMatch'),T('verifyMatchNote'));
+  else show(false,T('verifyNoMatch'),T('verifyNoMatchNote'));
+}
+function tfhSaveBlob(blob,filename){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+
+var TFH_REPORT={};
+async function tfhDownloadReport(id){
   if(tfhStaleGuard())return;
   var r=TFH_REPORT[id];if(!r)return;
-  try{
-    var url=URL.createObjectURL(new Blob([r.text],{type:'text/plain'}));
-    var w=window.open(url,'_blank');
-    if(!w)tfhToast(r.msg,5000);
-    setTimeout(function(){URL.revokeObjectURL(url)},60000);
-  }catch(e){tfhToast(r.msg,5000)}
+  if(TFH_PDF_LANGS[CUR_LANG]){
+    tfhToast(T('pdfMaking'),4000);
+    try{
+      var pdf=await tfhMakePdfReport(r);
+      if(pdf){tfhSaveBlob(pdf.blob,pdf.filename);tfhToast(r.msg,5000);return}
+    }catch(e){
+      tfhSaveBlob(new Blob([r.text],{type:'text/plain'}),r.filename);
+      tfhToast(T('pdfFailed'),7000);return;
+    }
+  }
+  /* Language/script not proven for PDF yet: complete .txt brief,
+     clear message, never missing letters. */
+  tfhSaveBlob(new Blob([r.text],{type:'text/plain'}),r.filename);
+  tfhToast(T('pdfFallback'),8000);
 }
+async function tfhViewReport(id){
+  if(tfhStaleGuard())return;
+  var r=TFH_REPORT[id];if(!r)return;
+  var w=null;
+  try{w=window.open('','_blank')}catch(e){}
+  var blob=null,isPdf=false;
+  if(TFH_PDF_LANGS[CUR_LANG]){
+    try{var pdf=await tfhMakePdfReport(r);
+      if(pdf){blob=pdf.blob;isPdf=true}}catch(e){}
+  }
+  if(!blob)blob=new Blob([r.text],{type:'text/plain'});
+  var url=URL.createObjectURL(blob);
+  if(w){try{w.location.href=url}catch(e){w=null}}
+  if(!w){
+    tfhSaveBlob(blob,isPdf?r.filename.replace(/\.txt$/i,'')+'.pdf':r.filename);
+    tfhToast(isPdf?r.msg:T('pdfFallback'),8000);
+  }else if(!isPdf)tfhToast(T('pdfFallback'),8000);
+  setTimeout(function(){URL.revokeObjectURL(url)},60000);
+}
+/* The main Download button on a medical tool must give the same
+   branded PDF as the Download report button, not the raw .txt
+   blob the run stored for it. */
+document.addEventListener('click',function(e){
+  var d=e.target&&e.target.closest?e.target.closest('#dlBtn'):null;
+  if(!d)return;
+  if(typeof cur!=='undefined'&&cur&&TFH_REPORT[cur.id]
+     &&typeof SharedUtils!=='undefined'&&SharedUtils._resultLive){
+    e.preventDefault();tfhDownloadReport(cur.id);
+  }
+},true);
 
 /* Shared medical report template (13 Dec 2026): ONE name/date block,
    status chip, range bar, brief builder and report buttons for CBC,
@@ -887,9 +1576,23 @@ function tfhMedReportButtons(id){
    only, never a diagnosis; manual entry only — medical report OCR
    upload stays staged in the queue, not shipped half-working. */
 function tfhMedParse(raw){
-  var s=String(raw||'').trim();if(!s)return null;
-  if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
-  else if(/^-?\d+,\d+$/.test(s))s=s.replace(',','.');
+  /* ONE numeric parser for every medical input (15 Dec 2026, Hacker
+     F6): decimal comma (5,5) and decimal point (5.5) both accepted;
+     when both appear the LAST one is the decimal separator and the
+     other is a thousands separator (1,234.5 and 1.234,5); a lone
+     comma grouping thousands (250,000 platelets) stays thousands.
+     Anything else (letters, 5,5,5, 1e3) is NaN -> format message,
+     never a guessed value. */
+  var s=String(raw||'').trim().replace(/[\s\u00a0]/g,'');if(!s)return null;
+  var hasDot=s.indexOf('.')>=0,hasComma=s.indexOf(',')>=0;
+  if(hasDot&&hasComma){
+    if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');
+    else s=s.replace(/,/g,'');
+  }else if(hasComma){
+    if(/^-?\d{1,3}(,\d{3})+$/.test(s))s=s.replace(/,/g,'');
+    else s=s.replace(',','.');
+  }
+  if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;
   var v=Number(s);return isFinite(v)?v:NaN;
 }
 function tfhMedFmt(v){
@@ -930,17 +1633,19 @@ function tfhMedRangeControls(mod){
   return h+'<div id="'+p+'Out"></div>';
 }
 function tfhMedUnitChange(mod,id,sel){
+  /* Hacker F1 (15 Dec 2026, HIGH): the unit selector DECLARES the
+     unit of the number as typed from the report — it must NEVER
+     rewrite that number. Auto-converting on change silently turned
+     "5.5 then pick mmol/L" into 0.3 mmol/L and "135 then pick g/L"
+     into 1350 g/L. Conversion happens once, at run time, from the
+     entered value + selected unit, and both are shown. Only the
+     placeholder example follows the selected unit. */
   var cfg=mod.cfg;
   if(!mod.state)mod.state={units:{}};
   var f=null;cfg.fields.forEach(function(x){if(x.id===id)f=x});
   if(!f||!sel)return;
-  var next=parseInt(sel.value,10)||0,prev=mod.state.units[id]||0;
-  if(next===prev)return;
-  var inp=$(id),v=tfhMedParse(inp?inp.value:'');
-  if(v!==null&&!isNaN(v)&&v>0){
-    var out=(v*f.units[prev][1])/f.units[next][1];
-    inp.value=String(Math.round(out*1000)/1000);
-  }
+  var next=parseInt(sel.value,10)||0;
+  var inp=$(id);
   if(inp)inp.placeholder=f.units[next][2];
   mod.state.units[id]=next;
 }
@@ -1112,10 +1817,214 @@ function tfhMedRangeRun(mod,files,U){
   $(p+'Out').innerHTML=html;
   TFH_RESULT_TEXT[cfg.id]=text;
   var fname=tfhMedFileName(cfg.fileBase,person.name,person.date);
-  TFH_REPORT[cfg.id]={text:text,filename:fname,msg:T('reportDownloaded')};
+  TFH_REPORT[cfg.id]={text:text,filename:fname,msg:T('reportDownloaded'),
+    pdf:{title:cfg.title,slug:cfg.slug,name:person.name,date:person.date,extra:extra,
+      summary:summary,counts:{checked:rows.length,within:normal,outside:outside},
+      rows:rows.map(function(r){return {name:r.name,
+        value:tfhMedFmt(r.entered)+' '+r.unit,
+        conv:r.unit!==r.stdUnit?'= '+tfhMedFmt(r.v)+' '+r.stdUnit:'',
+        rangeText:r.rangeText,status:r.status,statusWord:tfhStatusWord(r.status),
+        cat:r.cat||'',why:r.why,v:r.v,lo:r.bar[0],hi:r.bar[1]}}),
+      urgent:urgent,notes:[panelWarn,cfg.nextStep!=null?L[cfg.nextStep]:''],
+      source:L[cfg.source],disclaimer:L[cfg.disclaimer]}};
   U.done(new Blob([text],{type:'text/plain'}),fname,L[cfg.done]);
   $('status').textContent=L[cfg.done];
   var d=$('dlBtn');if(d)d.textContent=T('downloadReport');
+}
+/* Shared display-pattern engine (16 Dec 2026, Batch 5): ONE controls/
+   run implementation for monitor test online + screen test online.
+   Fullscreen patterns with prev/next/swatches, keyboard + tap, honest
+   blocked-fullscreen warning (bold alert box + toast, stays visible),
+   motion pattern pausable and paused first under reduced-motion,
+   summary brief identical for copy/share/print. Visual check only —
+   never a calibration or millisecond claim. Strings via module L(). */
+function tfhDispInner(kind){
+  var i,h='';
+  if(kind==='blacklevel'||kind==='whitelevel'){
+    var base=kind==='blacklevel'?0:255,dir=kind==='blacklevel'?1:-1;
+    h='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%;padding:22px;box-sizing:border-box">';
+    for(i=0;i<12;i++){var v=base+dir*i*4;h+='<div style="background:rgb('+v+','+v+','+v+');border-radius:8px"></div>'}
+    return h+'</div>';
+  }
+  if(kind==='gamma'||kind==='steps'){
+    h='<div style="display:flex;height:100%">';
+    for(i=0;i<10;i++){var g=Math.round(i*255/9);h+='<div style="flex:1;background:rgb('+g+','+g+','+g+')"></div>'}
+    return h+'</div>';
+  }
+  if(kind==='sharp'){
+    return '<div style="height:100%;display:grid;grid-template-rows:1fr 1fr 1fr">'
+      +'<div style="background:repeating-linear-gradient(0deg,#000 0 1px,#fff 1px 2px)"></div>'
+      +'<div style="background:repeating-linear-gradient(90deg,#000 0 1px,#fff 1px 2px)"></div>'
+      +'<div style="background:repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 0 0/16px 16px"></div></div>';
+  }
+  if(kind==='angle'){
+    var cols=['#c0392b','#e67e22','#f1c40f','#27ae60','#2471a3','#7d3c98','#f5b7b1','#a9cce3'];
+    h='<div style="display:grid;grid-template-columns:repeat(4,1fr);height:100%">';
+    cols.forEach(function(c){h+='<div style="background:'+c+'"></div>'});
+    return h+'</div>';
+  }
+  if(kind==='grid'){
+    return '<div style="position:relative;height:100%;background:#111">'
+      +'<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,rgba(255,255,255,.55) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(255,255,255,.55) 47px 48px)"></div>'
+      +'<div style="position:absolute;top:0;left:0;width:34px;height:34px;border-top:5px solid #ffcf4d;border-left:5px solid #ffcf4d"></div>'
+      +'<div style="position:absolute;top:0;right:0;width:34px;height:34px;border-top:5px solid #ffcf4d;border-right:5px solid #ffcf4d"></div>'
+      +'<div style="position:absolute;bottom:0;left:0;width:34px;height:34px;border-bottom:5px solid #ffcf4d;border-left:5px solid #ffcf4d"></div>'
+      +'<div style="position:absolute;bottom:0;right:0;width:34px;height:34px;border-bottom:5px solid #ffcf4d;border-right:5px solid #ffcf4d"></div></div>';
+  }
+  if(kind==='motion'){
+    return '<div style="position:relative;height:100%;background:#20242a;overflow:hidden">'
+      +'<div class="tfhDispBar" style="position:absolute;top:12%;bottom:12%;width:56px;background:#fff;border-radius:8px;left:0"></div></div>';
+  }
+  return '';
+}
+function tfhDispState(mod){
+  if(!mod._disp)mod._disp={idx:0,visited:{0:1},open:false,wasFs:false,paused:false,raf:0,x:0,dir:1,last:0};
+  return mod._disp;
+}
+function tfhDispControls(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,st=tfhDispState(mod);
+  setTimeout(function(){tfhDispInit(mod)},0);
+  return '<input type="hidden" id="'+p+'ResetHook" oninput="TOOL_MODULES[\''+cfg.id+'\'].resetState()"/>'
+    +'<p style="margin:0;font-size:15.5px">'+esc(L[0])+'</p>'
+    +'<div class="hwAlert" id="'+p+'Alert"></div>'
+    +'<div class="dpPrev" id="'+p+'Prev" role="button" tabindex="0" aria-label="'+esc(L[1])+'" title="'+esc(L[1])+'" onclick="TOOL_MODULES[\''+cfg.id+'\'].start()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();TOOL_MODULES[\''+cfg.id+'\'].start()}"></div>'
+    +'<p style="margin:0;font-size:15px"><strong id="'+p+'Name"></strong> — <span id="'+p+'Tip"></span><br/><span style="color:var(--muted)" id="'+p+'Count"></span></p>'
+    +'<div class="dpSwatches" id="'+p+'Swatches"></div>'
+    +'<div class="btnRow"><button type="button" class="sbtn" onclick="TOOL_MODULES[\''+cfg.id+'\'].step(-1)">'+esc(L[2])+'</button>'
+    +'<button type="button" class="sbtn" onclick="TOOL_MODULES[\''+cfg.id+'\'].step(1)">'+esc(L[3])+'</button>'
+    +'<button type="button" class="sbtn" id="'+p+'Pause" style="display:none" onclick="TOOL_MODULES[\''+cfg.id+'\'].togglePause()"></button>'
+    +'<button type="button" class="sbtn" onclick="TOOL_MODULES[\''+cfg.id+'\'].start()">⛶ '+esc(L[1])+'</button></div>'
+    +'<div id="'+p+'Out"></div>';
+}
+function tfhDispInit(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,st=tfhDispState(mod);
+  var sw=$(p+'Swatches');
+  if(sw)sw.innerHTML=cfg.patterns.map(function(pat,i){
+    return '<button type="button" class="dpSw" title="'+esc(L[pat[0]])+'" aria-label="'+esc(L[pat[0]])+'" style="background:'+pat[2]+'" onclick="TOOL_MODULES[\''+cfg.id+'\'].go('+i+')"></button>';
+  }).join('');
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)st.paused=true;
+  tfhDispPaint(mod);
+  if(mod._dispWired)return;mod._dispWired=true;
+  document.addEventListener('keydown',function(e){
+    var s=tfhDispState(mod);if(!s.open)return;
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter'){e.preventDefault();tfhDispStep(mod,1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();tfhDispStep(mod,-1)}
+    else if(e.key==='Escape'||e.key==='q'||e.key==='Q'){tfhDispClose(mod)}
+  });
+  document.addEventListener('fullscreenchange',function(){
+    var s=tfhDispState(mod);
+    if(s.open&&s.wasFs&&!document.fullscreenElement)tfhDispClose(mod,true);
+  });
+}
+function tfhDispPaint(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,st=tfhDispState(mod);
+  var pat=cfg.patterns[st.idx];
+  var prev=$(p+'Prev');
+  if(prev){prev.style.background=pat[2];prev.innerHTML=tfhDispInner(pat[3]);prev.style.overflow='hidden'}
+  var n=$(p+'Name');if(n)n.textContent=L[5].replace('{n}',st.idx+1).replace('{total}',cfg.patterns.length).replace('{name}',L[pat[0]]);
+  var t=$(p+'Tip');if(t)t.textContent=L[pat[1]];
+  var c=$(p+'Count');if(c)c.textContent=L[6].replace('{n}',Object.keys(st.visited).length).replace('{total}',cfg.patterns.length);
+  var sw=$(p+'Swatches');
+  if(sw)Array.prototype.forEach.call(sw.children,function(el,i){el.className='dpSw'+(i===st.idx?' on':'')});
+  var pause=$(p+'Pause');
+  if(pause){pause.style.display=pat[3]==='motion'?'':'none';pause.textContent=st.paused?L[15]:L[14]}
+  var ov=$(p+'Overlay');
+  if(ov&&st.open){
+    ov.style.background=pat[2];
+    var body=ov.querySelector('.tfhDispBody');if(body)body.innerHTML=tfhDispInner(pat[3]);
+    var hint=ov.querySelector('.dpHint');if(hint)hint.textContent=L[pat[0]]+' — '+L[16];
+    var exit=ov.querySelector('.dpExit');if(exit)exit.textContent=L[4];
+  }
+  tfhDispMotion(mod);
+}
+function tfhDispMotion(mod){
+  var cfg=mod.cfg,st=tfhDispState(mod),pat=cfg.patterns[st.idx];
+  cancelAnimationFrame(st.raf);st.raf=0;
+  if(pat[3]!=='motion'||st.paused)return;
+  var stepFn=function(ts){
+    var bars=document.querySelectorAll('.tfhDispBar');
+    if(!bars.length)return;
+    if(!st.last)st.last=ts;
+    var dt=Math.min(50,ts-st.last);st.last=ts;
+    st.x+=st.dir*dt*0.45;
+    var host=bars[0].parentNode,w=host?host.clientWidth:600;
+    if(st.x>Math.max(0,w-56)){st.x=Math.max(0,w-56);st.dir=-1}
+    if(st.x<0){st.x=0;st.dir=1}
+    bars.forEach(function(b){b.style.transform='translateX('+st.x+'px)'});
+    st.raf=requestAnimationFrame(stepFn);
+  };
+  st.last=0;st.raf=requestAnimationFrame(stepFn);
+}
+function tfhDispGo(mod,i){
+  var cfg=mod.cfg,st=tfhDispState(mod);
+  st.idx=(i+cfg.patterns.length)%cfg.patterns.length;st.visited[st.idx]=1;tfhDispPaint(mod);
+}
+function tfhDispStep(mod,d){tfhDispGo(mod,tfhDispState(mod).idx+d)}
+function tfhDispOverlay(mod){
+  var cfg=mod.cfg,p=cfg.prefix,ov=$(p+'Overlay');
+  if(!ov){
+    ov=document.createElement('div');ov.id=p+'Overlay';ov.className='dpOverlay';
+    ov.setAttribute('role','dialog');ov.setAttribute('aria-label',cfg.title);
+    ov.innerHTML='<div class="tfhDispBody" style="position:absolute;inset:0"></div>'
+      +'<button type="button" class="dpExit"></button><div class="dpHint"></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click',function(){tfhDispStep(mod,1);tfhDispShowUi(mod)});
+    ov.querySelector('.dpExit').addEventListener('click',function(e){e.stopPropagation();tfhDispClose(mod)});
+    ov.addEventListener('mousemove',function(){tfhDispShowUi(mod)});
+  }
+  return ov;
+}
+function tfhDispShowUi(mod){
+  var ov=tfhDispOverlay(mod);ov.classList.remove('hideUi');
+  clearTimeout(mod._dispUiTimer);
+  mod._dispUiTimer=setTimeout(function(){ov.classList.add('hideUi')},3000);
+}
+function tfhDispStart(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,st=tfhDispState(mod);
+  var ov=tfhDispOverlay(mod);
+  st.open=true;st.visited[st.idx]=1;st.wasFs=false;
+  ov.classList.add('open');tfhDispPaint(mod);tfhDispShowUi(mod);
+  var status=$('status');if(status)status.textContent=L[13]+' — '+L[16];
+  if(ov.requestFullscreen){
+    try{
+      var pr=ov.requestFullscreen();
+      if(pr&&pr.then)pr.then(function(){st.wasFs=true;tfhHwClear(p+'Alert')}).catch(function(){
+        tfhHwAlert(p+'Alert','warn',L[11],L[12]);
+      });
+      else st.wasFs=true;
+    }catch(e){tfhHwAlert(p+'Alert','warn',L[11],L[12])}
+  }else{
+    tfhHwAlert(p+'Alert','warn',L[11],L[12]);
+  }
+}
+function tfhDispClose(mod,fromFs){
+  var st=tfhDispState(mod);if(!st.open)return;st.open=false;
+  var ov=tfhDispOverlay(mod);ov.classList.remove('open');ov.classList.remove('hideUi');
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+  tfhDispPaint(mod);tfhDispSummary(mod);
+}
+function tfhDispSummary(mod){
+  var cfg=mod.cfg,L=mod.L(),p=cfg.prefix,st=tfhDispState(mod);
+  var n=Object.keys(st.visited).length,total=cfg.patterns.length;
+  var names=Object.keys(st.visited).map(function(i){return L[cfg.patterns[i][0]]});
+  var lines=[L[7],L[8].replace('{n}',n).replace('{total}',total).replace('{names}',names.join(', ')),
+    n>=5?L[9]:L[10]];
+  TFH_RESULT_TEXT[cfg.id]=lines.join('\n');
+  var out=$(p+'Out');
+  if(out)out.innerHTML='<div class="note" style="margin:0"><strong>'+esc(lines[1])+'</strong><br/>'+esc(lines[2])+'</div>'
+    +resultActions(cfg.id,cfg.slug,true);
+  var status=$('status');if(status)status.textContent=L[17];
+}
+function tfhDispRun(mod,files,U){
+  tfhDispSummary(mod);
+  var L=mod.L();
+  U.done(new Blob([TFH_RESULT_TEXT[mod.cfg.id]],{type:'text/plain'}),mod.cfg.id+'-summary.txt',L[17]);
+}
+function tfhDispReset(mod){
+  mod._disp=null;var st=tfhDispState(mod);
+  var out=$(mod.cfg.prefix+'Out');if(out)out.innerHTML='';
+  tfhHwClear(mod.cfg.prefix+'Alert');
+  tfhDispPaint(mod);
 }
 /* Text-file upload (13 Dec 2026, upload audit group B): drag & drop
    AND a clear Upload button together for text tools. The file is read
@@ -1674,7 +2583,16 @@ var TOOL_REGISTRY=[
 {"id": "quadratic-equation-solver", "slug": "quadratic-equation-solver", "keyword": "quadratic equation solver", "cat": "math", "partial": false, "isNew": true, "noFile": true, "cta": "Solve the equation", "title": "Quadratic Equation Solver", "desc": "Quadratic equation solver with full step-by-step working: enter a, b and c for ax² + bx + c = 0 to get the discriminant, both roots (real or complex), the vertex, axis of symmetry, sum and product of roots, and a graph of the parabola. Free, no signup, made for students checking homework.", "meta": "Quadratic equation solver: solve ax²+bx+c=0 step by step with roots, discriminant and graph. Free, no signup, for students.", "accept": "", "hint": ""},
 {"id": "heic-to-png-converter", "slug": "heic-to-png-converter", "keyword": "heic to png converter", "cat": "image-convert", "partial": true, "isNew": true, "multiple": true, "cta": "Convert to PNG", "title": "HEIC to PNG Converter", "desc": "HEIC to PNG converter: turn iPhone HEIC photos into lossless PNG files in your browser, several at once, with no signup and nothing uploaded. Honest limit: your browser must be able to decode HEIC (Safari can; most desktop Chrome/Edge cannot) — if it cannot, this tool says so plainly instead of giving you a broken file, and shows workarounds that work today.", "meta": "HEIC to PNG converter: convert iPhone HEIC photos to PNG online free, batch supported. No signup, files stay on your device.", "accept": ".heic,.heif,image/heic,image/heif", "hint": "HEIC or HEIF photo"},
 {"id": "solar-panel-savings-calculator", "slug": "solar-panel-savings-calculator", "keyword": "solar panel savings calculator", "cat": "saving-investing", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate solar savings", "title": "Solar Panel Savings Calculator", "desc": "Solar panel savings calculator: estimate payback time, first-year savings and 25-year benefit for rooftop solar from system size, cost, generation, how much you use yourself, import and export prices, incentives, price rises and panel degradation. An honest estimate with every assumption shown — not a sales quote. Free, no signup.", "meta": "Solar panel savings calculator: estimate payback, yearly savings and 25-year benefit for rooftop solar. Free, estimate not a quote.", "accept": "", "hint": ""},
-{"id": "pythagorean-theorem-calculator", "slug": "pythagorean-theorem-calculator", "keyword": "pythagorean theorem calculator", "cat": "math", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate", "title": "Pythagorean Theorem Calculator", "desc": "Pythagorean theorem calculator with step-by-step working: find the hypotenuse from two legs, find a missing leg, check whether three sides make a right triangle, calculate a 3D box diagonal, or find the distance between two points — with exact radical answers where they exist, decimals, angles and a diagram. Free, no signup.", "meta": "Pythagorean theorem calculator: find the missing side, check right triangles and 3D diagonals step by step. Free, no signup.", "accept": "", "hint": ""}
+{"id": "pythagorean-theorem-calculator", "slug": "pythagorean-theorem-calculator", "keyword": "pythagorean theorem calculator", "cat": "math", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate", "title": "Pythagorean Theorem Calculator", "desc": "Pythagorean theorem calculator with step-by-step working: find the hypotenuse from two legs, find a missing leg, check whether three sides make a right triangle, calculate a 3D box diagonal, or find the distance between two points — with exact radical answers where they exist, decimals, angles and a diagram. Free, no signup.", "meta": "Pythagorean theorem calculator: find the missing side, check right triangles and 3D diagonals step by step. Free, no signup.", "accept": "", "hint": ""},
+/* Tools #106-#110 (16 Dec 2026, hardware+medical Batch 5). */
+{"id": "monitor-test-online", "slug": "monitor-test-online", "keyword": "monitor test online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Start monitor test", "title": "Monitor Test Online", "desc": "Monitor test online — check any monitor, laptop, phone or TV screen with fullscreen uniformity, black-level, white-saturation, colour-gradient, gamma, sharpness, viewing-angle and motion-ghosting patterns. Free, no signup, in your browser.", "meta": "Monitor test online: fullscreen uniformity, black level, gradient, gamma, sharpness and ghosting patterns. Free, no signup.", "accept": "", "hint": ""},
+{"id": "wbc-count-normal-range-calculator", "slug": "wbc-count-normal-range-calculator", "keyword": "wbc count normal range calculator", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my WBC count", "title": "WBC Count Normal Range Calculator", "desc": "WBC count normal range calculator — enter your total white blood cell count and optional differential percentages (neutrophils, lymphocytes, monocytes, eosinophils, basophils) and see each against typical adult ranges, with units converted and a complete report brief. Information only, not a diagnosis.", "meta": "WBC count normal range calculator: total WBC plus differential percentages checked against typical adult ranges. Free and private.", "accept": "", "hint": ""},
+{"id": "screen-test-online", "slug": "screen-test-online", "keyword": "screen test online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Start screen test", "title": "Screen Test Online", "desc": "Screen test online — fill any phone, laptop, monitor, tablet or TV screen with solid black, white, red, green, blue and grey, brightness steps and a corner grid in fullscreen to spot dead pixels, backlight bleed and uneven patches. Free, no signup.", "meta": "Screen test online: fullscreen solid colours, brightness steps and corner grid for any phone, laptop or TV. Free, no signup.", "accept": "", "hint": ""},
+{"id": "platelet-count-normal-range-checker", "slug": "platelet-count-normal-range-checker", "keyword": "platelet count normal range checker", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Check my platelet count", "title": "Platelet Count Normal Range Checker", "desc": "Platelet count normal range checker — enter your platelet count in ×10⁹/L, cells/µL or lakh/µL and see whether it is Low, Normal or High against the typical adult range, with the converted value and a complete report brief. Information only, not a diagnosis.", "meta": "Platelet count normal range checker: Low, Normal or High against the typical adult range, units converted. Free and private.", "accept": "", "hint": ""},
+{"id": "keyboard-tester-online-free", "slug": "keyboard-tester-online-free", "keyword": "keyboard tester online free", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my keyboard summary", "title": "Keyboard Tester Online Free", "desc": "Keyboard tester online free — press keys on a real keyboard and see each key name, code and location, press counts, simultaneous keys, double-press chatter warnings and stuck-key alerts, plus a mobile typing box. No signup, nothing is sent anywhere.", "meta": "Keyboard tester online free: key name, code, press counts, simultaneous keys, chatter and stuck-key checks. No signup, private.", "accept": "", "hint": ""},
+/* Tools #111-#112 (16 Dec 2026, scheduled run). */
+{"id": "reorder-pdf-pages-online-free", "slug": "reorder-pdf-pages-online-free", "keyword": "reorder pdf pages online free", "cat": "pdf-edit", "partial": false, "isNew": true, "cta": "Save PDF in new order", "title": "Reorder PDF Pages Online Free", "desc": "Reorder PDF pages online free — load page thumbnails, drag pages into the right order or use the move buttons, reverse or reset the order, then save a new PDF. No signup, your file stays on your device.", "meta": "Reorder PDF pages online free: drag pages into the right order and save a new PDF. No signup, files stay on your device.", "accept": ".pdf", "hint": "PDF files only"},
+{"id": "add-watermark-to-pdf-online-free", "slug": "add-watermark-to-pdf-online-free", "keyword": "add watermark to pdf online free", "cat": "pdf-edit", "partial": false, "isNew": true, "cta": "Add watermark and save PDF", "title": "Add Watermark To PDF Online Free", "desc": "Add a watermark to a PDF online free — text such as DRAFT or CONFIDENTIAL, or your logo image, with style, size, opacity, colour and page range. No signup, files stay on your device.", "meta": "Add a watermark to a PDF online free: text or logo, opacity, position and page range. No signup, files stay on device, free for everyone.", "accept": ".pdf", "hint": "PDF files only"}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
