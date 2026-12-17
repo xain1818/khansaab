@@ -16,7 +16,7 @@ function check(cond, msg) { if (!cond) fails.push(msg); }
 const appPartNames = fs.readdirSync(path.join(SITE, 'assets'))
   .filter(f => /^app-\d+\.js$/.test(f))
   .sort((a, b) => parseInt(a.slice(4)) - parseInt(b.slice(4)));
-check(appPartNames.length >= 2, 'expected split app-N.js parts, got ' + appPartNames.length);
+check(appPartNames.length >= 1, 'expected app-N.js part(s), got ' + appPartNames.length);
 check(!fs.existsSync(path.join(SITE, 'assets', 'app.js')), 'assets/app.js must not exist (split into app-N.js parts)');
 const appParts = appPartNames.map(f => fs.readFileSync(path.join(SITE, 'assets', f), 'utf8'));
 appPartNames.forEach((f, i) => {
@@ -50,21 +50,60 @@ for (const l of NON_EN_LANGS) {
   try { new Function(langCode[l]); } catch (e) { check(false, 'lang/' + l + '.js does not parse: ' + e.message); }
 }
 const coreBytes = appParts.reduce((a, c) => a + Buffer.byteLength(c), 0);
-notes.push('English core JS: ' + coreBytes + ' bytes raw (Stage A; was ~6.87MB with all languages)');
-/* Threshold raised 16 Dec 2026 (2.6MB -> 2.75MB): PDF report Stage 1 engine + tools #111-112 took core to 2.63MB raw / 0.83MB gzip. Stage B per-tool lazy-load is the real fix and stays queued — do not keep raising this instead of doing Stage B. */
-check(coreBytes < 2750000, 'English core JS must stay light after Stage A (<2.75MB), got ' + coreBytes);
+notes.push('English core JS: ' + coreBytes + ' bytes raw (Stage A+B; was ~6.87MB with all languages, 2.72MB before Stage B)');
+/* Stage B done 17 Dec 2026: per-tool modules live in assets/tool/<slug>.js
+   and load one at a time, so the core is ~0.37MB. Guard tightened to
+   750KB — if shared code grows past it, split more (never put tool
+   modules back in the core, and do not just raise this). */
+check(coreBytes < 750000, 'English core JS must stay light after Stage B (<750KB), got ' + coreBytes);
 check(appJs.includes('ensureLangPack'), 'core missing ensureLangPack lazy loader (Stage A)');
 check(appJs.includes("'lang/'+lang+'.js'"), 'core loader must fetch assets/lang/<code>.js (Stage A)');
 check(appJs.includes('__TFH_LANG_FILE'), 'core loader must verify the language file marker (Stage A)');
 check(appJs.includes('langLoadFailed'), 'core missing language-load failure message (Stage A)');
 check(!appJs.includes('PHASE2_HOWTO10={\"es\"'), 'core still contains PHASE2_HOWTO10 translation data (Stage A)');
 check(!appJs.includes('T81_HOWTO={\"es\"'), 'core still contains T81_HOWTO translation data (Stage A)');
+// Stage B (17 Dec 2026): per-tool modules split into assets/tool/<slug>.js,
+// loaded only when that tool page opens. Exactly one file per tool page,
+// each parseable, push-safe, with its completion marker and no hash links;
+// the core keeps only the loader, never module code.
+check(appJs.includes('ensureToolModule'), 'core missing ensureToolModule lazy loader (Stage B)');
+check(appJs.includes("'tool/'+slug+'.js'"), 'core loader must fetch assets/tool/<slug>.js (Stage B)');
+check(appJs.includes('__TFH_TOOL_FILE'), 'core loader must verify the tool file marker (Stage B)');
+check(appJs.includes('toolLoadFailed'), 'core missing tool-load failure message (Stage B)');
+check(appJs.includes('toolLoading'), 'core missing tool-loading message (Stage B)');
+check(!appJs.includes('id="bpSys"'), 'core still contains blood-pressure module controls (Stage B)');
+check(!appJs.includes('id="cbcHb"'), 'core still contains CBC module controls (Stage B)');
+const toolDir = path.join(SITE, 'assets', 'tool');
+check(fs.existsSync(toolDir), 'assets/tool/ missing (Stage B per-tool split)');
+const INFO_SLUGS = ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report', 'categories', 'free-pdf-tools-online', 'free-image-tools-online', 'finance-calculators-online-free', 'health-calculators-online-free', 'hardware-test-tools-online', 'medical-test-checkers-online', 'free-text-tools-online', 'math-education-calculators-online','ai-world-tools-online']; // + category hubs 17 Dec 2026
+const toolSlugsB = fs.readdirSync(SITE)
+  .filter(d => fs.statSync(path.join(SITE, d)).isDirectory() && d !== 'assets' && !INFO_SLUGS.includes(d))
+  .sort();
+const toolFileNames = fs.existsSync(toolDir) ? fs.readdirSync(toolDir).sort() : [];
+check(JSON.stringify(toolFileNames) === JSON.stringify(toolSlugsB.map(x => x + '.js').sort()),
+  'assets/tool must contain exactly one file per tool (' + toolSlugsB.length + '), got ' + toolFileNames.length);
+const toolCode = {};
+let toolBytesTotal = 0, toolBytesMax = 0;
+for (const slug of toolSlugsB) {
+  const f = path.join(toolDir, slug + '.js');
+  if (!fs.existsSync(f)) continue;
+  toolCode[slug] = fs.readFileSync(f, 'utf8');
+  const bytes = Buffer.byteLength(toolCode[slug]);
+  toolBytesTotal += bytes; toolBytesMax = Math.max(toolBytesMax, bytes);
+  check(bytes < 4500000, 'tool/' + slug + '.js too large for GitHub push: ' + bytes);
+  check(bytes > 200, 'tool/' + slug + '.js suspiciously small: ' + bytes);
+  check(toolCode[slug].includes('window.__TFH_TOOL_FILE="' + slug + '"'), 'tool/' + slug + '.js missing completion marker');
+  check(!toolCode[slug].includes('href="#/'), 'tool/' + slug + '.js still contains hash links');
+  check(!toolCode[slug].includes('href=\\"#/'), 'tool/' + slug + '.js still contains escaped hash links');
+  try { new Function(toolCode[slug]); } catch (e) { check(false, 'tool/' + slug + '.js does not parse: ' + e.message); }
+}
+notes.push('Stage B tool files: ' + toolFileNames.length + ' files, ' + toolBytesTotal + ' bytes total, largest ' + toolBytesMax + ' (loaded one at a time)');
 const appCss = fs.readFileSync(path.join(SITE, 'assets', 'app.css'), 'utf8');
 check(appJs.includes('routeFromPath'), 'app.js missing routeFromPath patch');
 check(appJs.includes('__goTool'), 'app.js missing __goTool patch');
 check(!appJs.includes("location.hash=\\'#/'+t.slug"), 'app.js still sets location.hash for cards');
 check(appJs.includes('isEncrypted'), 'app.js missing encrypted-PDF refusal');
-check(appJs.includes('Math.min(parseInt(ab[1])'), 'app.js missing range clamp');
+check((appJs + Object.values(toolCode).join('')).includes('Math.min(parseInt(ab[1])'), 'range clamp missing from core+tool files');
 // Card-navigation fix (1 Dec 2026): the broken __goTool(t.slug) form must
 // never come back — the literal-slug form is the only correct one.
 check(!appJs.includes('__goTool(t.slug)'), 'app.js contains the broken __goTool(t.slug) form');
@@ -116,8 +155,9 @@ check(appJs.includes("esc(T('shareLink'))"), 'resultActions must render the Shar
 check(appJs.includes("esc(T('printResult'))"), 'resultActions must render the Print button (F-PRINT)');
 check(appJs.includes('window.print()'), 'app.js missing window.print() call (F-PRINT)');
 for (const id of ['salary-take-home-uk', 'simple-interest', 'credit-card-payoff']) {
-  check(appJs.includes("TFH_RESULT_TEXT['" + id + "']"), 'app.js missing TFH_RESULT_TEXT for ' + id + ' (F-COPY2)');
-  check(appJs.includes("resultActions('" + id + "'"), 'app.js missing resultActions call for ' + id + ' (F-COPY2)');
+  const allJs = appJs + Object.values(toolCode).join('');
+  check(allJs.includes("TFH_RESULT_TEXT['" + id + "']"), 'missing TFH_RESULT_TEXT for ' + id + ' (F-COPY2)');
+  check(allJs.includes("resultActions('" + id + "'"), 'missing resultActions call for ' + id + ' (F-COPY2)');
 }
 check((langCode.es || '').includes('UI_T8'), 'lang/es.js missing UI_T8 translation patch (T8, Stage A)');
 check((langCode.es || '').includes('UI_T9'), 'lang/es.js missing UI_T9 translation patch (T9, Stage A)');
@@ -133,13 +173,13 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
   const boxCounts = {};
   for (const m of home.matchAll(/catOptText">([^<]+?) \((\d+)\)</g)) boxCounts[m[1]] = +m[2];
   const gridCounts = {};
-  for (const m of home.matchAll(/catH">([^<]+?) <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1].replace(/&amp;/g, '&')] = +m[2]; // 5 Dec 2026: grid headings are HTML-escaped (Loan &amp; Finance), checkbox labels are not
-  check(Object.keys(boxCounts).length === 17, 'homepage should have 17 static category checkboxes, got ' + Object.keys(boxCounts).length);
+  for (const m of home.matchAll(/catH">(?:<a href="[^"]+">)?([^<]+?)(?:<\/a>)? <span class="catN">(\d+)<\/span>/g)) gridCounts[m[1].replace(/&amp;/g, '&')] = +m[2]; // 17 Dec 2026: heading links to category hub
+  check(Object.keys(boxCounts).length === 18, 'homepage should have 18 static category checkboxes, got ' + Object.keys(boxCounts).length);
   for (const [label, n] of Object.entries(boxCounts)) {
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 112, 'static checkbox counts must total 112 tools, got ' + total + ' (C1b)');
+  check(total === 121, 'static checkbox counts must total 121 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -151,7 +191,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 119, 'sitemap should list 119 URLs, got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 138, 'sitemap should list 138 URLs (121 tools + 9 hubs + categories + 6 info + home), got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -181,7 +221,8 @@ for (const p of allPages) {
 }
 
 // ---- jsdom render tests ----
-async function render(relPath, url) {
+async function render(relPath, url, opts) {
+  const loadTool = !opts || opts.loadTool !== false;
   const html = fs.readFileSync(path.join(SITE, relPath), 'utf8');
   // inline the app script so jsdom runs it (external src files are not fetched)
   // inline each part as its OWN script tag, in order — proves cross-script
@@ -204,6 +245,24 @@ async function render(relPath, url) {
     },
   });
   await new Promise(r => setTimeout(r, 300));
+  // Stage B: jsdom fetches no external scripts, so if the page requested
+  // its tool module, inject the real generated file exactly as the
+  // browser loader would execute it, then fire load. The loader/fetch
+  // path itself is covered by the failure test below and the emulator.
+  if (loadTool) {
+    for (let i = 0; i < 5; i++) {
+      const loader = [...dom.window.document.querySelectorAll('script[src*="assets/tool/"]')]
+        .find(el => !el.dataset.tfhDone);
+      if (!loader) break;
+      loader.dataset.tfhDone = '1';
+      const slug = (loader.getAttribute('src') || '').replace(/.*assets\/tool\//, '').replace(/\.js$/, '');
+      const sc = dom.window.document.createElement('script');
+      sc.textContent = toolCode[slug] || '';
+      dom.window.document.head.appendChild(sc);
+      loader.dispatchEvent(new dom.window.Event('load'));
+      await new Promise(r => setTimeout(r, 150));
+    }
+  }
   return { dom, errors };
 }
 
@@ -215,8 +274,10 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 112, 'homepage grid should have 112 cards, got ' + doc.querySelectorAll('#view-home .card').length);
-  check(doc.querySelectorAll('.catOpt').length === 17, 'homepage should have 17 category checkboxes');
+  check(doc.querySelectorAll('#view-home .card').length === 121, 'homepage grid should have 121 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(!doc.querySelector('script[src*="assets/tool/"]'), 'Stage B: homepage must not fetch any tool module');
+  check(Object.keys(dom.window.TOOL_MODULES || {}).length === 0, 'Stage B: homepage must load zero tool modules, got ' + Object.keys(dom.window.TOOL_MODULES || {}).length);
+  check(doc.querySelectorAll('.catOpt').length === 18, 'homepage should have 18 category checkboxes');
   check(!!doc.querySelector('#search'), 'homepage search input missing');
   check(text(doc, '.hero h1')?.length > 10, 'homepage H1 missing');
   // L5 (30 Nov 2026): word-boundary search — "bmi" must NOT match "submit"
@@ -234,16 +295,16 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 112, 'clearing search should show all 112 tools');
+    check(runSearch('') === 121, 'clearing search should show all 121 tools');
   }
   // T9 (8 Dec 2026): More filters modal + one icon per category on cards
   {
-    check(doc.querySelectorAll('.modalCheck').length === 17, 'filter modal should have 17 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
-    check(doc.querySelectorAll('.catOptExtra').length === 9, '9 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
+    check(doc.querySelectorAll('.modalCheck').length === 18, 'filter modal should have 18 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
+    check(doc.querySelectorAll('.catOptExtra').length === 10, '10 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
     check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
-    check(doc.querySelectorAll('#view-home .card .ic svg').length === 112, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 121, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
     const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
-    check(icons.size === 112, 'cards should use 112 distinct per-tool icons, got ' + icons.size);
+    check(icons.size === 121, 'cards should use 121 distinct per-tool icons, got ' + icons.size);
     const btn = doc.querySelector('#moreFiltersBtn');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
@@ -257,12 +318,12 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
     doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
-    check(doc.querySelectorAll('#view-home .card').length === 112, 'modal Clear all + Apply should restore all 112 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 121, 'modal Clear all + Apply should restore all 121 tools, got ' + doc.querySelectorAll('#view-home .card').length);
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('.modalCheck[value="math"]').checked = true;
     doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
-    check(doc.querySelectorAll('#view-home .card').length === 112, 'Escape should not apply modal changes');
+    check(doc.querySelectorAll('#view-home .card').length === 121, 'Escape should not apply modal changes');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
@@ -300,7 +361,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.documentElement.lang === 'es', 'document lang should be es after switch');
     check(doc.documentElement.dir === 'ltr', 'Spanish should be ltr');
     check((text(doc, '.hero h1') || '').includes('herramientas'), 'hero H1 should be Spanish after switch, got ' + text(doc, '.hero h1'));
-    check(doc.querySelectorAll('#view-home .card').length === 112, 'grid should still show 112 cards in Spanish');
+    check(doc.querySelectorAll('#view-home .card').length === 121, 'grid should still show 121 cards in Spanish');
     sel.value = 'en';
     sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
     check(doc.documentElement.lang === 'en', 'switching back to English should work');
@@ -312,7 +373,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
 // every tool page
 let toolOk = 0;
 for (const dir of toolDirs) {
-  if (['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report'].includes(dir)) continue;
+  if (INFO_SLUGS.includes(dir)) continue;
   const { dom, errors } = await render(dir + '/index.html', 'https://example.com/khansaab/' + dir + '/');
   const doc = dom.window.document;
   const h1 = text(doc, '#tTitle');
@@ -350,10 +411,23 @@ for (const dir of toolDirs) {
     }
     if (doc.querySelector('#tHowto .enterGuide')) fails.push(dir + ': guide still inside #tHowto (About section)');
   }
+  const loadedMods = Object.keys(dom.window.TOOL_MODULES || {});
+  // tdee-calculator reuses bmr-calculator's module (declared dependency);
+  // every other tool page must load exactly its own module, nothing else.
+  const wantMods = dir === 'tdee-calculator' ? 2 : 1;
+  if (loadedMods.length !== wantMods) fails.push(dir + ': Stage B should load exactly ' + wantMods + ' tool module(s), got ' + loadedMods.length + ' (' + loadedMods.join(',') + ')');
+  const ctlHtml = doc.querySelector('#tControls')?.innerHTML || '';
+  if (ctlHtml.includes('Loading this tool') || ctlHtml.includes('could not be loaded'))
+    fails.push(dir + ': Stage B controls still in loading/failed state after module load');
+  // Some file tools legitimately have no extra controls (drop box + run
+  // button only); those must show the upload box instead.
+  if (!ctlHtml.trim() && doc.querySelector('#drop')?.style.display === 'none')
+    fails.push(dir + ': no controls and no upload box after module load');
+  if (doc.querySelector('#runBtn')?.disabled) fails.push(dir + ': run button still disabled after module load');
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/112`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/121`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report']) {
@@ -361,6 +435,28 @@ for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verif
   const doc = dom.window.document;
   if (errors.length) fails.push(info + ' JS errors: ' + errors.join(' | '));
   if (!doc.querySelector('#view-' + info)?.classList.contains('on')) fails.push(info + ': view not active on load');
+  dom.window.close();
+}
+
+// Category hubs (17 Dec 2026): each hub page active, cards = category count,
+// FAQ present, categories index lists 9 hubs.
+for (const [slug, n] of [['free-pdf-tools-online',27],['free-image-tools-online',13],['finance-calculators-online-free',23],['health-calculators-online-free',9],['hardware-test-tools-online',20],['medical-test-checkers-online',15],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',4]]) {
+  const { dom, errors } = await render(slug + '/index.html', 'https://example.com/khansaab/' + slug + '/');
+  const doc = dom.window.document;
+  if (errors.length) fails.push(slug + ' JS errors: ' + errors.join(' | '));
+  check(doc.querySelector('#view-category')?.classList.contains('on'), slug + ': category view not active');
+  check(doc.querySelectorAll('#hubAll .card').length === n, slug + ': hubAll cards should be ' + n + ', got ' + doc.querySelectorAll('#hubAll .card').length);
+  check(doc.querySelectorAll('#hubFeatured .card').length >= 1, slug + ': featured cards missing');
+  check(doc.querySelectorAll('#hubFaq details').length >= 3, slug + ': FAQ missing');
+  check((doc.querySelector('#hubTitle')?.textContent || '').length > 5, slug + ': hub H1 empty');
+  dom.window.close();
+}
+{
+  const { dom, errors } = await render('categories/index.html', 'https://example.com/khansaab/categories/');
+  const doc = dom.window.document;
+  if (errors.length) fails.push('categories JS errors: ' + errors.join(' | '));
+  check(doc.querySelector('#view-categories')?.classList.contains('on'), 'categories: view not active');
+  check(doc.querySelectorAll('#catsTiles .hubTile').length === 9, 'categories: should list 9 hub tiles');
   dom.window.close();
 }
 
@@ -446,7 +542,7 @@ async function runToolPage(slug) {
     check(doc.documentElement.dir === (RTL.has(l) ? 'rtl' : 'ltr'), 'Stage A: dir wrong for ' + l + ': ' + doc.documentElement.dir);
     check(sel.value === l, 'Stage A: selector should show ' + l);
     check((text(doc, '.hero h1') || '').length > 5, 'Stage A: hero H1 empty in ' + l);
-    check(doc.querySelectorAll('#view-home .card').length === 112, 'Stage A: grid should show 112 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 121, 'Stage A: grid should show 121 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
     check((doc.querySelector('#search')?.getAttribute('aria-label') || '').length > 3, 'Stage A: search label empty in ' + l);
     check(dom.window.localStorage.getItem('tfh-lang') === l, 'Stage A: tfh-lang should persist ' + l);
   }
@@ -534,6 +630,44 @@ async function runToolPage(slug) {
   btn.click();
   check(doc.documentElement.getAttribute('data-theme') === 'light', 'Stage A: dark/light switch must flip back in Urdu RTL');
   check(errors.length === 0, 'Stage A ?lang=ur tool JS errors: ' + errors.join(' | '));
+  dom.window.close();
+}
+
+// Stage B failure path: a tool module that cannot load must show the
+// bold warning + Try again (never a dead page), re-enable the run
+// button, and retrying must load the module and render the controls.
+{
+  const { dom, errors } = await render('bmr-calculator/index.html',
+    'https://example.com/khansaab/bmr-calculator/', { loadTool: false });
+  const doc = dom.window.document;
+  const loader = doc.querySelector('script[src="../assets/tool/bmr-calculator.js"]');
+  check(!!loader, 'Stage B: tool page should request ../assets/tool/bmr-calculator.js');
+  check((text(doc, '#tControls') || '').includes('Loading this tool'), 'Stage B: loading message should show while module loads, got ' + text(doc, '#tControls'));
+  check(doc.querySelector('#runBtn').disabled, 'Stage B: run button should be disabled while module loads');
+  check(text(doc, '#tTitle') === 'BMR Calculator', 'Stage B: shell title should render before module loads');
+  if (loader) loader.dispatchEvent(new dom.window.Event('error'));
+  await new Promise(r => setTimeout(r, 100));
+  check((text(doc, '#tControls') || '').includes('could not be loaded'), 'Stage B: failure warning should show, got ' + text(doc, '#tControls'));
+  check((text(doc, '#tfhToast') || '').includes('could not be loaded'), 'Stage B: failure toast should show, got ' + text(doc, '#tfhToast'));
+  check(!doc.querySelector('#runBtn').disabled, 'Stage B: run button should re-enable after a failed load');
+  const retry = [...doc.querySelectorAll('#tControls button')].find(b => b.textContent.includes('Try again'));
+  check(!!retry, 'Stage B: Try again button missing after failure');
+  if (retry) {
+    retry.click();
+    await new Promise(r => setTimeout(r, 50));
+    const loader2 = [...doc.querySelectorAll('script[src="../assets/tool/bmr-calculator.js"]')].pop();
+    check(!!loader2 && loader2 !== loader, 'Stage B: retry should request the module again');
+    if (loader2) {
+      const sc = doc.createElement('script');
+      sc.textContent = toolCode['bmr-calculator'];
+      doc.head.appendChild(sc);
+      loader2.dispatchEvent(new dom.window.Event('load'));
+      await new Promise(r => setTimeout(r, 150));
+    }
+    check(doc.querySelector('#tControls').innerHTML.length > 100, 'Stage B: controls should render after retry succeeds');
+    check(!(text(doc, '#tControls') || '').includes('could not be loaded'), 'Stage B: failure warning should clear after retry');
+  }
+  check(errors.length === 0, 'Stage B failure-path JS errors: ' + errors.join(' | '));
   dom.window.close();
 }
 

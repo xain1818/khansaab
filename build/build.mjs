@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-16';
+const TODAY = '2026-12-17';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 112) throw new Error('expected 112 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 121) throw new Error('expected 121 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -100,6 +100,41 @@ const LANG_LOAD_STRINGS = {
 };
 const NON_EN_LANGS = LANGS.filter(l => l !== 'en');
 for (const l of NON_EN_LANGS) if (!LANG_LOAD_STRINGS[l]) throw new Error('Stage A: missing langLoading/langLoadFailed strings for ' + l);
+// Stage B (17 Dec 2026): per-tool module lazy-load messages, injected the
+// same way as the Stage A language messages (English into UI_EN, each
+// other language into its lang file) so the loading/failure/retry state
+// is translated in all 25 languages from day one.
+const TOOL_LOAD_STRINGS = {
+  es: ['Cargando esta herramienta…', 'Esta herramienta no se pudo cargar — comprueba tu conexión y toca Intentar de nuevo.', 'Intentar de nuevo'],
+  hi: ['यह टूल लोड हो रहा है…', 'यह टूल लोड नहीं हो सका — अपना कनेक्शन जांचें और फिर कोशिश करें दबाएं।', 'फिर कोशिश करें'],
+  zh: ['正在加载此工具…', '此工具无法加载 — 请检查网络连接，然后点“重试”。', '重试'],
+  ar: ['جارٍ تحميل هذه الأداة…', 'تعذّر تحميل هذه الأداة — تحقق من اتصالك واضغط حاول مرة أخرى.', 'حاول مرة أخرى'],
+  pt: ['Carregando esta ferramenta…', 'Esta ferramenta não pôde ser carregada — verifique sua conexão e toque em Tentar de novo.', 'Tentar de novo'],
+  bn: ['এই টুলটি লোড হচ্ছে…', 'এই টুলটি লোড করা যায়নি — সংযোগ পরীক্ষা করে আবার চেষ্টা করুন চাপুন।', 'আবার চেষ্টা করুন'],
+  ru: ['Загрузка инструмента…', 'Не удалось загрузить этот инструмент — проверьте соединение и нажмите «Повторить».', 'Повторить'],
+  ja: ['このツールを読み込んでいます…', 'このツールを読み込めませんでした。接続を確認して「再試行」を押してください。', '再試行'],
+  de: ['Dieses Tool wird geladen…', 'Dieses Tool konnte nicht geladen werden — bitte Verbindung prüfen und auf Erneut versuchen tippen.', 'Erneut versuchen'],
+  fr: ['Chargement de cet outil…', 'Cet outil n’a pas pu être chargé — vérifiez votre connexion et touchez Réessayer.', 'Réessayer'],
+  ur: ['یہ ٹول لوڈ ہو رہا ہے…', 'یہ ٹول لوڈ نہیں ہو سکا — اپنا کنکشن چیک کر کے دوبارہ کوشش کریں دبائیں۔', 'دوبارہ کوشش کریں'],
+  id: ['Memuat alat ini…', 'Alat ini tidak dapat dimuat — periksa koneksi Anda dan ketuk Coba lagi.', 'Coba lagi'],
+  tr: ['Bu araç yükleniyor…', 'Bu araç yüklenemedi — bağlantınızı kontrol edip Tekrar dene’ye dokunun.', 'Tekrar dene'],
+  it: ['Caricamento di questo strumento…', 'Questo strumento non è stato caricato — controlla la connessione e tocca Riprova.', 'Riprova'],
+  nl: ['Deze tool wordt geladen…', 'Deze tool kon niet worden geladen — controleer uw verbinding en tik op Opnieuw proberen.', 'Opnieuw proberen'],
+  ko: ['이 도구를 불러오는 중…', '이 도구를 불러오지 못했습니다 — 연결을 확인하고 다시 시도를 누르세요.', '다시 시도'],
+  vi: ['Đang tải công cụ này…', 'Không thể tải công cụ này — hãy kiểm tra kết nối và chạm Thử lại.', 'Thử lại'],
+  th: ['กำลังโหลดเครื่องมือนี้…', 'โหลดเครื่องมือนี้ไม่ได้ — โปรดตรวจสอบการเชื่อมต่อแล้วแตะลองอีกครั้ง', 'ลองอีกครั้ง'],
+  pl: ['Ładowanie tego narzędzia…', 'Nie udało się wczytać tego narzędzia — sprawdź połączenie i dotknij Spróbuj ponownie.', 'Spróbuj ponownie'],
+  fa: ['در حال بارگذاری این ابزار…', 'این ابزار بارگذاری نشد — اتصال خود را بررسی کنید و تلاش دوباره را بزنید.', 'تلاش دوباره'],
+  ta: ['இந்தக் கருவி ஏற்றப்படுகிறது…', 'இந்தக் கருவியை ஏற்ற முடியவில்லை — இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சி செய் என்பதைத் தட்டவும்.', 'மீண்டும் முயற்சி செய்'],
+  te: ['ఈ సాధనం లోడ్ అవుతోంది…', 'ఈ సాధనాన్ని లోడ్ చేయలేకపోయాము — మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి నొక్కండి.', 'మళ్లీ ప్రయత్నించండి'],
+  mr: ['हे टूल लोड होत आहे…', 'हे टूल लोड होऊ शकले नाही — तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा दाबा.', 'पुन्हा प्रयत्न करा'],
+  gu: ['આ ટૂલ લોડ થઈ રહ્યું છે…', 'આ ટૂલ લોડ થઈ શક્યું નહીં — તમારું કનેક્શન તપાસો અને ફરી પ્રયત્ન કરો દબાવો.', 'ફરી પ્રયત્ન કરો'],
+};
+for (const l of NON_EN_LANGS) if (!TOOL_LOAD_STRINGS[l] || TOOL_LOAD_STRINGS[l].length !== 3)
+  throw new Error('Stage B: missing toolLoading/toolLoadFailed/toolRetry strings for ' + l);
+const UI_EN_INJECT = "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.'," +
+  "toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',";
+
 
 const stageA = (() => {
   const stmts = ast.body;
@@ -312,8 +347,7 @@ const stageA = (() => {
     }
     if (name === 'UI_EN') {
       if (!text.startsWith('var UI_EN={')) throw new Error('Stage A: UI_EN shape changed — cannot inject langLoading/langLoadFailed');
-      coreChunks.push(trivia + text.replace('var UI_EN={',
-        "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',"));
+      coreChunks.push(trivia + text.replace('var UI_EN={', UI_EN_INJECT));
       return;
     }
     if (st.type === 'FunctionDeclaration' && st.id.name === 'loadLangPack') { coreChunks.push(trivia + loaderCode); return; }
@@ -358,13 +392,16 @@ const stageA = (() => {
   const langFiles = {};
   for (const l of NON_EN_LANGS) {
     const [loading, failed] = LANG_LOAD_STRINGS[l];
+    const [tLoading, tFailed, tRetry] = TOOL_LOAD_STRINGS[l];
     langFiles[l] =
       '/* ToolForgeHub language file: ' + l + ' — generated by build.mjs (Stage A,\n' +
       '   13 Dec 2026) from the artifact source. Loaded only when this language\n' +
       '   is chosen. Do not edit by hand; edit the source packs and rebuild. */\n' +
       langChunks[l].join('\n') + '\n' +
       'if(UI_PACKS[' + JSON.stringify(l) + ']){var __tfhOrigUi=UI_PACKS[' + JSON.stringify(l) + '];UI_PACKS[' + JSON.stringify(l) +
-      ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) + ';return o;};}\n' +
+      ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) +
+      ';o.toolLoading=' + JSON.stringify(tLoading) + ';o.toolLoadFailed=' + JSON.stringify(tFailed) +
+      ';o.toolRetry=' + JSON.stringify(tRetry) + ';return o;};}\n' +
       'if(window.__tfhMaterialiseLang)window.__tfhMaterialiseLang(' + JSON.stringify(l) + ');\n' +
       'window.__TFH_LANG_FILE=' + JSON.stringify(l) + ';\n';
     acorn.parse(langFiles[l], { ecmaVersion: 2022 }); // must parse standalone
@@ -373,10 +410,9 @@ const stageA = (() => {
   // ---- parity proof: original packs vs generated files, deep-compared ----
   const stmtByVar = (n) => stmtText(stmts[findVar(n)]);
   const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
-  const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={',
-    "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',");
+  const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={', UI_EN_INJECT);
   const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
-    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;' +
     'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
   const counts = (json) => {
     const o = JSON.parse(json);
@@ -447,8 +483,167 @@ const stageA = (() => {
     (duplicateKeys ? '; ' + duplicateKeys + ' duplicate source keys kept last-wins' : ''));
   return { coreJs, langFiles, stats };
 })();
-let js = stageA.coreJs;
 const LANG_FILES = stageA.langFiles;
+
+// ---- Stage B per-tool module lazy-load (17 Dec 2026, khan saab flag) ----
+// TOOL_MODULES was 2.36MB of the 2.72MB English core: every visitor
+// downloaded every tool's code to use one tool (or just the homepage).
+// The generator now re-slices TOOL_MODULES by tool into
+// assets/tool/<slug>.js; the core keeps an empty registry + loader, and
+// openTool() fetches only that tool's module, once. The artifact source
+// stays the single source of truth — a new module added there in the
+// established shape (one object entry per registry id) is split
+// automatically; anything else FAILS the build loudly. The tool page
+// shell (title, description, steps, base FAQs, guide fallback) renders
+// instantly; controls appear when the module arrives. On failure the
+// visitor gets a bold warning + toast + Try again button, never a dead
+// page; files added while loading are kept. Homepage/info pages fetch
+// no tool file at all.
+const stageB = (() => {
+  const core = stageA.coreJs;
+  const tree = acorn.parse(core, { ecmaVersion: 2022 });
+  const varName = (st) => (st.type === 'VariableDeclaration' && st.declarations.length === 1 ? st.declarations[0].id.name : null);
+  const modStmt = tree.body.find(st => varName(st) === 'TOOL_MODULES');
+  if (!modStmt) throw new Error('Stage B: TOOL_MODULES statement not found in core — source changed');
+  const init = modStmt.declarations[0].init;
+  if (!init || init.type !== 'ObjectExpression')
+    throw new Error('Stage B: TOOL_MODULES is not an object literal — extend the Stage B splitter in build.mjs deliberately');
+  const byId = new Map(REGISTRY.map(t => [t.id, t]));
+  const toolFiles = {};
+  const seen = new Set();
+  for (const prop of init.properties) {
+    if (prop.type !== 'Property' || prop.computed)
+      throw new Error('Stage B: unrecognised TOOL_MODULES entry — extend the Stage B splitter in build.mjs deliberately');
+    const id = prop.key.name !== undefined ? prop.key.name : prop.key.value;
+    const t = byId.get(id);
+    if (!t) throw new Error('Stage B: TOOL_MODULES entry "' + id + '" has no registry entry — registry and modules must map 1:1');
+    if (seen.has(id)) throw new Error('Stage B: duplicate TOOL_MODULES entry "' + id + '"');
+    seen.add(id);
+    if (prop.value.type !== 'ObjectExpression')
+      throw new Error('Stage B: module "' + id + '" is not an object literal — extend the Stage B splitter in build.mjs deliberately');
+    toolFiles[t.slug] =
+      '/* ToolForgeHub tool module: ' + t.slug + ' — generated by build.mjs (Stage B,\n' +
+      '   17 Dec 2026) from the artifact source. Loaded only when this tool page\n' +
+      '   is opened. Do not edit by hand; edit the source module and rebuild. */\n' +
+      'TOOL_MODULES[' + JSON.stringify(id) + ']=' + core.slice(prop.value.start, prop.value.end) + ';\n' +
+      'window.__TFH_TOOL_FILE=' + JSON.stringify(t.slug) + ';\n';
+    acorn.parse(toolFiles[t.slug], { ecmaVersion: 2022 }); // must parse standalone
+  }
+  const missing = REGISTRY.filter(t => !seen.has(t.id)).map(t => t.id);
+  if (missing.length) throw new Error('Stage B: registry tools with no module: ' + missing.join(', '));
+  // Cross-module dependencies: a module may reuse another tool's module
+  // (today: tdee-calculator reuses bmr-calculator's ACT table + maths).
+  // Scan each module's source for TOOL_MODULES['<other-id>'] references
+  // so dependencies load first, automatically, for every future tool.
+  const toolDeps = {};
+  for (const prop of init.properties) {
+    const id = prop.key.name !== undefined ? prop.key.name : prop.key.value;
+    const text = core.slice(prop.value.start, prop.value.end);
+    const refs = [...text.matchAll(/TOOL_MODULES\[['"]([a-z0-9-]+)['"]\]/g)].map(m => m[1]);
+    const deps = [...new Set(refs)].filter(r => r !== id);
+    for (const d of deps)
+      if (!byId.has(d)) throw new Error('Stage B: module "' + id + '" references unknown module "' + d + '"');
+    if (deps.length) toolDeps[id] = deps.map(d => [d, byId.get(d).slug]);
+  }
+  if (Object.keys(toolDeps).length)
+    console.log('Stage B cross-module dependencies: ' +
+      Object.entries(toolDeps).map(([id, ds]) => id + ' -> ' + ds.map(d => d[0]).join(',')).join('; '));
+
+  const loaderCode = [
+    '/* Stage B (17 Dec 2026): per-tool modules in assets/tool/<slug>.js,',
+    '   loaded only when that tool page is opened — the homepage and every',
+    '   other tool stay light. The shell renders instantly; controls appear',
+    '   when the module arrives. Failure shows a bold warning + toast +',
+    '   Try again, never a dead page; files added while loading are kept. */',
+    'var TOOL_MODULES={};',
+    'var TFH_TOOL_DEPS=' + JSON.stringify(toolDeps) + ';',
+    'var TFH_TOOL_PROMISES={};',
+    'var TFH_TOOL_REQ=0;',
+    'function ensureToolFile(id,slug){',
+    '  if(TOOL_MODULES[id])return Promise.resolve(true);',
+    '  if(TFH_TOOL_PROMISES[id])return TFH_TOOL_PROMISES[id];',
+    '  TFH_TOOL_PROMISES[id]=new Promise(function(resolve){',
+    '    var settled=false;',
+    '    function done(ok){if(settled)return;settled=true;if(!ok)delete TFH_TOOL_PROMISES[id];resolve(ok);}',
+    '    var sc=document.createElement(\'script\');',
+    '    sc.src=tfhAssetBase()+\'tool/\'+slug+\'.js\';',
+    '    sc.async=true;',
+    '    sc.onload=function(){done(window.__TFH_TOOL_FILE===slug&&!!TOOL_MODULES[id]);};',
+    '    sc.onerror=function(){done(false);};',
+    '    setTimeout(function(){done(false);},15000);',
+    '    (document.head||document.documentElement).appendChild(sc);',
+    '  });',
+    '  return TFH_TOOL_PROMISES[id];',
+    '}',
+    'function ensureToolModule(t){',
+    '  var deps=TFH_TOOL_DEPS[t.id]||[];',
+    '  var chain=Promise.resolve(true);',
+    '  deps.forEach(function(d){chain=chain.then(function(ok){return ok?ensureToolFile(d[0],d[1]):false;});});',
+    '  return chain.then(function(ok){return ok?ensureToolFile(t.id,t.slug):false;});',
+    '}',
+  ].join('\n');
+  const openWrapper = [
+    'function openTool(t){',
+    '  var req=++TFH_TOOL_REQ;',
+    '  if(TOOL_MODULES[t.id]){openToolNow(t);return;}',
+    '  openToolNow(t); /* instant shell: title, description, steps, base FAQs */',
+    '  var ctl=$(\'tControls\');',
+    '  if(ctl){ctl.innerHTML=\'<p class="note" role="status">\'+esc(T(\'toolLoading\'))+\'</p>\';ctl.style.display=\'grid\';}',
+    '  var rb=$(\'runBtn\');',
+    '  if(rb){rb.disabled=true;rb.setAttribute(\'aria-busy\',\'true\');}',
+    '  ensureToolModule(t).then(function(ok){',
+    '    if(req!==TFH_TOOL_REQ||typeof cur===\'undefined\'||!cur||cur.id!==t.id)return;',
+    '    if(rb){rb.disabled=false;rb.removeAttribute(\'aria-busy\');}',
+    '    if(!ok){',
+    '      if(ctl){ctl.innerHTML=\'<div class="alertBox" role="alert"><strong>⚠ \'+esc(T(\'toolLoadFailed\'))+\'</strong> <button type="button" class="sbtn" onclick="openTool(cur)">\'+esc(T(\'toolRetry\'))+\'</button></div>\';ctl.style.display=\'grid\';}',
+    '      try{if(window.tfhToast)tfhToast(T(\'toolLoadFailed\'),6000);}catch(e){}',
+    '      return;',
+    '    }',
+    '    var keepFiles=SharedUtils.files.slice();',
+    '    var rec=window.tfhRecordUse;window.tfhRecordUse=null;',
+    '    openToolNow(t);',
+    '    window.tfhRecordUse=rec;',
+    '    if(keepFiles.length){SharedUtils.files=keepFiles;SharedUtils.renderFiles();SharedUtils._showReset(true);}',
+    '  });',
+    '}',
+  ].join('\n');
+
+  // Rebuild the core: TOOL_MODULES statement -> stub + loader;
+  // openTool -> openToolNow + lazy wrapper. Everything else verbatim.
+  const chunks = [];
+  let prevEnd = 0, sawOpen = false;
+  for (const st of tree.body) {
+    const trivia = core.slice(prevEnd, st.start);
+    prevEnd = st.end;
+    const text = core.slice(st.start, st.end);
+    if (st === modStmt) { chunks.push(trivia + loaderCode); continue; }
+    if (st.type === 'FunctionDeclaration' && st.id.name === 'openTool') {
+      if (!text.startsWith('function openTool(t){'))
+        throw new Error('Stage B: openTool signature changed — review the lazy wrapper in build.mjs');
+      chunks.push(trivia + text.replace('function openTool(t){', 'function openToolNow(t){') + '\n' + openWrapper);
+      sawOpen = true;
+      continue;
+    }
+    chunks.push(trivia + text);
+  }
+  chunks.push(core.slice(prevEnd));
+  if (!sawOpen) throw new Error('Stage B: openTool function not found in core — source changed');
+  const coreJs = chunks.join('');
+  acorn.parse(coreJs, { ecmaVersion: 2022 }); // core must parse standalone
+  const gzipLen = (x) => zlib.gzipSync(x).length;
+  const stats = {
+    coreRaw: Buffer.byteLength(coreJs), coreGzip: gzipLen(coreJs),
+    toolFiles: Object.fromEntries(Object.entries(toolFiles).map(([slug, code]) =>
+      [slug, { raw: Buffer.byteLength(code), gzip: gzipLen(code) }])),
+  };
+  const toolTotal = Object.values(stats.toolFiles).reduce((a, f) => a + f.raw, 0);
+  console.log('Stage B tool split: core ' + stats.coreRaw + ' raw / ' + stats.coreGzip + ' gzip' +
+    ' (was ' + stageA.stats.coreRaw + ' / ' + stageA.stats.coreGzip + '); ' +
+    Object.keys(toolFiles).length + ' tool files, ' + toolTotal + ' raw total, loaded one at a time');
+  return { coreJs, toolFiles, stats };
+})();
+let js = stageB.coreJs;
+const TOOL_FILES = stageB.toolFiles;
 // Tester 11 Dec 2026 (dead theme toggle): the dark/light handler once lived
 // in a SECOND <script> after the main one. Only the main script is copied
 // to assets/app.js and transformPage() swallowed the second script, so the
@@ -471,8 +666,8 @@ try{var __q=new URLSearchParams(location.search).get('q');if(__q){var __s=$('sea
 if (!js.includes("$('search').addEventListener('input',applyFilters);")) throw new Error('search listener not found — source changed');
 js = js.replace("$('search').addEventListener('input',applyFilters);",
   "$('search').addEventListener('input',applyFilters);" + qPatch);
-const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)return seg;return '';}catch(e){return '';}}
-window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report'].indexOf(seg)>=0)depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
+const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report','categories'].indexOf(seg)>=0)return seg;if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))return seg;return '';}catch(e){return '';}}
+window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report','categories'].indexOf(seg)>=0)depth=1;else if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
 `;
 if (!js.includes("var h=location.hash.replace(/^#\\//,'');")) throw new Error('route() signature not found — source changed');
 js = js.replace(
@@ -508,6 +703,14 @@ for (const l of Object.keys(LANG_FILES)) {
   });
   if (LANG_FILES[l].includes('href="#/') || LANG_FILES[l].includes('href=\\"#/'))
     throw new Error('Stage A: hash link survived in assets/lang/' + l + '.js');
+}
+// Stage B: tool module how-to/guide text carries the same hash links.
+for (const slug of Object.keys(TOOL_FILES)) {
+  TOOL_FILES[slug] = TOOL_FILES[slug].replace(/href=(\\?")#\/([^"\\]+)(\\?")/g, function (m, q1, target, q2) {
+    return 'href=' + q1 + '../' + target + '/' + q2;
+  });
+  if (TOOL_FILES[slug].includes('href="#/') || TOOL_FILES[slug].includes('href=\\"#/'))
+    throw new Error('Stage B: hash link survived in assets/tool/' + slug + '.js');
 }
 
 // ---- split app JS into ordered parts (12 Dec 2026, permanent 413 fix) ----
@@ -625,7 +828,11 @@ function transformPage(html, opts) {
     out = out.replace(`<h1>${text}</h1>`, `<p class="infoH1">${text}</p>`);
     if (slug === 'verify-report') out = out.replace(`<h1 data-i18n="verifyTitle">${text}</h1>`, `<p class="infoH1" data-i18n="verifyTitle">${text}</p>`);
   }
-  const isToolPage = opts.pageSlug !== null && !INFO_H1[opts.pageSlug];
+  // Category hubs (17 Dec 2026): hub/categories H1s demoted unless own page.
+  if (opts.pageSlug !== 'categories') out = out.replace('<h1 id="catsTitle">Browse categories</h1>', '<p id="catsTitle" class="infoH1">Browse categories</p>');
+  const HUB_SLUGS = CAT_HUBS_S.map(h => h.slug);
+  if (!HUB_SLUGS.includes(opts.pageSlug)) out = out.replace('<h1 id="hubTitle"></h1>', '<p id="hubTitle"></p>');
+  const isToolPage = opts.pageSlug !== null && !INFO_H1[opts.pageSlug] && opts.pageSlug !== 'categories' && !HUB_SLUGS.includes(opts.pageSlug);
   if (!isToolPage) {
     out = out.replace('<h1 id="tTitle"></h1>', '<p id="tTitle"></p>');
   }
@@ -664,7 +871,7 @@ function iconDiv(t) {
   return `<div class="ic"${bg}>${svg}</div>`;
 }
 function cardStatic(rel, t) {
-  return `<article class="card"><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p><span class="slug">/${t.slug}</span></a></article>`;
+  return `<article class="card" style="position:relative"><button type="button" class="favStar" data-fav="${t.id}" aria-pressed="false" aria-label="Add to favourites" onclick="tfhToggleFav(event,'${t.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p><span class="slug">/${t.slug}</span></a></article>`;
 }
 
 // ---- T5 (30 Nov 2026): static homepage grid --------------------------------
@@ -675,6 +882,7 @@ function cardStatic(rel, t) {
 // load, so search/filter keep working exactly as now. Icons come from the
 // artifact's own IC map; badge/label text from UI_EN — no invented copy.
 const CAT_ORDER_S = evalDeclarator('CAT_ORDER');
+const CAT_HUBS_S = evalDeclarator('CAT_HUBS'); // 17 Dec 2026 category hubs
 const CAT_ICON_S = evalDeclarator('CAT_ICON'); // 8 Dec 2026: 15 specific cats map to 15 distinct icons
 const CAT_LABEL_S = evalDeclarator('CAT_LABEL');
 const IC_MAP = (() => {
@@ -696,13 +904,20 @@ function homeGridStatic() {
   CAT_ORDER_S.forEach(function (c) {
     const items = REGISTRY.filter(function (x) { return x.cat === c; });
     if (!items.length) return;
-    html += `<section class="catGroup"><h2 class="catH">${esc(UI_EN[CAT_LABEL_S[c]])} <span class="catN">${items.length}</span></h2><div class="grid">${items.map(homeCardStatic).join('')}</div></section>`;
+    const hub = CAT_HUBS_S.find(h => h.subs.includes(c)); html += `<section class="catGroup"><h2 class="catH">${hub ? `<a href="${hub.slug}/">${esc(UI_EN[CAT_LABEL_S[c]])}</a>` : esc(UI_EN[CAT_LABEL_S[c]])} <span class="catN">${items.length}</span></h2><div class="grid">${items.map(homeCardStatic).join('')}</div></section>`;
   });
   const rest = REGISTRY.filter(function (x) { return CAT_ORDER_S.indexOf(x.cat) < 0; });
   if (rest.length) html += `<div class="grid">${rest.map(homeCardStatic).join('')}</div>`;
   return html;
 }
-const homePrefill = (out) => out.replace('<div id="toolsGrid"></div>', `<div id="toolsGrid">${homeGridStatic()}</div>`);
+function hubTileStatic(rel, hub) {
+  const n = REGISTRY.filter(t => hub.subs.includes(t.cat)).length;
+  const icon = IC_MAP[hub.icon] || '';
+  return `<a class="hubTile" style="--hubAccent:${hub.accent}" href="${rel}${hub.slug}/"><span class="ic">${icon}</span><span><b>${esc(UI_EN[hub.nameKey])}</b><span>${n} free tools</span></span></a>`;
+}
+const homePrefill = (out) => out
+  .replace('<div class="hubTiles" id="hubTiles"></div>', `<div class="hubTiles" id="hubTiles">${CAT_HUBS_S.map(h => hubTileStatic('', h)).join('')}</div>`)
+  .replace('<div id="toolsGrid"></div>', `<div id="toolsGrid">${homeGridStatic()}</div>`);
 
 // ---- build output ----
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -714,8 +929,13 @@ fs.mkdirSync(path.join(OUT, 'assets', 'lang'), { recursive: true });
 for (const [l, code] of Object.entries(LANG_FILES)) {
   fs.writeFileSync(path.join(OUT, 'assets', 'lang', l + '.js'), code);
 }
+// Stage B: per-tool module files, loaded only when that tool page opens.
+fs.mkdirSync(path.join(OUT, 'assets', 'tool'), { recursive: true });
+for (const [slug, code] of Object.entries(TOOL_FILES)) {
+  fs.writeFileSync(path.join(OUT, 'assets', 'tool', slug + '.js'), code);
+}
 // 2 Dec 2026: favicon + social preview image (sources in assets-src/).
-for (const f of ['favicon.svg', 'favicon.ico', 'og-image.png']) {
+for (const f of ['favicon.svg', 'favicon.ico', 'og-image.png', 'tokenizer-o200k.js']) {
   fs.copyFileSync(path.join(__dirname, 'assets-src', f), path.join(OUT, 'assets', f));
 }
 
@@ -773,6 +993,8 @@ for (const t of REGISTRY) {
     out = out.replace('<h1 id="tTitle"></h1>', `<h1 id="tTitle">${esc(t.title)}</h1>`);
     out = out.replace('<p id="tDesc"></p>', `<p id="tDesc">${esc(t.desc)}</p>`);
     out = out.replace('<span class="slug" id="tSlugTop"></span>', `<span class="slug" id="tSlugTop">/${t.slug}</span>`);
+    const hub = CAT_HUBS_S.find(h => h.subs.includes(t.cat));
+    if (hub) out = out.replace('<span id="tCatCrumb"></span>', `<span id="tCatCrumb"><a href="../${hub.slug}/">${esc(UI_EN[hub.nameKey])}</a> · ${esc(UI_EN[CAT_LABEL_S[t.cat]])}</span>`);
     out = out.replace('<code id="tKeyword"></code>', `<code id="tKeyword">${esc(t.keyword)}</code>`);
     out = out.replace('<code id="tSlug"></code>', `<code id="tSlug">/${t.slug}</code>`);
     out = out.replace('<span class="badge" id="tBadge"></span>',
@@ -795,6 +1017,67 @@ for (const t of REGISTRY) {
   fs.mkdirSync(path.join(OUT, t.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, t.slug, 'index.html'), html);
   pages.push({ path: `/${t.slug}/`, file: `${t.slug}/index.html` });
+}
+
+
+// ---------- category hub pages (17 Dec 2026, Zain 16 Dec order) ----------
+// Parent hubs are real indexable pages; homepage sub-category filters stay.
+// Static prefill = crawlable English content; app.js re-renders localized.
+for (const hub of CAT_HUBS_S) {
+  const tools = REGISTRY.filter(t => hub.subs.includes(t.cat));
+  const featured = [];
+  for (const c of hub.subs) { const t = tools.find(x => x.cat === c); if (t && !featured.includes(t)) featured.push(t); }
+  for (const t of tools) { if (featured.length >= 6) break; if (!featured.includes(t)) featured.push(t); }
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: hub.title,
+    description: hub.meta, inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: tools.length,
+      itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: BASE + '/' + t.slug + '/' })) },
+    hasPart: hub.faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })),
+  });
+  const prefill = (out) => {
+    out = out.replace('<h1 id="hubTitle"></h1>', `<h1 id="hubTitle">${esc(hub.title)}</h1>`);
+    out = out.replace('<div class="hubMeta" id="hubMeta"></div>',
+      `<div class="hubMeta" id="hubMeta">${hub.subs.map(c => `<span class="hubChip">${esc(UI_EN[CAT_LABEL_S[c]])} · ${tools.filter(t => t.cat === c).length}</span>`).join('')}<span class="hubChip">${tools.length} free tools</span></div>`);
+    out = out.replace('<div class="hubIntro" id="hubIntro"></div>',
+      `<div class="hubIntro" id="hubIntro">${hub.intro.map(p => `<p>${esc(p)}</p>`).join('')}</div>`);
+    out = out.replace('<h2 id="hubStartH"></h2>', `<h2 id="hubStartH">${esc(UI_EN.hubStart)}</h2>`);
+    out = out.replace('<p class="sub" id="hubStartNote"></p>', `<p class="sub" id="hubStartNote">${esc(hub.featuredNote)}</p>`);
+    out = out.replace('<div class="grid" id="hubFeatured"></div>',
+      `<div class="grid" id="hubFeatured">${featured.slice(0, 6).map(t => cardStatic('../', t)).join('')}</div>`);
+    out = out.replace('<div id="hubAll"></div>', `<div id="hubAll">${hub.subs.map(c => {
+      const items = tools.filter(t => t.cat === c);
+      return items.length ? `<section class="catGroup" id="hub-${c}"><h2 class="catH">${esc(UI_EN[CAT_LABEL_S[c]])} <span class="catN">${items.length}</span></h2><div class="grid">${items.map(t => cardStatic('../', t)).join('')}</div></section>` : '';
+    }).join('')}</div>`);
+    out = out.replace('<h2 id="hubFaqH"></h2>', `<h2 id="hubFaqH">${esc(UI_EN.hubFaq)}</h2>`);
+    out = out.replace('<div id="hubFaq"></div>',
+      `<div id="hubFaq">${hub.faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>`);
+    out = out.replace('<h2 id="hubOtherH"></h2>', `<h2 id="hubOtherH">${esc(UI_EN.hubOther)}</h2>`);
+    out = out.replace('<div class="hubTiles" id="hubOther"></div>',
+      `<div class="hubTiles" id="hubOther">${CAT_HUBS_S.filter(h => h.slug !== hub.slug).map(h => hubTileStatic('../', h)).join('')}</div>`);
+    return out;
+  };
+  const html = transformPage(src, {
+    rel: '../', title: `${hub.title} — ToolForgeHub`, meta: hub.meta,
+    canonicalPath: `/${hub.slug}/`, jsonLd, pageSlug: hub.slug, prefill,
+  });
+  fs.mkdirSync(path.join(OUT, hub.slug), { recursive: true });
+  fs.writeFileSync(path.join(OUT, hub.slug, 'index.html'), html);
+  pages.push({ path: `/${hub.slug}/`, file: `${hub.slug}/index.html` });
+}
+{
+  const meta = 'Browse ToolForgeHub categories: free PDF, image, finance, health, hardware, medical, text and math tools online — no signup, files stay on your device.';
+  const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Browse categories', description: meta, inLanguage: 'en' });
+  const prefill = (out) => out
+    .replace('<div class="hubIntro" id="catsIntro"></div>', `<div class="hubIntro" id="catsIntro"><p>${REGISTRY.length} free tools in ${CAT_HUBS_S.length} categories, all running in your browser — no signup and no upload.</p></div>`)
+    .replace('<div class="hubTiles" id="catsTiles"></div>', `<div class="hubTiles" id="catsTiles">${CAT_HUBS_S.map(h => hubTileStatic('../', h)).join('')}</div>`);
+  const html = transformPage(src, {
+    rel: '../', title: 'Browse Categories — ToolForgeHub', meta,
+    canonicalPath: '/categories/', jsonLd, pageSlug: 'categories', prefill,
+  });
+  fs.mkdirSync(path.join(OUT, 'categories'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'categories', 'index.html'), html);
+  pages.push({ path: '/categories/', file: 'categories/index.html' });
 }
 
 // ---------- info pages ----------
@@ -884,6 +1167,9 @@ console.log(JSON.stringify({
   tools: REGISTRY.length, pages: pages.length,
   toolSlugs: slugs,
   jsBytes: js.length, cssBytes: css.length,
+  stageB: { coreRaw: stageB.stats.coreRaw, coreGzip: stageB.stats.coreGzip,
+    toolFileCount: Object.keys(stageB.stats.toolFiles).length,
+    toolFilesRawTotal: Object.values(stageB.stats.toolFiles).reduce((a, f) => a + f.raw, 0) },
   stageA: { coreRaw: stageA.stats.coreRaw, coreGzip: stageA.stats.coreGzip,
     beforeRaw: stageA.stats.beforeRaw, beforeGzip: stageA.stats.beforeGzip,
     langFiles: stageA.stats.lang, parityCounts: stageA.stats.parity },
