@@ -129,7 +129,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
    (see the internal builder notes).
    ===================================================================== */
 var CUR_LANG='en';
-var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',pdfReportTitle:"PDF report",reportIdLabel:"Report ID",checksumLabel:"Checksum (SHA-256, first 16 characters)",aboutLabel:"About ToolForgeHub",contactLabel:"Contact",pdfAbout:"ToolForgeHub is a free collection of online tools. This report was generated in your browser on your device — your data was not uploaded anywhere.",pdfContact:"Questions or a bug to report? Use the Contact page or the Report a Bug button on the tool page.",pdfFallback:"PDF reports are not ready in this language yet, so your report downloaded as a text file instead — the same complete brief, with no missing letters. The PDF version arrives once this language's font is proven.",pdfMaking:"Making your PDF report…",pdfFailed:"The PDF could not be made on this device, so your report downloaded as a text file instead — the same complete brief.",scanForTool:"Scan to open this tool",verifyBtn:"Verify report",verifyClear:"Clear",verifyIntro:"Check a ToolForgeHub report in 3 easy steps.",verifyMatch:"MATCH — report text unchanged",verifyMatchNote:"This checks the text against the checksum on your device. It does not prove who made the report.",verifyNeed:"Paste the report text and enter the checksum first.",verifyNoMatch:"NO MATCH — text or checksum differs",verifyNoMatchNote:"Check the paste is complete and exact, and the checksum is copied correctly. A changed value gives NO MATCH.",verifyPaste:"Paste the full report text here",verifyPrivacy:"Private: nothing leaves your device. There is no server or database of reports.",verifyStep1:"Scan the QR code on the report, or open this page.",verifyStep2:"Paste the full report text (Copy result or the .txt file).",verifyStep3:"Tap Verify. MATCH means the text is unchanged since its checksum was made.",verifyTitle:"Verify this report",generatedOn:"Generated {datetime} on your device. A PDF is harder to change than a text file, but it is not tamper-proof; the report ID and checksum help spot a changed copy.",favTitle:'Favourite tools',recentTitle:'Recently used',frequentTitle:'Frequently used',favAdd:'Add to favourites',favRemove:'Remove from favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',clearRecent:'Clear recent',favNote:'Saved on this device only — no account, no tracking.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',catAiWorld:'AI World',hubBrowse:"Browse categories",hubOpen:"Open category page",hubTools:"{n} free tools",hubStart:"Start with these",hubAll:"All {cat} tools",hubFaq:"Frequently asked questions",hubOther:"Other categories",hubIntroTpl:"{n} free {cat} tools that run in your browser — no signup and no upload, so your files and data stay on your device. Tap a tool to start, or tap the star to save it to your favourites.",hubFaqFreeQ:"Are these {cat} tools really free?",hubFaqFreeA:"Yes. Every tool on this page is free with no signup, no watermark and no daily limit.",hubFaqUploadQ:"Are my files or data uploaded?",hubFaqUploadA:"No. These tools run in your browser on your device, so your files and entries are not sent to a server.",hubFaqMobileQ:"Do these tools work on a phone?",hubFaqMobileA:"Yes. Every tool is built mobile-first and also works on tablet, laptop and desktop, in light or dark mode.",hubBackAll:"← All categories",hubPdf:"PDF Tools",hubImage:"Image Tools",hubFinance:"Finance Calculators",hubHealth:"Health Calculators",hubHardware:"Hardware Tests",hubMedical:"Medical Tests",hubText:"Text Tools",hubMathEdu:"Math & Education",hubAiWorld:"AI World",noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Built around real searches, not head keywords',sec3H:'Built to grow: one module per tool',crumbAll:'← All tools',kwLabel:'Built for the search:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW · ADDED AS A MODULE',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low',staleResult:'⚠️ You changed something after the result was made, so the result below is out of date. Press the tool button again to update it before you copy, share, print or download.',libLoadFail:'Could not load the tool library — check your internet connection and press the tool button again. Your file was not read yet, so this does not mean your file is damaged.',medFutureDate:'The report date cannot be in the future — please check the date and try again.',lipidSexNeeded:'HDL healthy level depends on sex: 40 mg/dL or more for males, 50 mg/dL or more for females. Choose Female or Male above so this value can be judged — until then it is not counted as normal or low.',"medNegative": "{name}: the value cannot be below zero.", "wbcDiffSumWarn": "⚠️ The differential percentages you entered add up to {sum}%, but all five shares together should add up to about 100%. Check the numbers against your report — a typing mistake is likely. Each value below is still shown as entered; this is not a diagnosis.", "libRetryThumbs": "Press “Load page thumbnails” to try again.", "monPatternsShown": "Patterns shown: {n} of {total} ({names})", "monPatternsShownSoFar": "Patterns shown so far: {n} of {total}.", "monKeyPatternsViewed": "You viewed the key patterns. Blotches on grey, missing near-black or near-white squares, strong gradient steps, or a long trail behind the moving bar are the faults worth acting on.", "scrScreensShown": "Screens shown: {n} of {total} ({names})", "scrScreensShownSoFar": "Screens shown so far: {n} of {total}.", "scrKeyScreensViewed": "You viewed the key screens. A dot that stayed the wrong colour on every screen is a dead or stuck pixel; glowing corners on black are backlight bleed; a dot that wiped away was dust.", "dpKeyViewed": "You viewed the key colours. A dot that stayed the wrong colour on every screen is a dead or stuck pixel; a dot that wiped away was dust.", "dpShownCount": "Shown {n} of {total} screens.", "dpFaultNote": "A dot that stayed the wrong colour on every screen is a dead or stuck pixel. Before claiming warranty, note its position and photograph it — makers usually allow a small number of faulty pixels, so check their policy.", "dpReliableTip": "For a reliable result, also check black, white, red, green and blue — different faults hide on different colours.", "dpDoneStatus": "Test finished — summary above. Press Start fullscreen test to run it again.", "dpSummaryStatus": "Shown {n} of {total} screens — summary above.", "solarGenWarn": "⚠️ That generation looks too high for a {kw} kW system: {gen} kWh a year is {yield} kWh per kW, while most rooftop systems make about 800–1,700 kWh per kW a year (very sunny places a little more). Check for an extra zero, or a monthly figure entered as yearly. The result below still uses your figure.", "quadLinearNote": "a = 0, so this is a linear equation, not a quadratic: {eq}. Solved below.", "quadLinearStep": "Step by step: x = −c ÷ b = {negc} ÷ {b} = {r}", "quadNoSolution": "No solution: with a = 0 and b = 0 the equation says {c} = 0, which is never true, so no value of x works.", "quadIdentity": "Every value of x works: with a = 0, b = 0 and c = 0 the equation is 0 = 0, true for all x (an identity).", "quadNoSolutionHead": "No solution", "quadIdentityHead": "All x (identity)",lipidSexCheck:'Choose sex to judge',lipidInconsistent:'⚠️ These numbers do not add up: LDL + HDL is more than total cholesterol, which cannot be right. Check for a typing or unit mistake and run again. The values below are shown as entered — this is not a diagnosis.',evDiffHome:'Home vs public difference',evSaveNoneNote:'Home {home} vs public {pub} per charge — the same cost, so charging at home saves nothing on this charge.',evSaveNegativeNote:'Home {home} vs public {pub} per charge — public charging is cheaper here, by {extra} every charge.',wrongFileType:'“{name}” was not added — this tool accepts {types} files only.'};
+var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.',toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',shareBlocked:'That app could not open here — the link is copied, paste it in the app.',copyManual:'Automatic copy is blocked here — the text is selected, long-press and tap Copy.',skipToMain:'Skip to main content',pdfReportTitle:"PDF report",reportIdLabel:"Report ID",checksumLabel:"Checksum (SHA-256, first 16 characters)",aboutLabel:"About ToolForgeHub",contactLabel:"Contact",pdfAbout:"ToolForgeHub is a free collection of online tools. This report was generated in your browser on your device — your data was not uploaded anywhere.",pdfContact:"Questions or a bug to report? Use the Contact page or the Report a Bug button on the tool page.",pdfFallback:"PDF reports are not ready in this language yet, so your report downloaded as a text file instead — the same complete brief, with no missing letters. The PDF version arrives once this language's font is proven.",pdfMaking:"Making your PDF report…",pdfFailed:"The PDF could not be made on this device, so your report downloaded as a text file instead — the same complete brief.",scanForTool:"Scan to open this tool",verifyBtn:"Verify report",verifyClear:"Clear",verifyIntro:"Check a ToolForgeHub report in 3 easy steps.",verifyMatch:"MATCH — report text unchanged",verifyMatchNote:"This checks the text against the checksum on your device. It does not prove who made the report.",verifyNeed:"Paste the report text and enter the checksum first.",verifyNoMatch:"NO MATCH — text or checksum differs",verifyNoMatchNote:"Check the paste is complete and exact, and the checksum is copied correctly. A changed value gives NO MATCH.",verifyPaste:"Paste the full report text here",verifyPrivacy:"Private: nothing leaves your device. There is no server or database of reports.",verifyStep1:"Scan the QR code on the report, or open this page.",verifyStep2:"Paste the full report text (Copy result or the .txt file).",verifyStep3:"Tap Verify. MATCH means the text is unchanged since its checksum was made.",verifyTitle:"Verify this report",generatedOn:"Generated {datetime} on your device. A PDF is harder to change than a text file, but it is not tamper-proof; the report ID and checksum help spot a changed copy.",favTitle:'Favourite tools',recentTitle:'Recently used',frequentTitle:'Frequently used',favAdd:'Add to favourites',favRemove:'Remove from favourites',favAdded:'Added to favourites',favRemoved:'Removed from favourites',clearRecent:'Clear recent',favNote:'Saved on this device only — no account, no tracking.',navAll:'All tools',navAbout:'About',navContact:'Contact',navPrivacy:'Privacy',navTerms:'Terms',navDisclaimer:'Disclaimer',langLabel:'Language',footerTag:'free online tools — PDF, image, calculator, text and more, no signup.',footerNote:'Free tools for everyday jobs.',heroH1:'Every free online tool you need, in one place',heroSub:'Free online tools for everyday jobs — no signup, no upload, your files stay on your device.',searchPh:'Search tools — try “100kb”, “passport”, “merge”…',findBtn:'Find tool',trust:['100% free','No signup','Files stay on your device','Works on mobile'],filterLabel:'Filter by category:',clearFilters:'Clear all',moreFilters:'More filters',allFilters:'All filters',applyBtn:'Apply',chipAll:'All tools',chipPdf:'PDF tools',chipImage:'Image tools',chipConvert:'Converters',chipText:'Text tools',chipCalc:'Calculators',catPdfCompress:'PDF Compress',catPdfConvert:'PDF Convert',catPdfEdit:'PDF Edit',catImageCompress:'Image Compress',catImageResize:'Image Resize',catImageConvert:'Image Convert',catImageEdit:'Image Edit',catLoanFinance:'Loan & Finance',catIncomeTax:'Income & Tax',catSavingInvesting:'Saving & Investing',catStudentEducation:'Student & Education',catHealthFitness:'Health & Fitness',catMath:'Math',catTextTools:'Text Tools',catTimeDate:'Time & Date',catHardwareTests:'Hardware Tests',catMedicalTests:'Medical Tests',catAiWorld:'AI World',hubBrowse:"Browse categories",hubOpen:"Open category page",hubTools:"{n} free tools",hubStart:"Start with these",hubAll:"All {cat} tools",hubFaq:"Frequently asked questions",hubOther:"Other categories",hubIntroTpl:"{n} free {cat} tools that run in your browser — no signup and no upload, so your files and data stay on your device. Tap a tool to start, or tap the star to save it to your favourites.",hubFaqFreeQ:"Are these {cat} tools really free?",hubFaqFreeA:"Yes. Every tool on this page is free with no signup, no watermark and no daily limit.",hubFaqUploadQ:"Are my files or data uploaded?",hubFaqUploadA:"No. These tools run in your browser on your device, so your files and entries are not sent to a server.",hubFaqMobileQ:"Do these tools work on a phone?",hubFaqMobileA:"Yes. Every tool is built mobile-first and also works on tablet, laptop and desktop, in light or dark mode.",hubBackAll:"← All categories",hubPdf:"PDF Tools",hubImage:"Image Tools",hubFinance:"Finance Calculators",hubHealth:"Health Calculators",hubHardware:"Hardware Tests",hubMedical:"Medical Tests",hubText:"Text Tools",hubMathEdu:"Math & Education",hubAiWorld:"AI World",noResults:'No tools match those filters — clear the filters or try a different search.',howH:'How ToolForgeHub works',howSub:'Most tool sites upload your private files to their servers. We do the opposite wherever the browser can handle it.',steps:[['1 · Pick & drop','Choose a tool and drag your file in — or tap to browse. Nothing is uploaded.'],['2 · Processed on your device','The tool runs right in your browser using standard libraries. Watch the progress bar.'],['3 · Download & done','Save the finished file. Close the tab and nothing of yours remains anywhere.']],sec2H:'Made for real everyday jobs',sec3H:'New free tools added regularly',crumbAll:'← All tools',kwLabel:'This tool helps with:',dropTitle:'Upload your file',dropHint:'or drag & drop here — it stays on your device',uploadBtn:'Upload file',processPrefix:'Process: ',resultH:'Your file is ready',downloadResult:'Download result',againBtn:'Upload another file',resetBtn:'Reset',howToUse:'How to use ',aboutPrefix:'About ',faqPrefix:'Frequently asked questions about ',relatedH:'Related tools',badgeOk:'✓ WORKS IN BROWSER',badgeNew:'NEW',badgePartial:'PARTIAL — READ NOTE',toolOk:'✓ WORKS FULLY IN YOUR BROWSER',toolNew:'NEW · ✓ WORKS FULLY IN YOUR BROWSER',toolPartial:'PARTIAL — HONEST NOTE BELOW',working:'Working on your device…',addFileFirst:'Add a file first — drag & drop it or tap the box above.',removeBtn:'Remove',phase2:'Guide translation in progress: the headings and controls on this page are translated now; the detailed guide and extra questions below are still in English and will be fully translated in phase 2.',faqFree:['Is this tool free?','Yes — completely free, with no signup and no watermark on the result.'],faqUpload:['Are my files uploaded to a server?','No. This tool runs in your browser, so your file stays on your device and is gone when you close the tab.'],faqMobile:['Does it work on mobile?','Yes. Every tool is built mobile-first and works in a phone browser.'],faqPartial:['What does “partial” mean here?','The full file handling and download work now, but the hardest part of this conversion needs a server step that is not built yet. The tool tells you exactly what it could and could not do with your file — it never fakes a result.'],gSteps:[['1 · Add your file','Drag & drop or tap the box above.'],['2 · Process','Press the process button and watch the progress bar. Everything happens on your device.'],['3 · Download','Save the result from the green download button. Check the file size shown before you submit it anywhere.']],nSteps:[['1 · Type or paste','Enter your text or numbers in the box above — nothing is uploaded or saved anywhere.'],['2 · Set options & run','Choose your options and press the button. Everything happens on your device.'],['3 · Copy or download','Read the result on this page, or download it as a file from the green button.']],copyResult:'Copy result',shareLink:'Share tool link',printResult:'Print result',copied:'Copied ✓',linkCopied:'Link copied ✓',printOpening:"Opening print…",printHint:"If no print screen opened, use your browser menu → Print, or tap Download result.",copyFailed:"Copy failed — please copy it manually.",bugReportBtn:'Report a bug',privacyBugH:'Report a bug:',privacyBug:'If you use the Report a bug form, it collects only what you type — your name and email if you give them, the tool or page you were on, what went wrong, and any screenshot or screen recording you choose to attach in your own email app. Send opens your own email app addressed to xain.rehman181818@gmail.com; nothing is uploaded to or stored on this website, and the report is used only to fix the problem you reported.',bugTitle:'Report a bug',bugToolLabel:'Tool',bugPageLabel:'Page',bugNameLabel:'Your name (optional)',bugNamePh:'e.g. Alex — so we can thank you by name',bugEmailLabel:'Your email (optional)',bugEmailHint:'Only if you want a reply when it is fixed.',bugWhatLabel:'What went wrong? *',bugWhatPh:'e.g. The calculator shows the wrong total when I enter 100…',bugWhatErr:'Please tell us what went wrong — one line is enough.',bugTooFast:'That was very fast — please check the form and try again.',bugEmailErr:'Please check your email address — or leave it blank if you do not want a reply.',bugExpectedLabel:'What did you expect to happen? (optional)',bugExpectedPh:'e.g. I expected the total to be $108.88',bugStepsLabel:'Steps to reproduce (optional)',bugStepsPh:'What did you click or type before it went wrong?',bugAttachLabel:'Attach proof',bugAttachBtn:'Attach screenshot or screen recording',bugAttachHint:'JPG, PNG, WebP images or a short video. Your file stays on your device — attach it in your email app after you tap Send.',bugAttachRemove:'Remove',bugDeviceLabel:'Your device and browser (filled in automatically)',bugFormNote:'Nothing is sent through this site — Send opens your own email app with the report filled in.',bugSendBtn:'Send report',bugCancelBtn:'Cancel',bugThanksTitle:'Thank you',bugThanksName:'Thank you, {name} — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugThanksNoName:'Thank you — sorry this went wrong. Once you tap Send in your email app, we will let you know when it is fixed.',bugNext:'Your email app is open — please attach your screenshot and tap Send. Your report is ready to send; nothing was uploaded to any server.',bugCloseBtn:'Close',bugContactNote:'Found a bug in a tool? Use the “Report a bug” button on any tool page — it already knows which tool you were using.',shareTitle:'Share this tool',copyLink:'Copy link',emailLabel:'Email',closeLabel:'Close',printSaveTitle:'Print / save result',printNow:'Print',downloadSave:'Download / save result',printSaveHint:'Print where it works, or download the result as a file you can save and share. If no print screen opens in this browser, the download still works.',normalLabel:'Normal',highLabel:'High',valuesChecked:'Values checked',withinRange:'Within typical range',outsideRange:'Outside typical range',yourValue:'Your value',convertedValue:'Converted value',optionalLabel:'optional',chooseLabel:'Choose…',txtUploadBtn:'Upload text file (.txt / .md)',txtDropHint:'or drag & drop a .txt or .md file here — it stays on your device',txtLoaded:'Text loaded — check it, then run the tool.',txtBadFile:'That file could not be read as text. Use a .txt or .md file under 5 MB.',medName:'Your name (optional)',medDate:'Report date',medPrivacy:'Name and date stay in your browser. They only appear in your downloaded or printed report if you enter them — never sent or stored.',downloadReport:'Download report',viewReport:'View report',reportDownloaded:'Report downloaded. If your browser blocked it, tap View report, or use Copy / Share above.',nameLabel:'Name',nameNotGiven:'Name not given',dateLabel:'Date',ageLabel:'Age',sexLabel:'Sex',summaryLabel:'Summary',typicalRange:'Typical range',statusLabel:'Status',explanationLabel:'Explanation',generatedWith:'Generated with ToolForgeHub',unitLabel:'Unit',enteredValue:'Entered value',femaleLabel:'Female',maleLabel:'Male',lowLabel:'Low',staleResult:'⚠️ You changed something after the result was made, so the result below is out of date. Press the tool button again to update it before you copy, share, print or download.',libLoadFail:'Could not load the tool library — check your internet connection and press the tool button again. Your file was not read yet, so this does not mean your file is damaged.',medFutureDate:'The report date cannot be in the future — please check the date and try again.',lipidSexNeeded:'HDL healthy level depends on sex: 40 mg/dL or more for males, 50 mg/dL or more for females. Choose Female or Male above so this value can be judged — until then it is not counted as normal or low.',"medNegative": "{name}: the value cannot be below zero.", "wbcDiffSumWarn": "⚠️ The differential percentages you entered add up to {sum}%, but all five shares together should add up to about 100%. Check the numbers against your report — a typing mistake is likely. Each value below is still shown as entered; this is not a diagnosis.", "libRetryThumbs": "Press “Load page thumbnails” to try again.", "monPatternsShown": "Patterns shown: {n} of {total} ({names})", "monPatternsShownSoFar": "Patterns shown so far: {n} of {total}.", "monKeyPatternsViewed": "You viewed the key patterns. Blotches on grey, missing near-black or near-white squares, strong gradient steps, or a long trail behind the moving bar are the faults worth acting on.", "scrScreensShown": "Screens shown: {n} of {total} ({names})", "scrScreensShownSoFar": "Screens shown so far: {n} of {total}.", "scrKeyScreensViewed": "You viewed the key screens. A dot that stayed the wrong colour on every screen is a dead or stuck pixel; glowing corners on black are backlight bleed; a dot that wiped away was dust.", "dpKeyViewed": "You viewed the key colours. A dot that stayed the wrong colour on every screen is a dead or stuck pixel; a dot that wiped away was dust.", "dpShownCount": "Shown {n} of {total} screens.", "dpFaultNote": "A dot that stayed the wrong colour on every screen is a dead or stuck pixel. Before claiming warranty, note its position and photograph it — makers usually allow a small number of faulty pixels, so check their policy.", "dpReliableTip": "For a reliable result, also check black, white, red, green and blue — different faults hide on different colours.", "dpDoneStatus": "Test finished — summary above. Press Start fullscreen test to run it again.", "dpSummaryStatus": "Shown {n} of {total} screens — summary above.", "solarGenWarn": "⚠️ That generation looks too high for a {kw} kW system: {gen} kWh a year is {yield} kWh per kW, while most rooftop systems make about 800–1,700 kWh per kW a year (very sunny places a little more). Check for an extra zero, or a monthly figure entered as yearly. The result below still uses your figure.", "quadLinearNote": "a = 0, so this is a linear equation, not a quadratic: {eq}. Solved below.", "quadLinearStep": "Step by step: x = −c ÷ b = {negc} ÷ {b} = {r}", "quadNoSolution": "No solution: with a = 0 and b = 0 the equation says {c} = 0, which is never true, so no value of x works.", "quadIdentity": "Every value of x works: with a = 0, b = 0 and c = 0 the equation is 0 = 0, true for all x (an identity).", "quadNoSolutionHead": "No solution", "quadIdentityHead": "All x (identity)",lipidSexCheck:'Choose sex to judge',lipidInconsistent:'⚠️ These numbers do not add up: LDL + HDL is more than total cholesterol, which cannot be right. Check for a typing or unit mistake and run again. The values below are shown as entered — this is not a diagnosis.',evDiffHome:'Home vs public difference',evSaveNoneNote:'Home {home} vs public {pub} per charge — the same cost, so charging at home saves nothing on this charge.',evSaveNegativeNote:'Home {home} vs public {pub} per charge — public charging is cheaper here, by {extra} every charge.',wrongFileType:'“{name}” was not added — this tool accepts {types} files only.'};
 /* Standalone-layout labels (29 Nov 2026): heading of the bottom guide zone on every tool page, translated for all 25 languages. */
 var GUIDE_H={}; /* Stage A: filled by assets/lang/<code>.js */
 var DETAILS_H={}; /* Stage A: filled by assets/lang/<code>.js */
@@ -349,6 +349,12 @@ var T101_I18N={};
 var T101_HOWTO={};
 var T101_SEO={};
 var UI_T19={};
+var T102_I18N={};
+var T102_HOWTO={};
+var T102_SEO={};
+var T103_I18N={};
+var T103_HOWTO={};
+var T103_SEO={};
 
 var RTL_LANGS={ur:1,ar:1,fa:1};
 var LANG_LIST=['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
@@ -393,7 +399,7 @@ Object.assign(PHASE2_DONE,{'tdee-calculator':1});
 Object.assign(PHASE2_DONE,{'compress-image-20kb':1,'compress-image-50kb':1,'compress-image-200kb':1});
 Object.assign(PHASE2_DONE,{'running-pace-calculator':1,'sales-tax-calculator':1,'roi-calculator':1});
 Object.assign(PHASE2_DONE,{'profit-margin-calculator':1,'investment-calculator':1,'hourly-wage-to-salary-calculator':1});
-Object.assign(PHASE2_DONE,{'keyboard-test-online':1,'cbc-report-normal-range-checker':1,'dead-pixel-test-online':1,'blood-pressure-checker-by-age':1,'mouse-test-online':1});var NEW_NOTE={en:"<strong>New tool:</strong> this page was added as a single module through our registry."};
+Object.assign(PHASE2_DONE,{'keyboard-test-online':1,'cbc-report-normal-range-checker':1,'dead-pixel-test-online':1,'blood-pressure-checker-by-age':1,'mouse-test-online':1});var NEW_NOTE={en:"<strong>New tool:</strong> Free to use — no signup, and your files stay on your device."};
 Object.assign(PHASE2_DONE,{'microphone-test-online':1,'webcam-test-online':1,'fasting-blood-sugar-normal-range-checker':1,'touch-screen-test-online':1,'speaker-test-online-left-right':1});
 Object.assign(PHASE2_DONE,{'split-bill-calculator':1,'merge-pdf-for-visa-application':1,'split-pdf-every-page-online-free':1});
 Object.assign(PHASE2_DONE,{'salary-take-home-uk':1,'simple-interest':1,'credit-card-payoff':1});
@@ -406,6 +412,8 @@ Object.assign(PHASE2_DONE,{'monitor-test-online':1,'wbc-count-normal-range-calcu
 Object.assign(PHASE2_DONE,{'reorder-pdf-pages-online-free':1,'add-watermark-to-pdf-online-free':1});
 Object.assign(PHASE2_DONE,{'anemia-hemoglobin-checker':1,'check-keyboard-keys-online':1,'hba1c-to-blood-sugar-converter':1,'mouse-click-test-cps':1,'a1c-calculator-estimated-average-glucose':1});
 Object.assign(PHASE2_DONE,{'ai-token-counter':1,'tokens-to-words-converter':1,'ai-api-pricing-calculator':1,'chatgpt-token-counter':1});
+Object.assign(PHASE2_DONE,{ 'multi-touch-test-online':1, 'hemoglobin-a1c-converter-mmol-mol':1, 'controller-test-online':1, 'blood-sugar-converter-mg-dl-to-mmol':1, 'printer-test-page':1});
+Object.assign(PHASE2_DONE,{ 'pdf-to-png-converter-online-free':1, 'crop-pdf-online-free':1, 'extract-images-from-pdf-online-free':1, 'passport-photo-maker-2x2-inch':1, 'resize-image-for-whatsapp-dp':1});
 
 
 /* =====================================================================
@@ -478,10 +486,11 @@ var SharedUtils={
       var f=list[i];
       if(f.size>104857600){msgs.push('“'+f.name+'” is larger than the 100 MB limit and was not added.');continue}
       if(cur&&cur.accept){
-        var exts=cur.accept.split(',').map(function(s){return s.trim().toLowerCase()});
+        var exts=cur.accept.split(',').map(function(s){return s.trim().toLowerCase()}).filter(Boolean);
         var dot=f.name.lastIndexOf('.');
         var ext=dot>=0?f.name.slice(dot).toLowerCase():'';
-        if(exts.indexOf(ext)<0){var types=exts.map(function(e){return e.replace(/^\./,'').toUpperCase()}).join('/');msgs.push(T('wrongFileType').replace('{name}',f.name).replace('{types}',types));continue}
+        var mimeOk=!!f.type&&exts.some(function(e){return e.indexOf('/')>0&&(e===f.type.toLowerCase()||(e.slice(-2)==='/*'&&f.type.toLowerCase().indexOf(e.slice(0,-1))===0))});
+        if(exts.indexOf(ext)<0&&!mimeOk){var seen={},types=exts.filter(function(e){return e.charAt(0)==='.'}).map(function(e){return e.slice(1).toUpperCase()}).filter(function(t){return t&&!seen[t]&&(seen[t]=1)}).join('/');if(!types)types=exts.map(function(e){return e.replace(/\/.*$/,'').toUpperCase()}).filter(function(t){return t&&!seen[t]&&(seen[t]=1)}).join('/');msgs.push(T('wrongFileType').replace('{name}',f.name).replace('{types}',types));continue}
       }
       if(multi&&SharedUtils.files.length>=50){
         if(!countCapped){msgs.push('Only 50 files can be added at a time (200 MB in total) — extra files were not added.');countCapped=true}
@@ -608,7 +617,7 @@ var SharedUtils={
   },
   saveCompact:function(doc){return doc.save({useObjectStreams:true,addDefaultPage:false})},
   /* — image helpers (canvas), shared by all image modules — */
-  loadImg:function(f){return new Promise(function(res,rej){var img=new Image();var url=URL.createObjectURL(f);img.onload=function(){URL.revokeObjectURL(url);if(img.naturalWidth>16000||img.naturalHeight>16000||img.naturalWidth*img.naturalHeight>100000000){rej(new Error('This image is too large to process safely ('+img.naturalWidth+' × '+img.naturalHeight+' px). Images up to 16,000 px on a side and 100 megapixels in total are supported — resize the image smaller and try again.'))}else{res(img)}};img.onerror=function(e){URL.revokeObjectURL(url);rej(e)};img.src=url})},
+  loadImg:function(f){return new Promise(function(res,rej){var img=new Image();var url=URL.createObjectURL(f);img.onload=function(){URL.revokeObjectURL(url);if(img.naturalWidth>16000||img.naturalHeight>16000||img.naturalWidth*img.naturalHeight>100000000){rej(new Error('This image is too large to process safely ('+img.naturalWidth+' × '+img.naturalHeight+' px). Images up to 16,000 px on a side and 100 megapixels in total are supported — resize the image smaller and try again.'))}else{res(img)}};img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('it could not be opened as an image'))};img.src=url})},
   compressImageTo:function(f,target){
     return SharedUtils.loadImg(f).then(async function(img){
       var canvas=document.createElement('canvas');var scale=1,q=0.85,best=null;
@@ -693,7 +702,7 @@ function tfhInAppBrowser(){
 }
 function tfhCopyText(text,btn,toastKey){
   function ok(){tfhToast(T(toastKey||'copied'));if(btn){var old=btn.textContent;btn.textContent=T('copied');setTimeout(function(){btn.textContent=old},1800)}}
-  function fail(){tfhToast(T('copyFailed'),4500)}
+  function fail(){tfhToast(T('copyFailed'),4500);tfhCopyManual(text)}
   function fallback(){
     var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
     ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
@@ -708,23 +717,34 @@ function tfhCopyText(text,btn,toastKey){
     try{navigator.clipboard.writeText(text).then(ok,fallback)}catch(e){fallback()}
   }else fallback();
 }
+/* Copy blocked (17 Dec 2026, Zain): clipboard can be blocked in
+   in-app browsers/previews — never a dead tap or lost result.
+   Show the exact text selected, ready for long-press Copy. */
+function tfhCopyManual(text){
+  if(!text)return;
+  var old=$('tfhCopySheet');if(old)old.remove();
+  var h='<div class="tfhSheetOverlay open" id="tfhCopySheet" role="dialog" aria-modal="true" aria-label="'+esc(T('copyResult'))+'">'
+    +'<div class="tfhSheet"><h2>'+esc(T('copyResult'))+'</h2><p>'+esc(T('copyManual'))+'</p>'
+    +'<textarea id="tfhCopyManualText" readonly rows="8" style="width:100%;box-sizing:border-box">'+esc(text)+'</textarea>'
+    +'<div class="tfhSheetBtns"><button type="button" class="btn ghost" id="tfhCopyManualClose">'+esc(T('closeLabel'))+'</button></div></div></div>';
+  var wrap=document.createElement('div');wrap.innerHTML=h;document.body.appendChild(wrap.firstChild);
+  var ta=$('tfhCopyManualText');if(ta){try{ta.focus();ta.select();ta.setSelectionRange(0,text.length)}catch(e){}}
+  $('tfhCopyManualClose').addEventListener('click',function(){tfhSheetClose('tfhCopySheet')});
+  $('tfhCopySheet').addEventListener('click',function(ev){if(ev.target===this)tfhSheetClose('tfhCopySheet')});
+}
 function tfhStaleGuard(){
   if(typeof SharedUtils!=='undefined'&&SharedUtils._stale){tfhToast(T('staleResult'),5000);return true}
   return false;
 }
 function tfhCopyResult(btn,id){if(tfhStaleGuard())return;tfhCopyText(TFH_RESULT_TEXT[id]||'',btn)}
 function tfhToolLink(slug){
-  try{
-    var href=String(location.href||'');
-    /* Only share an address that works for the person receiving it.
-       Embedded previews and in-app frames can carry an internal address
-       that opens nothing for anyone else — share the public live link
-       for this tool instead of a dead address. */
-    if(!/^https?:\/\//i.test(href)||location.pathname.indexOf('/spaces/')>-1)
-      return 'https://xain1818.github.io/khansaab/#/'+slug;
-    if(window.__PAGE_SLUG)return href.split('#')[0].split('?')[0];
-    return href.split('#')[0].split('?')[0]+'#/'+slug;
-  }catch(e){return 'https://xain1818.github.io/khansaab/#/'+slug}
+  /* Canonical live URL ALWAYS (17 Dec 2026, Zain screenshot): never
+     location.href — Space preview / in-app frames carry internal
+     addresses (space.hatch.invalid/bundle#...) that open nothing
+     for the receiver. Base comes from site.config.json via build
+     injection (window.__TFH_BASE_URL); fallback is current live. */
+  var base=(window.__TFH_BASE_URL||'https://xain1818.github.io/khansaab').replace(/\/+$/,'');
+  return slug?base+'/'+slug+'/':base+'/';
 }
 function tfhShareTool(btn,slug){
   var url=tfhToolLink(slug);
@@ -761,10 +781,29 @@ function tfhOpenShareSheet(title,url){
   ];
   var h='<div class="tfhSheetOverlay open" id="tfhShareSheet" role="dialog" aria-modal="true" aria-label="'+esc(T('shareTitle'))+'">'
     +'<div class="tfhSheet"><h2>'+esc(T('shareTitle'))+'</h2><p>'+esc(title)+'<br>'+esc(url)+'</p><div class="tfhShareGrid">'
-    +opts.map(function(o){return '<a class="tfhShareOpt" href="'+o[1]+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+o[2]+'</svg>'+esc(o[0])+'</a>'}).join('')
+    +opts.map(function(o){return '<a class="tfhShareOpt" data-tfh-share="1" href="'+o[1]+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+o[2]+'</svg>'+esc(o[0])+'</a>'}).join('')
     +'<button type="button" class="tfhShareOpt" id="tfhShareCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'+esc(T('copyLink'))+'</button>'
     +'</div><div class="tfhSheetBtns"><button type="button" class="btn ghost" id="tfhShareClose">'+esc(T('closeLabel'))+'</button></div></div></div>';
   var wrap=document.createElement('div');wrap.innerHTML=h;document.body.appendChild(wrap.firstChild);
+  /* Blocked opening (17 Dec 2026, Zain): sandboxed previews and
+     in-app browsers can silently swallow target=_blank taps.
+     Detect it, say so plainly, and copy the link as fallback —
+     never a silent dead tap. */
+  Array.prototype.forEach.call(document.querySelectorAll('#tfhShareSheet [data-tfh-share]'),function(a){
+    a.addEventListener('click',function(ev){
+      var href=a.getAttribute('href')||'';
+      if(href.indexOf('mailto:')===0){ev.preventDefault();try{window.location.href=href}catch(e){tfhCopyText(url,null,'shareBlocked') /* toast after copy settles, else overwritten unseen */}return}
+      ev.preventDefault();
+      /* noopener in the features string makes window.open return
+         null even on success, so the blocked check below fired on
+         every share (17 Dec 2026, QA TFH-SEC-001). Open blank,
+         sever opener, then navigate: same noopener/noreferrer
+         protection, blocked detection still truthful. */
+      var w=null;try{w=window.open('about:blank','_blank')}catch(e){}
+      if(w){try{w.opener=null}catch(e){}try{w.location.href=href}catch(e){w=null}}
+      if(!w){tfhCopyText(url,null,'shareBlocked') /* toast after copy settles, else overwritten unseen */}
+    });
+  });
   $('tfhShareCopy').addEventListener('click',function(){tfhCopyText(url,this,'linkCopied')});
   $('tfhShareClose').addEventListener('click',function(){tfhSheetClose('tfhShareSheet')});
   $('tfhShareSheet').addEventListener('click',function(ev){if(ev.target===this)tfhSheetClose('tfhShareSheet')});
@@ -779,7 +818,14 @@ try{
   window.addEventListener('afterprint',function(){_tfhPrintSeen=true});
 }catch(e){}
 function tfhResultTextFor(id,slug){
-  if(id&&TFH_RESULT_TEXT[id])return TFH_RESULT_TEXT[id];
+  if(id&&TFH_RESULT_TEXT[id]){
+    var stored=TFH_RESULT_TEXT[id];
+    if(stored.indexOf('ToolForgeHub')>-1)return stored;
+    var t2='ToolForgeHub';
+    try{t2=(typeof cur!=='undefined'&&cur)?toolText(cur).title:document.title}catch(e){}
+    var d2=new Date(),date2=d2.getFullYear()+'-'+String(d2.getMonth()+1).padStart(2,'0')+'-'+String(d2.getDate()).padStart(2,'0');
+    return 'ToolForgeHub — '+t2+'\n'+tfhToolLink(slug||(typeof cur!=='undefined'&&cur?cur.slug:''))+'\n'+T('dateLabel')+': '+date2+'\n\n'+stored+'\n\n'+T('generatedWith')+' — '+date2;
+  }
   var title='ToolForgeHub';
   try{title=(typeof cur!=='undefined'&&cur)?toolText(cur).title:document.title}catch(e){}
   var out=document.querySelector('#tControls div[id$="Out"]');
@@ -827,7 +873,7 @@ function tfhPrintResult(id,slug){
   $('tfhPrintClose').addEventListener('click',function(){tfhSheetClose('tfhPrintView')});
   $('tfhPrintView').addEventListener('click',function(ev){if(ev.target===this)tfhSheetClose('tfhPrintView')});
 }
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){tfhSheetClose('tfhShareSheet');tfhSheetClose('tfhPrintView')}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){tfhSheetClose('tfhShareSheet');tfhSheetClose('tfhPrintView');tfhSheetClose('tfhCopySheet')}});
 var _bugOpenedAt=0;var _bugToolEn='';
 function tfhBugDeviceInfo(){var ua='';try{ua=navigator.userAgent||''}catch(e){}var browser='Unknown browser';if(/Edg\//.test(ua))browser='Microsoft Edge';else if(/OPR\//.test(ua))browser='Opera';else if(/Chrome\//.test(ua))browser='Chrome';else if(/Firefox\//.test(ua))browser='Firefox';else if(/Safari\//.test(ua)&&!/Chrome\//.test(ua))browser='Safari';var device='Computer';if(/Mobi|Android|iPhone|iPad/.test(ua))device=/iPad/.test(ua)?'Tablet (iPad)':(/Android/.test(ua)?'Android phone/tablet':'iPhone');var w=0,h=0;try{w=window.innerWidth;h=window.innerHeight}catch(e){}return device+' · '+browser+' · '+w+'×'+h+' px'}
 function openBugReport(){var m=$('bugModal');if(!m)return;var toolName='Homepage',pageUrl='';try{pageUrl=location.href.split('#')[0].split('?')[0]}catch(e){}if(typeof cur!=='undefined'&&cur){toolName=toolText(cur).title;_bugToolEn=cur.title;try{pageUrl=tfhToolLink(cur.slug)}catch(e){}}else{if(location.hash.indexOf('#/contact')===0){toolName='Contact page';_bugToolEn='Contact page'}else{_bugToolEn='Homepage'}}$('bugToolName').textContent=toolName;$('bugPageUrl').textContent=pageUrl;$('bugDevice').textContent=tfhBugDeviceInfo();$('bugName').placeholder=T('bugNamePh');$('bugWhat').placeholder=T('bugWhatPh');$('bugExpected').placeholder=T('bugExpectedPh');$('bugSteps').placeholder=T('bugStepsPh');var e=$('bugErr');e.style.display='none';e.textContent='';$('bugFormView').style.display='';$('bugThanksView').style.display='none';$('bugHoney').value='';_bugOpenedAt=Date.now();m.classList.add('open')}
@@ -1612,6 +1658,34 @@ function tfhMedReportButtons(id){
    standalone generator can still evaluate TOOL_MODULES. Information
    only, never a diagnosis; manual entry only — medical report OCR
    upload stays staged in the queue, not shipped half-working. */
+function tfhParseNum(raw){
+  /* ONE strict numeric parser for calculator inputs (17 Dec 2026,
+     QA TFH-BUG-005/011): parseFloat accepted '100abc' as 100 and
+     rejected '1,000'. This trims, accepts thousands commas
+     (1,000), a decimal comma (5,5) or point (5.5), both together
+     (1,234.5 / 1.234,5), a leading +/-, .5, 5., 1e3 and one
+     trailing % (rate fields), and returns NaN for anything else
+     ('100abc', '', '1.2.3', letters) so existing isFinite/isNaN
+     checks reject it with the tool's own message. Blank is NaN,
+     exactly like parseFloat, so optional-field defaults that key
+     off blank keep working. Internal/computed values and fixed
+     <select> values do not need this and keep parseFloat. */
+  if(typeof raw==='number')return raw;
+  var t=String(raw==null?'':raw).trim().replace(/[\s\u00a0\u202f]/g,'');
+  if(!t)return NaN;
+  if(t.charAt(t.length-1)==='%')t=t.slice(0,-1);
+  if(/^[+-]?(\d+(\.\d*)?|\.\d+)[eE][+-]?\d+$/.test(t))return Number(t);
+  var hasDot=t.indexOf('.')>=0,hasComma=t.indexOf(',')>=0;
+  if(hasDot&&hasComma){
+    if(t.lastIndexOf(',')>t.lastIndexOf('.'))t=t.replace(/\./g,'').replace(',','.');
+    else t=t.replace(/,/g,'');
+  }else if(hasComma){
+    if(/^[+-]?\d{1,3}(,\d{3})+$/.test(t))t=t.replace(/,/g,'');
+    else t=t.replace(',','.');
+  }
+  if(!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(t))return NaN;
+  var v=Number(t);return isFinite(v)?v:NaN;
+}
 function tfhMedParse(raw){
   /* ONE numeric parser for every medical input (15 Dec 2026, Hacker
      F6): decimal comma (5,5) and decimal point (5.5) both accepted;
@@ -1890,7 +1964,7 @@ function tfhDispInner(kind){
   var i,h='';
   if(kind==='blacklevel'||kind==='whitelevel'){
     var base=kind==='blacklevel'?0:255,dir=kind==='blacklevel'?1:-1;
-    h='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%;padding:22px;box-sizing:border-box">';
+    h='<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:100%;padding:22px;box-sizing:border-box">';
     for(i=0;i<12;i++){var v=base+dir*i*4;h+='<div style="background:rgb('+v+','+v+','+v+');border-radius:8px"></div>'}
     return h+'</div>';
   }
@@ -1907,7 +1981,7 @@ function tfhDispInner(kind){
   }
   if(kind==='angle'){
     var cols=['#c0392b','#e67e22','#f1c40f','#27ae60','#2471a3','#7d3c98','#f5b7b1','#a9cce3'];
-    h='<div style="display:grid;grid-template-columns:repeat(4,1fr);height:100%">';
+    h='<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%">';
     cols.forEach(function(c){h+='<div style="background:'+c+'"></div>'});
     return h+'</div>';
   }
@@ -2200,7 +2274,11 @@ function tfhScrPopup(id){
   if(!urlRaw){U.fail(html?L[39]:L[12]);return}
   var url=tfhScrUrl(urlRaw,L,U);if(!url)return;
   var win=null;
-  try{win=window.open(url,'_blank','width='+dims.w+',height='+dims.h+',resizable=yes,scrollbars=yes')}catch(e){win=null}
+  /* User-typed URL: sever opener before navigating so the opened
+     site cannot tabnab this page (QA TFH-SEC-001); blank-first
+     keeps the blocked-popup message truthful. */
+  try{win=window.open('about:blank','_blank','width='+dims.w+',height='+dims.h+',resizable=yes,scrollbars=yes')}catch(e){win=null}
+  if(win){try{win.opener=null}catch(e){}try{win.location.href=url}catch(e){win=null}}
   var msg=win?L[21].replace('{w}',dims.w).replace('{h}',dims.h):L[20];
   var st=$('status');if(st)st.textContent=msg;
   tfhToast(msg,6000);
@@ -2383,7 +2461,7 @@ function tfhTvRun(id,files,U){
   var distRaw=String(U.optVal('tvDist')||'').trim();
   var distFt=null;
   if(distRaw!==''){
-    var dv=Number(distRaw);
+    var dv=tfhParseNum(distRaw);
     if(!isFinite(dv)||dv<=0){U.fail(L[18]);return}
     distFt=U.optVal('tvDistUnit')==='m'?dv*3.28084:dv;
     if(distFt>100){U.fail(L[18]);return}
@@ -2396,7 +2474,7 @@ function tfhTvRun(id,files,U){
     diag=rec30;
   }else{
     var sizeRaw=String(U.optVal('tvSize')||'').trim();
-    var sv=Number(sizeRaw);
+    var sv=tfhParseNum(sizeRaw);
     if(sizeRaw===''||!isFinite(sv)||sv<=0){U.fail(L[17]);return}
     var sizeIn=U.optVal('tvUnit')==='cm'?sv/2.54:sv;
     if(mode==='diagonal')diag=sizeIn;
@@ -2653,7 +2731,19 @@ var TOOL_REGISTRY=[
 {"id": "ai-token-counter", "slug": "ai-token-counter", "keyword": "ai token counter", "cat": "ai-world", "partial": false, "isNew": true, "noFile": true, "cta": "Count my tokens", "title": "AI Token Counter", "desc": "AI token counter — paste text and count exact OpenAI tokens in your browser, with labelled Claude, Gemini and Grok estimates, words, characters and context fit. Free, private, no signup, text never leaves your device.", "meta": "AI token counter: exact OpenAI count plus Claude, Gemini and Grok estimates. Free, private, no signup — text stays on your device.", "accept": "", "hint": ""},
 {"id": "tokens-to-words-converter", "slug": "tokens-to-words-converter", "keyword": "tokens to words converter", "cat": "ai-world", "partial": false, "isNew": true, "noFile": true, "cta": "Convert tokens to words", "title": "Tokens to Words Converter", "desc": "Tokens to words converter — turn AI tokens into words, characters and pages by language and content type, with honest ranges for English, Urdu, Hindi, Arabic and code. Free, private, no signup.", "meta": "Tokens to words converter with honest word, character and page ranges by language and content type. Free, private, no signup.", "accept": "", "hint": ""},
 {"id": "ai-api-pricing-calculator", "slug": "ai-api-pricing-calculator", "keyword": "ai api pricing calculator", "cat": "ai-world", "partial": false, "isNew": true, "noFile": true, "cta": "Calculate my AI cost", "title": "AI API Pricing Calculator", "desc": "AI API pricing calculator — enter input and output tokens and requests to compare dated per-model API costs for OpenAI, Claude, Gemini, Grok and DeepSeek, cheapest first. Prices checked 17 Dec 2026, free and private.", "meta": "AI API pricing calculator: compare dated model costs per request and month, cheapest first. Prices checked 17 Dec 2026. Free, private.", "accept": "", "hint": ""},
-{"id": "chatgpt-token-counter", "slug": "chatgpt-token-counter", "keyword": "chatgpt token counter", "cat": "ai-world", "partial": false, "isNew": true, "noFile": true, "cta": "Count ChatGPT tokens", "title": "ChatGPT Token Counter", "desc": "ChatGPT token counter — exact OpenAI o200k token count for your prompt or document, counted privately in your browser with words, characters and context-window fit. Free, no signup, never asks for an API key.", "meta": "ChatGPT token counter: exact o200k token count with context-window fit, private in your browser, no signup, no API key needed.", "accept": "", "hint": ""}
+{"id": "chatgpt-token-counter", "slug": "chatgpt-token-counter", "keyword": "chatgpt token counter", "cat": "ai-world", "partial": false, "isNew": true, "noFile": true, "cta": "Count ChatGPT tokens", "title": "ChatGPT Token Counter", "desc": "ChatGPT token counter — exact OpenAI o200k token count for your prompt or document, counted privately in your browser with words, characters and context-window fit. Free, no signup, never asks for an API key.", "meta": "ChatGPT token counter: exact o200k token count with context-window fit, private in your browser, no signup, no API key needed.", "accept": "", "hint": ""},
+/* Tools #122-#126 (18 Dec 2026, hardware+medical Batch 7). */
+{"id": "multi-touch-test-online", "slug": "multi-touch-test-online", "keyword": "multi touch test online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my multi-touch summary", "title": "Multi Touch Test Online", "desc": "Multi touch test online — place as many fingers as you can on the pad and see how many touches your screen tracks at once, each shown as a numbered circle, with your maximum and total. Free and private.", "meta": "Multi touch test online: see how many fingers your screen tracks at once, with numbered touch circles. Free, private, no signup.", "accept": "", "hint": ""},
+{"id": "hemoglobin-a1c-converter-mmol-mol", "slug": "hemoglobin-a1c-converter-mmol-mol", "keyword": "hemoglobin a1c converter mmol mol", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Convert hemoglobin A1c", "title": "Hemoglobin A1c Converter mmol/mol", "desc": "Hemoglobin A1c converter mmol/mol — convert HbA1c between % (NGSP) and mmol/mol (IFCC) both ways with the exact master equation, a conversion table and ADA bands, plus a complete report brief. Information only, not a diagnosis.", "meta": "Hemoglobin A1c converter: convert HbA1c % to mmol/mol and back instantly, with a table and ADA bands. Free, private, no signup.", "accept": "", "hint": ""},
+{"id": "controller-test-online", "slug": "controller-test-online", "keyword": "controller test online", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my controller summary", "title": "Controller Test Online", "desc": "Controller test online — connect an Xbox, PlayStation or generic controller and test every named button, both sticks, triggers and vibration, with stick-drift check and up to four controllers. Free and private.", "meta": "Controller test online: test Xbox, PlayStation and generic controller buttons, sticks, triggers and vibration. Free, private.", "accept": "", "hint": ""},
+{"id": "blood-sugar-converter-mg-dl-to-mmol", "slug": "blood-sugar-converter-mg-dl-to-mmol", "keyword": "blood sugar converter mg dl to mmol", "cat": "medical-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Convert blood sugar", "title": "Blood Sugar Converter mg/dL to mmol/L", "desc": "Blood sugar converter mg/dL to mmol/L — convert glucose both ways with the exact 18.016 factor, see fasting and after-meal ADA bands, a conversion table and a complete report brief. Information only, not a diagnosis.", "meta": "Blood sugar converter mg/dL to mmol/L and back, with fasting and after-meal bands and a table. Free, private, no signup.", "accept": "", "hint": ""},
+{"id": "printer-test-page", "slug": "printer-test-page", "keyword": "printer test page", "cat": "hardware-tests", "partial": false, "isNew": true, "noFile": true, "cta": "Show my printer test summary", "title": "Printer Test Page", "desc": "Printer test page — print a free colour, greyscale, alignment and nozzle-check test page for any printer, or download it as a PNG. Works with inkjet and laser printers; no signup.", "meta": "Printer test page: print colour, greyscale, alignment and nozzle-check patterns free for any printer, or download as PNG. No signup.", "accept": "", "hint": ""},
+/* Tools #127-#131 (18 Dec 2026, scheduled week-order 13-17). */
+{"id": "pdf-to-png-converter-online-free", "slug": "pdf-to-png-converter-online-free", "keyword": "pdf to png converter online free", "cat": "pdf-convert", "partial": false, "isNew": true, "cta": "Convert PDF to PNG", "title": "PDF To PNG Converter Online Free", "desc": "PDF to PNG converter online free — turn each PDF page into a clear PNG image at 72, 150, 200 or 300 DPI, all pages or only the pages you choose. No signup, files stay on your device.", "meta": "PDF to PNG converter online free: turn each PDF page into a clear PNG image. No signup, files stay on your device, free for everyone.", "accept": ".pdf", "hint": "PDF files only"},
+{"id": "crop-pdf-online-free", "slug": "crop-pdf-online-free", "keyword": "crop pdf online free", "cat": "pdf-edit", "partial": false, "isNew": true, "cta": "Crop PDF", "title": "Crop PDF Online Free", "desc": "Crop a PDF online free — trim white margins or crop every page to the area you choose, with a live preview and millimetre controls. No signup, files stay on your device.", "meta": "Crop a PDF online free: trim margins or crop to a selected area on every page. No signup, files stay on your device, free for everyone.", "accept": ".pdf", "hint": "PDF files only"},
+{"id": "extract-images-from-pdf-online-free", "slug": "extract-images-from-pdf-online-free", "keyword": "extract images from pdf online free", "cat": "pdf-convert", "partial": false, "isNew": true, "cta": "Extract images from PDF", "title": "Extract Images From PDF Online Free", "desc": "Extract images from a PDF online free — save every embedded photo and graphic at its original size, with thumbnails and per-image downloads. No signup, private, free for everyone.", "meta": "Extract images from a PDF online free: save every embedded photo and graphic at original quality. No signup, private, free for everyone.", "accept": ".pdf", "hint": "PDF files only"},
+{"id": "passport-photo-maker-2x2-inch", "slug": "passport-photo-maker-2x2-inch", "keyword": "passport photo maker 2x2 inch", "cat": "image-resize", "partial": false, "isNew": true, "cta": "Make my 2x2 passport photo", "title": "Passport Photo Maker 2X2 Inch", "desc": "Passport photo maker 2x2 inch — crop and size a photo to US passport 2 × 2 inches (1200 × 1200 px) with a head-size guide and a printable 4 × 6 sheet. Free, no signup, private.", "meta": "Passport photo maker 2x2 inch: crop and size a photo to US passport 2x2 inches with print sheet. Free, no signup, private.", "accept": ".jpg,.jpeg,.png,.webp", "hint": "A clear, front-facing photo works best"},
+{"id": "resize-image-for-whatsapp-dp", "slug": "resize-image-for-whatsapp-dp", "keyword": "resize image for whatsapp dp", "cat": "image-resize", "partial": false, "isNew": true, "cta": "Resize for WhatsApp DP", "title": "Resize Image For Whatsapp Dp", "desc": "Resize an image for WhatsApp DP — square profile-photo crop with a circle preview so faces are never cut off, at 640 × 640 or 1080 × 1080. Free, no signup, files stay on your device.", "meta": "Resize an image for WhatsApp DP: square profile photo crop that does not cut faces. Free, no signup, files stay on device.", "accept": ".jpg,.jpeg,.png,.webp", "hint": "JPG, PNG or WebP images"}
 ];
 function registryBySlug(slug){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].slug===slug)return TOOL_REGISTRY[i];return null}
 function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTRY[i].id===id)return TOOL_REGISTRY[i];return null}
@@ -2687,13 +2777,21 @@ var _tfhTokPromise=null;
 function tfhAiCountExact(text){
  if(window.TFH_COUNT_TOKENS)return Promise.resolve(window.TFH_COUNT_TOKENS(text));
  if(!_tfhTokPromise){_tfhTokPromise=new Promise(function(resolve,reject){
-  var paths=['../assets/tokenizer-o200k.js','assets/tokenizer-o200k.js','/assets/tokenizer-o200k.js'];var idx=0;
+  /* Relative paths only (17 Dec 2026, QA TFH-BUG-009): the old
+     root-absolute '/assets/...' fallback 404s under a subpath
+     (GitHub Pages /khansaab/) and could load a different site's
+     file on a shared domain. ../ covers tool pages, assets/
+     covers the homepage/SPA. */
+  var paths=['../assets/tokenizer-o200k.js','assets/tokenizer-o200k.js'];var idx=0;
   function tryNext(){if(idx>=paths.length){reject(new Error('tokenizer load failed'));return}
    var s=document.createElement('script');s.src=paths[idx++];
    s.onload=function(){window.TFH_COUNT_TOKENS?resolve():tryNext()};s.onerror=tryNext;
    document.head.appendChild(s)}
   tryNext()})}
- return _tfhTokPromise.then(function(){return window.TFH_COUNT_TOKENS(text)})}
+ /* Reset on failure so the next tap retries the load instead of
+    reusing the same rejected promise forever (QA TFH-BUG-009). */
+ return _tfhTokPromise.then(function(){return window.TFH_COUNT_TOKENS(text)},
+   function(err){_tfhTokPromise=null;throw err})}
 
 /* Stage B (17 Dec 2026): per-tool modules in assets/tool/<slug>.js,
    loaded only when that tool page is opened — the homepage and every
@@ -2953,6 +3051,18 @@ var TOOL_ICON={
 "tokens-to-words-converter":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h13M14 4.5L17.5 8 14 11.5\"/><path d=\"M20 16H7M10 12.5L6.5 16l3.5 3.5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
 "ai-api-pricing-calculator":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 6.5v11M15 8.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.1 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-3-1.6\"/></svg>",
 "chatgpt-token-counter":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12.5h5\"/></svg>"
+,
+"multi-touch-test-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"16.5\" cy=\"6.5\" r=\"2.4\"/><circle cx=\"15\" cy=\"15.5\" r=\"3.4\"/><path d=\"M7 15v4M4 21h16\"/></svg>",
+"hemoglobin-a1c-converter-mmol-mol":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3.5c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z\"/><path d=\"M8.5 13.5h2l1.2-2.4 1.6 4 1.2-1.6h1\"/></svg>",
+"controller-test-online":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.5 8h11a4.5 4.5 0 0 1 4.4 5.6l-.7 2.6a2.6 2.6 0 0 1-4.4 1.3L15 15.5H9l-1.8 2a2.6 2.6 0 0 1-4.4-1.3l-.7-2.6A4.5 4.5 0 0 1 6.5 8z\"/><path d=\"M7.5 11v3M6 12.5h3\"/><circle cx=\"16\" cy=\"11\" r=\".6\" fill=\"currentColor\"/><circle cx=\"18.2\" cy=\"13.2\" r=\".6\" fill=\"currentColor\"/></svg>",
+"blood-sugar-converter-mg-dl-to-mmol":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h12M13 3.8L16.2 7 13 10.2\"/><path d=\"M20 17H8M11 13.8L7.8 17 11 20.2\"/><circle cx=\"19\" cy=\"6\" r=\"1.6\"/></svg>",
+"printer-test-page":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 8V3.5h10V8\"/><rect x=\"3.5\" y=\"8\" width=\"17\" height=\"8\" rx=\"2\"/><path d=\"M7 13.5h10v7H7z\"/><path d=\"M9.5 17h5M9.5 19.5h3.5\"/><circle cx=\"17.5\" cy=\"11\" r=\".7\" fill=\"currentColor\"/></svg>"
+,
+"pdf-to-png-converter-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3.5h8L19 8.5v12H6z\"/><path d=\"M14 3.5v5h5\"/><rect x=\"9\" y=\"12\" width=\"7\" height=\"5.5\" rx=\"1\"/><circle cx=\"11\" cy=\"14\" r=\".7\" fill=\"currentColor\"/><path d=\"M9 17.5l2-2 1.6 1.6L14.5 15 16 17.5\"/></svg>",
+"crop-pdf-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3v13a2 2 0 0 0 2 2h12\"/><path d=\"M3 7h13a2 2 0 0 1 2 2v12\"/><path d=\"M9.5 9.5h7v7h-7z\"/></svg>",
+"extract-images-from-pdf-online-free":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"13\" height=\"14\" rx=\"2\"/><circle cx=\"8\" cy=\"10\" r=\"1.6\"/><path d=\"M3.5 17l4.5-4 3 3 2.5-2.5 3 3\"/><path d=\"M17.5 8.5h3M19 7v3M17.5 15.5h3M19 14v3\"/></svg>",
+"passport-photo-maker-2x2-inch":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3.5\" width=\"14\" height=\"17\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M7.5 18.5c1-2.2 2.6-3.2 4.5-3.2s3.5 1 4.5 3.2\"/></svg>",
+"resize-image-for-whatsapp-dp":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\"/><path d=\"M6.8 17.6c1.2-2 3-3 5.2-3s4 1 5.2 3\"/></svg>"
 };
 /* Colourful card icons (11 Dec 2026, Zain): every tool gets its own solid
    colour from this controlled palette (white glyph, contrast >= 4.6:1 on
@@ -3083,7 +3193,17 @@ var TOOL_COLOR={
 "ai-token-counter":"#c65a2e",
 "tokens-to-words-converter":"#2e7d5b",
 "ai-api-pricing-calculator":"#8c4a6b",
-"chatgpt-token-counter":"#4a6b8a"
+"chatgpt-token-counter":"#4a6b8a",
+"multi-touch-test-online":"#4a6b8a",
+"hemoglobin-a1c-converter-mmol-mol":"#a83232",
+"controller-test-online":"#6b4a8c",
+"blood-sugar-converter-mg-dl-to-mmol":"#2e7d5b",
+"printer-test-page":"#94502e",
+"pdf-to-png-converter-online-free":"#b3541e",
+"crop-pdf-online-free":"#7a5aa6",
+"extract-images-from-pdf-online-free":"#2e7d6b",
+"passport-photo-maker-2x2-inch":"#a8325e",
+"resize-image-for-whatsapp-dp":"#1e7d4f"
 };
 function toolColor(t){
   if(TOOL_COLOR[t.id])return TOOL_COLOR[t.id];
@@ -3427,6 +3547,9 @@ function route(){
   else if(h==='disclaimer'){$('view-disclaimer').classList.add('on');setMeta('Disclaimer — ToolForgeHub','ToolForgeHub Disclaimer — results are provided as-is, calculator results are estimates, not financial, legal or medical advice.');}
   else{$('view-home').classList.add('on');var sh=seoFor('__home__');if(sh)setMeta(sh.title.indexOf('ToolForgeHub')===0?sh.title:sh.title+' — ToolForgeHub',sh.meta);else setMeta('ToolForgeHub — Every Free Online Tool You Need, in One Place','Every free online tool you need, in one place. Free online tools for everyday jobs — no signup, no upload, your files stay on your device.');}
   if(!t){var oldLd=document.getElementById('faqJsonLd');if(oldLd)oldLd.remove();}
+  /* Skip link always targets the view now on screen (QA TFH-A11Y-001). */
+  try{var _sk=$('skipLink'),_on=document.querySelector('main.view.on');
+    if(_sk&&_on){_sk.setAttribute('href','#'+_on.id);_on.setAttribute('tabindex','-1')}}catch(e){}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -3531,13 +3654,13 @@ function openTool(t){
 
 /* shared upload wiring (shell-level, used by every module) */
 var drop=$('drop'),fi=$('fileInput');
-drop.addEventListener('click',function(){fi.click()});
+drop.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#uploadBtn,#fileInput'))return;fi.click()});
 /* The visible Upload button (10 Dec 2026): always shown next to the
    drag-&-drop area on mobile, tablet and desktop; tapping it opens the
    device file picker. stopPropagation keeps the drop zone's own click
    handler from opening the picker a second time. */
 var uploadBtnEl=$('uploadBtn');
-if(uploadBtnEl)uploadBtnEl.addEventListener('click',function(ev){ev.stopPropagation();fi.click()});
+if(uploadBtnEl)uploadBtnEl.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();fi.click()}});
 ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(ev){SharedUtils.addFiles(ev.dataTransfer.files)});
@@ -3581,7 +3704,7 @@ $('runBtn').addEventListener('click',async function(){
   SharedUtils.setProg(15);$('status').textContent=T('working');
   var btn=$('runBtn');btn.disabled=true;
   try{await mod.run(files,SharedUtils)}
-  catch(err){if(err&&err.tfhLibLoad)SharedUtils.fail(err.message);else if(err&&(err.name==='PasswordException'||err.message==='No password given'))SharedUtils.fail('This PDF is encrypted or password-protected, so it cannot be processed here. If it is your file, remove the password or restrictions first (for example in Adobe Acrobat, or with qpdf --decrypt).');else SharedUtils.fail('Something went wrong with that file: '+(err.message||err)+'. Check it opens normally and try again.')}
+  catch(err){if(err&&err.tfhLibLoad)SharedUtils.fail(err.message);else if(err&&(err.name==='PasswordException'||err.message==='No password given'))SharedUtils.fail('This PDF is encrypted or password-protected, so it cannot be processed here. If it is your file, remove the password or restrictions first (for example in Adobe Acrobat, or with qpdf --decrypt).');else{var _m=(err&&typeof err.message==='string')?err.message.replace(/\s+$/,''):'';SharedUtils.fail(_m&&_m.indexOf('[object')<0?'Something went wrong with that file: '+_m.replace(/\.$/,'')+'. Check it opens normally and try again.':'Something went wrong with that file. Check it opens normally and try again.')}}
   finally{btn.disabled=false}
 });
 initI18n();
