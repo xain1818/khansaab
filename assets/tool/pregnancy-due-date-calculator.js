@@ -43,7 +43,7 @@ TOOL_MODULES["pregnancy-due-date"]={
     if(method==='lmp'){
       var d=this.parseD(U.optVal('pdLmp'));
       if(!d){U.fail('Pick the first day of your last period.');return}
-      var cyc=parseFloat(U.optVal('pdCycle'));
+      var cyc=tfhParseNum(U.optVal('pdCycle'));
       if(!isFinite(cyc))cyc=28;
       if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
       due=this.addD(d,280+Math.round(cyc-28));
@@ -58,7 +58,7 @@ TOOL_MODULES["pregnancy-due-date"]={
       due=this.addD(td,embryo===3?263:261);
     }else{
       var ud=this.parseD(U.optVal('pdUsDate'));
-      var uw=parseFloat(U.optVal('pdUsWeeks')),uday=parseFloat(U.optVal('pdUsDays'));
+      var uw=tfhParseNum(U.optVal('pdUsWeeks')),uday=tfhParseNum(U.optVal('pdUsDays'));
       if(!ud||!isFinite(uw)){U.fail('Enter the scan date and the weeks measured at that scan.');return}
       var gaScan=Math.round(uw)*7+(isFinite(uday)?Math.round(uday):0);
       if(gaScan<0||gaScan>300){U.fail('Check the scan measurement — weeks 0 to 42, plus 0 to 6 days.');return}
@@ -88,10 +88,16 @@ TOOL_MODULES["pregnancy-due-date"]={
     }
     html+='<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:14px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Week-by-week calendar</th><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Week starts</th><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Trimester</th></tr></thead><tbody>'+calRows+'</tbody></table>';
     if(gaDays>294)html+='<div class="note" style="margin:12px 0 0"><strong>Past 42 weeks on these dates:</strong> if you are still pregnant, talk to your clinician or midwife — they will want to check on you and the baby.</div>';
-    var rep=['PREGNANCY DUE DATE — ESTIMATE','DUE DATE: '+this.fmtD(due),'Conception date: '+this.fmtD(con),'How far along today: '+gaTxt+(started?(' (in week '+weekNum+')'):'') ,'Trimester: '+tri,'','Check-up schedule: first scan around '+this.fmtD(this.addD(start,56))+' (week 8) · anatomy scan around '+this.fmtD(this.addD(start,140))+' (week 20) · glucose test around '+this.fmtD(this.addD(start,182))+' (week 26) · Group B strep test around '+this.fmtD(this.addD(start,252))+' (week 36)','','Estimate only — not medical advice. Ultrasound dating is the most accurate method; see your clinician or midwife.'];
-    TFH_RESULT_TEXT['pregnancy-due-date']=rep.join('\n');
-    $('pdOut').innerHTML=html+resultActions('pregnancy-due-date','pregnancy-due-date-calculator');
-    U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'pregnancy-due-date.txt','Your due date is '+this.fmtD(due)+' — conception '+this.fmtD(con)+', '+gaTxt.toLowerCase()+' today. Check-up schedule and week-by-week calendar in the download.');
+    /* Own slug + own output box (17 Dec 2026, QA TFH-BUG-010): this
+       block was copied from weeks-pregnant and still used its slug,
+       its wpOut box and an undefined lmp variable, so Copy/Share
+       pointed at the wrong tool and the run threw before showing
+       any result. start = due-280 is the counted-from date for
+       every method. related[] keeps weeks-pregnant-calculator. */
+    var rep=['PREGNANCY DUE DATE — ESTIMATE','Counted from: '+this.fmtD(start),'Due date: '+this.fmtD(due),'Estimated conception: '+this.fmtD(con),'HOW FAR ALONG TODAY: '+gaTxt+' (in week '+weekNum+')','Trimester: '+tri,'','Milestones: first scan around '+this.fmtD(this.addD(start,56))+' (week 8) · anatomy scan around '+this.fmtD(this.addD(start,140))+' (week 20) · glucose test around '+this.fmtD(this.addD(start,182))+' (week 26)','','Estimate only — not medical advice. Ultrasound dating is the accurate method; see your clinician or midwife.'];
+    TFH_RESULT_TEXT['pregnancy-due-date-calculator']=rep.join('\n');
+    $('pdOut').innerHTML=html+resultActions('pregnancy-due-date-calculator','pregnancy-due-date-calculator');
+    U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'pregnancy-due-date.txt','Your due date is '+this.fmtD(due)+' — '+gaTxt+' today, in week '+weekNum+', '+tri.toLowerCase()+'. Full week-by-week calendar in the download.');
   }
 };
 window.__TFH_TOOL_FILE="pregnancy-due-date-calculator";

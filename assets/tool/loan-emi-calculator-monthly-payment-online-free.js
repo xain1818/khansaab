@@ -24,9 +24,9 @@ TOOL_MODULES["loan-emi"]={
   },
   run:async function(files,U){
     var self=this;
-    var P=parseFloat(U.optVal('emiAmt')),rate=parseFloat(U.optVal('emiRate')),term=parseFloat(U.optVal('emiTerm'));
+    var P=tfhParseNum(U.optVal('emiAmt')),rate=tfhParseNum(U.optVal('emiRate')),term=tfhParseNum(U.optVal('emiTerm'));
     var unit=U.optVal('emiUnit')||'years',method=U.optVal('emiMethod')||'reducing';
-    var extra=Math.max(0,parseFloat(U.optVal('emiExtra'))||0),fee=Math.max(0,parseFloat(U.optVal('emiFee'))||0),sym=U.optVal('emiCur')||'$';
+    var extra=Math.max(0,tfhParseNum(U.optVal('emiExtra'))||0),fee=Math.max(0,tfhParseNum(U.optVal('emiFee'))||0),sym=U.optVal('emiCur')||'$';
     if(!(P>0)||!isFinite(P)||!(term>0)||!isFinite(term)||isNaN(rate)||!isFinite(rate)||rate<0){U.fail('Enter a loan amount above zero, a term above zero, and an interest rate of 0% or more.');return}
     var n=unit==='years'?Math.round(term*12):Math.round(term);
     if(n>600){U.fail('The term is too long — this calculator supports up to 50 years (600 months).');return}

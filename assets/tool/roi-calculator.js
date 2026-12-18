@@ -16,12 +16,12 @@ TOOL_MODULES["roi-calculator"]={
   related:['simple-interest','retirement-calculator','401k-calculator'],
   fmtPct:function(x){var v=Math.round(x*100)/100;return String(v)+'%' },
   run:async function(files,U){
-    var invested=parseFloat(U.optVal('roiIn'));
+    var invested=tfhParseNum(U.optVal('roiIn'));
     if(!isFinite(invested)||invested<=0){U.fail('Enter an amount invested greater than 0, e.g. 1000.');return}
-    var returned=parseFloat(U.optVal('roiOutAmt'));
+    var returned=tfhParseNum(U.optVal('roiOutAmt'));
     if(!isFinite(returned)||returned<0){U.fail('Enter the amount returned (final value), e.g. 1500 — or 0 if you lost everything.');return}
     var yearsRaw=String(U.optVal('roiYears')||'').trim();
-    var years=yearsRaw===''?null:parseFloat(yearsRaw);
+    var years=yearsRaw===''?null:tfhParseNum(yearsRaw);
     if(years!==null&&(!isFinite(years)||years<=0)){U.fail('Investment period must be greater than 0 years — or leave it blank.');return}
     var cur=U.optVal('roiCur')||'$';
     var profit=returned-invested;

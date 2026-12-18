@@ -17,16 +17,16 @@ TOOL_MODULES["hourly-wage-to-salary-calculator"]={
   faqs:[['How do I convert an hourly wage to an annual salary?','Multiply the hourly rate by the hours you work each week, then by the weeks you work each year. $25 an hour × 40 hours a week × 52 weeks = $52,000 a year. Divide that by 12 for the monthly pay ($4,333.33) and by 5 for the daily pay ($200).'],['What is time-and-a-half overtime?','Overtime paid at 1.5 times your normal rate. At $25 an hour, an overtime hour pays $37.50. Five overtime hours a week add $187.50 to the week, taking it from $1,000 to $1,187.50. Some jobs pay double time (2×) for Sundays or holidays — enter 2 as the multiplier for those hours.'],['Is the salary before or after tax?','Before tax — this is your gross pay. Tax, Social Security or National Insurance, pension and other deductions all come off afterwards. To work out what actually lands in your bank account, use our Paycheck Calculator with your salary and location.'],['How many working days a week does the daily pay assume?','Five. Daily pay is weekly pay divided by 5, which suits a Monday-to-Friday job. If you work 6 days a week, divide the weekly figure by 6 instead — at $1,000 a week that is $166.67 a day.'],['What if I am paid every two weeks or twice a month?','The annual figure is the same either way, so start from that. A two-weekly (bi-weekly) paycheck is the annual pay divided by 26 — $52,000 a year is $2,000 every two weeks. A twice-a-month paycheck is the annual pay divided by 24 — $52,000 a year is $2,166.67 twice a month.']],
   related:['paycheck-calculator','salary-take-home-uk','income-tax-calculator'],
   run:async function(files,U){
-    var rate=parseFloat(U.optVal('hwRate'));
+    var rate=tfhParseNum(U.optVal('hwRate'));
     if(!isFinite(rate)||rate<=0){U.fail('Enter an hourly rate greater than 0, e.g. 25.');return}
-    var hours=parseFloat(U.optVal('hwHours'));
+    var hours=tfhParseNum(U.optVal('hwHours'));
     if(!isFinite(hours)||hours<=0||hours>168){U.fail('Enter the hours worked per week, greater than 0 and at most 168 (the hours in a week), e.g. 40.');return}
-    var weeks=parseFloat(U.optVal('hwWeeks'));
+    var weeks=tfhParseNum(U.optVal('hwWeeks'));
     if(!isFinite(weeks)||weeks<1||weeks>52){U.fail('Enter the weeks worked per year, from 1 to 52.');return}
     var otRaw=String(U.optVal('hwOtHours')||'').trim();
-    var otHours=otRaw===''?0:parseFloat(otRaw);
+    var otHours=otRaw===''?0:tfhParseNum(otRaw);
     if(!isFinite(otHours)||otHours<0||otHours>168){U.fail('Overtime hours must be between 0 and 168 — or leave it blank.');return}
-    var mult=parseFloat(U.optVal('hwOtMult'));
+    var mult=tfhParseNum(U.optVal('hwOtMult'));
     if(!isFinite(mult)||mult<1||mult>10){U.fail('Overtime multiplier must be between 1 and 10, e.g. 1.5 for time-and-a-half.');return}
     var cur=U.optVal('hwCur')||'$';
     var weekly=rate*hours+otHours*rate*mult;

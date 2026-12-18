@@ -179,7 +179,7 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 121, 'static checkbox counts must total 121 tools, got ' + total + ' (C1b)');
+  check(total === 131, 'static checkbox counts must total 131 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -191,7 +191,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 138, 'sitemap should list 138 URLs (121 tools + 9 hubs + categories + 6 info + home), got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 148, 'sitemap should list 148 URLs (131 tools + 9 hubs + categories + 6 info + home), got ' + (sitemap.match(/<loc>/g) || []).length);
 check(robots.includes('Sitemap: https://xain1818.github.io/khansaab/sitemap.xml'), 'robots sitemap line wrong');
 
 const allPages = ['index.html', ...toolDirs.map(d => d + '/index.html')];
@@ -274,7 +274,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 121, 'homepage grid should have 121 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 131, 'homepage grid should have 131 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(!doc.querySelector('script[src*="assets/tool/"]'), 'Stage B: homepage must not fetch any tool module');
   check(Object.keys(dom.window.TOOL_MODULES || {}).length === 0, 'Stage B: homepage must load zero tool modules, got ' + Object.keys(dom.window.TOOL_MODULES || {}).length);
   check(doc.querySelectorAll('.catOpt').length === 18, 'homepage should have 18 category checkboxes');
@@ -295,16 +295,16 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 121, 'clearing search should show all 121 tools');
+    check(runSearch('') === 131, 'clearing search should show all 131 tools');
   }
   // T9 (8 Dec 2026): More filters modal + one icon per category on cards
   {
     check(doc.querySelectorAll('.modalCheck').length === 18, 'filter modal should have 18 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
     check(doc.querySelectorAll('.catOptExtra').length === 10, '10 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
     check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
-    check(doc.querySelectorAll('#view-home .card .ic svg').length === 121, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 131, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
     const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
-    check(icons.size === 121, 'cards should use 121 distinct per-tool icons, got ' + icons.size);
+    check(icons.size === 131, 'cards should use 131 distinct per-tool icons, got ' + icons.size);
     const btn = doc.querySelector('#moreFiltersBtn');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
@@ -318,12 +318,12 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
     doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
-    check(doc.querySelectorAll('#view-home .card').length === 121, 'modal Clear all + Apply should restore all 121 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 131, 'modal Clear all + Apply should restore all 131 tools, got ' + doc.querySelectorAll('#view-home .card').length);
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('.modalCheck[value="math"]').checked = true;
     doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
-    check(doc.querySelectorAll('#view-home .card').length === 121, 'Escape should not apply modal changes');
+    check(doc.querySelectorAll('#view-home .card').length === 131, 'Escape should not apply modal changes');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
@@ -361,7 +361,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.documentElement.lang === 'es', 'document lang should be es after switch');
     check(doc.documentElement.dir === 'ltr', 'Spanish should be ltr');
     check((text(doc, '.hero h1') || '').includes('herramientas'), 'hero H1 should be Spanish after switch, got ' + text(doc, '.hero h1'));
-    check(doc.querySelectorAll('#view-home .card').length === 121, 'grid should still show 121 cards in Spanish');
+    check(doc.querySelectorAll('#view-home .card').length === 131, 'grid should still show 131 cards in Spanish');
     sel.value = 'en';
     sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
     check(doc.documentElement.lang === 'en', 'switching back to English should work');
@@ -427,7 +427,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/121`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/131`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report']) {
@@ -440,7 +440,7 @@ for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verif
 
 // Category hubs (17 Dec 2026): each hub page active, cards = category count,
 // FAQ present, categories index lists 9 hubs.
-for (const [slug, n] of [['free-pdf-tools-online',27],['free-image-tools-online',13],['finance-calculators-online-free',23],['health-calculators-online-free',9],['hardware-test-tools-online',20],['medical-test-checkers-online',15],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',4]]) {
+for (const [slug, n] of [['free-pdf-tools-online',30],['free-image-tools-online',15],['finance-calculators-online-free',23],['health-calculators-online-free',9],['hardware-test-tools-online',23],['medical-test-checkers-online',17],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',4]]) {
   const { dom, errors } = await render(slug + '/index.html', 'https://example.com/khansaab/' + slug + '/');
   const doc = dom.window.document;
   if (errors.length) fails.push(slug + ' JS errors: ' + errors.join(' | '));
@@ -542,7 +542,7 @@ async function runToolPage(slug) {
     check(doc.documentElement.dir === (RTL.has(l) ? 'rtl' : 'ltr'), 'Stage A: dir wrong for ' + l + ': ' + doc.documentElement.dir);
     check(sel.value === l, 'Stage A: selector should show ' + l);
     check((text(doc, '.hero h1') || '').length > 5, 'Stage A: hero H1 empty in ' + l);
-    check(doc.querySelectorAll('#view-home .card').length === 121, 'Stage A: grid should show 121 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 131, 'Stage A: grid should show 131 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
     check((doc.querySelector('#search')?.getAttribute('aria-label') || '').length > 3, 'Stage A: search label empty in ' + l);
     check(dom.window.localStorage.getItem('tfh-lang') === l, 'Stage A: tfh-lang should persist ' + l);
   }

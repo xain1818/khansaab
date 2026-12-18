@@ -33,8 +33,8 @@ TOOL_MODULES["rent-vs-buy"]={
   related:['mortgage-affordability','mortgage-refinance','car-loan','loan-emi','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
-    function numD(id,dflt){var s=U.optVal(id);if(s===''||s===null||s===undefined)return dflt;var v=parseFloat(s);return isFinite(v)?v:dflt}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function numD(id,dflt){var s=U.optVal(id);if(s===''||s===null||s===undefined)return dflt;var v=tfhParseNum(s);return isFinite(v)?v:dflt}
     var price=num('rvbPrice'),rent=num('rvbRent'),rate=num('rvbRate');
     var stay=Math.round(num('rvbStay'));
     var termY=parseInt(U.optVal('rvbTerm'),10)||30;

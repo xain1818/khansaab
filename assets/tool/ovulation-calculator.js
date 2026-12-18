@@ -31,9 +31,9 @@ TOOL_MODULES["ovulation-calculator"]={
     if(!lmp){U.fail('Pick the first day of your last period.');return}
     var today=new Date();today.setHours(0,0,0,0);
     if(lmp>today){U.fail('The last period cannot be in the future — pick a date up to today.');return}
-    var cyc=parseFloat(U.optVal('ovCycle'));if(!isFinite(cyc))cyc=28;
+    var cyc=tfhParseNum(U.optVal('ovCycle'));if(!isFinite(cyc))cyc=28;
     if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
-    var minC=parseFloat(U.optVal('ovMin')),maxC=parseFloat(U.optVal('ovMax'));
+    var minC=tfhParseNum(U.optVal('ovMin')),maxC=tfhParseNum(U.optVal('ovMax'));
     var irregular=isFinite(minC)||isFinite(maxC);
     if(isFinite(minC)&&!isFinite(maxC))maxC=cyc;
     if(!isFinite(minC)&&isFinite(maxC))minC=cyc;
@@ -41,9 +41,9 @@ TOOL_MODULES["ovulation-calculator"]={
       if(minC<20||minC>45||maxC<20||maxC>45){U.fail('Shortest and longest cycles must each be between 20 and 45 days.');return}
       if(minC>maxC){U.fail('The shortest cycle cannot be longer than the longest cycle — check the two values.');return}
     }
-    var per=parseFloat(U.optVal('ovPeriod'));if(!isFinite(per))per=5;
+    var per=tfhParseNum(U.optVal('ovPeriod'));if(!isFinite(per))per=5;
     if(per<2||per>10){U.fail('Enter a period length between 2 and 10 days.');return}
-    var lut=parseFloat(U.optVal('ovLuteal'));if(!isFinite(lut))lut=14;
+    var lut=tfhParseNum(U.optVal('ovLuteal'));if(!isFinite(lut))lut=14;
     if(lut<10||lut>18){U.fail('Enter a luteal phase between 10 and 18 days — 14 is the usual value.');return}
     var ov=this.addD(lmp,Math.round(cyc-lut));
     var ferS=this.addD(ov,-5);

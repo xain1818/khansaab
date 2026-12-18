@@ -34,7 +34,7 @@ TOOL_MODULES["401k-calculator"]={
   related:['retirement-calculator','paycheck-calculator','simple-interest','mortgage-affordability'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
     var age=num('k4Age'),retAge=num('k4Retire'),bal=num('k4Balance'),salary=num('k4Salary');
     var pct=num('k4Pct'),mPct=num('k4MatchPct'),mCap=num('k4MatchCap'),ret=num('k4Return'),taxRate=num('k4Tax');
     var type=U.optVal('k4Type')||'trad';

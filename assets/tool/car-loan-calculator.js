@@ -34,7 +34,7 @@ TOOL_MODULES["car-loan"]={
   related:['loan-emi','credit-card-payoff','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
     var price=num('clPrice'),down=num('clDown'),trade=num('clTrade'),owed=num('clOwed'),taxPct=num('clTax'),fees=num('clFees'),rebate=num('clRebate'),apr=num('clApr'),extra=num('clExtra'),takeHome=num('clPay');
     var term=parseInt(U.optVal('clTerm'),10)||60;
     if(!(price>0)){U.fail('Enter the vehicle price — an amount above zero.');return}

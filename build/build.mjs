@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-17';
+const TODAY = '2026-12-18';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 121) throw new Error('expected 121 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 131) throw new Error('expected 131 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 
@@ -132,8 +132,54 @@ const TOOL_LOAD_STRINGS = {
 };
 for (const l of NON_EN_LANGS) if (!TOOL_LOAD_STRINGS[l] || TOOL_LOAD_STRINGS[l].length !== 3)
   throw new Error('Stage B: missing toolLoading/toolLoadFailed/toolRetry strings for ' + l);
+// Share/Print/Copy blocked-state messages (17 Dec 2026, Zain): injected
+// the same way, translated in all 25 languages from day one.
+const SHARE_PRINT_STRINGS = {
+  es: ['Esta aplicación no se pudo abrir aquí — el enlace se copió, pégalo en la aplicación.', 'La copia automática está bloqueada aquí — el texto está seleccionado, mantén pulsado y toca Copiar.'],
+  hi: ['यह ऐप यहाँ नहीं खुल सका — लिंक कॉपी हो गया है, उसे ऐप में पेस्ट करें।', 'यहाँ अपने-आप कॉपी बंद है — टेक्स्ट चुना गया है, दबाकर रखें और कॉपी दबाएं।'],
+  zh: ['无法在此处打开该应用 — 链接已复制，请粘贴到应用中。', '此处自动复制被阻止 — 文本已选中，请长按并点“复制”。'],
+  ar: ['تعذّر فتح هذا التطبيق هنا — تم نسخ الرابط، الصقه في التطبيق.', 'النسخ التلقائي محظور هنا — النص محدد، اضغط مطولاً ثم انسخ.'],
+  pt: ['Este aplicativo não pôde abrir aqui — o link foi copiado, cole-o no aplicativo.', 'A cópia automática está bloqueada aqui — o texto está selecionado, pressione e segure e toque em Copiar.'],
+  bn: ['এই অ্যাপটি এখানে খোলা যায়নি — লিঙ্ক কপি হয়েছে, অ্যাপে পেস্ট করুন।', 'এখানে স্বয়ংক্রিয় কপি বন্ধ — লেখা নির্বাচিত আছে, চেপে ধরে কপি চাপুন।'],
+  ru: ['Не удалось открыть приложение здесь — ссылка скопирована, вставьте её в приложение.', 'Автокопирование здесь заблокировано — текст выделен, нажмите и удерживайте, затем «Копировать».'],
+  ja: ['ここではアプリを開けませんでした — リンクをコピーしました。アプリに貼り付けてください。', 'ここでは自動コピーがブロックされています — テキストを選択しました。長押ししてコピーしてください。'],
+  de: ['Diese App konnte hier nicht geöffnet werden — der Link wurde kopiert, füge ihn in der App ein.', 'Automatisches Kopieren ist hier blockiert — der Text ist markiert, lange drücken und Kopieren tippen.'],
+  fr: ['Cette application n’a pas pu s’ouvrir ici — le lien a été copié, collez-le dans l’application.', 'La copie automatique est bloquée ici — le texte est sélectionné, appuyez longuement puis Copier.'],
+  ur: ['یہ ایپ یہاں نہیں کھل سکی — لنک کاپی ہو گیا ہے، اسے ایپ میں پیسٹ کریں۔', 'یہاں خودکار کاپی بند ہے — متن منتخب ہے، دبا کر رکھیں اور کاپی دبائیں۔'],
+  id: ['Aplikasi ini tidak dapat dibuka di sini — tautan disalin, tempelkan ke aplikasi.', 'Salin otomatis diblokir di sini — teks dipilih, tekan lama lalu ketuk Salin.'],
+  tr: ['Bu uygulama burada açılamadı — bağlantı kopyalandı, uygulamaya yapıştırın.', 'Otomatik kopyalama burada engellendi — metin seçildi, basılı tutup Kopyala’ya dokunun.'],
+  it: ['Questa app non si è aperta qui — il link è stato copiato, incollalo nell’app.', 'La copia automatica è bloccata qui — il testo è selezionato, premi a lungo e tocca Copia.'],
+  nl: ['Deze app kon hier niet worden geopend — de link is gekopieerd, plak hem in de app.', 'Automatisch kopiëren is hier geblokkeerd — de tekst is geselecteerd, houd ingedrukt en tik op Kopiëren.'],
+  ko: ['여기서 이 앱을 열 수 없었습니다 — 링크가 복사되었으니 앱에 붙여넣으세요.', '여기서는 자동 복사가 차단되어 있습니다 — 텍스트가 선택되었으니 길게 눌러 복사하세요.'],
+  vi: ['Không mở được ứng dụng này tại đây — liên kết đã được sao chép, hãy dán vào ứng dụng.', 'Sao chép tự động bị chặn tại đây — văn bản đã được chọn, nhấn giữ rồi chạm Sao chép.'],
+  th: ['เปิดแอปนี้ที่นี่ไม่ได้ — คัดลอกลิงก์แล้ว วางลงในแอป', 'การคัดลอกอัตโนมัติถูกบล็อกที่นี่ — เลือกข้อความแล้ว กดค้างแล้วแตะคัดลอก'],
+  pl: ['Nie udało się otworzyć aplikacji tutaj — link skopiowano, wklej go w aplikacji.', 'Automatyczne kopiowanie jest tu zablokowane — tekst jest zaznaczony, przytrzymaj i dotknij Kopiuj.'],
+  fa: ['این برنامه اینجا باز نشد — پیوند کپی شد، آن را در برنامه بچسبانید.', 'کپی خودکار اینجا مسدود است — متن انتخاب شده، نگه دارید و کپی را بزنید.'],
+  ta: ['இந்த ஆப் இங்கே திறக்க முடியவில்லை — இணைப்பு நகலெடுக்கப்பட்டது, ஆப்பில் ஒட்டவும்.', 'தானியங்கு நகல் இங்கே தடுக்கப்பட்டுள்ளது — உரை தேர்ந்தெடுக்கப்பட்டுள்ளது, அழுத்திப் பிடித்து நகலெடு என்பதைத் தட்டவும்.'],
+  te: ['ఈ యాప్ ఇక్కడ తెరవలేకపోయింది — లింక్ కాపీ అయింది, యాప్‌లో అతికించండి.', 'ఆటోమేటిక్ కాపీ ఇక్కడ బ్లాక్ చేయబడింది — వచనం ఎంచుకోబడింది, నొక్కి పట్టుకుని కాపీ నొక్కండి.'],
+  mr: ['हे अॅप येथे उघडता आले नाही — लिंक कॉपी झाली, ती अॅपमध्ये पेस्ट करा.', 'स्वयंचलित कॉपी येथे ब्लॉक आहे — मजकूर निवडला आहे, दाबून धरा आणि कॉपी दाबा.'],
+  gu: ['આ એપ અહીં ખૂલી શકી નહીં — લિંક કૉપિ થઈ, તેને એપમાં પેસ્ટ કરો.', 'ઑટોમેટિક કૉપિ અહીં બ્લૉક છે — લખાણ પસંદ થયું છે, દબાવી રાખો અને કૉપિ દબાવો.'],
+};
+for (const l of NON_EN_LANGS) if (!SHARE_PRINT_STRINGS[l] || SHARE_PRINT_STRINGS[l].length !== 2)
+  throw new Error('Share/Print: missing shareBlocked/copyManual strings for ' + l);
+// Skip-to-main link label (17 Dec 2026, QA TFH-A11Y-001): injected
+// like the Stage A/B strings above so all 25 languages carry it.
+const SKIP_STRINGS = {
+  es: 'Saltar al contenido principal', hi: 'मुख्य सामग्री पर जाएं', zh: '跳到主要内容',
+  ar: 'تخطَّ إلى المحتوى الرئيسي', pt: 'Ir para o conteúdo principal', bn: 'মূল বিষয়বস্তুতে যান',
+  ru: 'Перейти к основному содержанию', ja: 'メインコンテンツへスキップ', de: 'Zum Hauptinhalt springen',
+  fr: 'Aller au contenu principal', ur: 'مرکزی مواد پر جائیں', id: 'Lewati ke konten utama',
+  tr: 'Ana içeriğe geç', it: 'Vai al contenuto principale', nl: 'Ga naar hoofdinhoud',
+  ko: '본문으로 건너뛰기', vi: 'Bỏ qua đến nội dung chính', th: 'ข้ามไปยังเนื้อหาหลัก',
+  pl: 'Przejdź do treści głównej', fa: 'رفتن به محتوای اصلی', ta: 'முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்',
+  te: 'ప్రధాన విషయానికి వెళ్లండి', mr: 'मुख्य मजकुराकडे जा', gu: 'મુખ્ય સામગ્રી પર જાઓ',
+};
+for (const l of NON_EN_LANGS) if (!SKIP_STRINGS[l])
+  throw new Error('Skip link: missing skipToMain string for ' + l);
 const UI_EN_INJECT = "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.'," +
-  "toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',";
+  "toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',"
+  + "shareBlocked:'That app could not open here — the link is copied, paste it in the app.',copyManual:'Automatic copy is blocked here — the text is selected, long-press and tap Copy.',"
+  + "skipToMain:'Skip to main content',";
 
 
 const stageA = (() => {
@@ -393,6 +439,8 @@ const stageA = (() => {
   for (const l of NON_EN_LANGS) {
     const [loading, failed] = LANG_LOAD_STRINGS[l];
     const [tLoading, tFailed, tRetry] = TOOL_LOAD_STRINGS[l];
+    const [sBlocked, cManual] = SHARE_PRINT_STRINGS[l];
+    const skipLbl = SKIP_STRINGS[l];
     langFiles[l] =
       '/* ToolForgeHub language file: ' + l + ' — generated by build.mjs (Stage A,\n' +
       '   13 Dec 2026) from the artifact source. Loaded only when this language\n' +
@@ -401,7 +449,8 @@ const stageA = (() => {
       'if(UI_PACKS[' + JSON.stringify(l) + ']){var __tfhOrigUi=UI_PACKS[' + JSON.stringify(l) + '];UI_PACKS[' + JSON.stringify(l) +
       ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) +
       ';o.toolLoading=' + JSON.stringify(tLoading) + ';o.toolLoadFailed=' + JSON.stringify(tFailed) +
-      ';o.toolRetry=' + JSON.stringify(tRetry) + ';return o;};}\n' +
+      ';o.toolRetry=' + JSON.stringify(tRetry) + ';o.shareBlocked=' + JSON.stringify(sBlocked) +
+      ';o.copyManual=' + JSON.stringify(cManual) + ';o.skipToMain=' + JSON.stringify(skipLbl) + ';return o;};}\n' +
       'if(window.__tfhMaterialiseLang)window.__tfhMaterialiseLang(' + JSON.stringify(l) + ');\n' +
       'window.__TFH_LANG_FILE=' + JSON.stringify(l) + ';\n';
     acorn.parse(langFiles[l], { ecmaVersion: 2022 }); // must parse standalone
@@ -412,7 +461,7 @@ const stageA = (() => {
   const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
   const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={', UI_EN_INJECT);
   const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
-    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;' +
     'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
   const counts = (json) => {
     const o = JSON.parse(json);
@@ -791,8 +840,8 @@ function transformPage(html, opts) {
   out = out.replace(/<style>[\s\S]*?<\/style>/, `<link rel="stylesheet" href="${opts.rel}assets/app.css"/>`);
   // --- JS: inline main script -> boot script + shared script ---
   const boot = opts.pageSlug === null
-    ? `<script>window.__PAGE_SLUG='';</script>`
-    : `<script>window.__PAGE_SLUG='${opts.pageSlug}';</script>`;
+    ? `<script>window.__PAGE_SLUG='';window.__TFH_BASE_URL=${JSON.stringify(BASE)};</script>`
+    : `<script>window.__PAGE_SLUG='${opts.pageSlug}';window.__TFH_BASE_URL=${JSON.stringify(BASE)};</script>`;
   const appScripts = APP_PARTS.map(p => `<script src="${opts.rel}assets/${p.name}"></script>`).join('\n');
   out = out.replace(/<script>\n\/\* =+[\s\S]*?<\/script>\n<\/body>/,
     `${boot}\n${appScripts}\n</body>`);
@@ -836,6 +885,17 @@ function transformPage(html, opts) {
   if (!isToolPage) {
     out = out.replace('<h1 id="tTitle"></h1>', '<p id="tTitle"></p>');
   }
+  // Skip-to-main (17 Dec 2026, QA TFH-A11Y-001): the shell carries one
+  // skip link; point it at THIS page's visible view (route() re-points
+  // it at runtime in the SPA) and make that view a focus target.
+  const skipView = opts.pageSlug === null ? 'view-home'
+    : opts.pageSlug === 'categories' ? 'view-categories'
+    : HUB_SLUGS.includes(opts.pageSlug) ? 'view-category'
+    : INFO_H1[opts.pageSlug] ? 'view-' + opts.pageSlug
+    : 'view-tool';
+  if (!out.includes('id="skipLink"')) throw new Error('skip link missing from shell — source changed');
+  out = out.replace('id="skipLink" href="#view-home"', 'id="skipLink" href="#' + skipView + '"');
+  out = out.replace('<main id="' + skipView + '"', '<main id="' + skipView + '" tabindex="-1"');
   return out;
 }
 
@@ -1139,8 +1199,9 @@ ${prePaint[0]}
 <link rel="stylesheet" href="${BASE}/assets/app.css"/>
 </head>
 <body>
+<a class="skipLink" href="#main404">Skip to main content</a>
 ${absolutize(headerHtml)}
-<main><div class="wrap"><div class="hero" style="text-align:center;padding:56px 0 8px">
+<main id="main404" tabindex="-1"><div class="wrap"><div class="hero" style="text-align:center;padding:56px 0 8px">
 <p style="font-size:72px;line-height:1;font-weight:800;color:var(--blue);margin:0 0 8px">404</p>
 <h1 style="font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em">Page not found</h1>
 <p style="font-size:18px;color:var(--muted);max-width:640px;margin:0 auto 24px">The page you were looking for does not exist or was moved. Search for the tool you need, or go back to all tools.</p>

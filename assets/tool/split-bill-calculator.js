@@ -22,16 +22,16 @@ TOOL_MODULES["split-bill-calculator"]={
     var cur=U.optVal('sbCur')||'$';
     function money(n){return cur+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
     var billRaw=String(U.optVal('sbBill')||'').trim();
-    var bill=parseFloat(billRaw);
+    var bill=tfhParseNum(billRaw);
     if(billRaw===''||!isFinite(bill)||bill<=0){U.fail(L[6]);return}
     var pplRaw=String(U.optVal('sbPeople')||'').trim();
-    var people=Number(pplRaw);
+    var people=tfhParseNum(pplRaw);
     if(pplRaw===''||!isFinite(people)||Math.floor(people)!==people||people<1||people>100000){U.fail(L[7]);return}
     var tipRaw=String(U.optVal('sbTip')||'').trim();
-    var tipPct=tipRaw===''?0:parseFloat(tipRaw);
+    var tipPct=tipRaw===''?0:tfhParseNum(tipRaw);
     if(!isFinite(tipPct)||tipPct<0||tipPct>100){U.fail(L[8]);return}
     var taxRaw=String(U.optVal('sbTax')||'').trim();
-    var taxPct=taxRaw===''?0:parseFloat(taxRaw);
+    var taxPct=taxRaw===''?0:tfhParseNum(taxRaw);
     if(!isFinite(taxPct)||taxPct<0||taxPct>100){U.fail(L[9]);return}
     var tip=bill*tipPct/100,tax=bill*taxPct/100,total=bill+tip+tax;
     var each=Math.round(total/people*100)/100;

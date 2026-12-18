@@ -2,29 +2,14 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["heic-to-jpg"]={
-  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> this tool first tries to decode your HEIC photo in your own browser. If your browser cannot decode HEIC — most desktop browsers cannot — it will say so plainly instead of handing you a broken file. That case needs a server conversion step that is not built yet.</p>'},
-  howto:'<p><strong>The fastest fix on an iPhone:</strong> go to Settings → Camera → Formats → Most Compatible, so new photos save as JPG from now on. For photos you already have, upload the .heic here to convert iphone photo heic to jpg — if your browser can decode it, the JPG downloads in seconds.</p><p><strong>Why portals reject HEIC:</strong> the format is newer than JPG and many upload systems were never updated to accept it, so to open heic file on windows you usually have to convert it first. Converting to JPG loses nothing visible, and the file will then open everywhere.</p>',
-  faqs:[['How do I convert HEIC photos to JPG on Windows?','Upload the .heic file here: if your browser can decode HEIC it converts to JPG on your device — try heic to jpeg online free in Safari if your current browser cannot. If no browser on your computer can decode it, the tool will say so instead of faking a result.'],['Why won’t my job portal accept HEIC photos?','Because HEIC is Apple’s newer format and many job portals, government forms and older systems only accept JPG or PNG. The portal is not broken and your photo is not corrupt — the format is simply not on its accepted list. Convert the photo to JPG first, then upload it.']],
-  related:['webp-to-jpg','compress-image','passport-photo'],
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> a true Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet. Uploading a .docx here will not produce a fake PDF — the tool explains the free workaround instead. To convert docx to pdf for cv submission in Word, use File → Save As → PDF; in Google Docs, use File → Download → PDF Document.</p>'},
+  howto:'<p><strong>Why PDF for a job application?</strong> Recruiters open CVs on phones, tablets and office computers, and a PDF looks identical on all of them. A Word file can reflow, so the recruiter may see a different CV from the one you sent.</p><p><strong>How to convert until the built-in converter is ready:</strong> in Word, choose File → Save As → PDF; in Google Docs, choose File → Download → PDF Document. If you need word to pdf for resume submission, the same steps apply. Then shrink the finished PDF with our <a href="../compress-pdf-to-200kb-for-job-application/">Compress PDF to 200KB</a> tool if the portal caps the file size.</p>',
+  faqs:[['How do I convert a Word CV to PDF for a job application?','In Word: File → Save As → PDF. In Google Docs: File → Download → PDF Document. Both are free and keep your CV layout intact. Our built-in converter is not ready yet — it needs a rendering engine that runs on a server — so this page will not pretend to convert your file.'],['Should I send my CV as Word or PDF?','PDF, almost always. A Word file can reflow — fonts change, spacing shifts, and the recruiter may see a different CV from the one you designed. A PDF looks identical everywhere and cannot be accidentally edited. Send Word only if the job ad explicitly asks for .docx.']],
+  related:['pdf-to-word','compress-pdf-200kb','reduce-pdf-500kb'],
   run:async function(files,U){
-    var f=files[0];var bmp=null;
-    try{if(window.createImageBitmap)bmp=await createImageBitmap(f)}catch(e){bmp=null}
-    if(bmp){
-      var canvas=document.createElement('canvas');canvas.width=bmp.width;canvas.height=bmp.height;
-      var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0);
-      var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',0.92)});
-      U.done(blob,f.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Converted '+U.fmt(f.size)+' HEIC photo to JPG ('+canvas.width+' × '+canvas.height+' px) · Result size: '+U.fmt(blob.size));
-      return;
-    }
-    try{
-      var img=await U.loadImg(f);
-      var c2=document.createElement('canvas');c2.width=img.naturalWidth;c2.height=img.naturalHeight;
-      var x2=c2.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,c2.width,c2.height);x2.drawImage(img,0,0);
-      var b2=await new Promise(function(r){c2.toBlob(r,'image/jpeg',0.92)});
-      U.done(b2,f.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Converted '+U.fmt(f.size)+' HEIC photo to JPG ('+c2.width+' × '+c2.height+' px) · Result size: '+U.fmt(b2.size));
-      return;
-    }catch(e){/* fall through to the honest failure below */}
-    U.fail('Your browser cannot decode HEIC photos, so this file cannot be converted on your device — and we will not hand you a fake file. This needs a server conversion step that is not built yet. Workarounds that work today: on your iPhone, open the photo and share it as JPG, email it to yourself (iOS converts it to JPG), or try this page in Safari, which can decode HEIC.');
+    var f=files[0];
+    if(!/\.docx$/i.test(f.name)){U.fail('Please upload a .docx Word file. Older .doc files cannot be read here either — open the .doc in Word or Google Docs and save it as .docx (or straight to PDF) first.');return}
+    U.fail('This tool cannot convert your .docx to a real PDF yet — Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet, and we will not hand you a fake file. Free workaround (30 seconds): open the document in Microsoft Word → File → Save As → PDF, or upload it to Google Docs → File → Download → PDF Document. Then come back here to compress the PDF if the portal has a size limit.');
   }
 };
 window.__TFH_TOOL_FILE="heic-to-jpg-converter-online-free-no-signup";

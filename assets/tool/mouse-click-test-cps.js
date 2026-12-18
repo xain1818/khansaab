@@ -2,7 +2,7 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["mouse-click-test-cps"]={
-  i18n:{"en": ["Click the pad as fast as you can. The timer starts on your first click. Left, right and middle clicks all count and are tallied separately, and your fastest gap between clicks is measured.", "Test length", "1 second", "5 seconds", "10 seconds", "Click here to start", "Keep clicking!", "Time up!", "Clicks", "Seconds left", "Clicks per second", "Best CPS", "Left clicks", "Right clicks", "Middle clicks", "Fastest gap", "Steady clicking — most people land here.", "Fast, confident clicking.", "Very fast — gamer territory.", "Extremely fast — check the fastest gap for double-firing.", "Finish a CPS test first — click the pad until the timer ends, then ask for the summary.", "Your mouse CPS summary is ready above.", "Mouse Click Test CPS — summary", "{cps} CPS — {n} clicks in {dur} seconds.", "Left {l} · Right {r} · Middle {m}", "Fastest gap between clicks: {ms} ms", "Try again", "Right-click and middle-click the pad to test those buttons — the menu is blocked on the pad only. Touch taps count as left clicks.", "⚠ Test restarted: changing the length clears the current run.", "Best CPS so far: {cps}"]},
+  i18n:{"en": ["Click the pad as fast as you can. The timer starts on your first click. Left, right and middle clicks all count and are tallied separately, and your fastest gap between clicks is measured.", "Test length", "1 second", "5 seconds", "10 seconds", "Click here to start", "Keep clicking!", "Time up!", "Clicks", "Seconds left", "Clicks per second", "Best CPS", "Left clicks", "Right clicks", "Middle clicks", "Fastest gap", "Steady clicking — most people land here.", "Fast, confident clicking.", "Very fast — gamer territory.", "Extremely fast — check the fastest gap for double-firing.", "Finish a CPS test first — click the pad until the timer ends, then ask for the summary.", "Your mouse CPS summary is ready above.", "Mouse Click Test CPS — summary", "{cps} CPS — {n} clicks in {dur} seconds.", "Left {l} · Right {r} · Middle {m}", "Fastest gap between clicks: {ms} ms", "Try again", "Right-click and middle-click the pad to test those buttons — the menu is blocked on the pad only. Touch taps count as left clicks.", "⚠ Test restarted: changing the length clears the current run.", "Best CPS so far: {cps}", "{cps} CPS — {n} clicks in {dur} second."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['mouse-click-test-cps']:null;return (h&&h.strings)||this.i18n.en},
   state:null,_timer:null,
 fresh:function(){return {dur:5,count:0,left:0,right:0,middle:0,running:false,done:false,
@@ -119,7 +119,7 @@ run:function(files,U){
     if(st.lastCps===null){U.fail(L[20]);return}
     var rating=this.rating(st.lastCps);
     var lines=[L[22],
-      L[23].replace('{cps}',st.lastCps.toFixed(1)).replace('{n}',String(st.count)).replace('{dur}',String(st.dur)),
+      (st.dur===1&&L[30]?L[30]:L[23]).replace('{cps}',st.lastCps.toFixed(1)).replace('{n}',String(st.count)).replace('{dur}',String(st.dur)),
       L[24].replace('{l}',String(st.left)).replace('{r}',String(st.right)).replace('{m}',String(st.middle)),
       L[25].replace('{ms}',st.minGap===null?'—':String(st.minGap)),
       L[29].replace('{cps}',st.best.toFixed(1)),

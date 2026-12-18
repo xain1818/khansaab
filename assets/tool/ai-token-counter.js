@@ -21,8 +21,15 @@ run:async function(files,U){var L=this.L(),el=$('aitcText'),text=el?el.value:'';
  var p128=Math.min(100,n/128000*100),p1m=Math.min(100,n/1000000*100);
  var fmt=function(x){return x.toLocaleString('en-US')};
  var rng=function(a,b){return fmt(Math.round(n*a))+'–'+fmt(Math.round(n*b))};
+ /* Load failure must never keep the 'exact' label (17 Dec 2026,
+    QA TFH-BUG-006): relabel the tile + brief as an estimate,
+    reusing the translated estimate word from L[9] ('Claude
+    (estimate)') and the existing L[5] warning in the brief, so
+    all 25 languages stay correct with no new strings. */
+ var estWord=((L[9]||'').match(/\(([^)]*)\)/)||[])[1]||'estimate';
+ var mainLbl=loadErr?(L[6].replace(/\s*\([^)]*\)\s*$/,'')+' ('+estWord+')'):L[6];
  var tiles='<div class="statGrid">'
-  +'<div class="stat"><b>'+fmt(n)+'</b><span>'+esc(L[6])+'</span></div>'
+  +'<div class="stat"><b>'+fmt(n)+'</b><span>'+esc(mainLbl)+'</span></div>'
   +'<div class="stat"><b>'+fmt(words)+'</b><span>'+esc(L[7])+'</span></div>'
   +'<div class="stat"><b>'+fmt(chars)+'</b><span>'+esc(L[8])+'</span></div>'
   +'<div class="stat"><b>'+rng(1.0,1.15)+'</b><span>'+esc(L[9])+'</span></div>'
@@ -31,9 +38,10 @@ run:async function(files,U){var L=this.L(),el=$('aitcText'),text=el?el.value:'';
   +'</div>'
   +tfhAiBar(L[12],p128)+tfhAiBar(L[13],p1m)
   +(loadErr?'<p style="color:#b3261e;font-weight:700">'+esc(L[5])+'</p>':'');
- var lines=[L[16],L[17].replace('{chars}',fmt(chars)).replace('{words}',fmt(words)),
-  L[18].replace('{n}',fmt(n)).replace('{a}',fmt(Math.round(n*1.0))).replace('{b}',fmt(Math.round(n*1.15))).replace('{c}',fmt(Math.round(n*0.95))).replace('{d}',fmt(Math.round(n*1.1))).replace('{e}',fmt(Math.round(n*0.95))).replace('{f}',fmt(Math.round(n*1.1))),
-  L[19].replace('{p128}',p128.toFixed(2)).replace('{p1m}',p1m.toFixed(3)),L[20]];
+ var briefMain=L[18];if(loadErr)briefMain=briefMain.replace(/\([^)]*\)/,'('+estWord+')');
+ var lines=[L[16]].concat(loadErr?[L[5]]:[]).concat([L[17].replace('{chars}',fmt(chars)).replace('{words}',fmt(words)),
+  briefMain.replace('{n}',fmt(n)).replace('{a}',fmt(Math.round(n*1.0))).replace('{b}',fmt(Math.round(n*1.15))).replace('{c}',fmt(Math.round(n*0.95))).replace('{d}',fmt(Math.round(n*1.1))).replace('{e}',fmt(Math.round(n*0.95))).replace('{f}',fmt(Math.round(n*1.1))),
+  L[19].replace('{p128}',p128.toFixed(2)).replace('{p1m}',p1m.toFixed(3)),L[20]]);
  var brief=lines.join('\n');
  out.innerHTML=tiles+resultActions('ai-token-counter','ai-token-counter',true);
  TFH_RESULT_TEXT['ai-token-counter']=brief;

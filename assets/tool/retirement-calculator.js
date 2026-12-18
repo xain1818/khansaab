@@ -33,7 +33,7 @@ TOOL_MODULES["retirement-calculator"]={
   related:['paycheck-calculator','simple-interest','loan-emi','credit-card-payoff'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
     var age=num('rtAge'),retAge=num('rtRetire'),P=num('rtSavings'),C=num('rtMonthly');
     var ret=num('rtReturn'),inf=num('rtInflation'),spend=num('rtSpending'),fireAge=num('rtFireAge');
     if(age>120||retAge>120||fireAge>120){U.fail('Enter ages up to 120.');return}

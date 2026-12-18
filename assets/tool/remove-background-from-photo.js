@@ -33,7 +33,7 @@ TOOL_MODULES["remove-background"]={
       cv.style.display='block';
       var ctx=cv.getContext('2d');ctx.drawImage(img,0,0,cv.width,cv.height);
       $('status').textContent='Preview ready — click the background of your photo to sample its colour.';
-    },function(err){$('status').textContent='⚠️ Could not read that photo: '+(err&&err.message?err.message:err)});
+    },function(err){$('status').textContent='⚠️ Could not read that photo: '+((err&&typeof err.message==='string'&&err.message)?err.message:'it could not be opened as an image')+'. Check it opens normally and try again.'});
   },
   pick:function(ev){
     var cv=$('opt-bgcanvas');if(!cv||!cv.width)return;

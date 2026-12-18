@@ -15,10 +15,10 @@ TOOL_MODULES["heart-rate-zone-calculator"]={
 run:async function(files,U){
     var L=this.L();
     var ageRaw=String(U.optVal('hrAge')||'').trim();
-    var age=Number(ageRaw);
+    var age=tfhParseNum(ageRaw);
     if(ageRaw===''||!isFinite(age)||Math.floor(age)!==age||age<10||age>100){U.fail(L[6]);return}
     var restRaw=String(U.optVal('hrRest')||'').trim();
-    var rest=restRaw===''?null:Number(restRaw);
+    var rest=restRaw===''?null:tfhParseNum(restRaw);
     if(rest!==null&&(!isFinite(rest)||Math.floor(rest)!==rest||rest<30||rest>120)){U.fail(L[7]);return}
     var method=U.optVal('hrMethod')||'simple';
     var max=220-age;

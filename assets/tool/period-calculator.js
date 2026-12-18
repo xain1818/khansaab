@@ -28,9 +28,9 @@ TOOL_MODULES["period-calculator"]={
     if(!lmp){U.fail('Pick the first day of your last period.');return}
     var today=new Date();today.setHours(0,0,0,0);
     if(lmp>today){U.fail('The last period cannot be in the future — pick a date up to today.');return}
-    var cyc=parseFloat(U.optVal('pd2Cycle'));if(!isFinite(cyc))cyc=28;
+    var cyc=tfhParseNum(U.optVal('pd2Cycle'));if(!isFinite(cyc))cyc=28;
     if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
-    var len=parseFloat(U.optVal('pd2Len'));if(!isFinite(len))len=5;
+    var len=tfhParseNum(U.optVal('pd2Len'));if(!isFinite(len))len=5;
     if(len<2||len>10){U.fail('Enter a period length between 2 and 10 days.');return}
     var ov=this.addD(lmp,Math.round(cyc-14));
     var ferS=this.addD(ov,-5);

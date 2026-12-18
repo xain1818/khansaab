@@ -5,11 +5,11 @@ TOOL_MODULES["quadratic-equation-solver"]={
   i18n:{"en": ["a — coefficient of x²", "b — coefficient of x", "c — constant term", "For x² − 5x + 6 = 0 enter a = 1, b = −5, c = 6. Fractions like 3/4 and decimals are accepted.", "Enter a, b and c as numbers or fractions, e.g. a = 1, b = −5, c = 6.", "a cannot be 0 — that makes it a linear equation (bx + c = 0), not a quadratic.", "Roots", "Discriminant D = b² − 4ac = {disc}", "D > 0: two different real roots.", "D = 0: one repeated real root.", "D < 0: two complex roots (no real roots — the graph does not cross the x-axis).", "Step by step", "x = (−b ± √D) ÷ 2a", "x = ({negb} ± √{disc}) ÷ {twoa}", "Vertex: ({vx}, {vy}) — the parabola opens {dir}.", "upwards (minimum)", "downwards (maximum)", "Axis of symmetry: x = {vx}", "Sum of roots = −b/a = {sum}", "Product of roots = c/a = {prod}", "Graph of y = {eq}", "Parabola graph with roots and vertex marked", "Root x₁ = {r1}", "Root x₂ = {r2}", "Repeated root x = {r1}", "Check: putting x = {r} back gives {check} (should be 0)."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['quadratic-equation-solver']:null;return (h&&h.strings)||this.i18n.en},
   parseNum:function(v){
-    v=String(v||'').trim().replace(',','.');
+    v=String(v||'').trim();
     if(v==='')return null;
-    var m=v.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
-    if(m){var d=Number(m[2]);return d===0?null:Number(m[1])/d}
-    var n=Number(v);return isFinite(n)?n:null;
+    var m=v.match(/^(.+?)\s*\/\s*(.+)$/);
+    if(m){var d=tfhParseNum(m[2]),num=tfhParseNum(m[1]);return (isFinite(num)&&isFinite(d)&&d!==0)?num/d:null}
+    var n=tfhParseNum(v);return isFinite(n)?n:null;
   },
 fmt:function(x){
     if(!isFinite(x))return String(x);

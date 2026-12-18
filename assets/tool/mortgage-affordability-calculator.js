@@ -49,7 +49,7 @@ TOOL_MODULES["mortgage-affordability"]={
   related:['car-loan','loan-emi','credit-card-payoff','paycheck-calculator','simple-interest'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
     var inc=num('maIncome');
     if(!(inc>0)){U.fail('Enter your gross income — an amount above zero.');return}
     var monthlyInc=U.optVal('maFreq')==='a'?inc/12:inc;
@@ -58,7 +58,7 @@ TOOL_MODULES["mortgage-affordability"]={
     var taxM=num('maTax')/12,insM=num('maIns')/12,hoaM=num('maHoa');
     var downMode=U.optVal('maDownMode');
     var downVal=num('maDown');
-    var pmiIn=U.optVal('maPmi');var pmiRate=pmiIn===''?0.5:(isFinite(parseFloat(pmiIn))?parseFloat(pmiIn):0);
+    var pmiIn=U.optVal('maPmi');var pmiRate=pmiIn===''?0.5:(isFinite(tfhParseNum(pmiIn))?tfhParseNum(pmiIn):0);
     if(debts<0||takeHome<0||rate<0||downVal<0||num('maTax')<0||num('maIns')<0||hoaM<0){U.fail('Amounts cannot be negative — check the figures and try again.');return}
     var downPct=downMode==='pct'?downVal/100:null;
     if(downPct!==null&&(downPct<0||downPct>=1)){U.fail('Enter the down payment as a % under 100 — e.g. 20 for 20% down.');return}

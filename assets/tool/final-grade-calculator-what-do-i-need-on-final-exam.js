@@ -36,7 +36,7 @@ TOOL_MODULES["final-grade-calculator"]={
   related:['percentage-decrease','simple-interest'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:null}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:null}
     function pctOk(v){return v!==null&&v>=0&&v<=100}
     function fmtP(n){return (Math.round(n*10)/10).toLocaleString('en-US')+'%'}
     var mode=U.optVal('fgMode')||'pct';

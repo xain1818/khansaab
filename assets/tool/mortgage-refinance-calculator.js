@@ -24,7 +24,7 @@ TOOL_MODULES["mortgage-refinance"]={
   related:['mortgage-affordability','rent-vs-buy','loan-emi','credit-card-payoff','car-loan'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
     var balance=num('mrfBalance'),oldRate=num('mrfOldRate'),newRate=num('mrfNewRate');
     var yearsLeft=num('mrfYearsLeft'),stayY=num('mrfStay');
     var termY=parseInt(U.optVal('mrfTerm'),10)||30;

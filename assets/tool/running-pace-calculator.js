@@ -39,7 +39,7 @@ TOOL_MODULES["running-pace-calculator"]={
   fmtDist:function(x){return String(Math.round(x*10000)/10000)},
   run:async function(files,U){
     var mode=U.optVal('rpMode')||'pace';
-    var dist=parseFloat(U.optVal('rpDist'));
+    var dist=tfhParseNum(U.optVal('rpDist'));
     if(!isFinite(dist)||dist<=0){U.fail('Enter a distance greater than 0 — or tap 5K, 10K, half marathon or marathon.');return}
     var unit=U.optVal('rpUnit')||'km';
     var km=unit==='mi'?dist*1.609344:dist;

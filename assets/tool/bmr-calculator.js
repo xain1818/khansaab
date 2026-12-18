@@ -36,13 +36,13 @@ TOOL_MODULES["bmr-calculator"]={
   katch:function(kg,bf){return 370+21.6*kg*(1-bf/100)},
   readIn:function(p){
     function v(id){var el=$(id);return el?el.value:''}
-    var sex=v(p+'Sex'),age=parseFloat(v(p+'Age'));
-    var wv=parseFloat(v(p+'Wt')),wu=v(p+'WtU');
+    var sex=v(p+'Sex'),age=tfhParseNum(v(p+'Age'));
+    var wv=tfhParseNum(v(p+'Wt')),wu=v(p+'WtU');
     var kg=wu==='lb'?wv*0.45359237:wv;
     var hu=v(p+'HtU'),cm;
-    if(hu==='ftin'){var ft=parseFloat(v(p+'Ft'))||0,inch=parseFloat(v(p+'In'))||0;cm=(ft*12+inch)*2.54}
-    else cm=parseFloat(v(p+'Cm'));
-    var bfRaw=v(p+'Bf'),bf=bfRaw===''?null:parseFloat(bfRaw);
+    if(hu==='ftin'){var ft=tfhParseNum(v(p+'Ft'))||0,inch=tfhParseNum(v(p+'In'))||0;cm=(ft*12+inch)*2.54}
+    else cm=tfhParseNum(v(p+'Cm'));
+    var bfRaw=v(p+'Bf'),bf=bfRaw===''?null:tfhParseNum(bfRaw);
     if(!(age>0)||age>120||!(kg>0)||!(cm>0)||!isFinite(age)||!isFinite(kg)||!isFinite(cm))return null;
     if(bf!==null&&(!(bf>0)||bf>=70))return null;
     return {sex:sex,age:age,kg:kg,cm:cm,bf:bf};

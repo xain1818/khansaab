@@ -30,7 +30,7 @@ run:async function(files,U){
     var cur=U.optVal('evCur')||'$';
     function money(n){return cur+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
     function money3(n){return cur+n.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3})}
-    function num(id){var r=String(U.optVal(id)||'').trim();return r===''?null:Number(r)}
+    function num(id){var r=String(U.optVal(id)||'').trim();return r===''?null:tfhParseNum(r)}
     var batt=num('evBatt');
     if(batt===null||!isFinite(batt)||batt<=0||batt>300){U.fail(L[18]);return}
     var from=num('evFrom');

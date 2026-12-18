@@ -48,9 +48,9 @@ TOOL_MODULES["salary-take-home-uk"]={
   related:['paycheck-calculator','loan-emi','percentage-decrease'],
   run:async function(files,U){
     var self=this;
-    var amt=parseFloat(U.optVal('ukSal')),mult=parseFloat(U.optVal('ukFreq'))||1;
+    var amt=tfhParseNum(U.optVal('ukSal')),mult=parseFloat(U.optVal('ukFreq'))||1;
     var code=U.optVal('ukCode')||'1257L';
-    var penPct=parseFloat(U.optVal('ukPen'))||0;
+    var penPct=tfhParseNum(U.optVal('ukPen'))||0;
     var loan=U.optVal('ukLoan')||'',scot=U.optVal('ukRegion')==='scot';
     if(!(amt>0)||!isFinite(amt)){U.fail('Enter your gross salary — an amount above zero.');return}
     if(penPct<0||penPct>100){U.fail('The pension percentage must be between 0 and 100.');return}

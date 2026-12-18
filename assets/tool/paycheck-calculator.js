@@ -139,10 +139,10 @@ TOOL_MODULES["paycheck-calculator"]={
   related:['loan-emi','percentage-decrease','pdf-to-excel'],
   run:async function(files,U){
     var self=this;
-    var amount=parseFloat(U.optVal('pcAmt')),basis=U.optVal('pcBasis')||'annual';
+    var amount=tfhParseNum(U.optVal('pcAmt')),basis=U.optVal('pcBasis')||'annual';
     var periods=parseInt(U.optVal('pcFreq'),10)||26,status=U.optVal('pcStatus')||'single';
     var year=parseInt(U.optVal('pcYear'),10)||2026,code=U.optVal('pcState')||'';
-    var k401pct=Math.max(0,parseFloat(U.optVal('pc401'))||0),healthPer=Math.max(0,parseFloat(U.optVal('pcHealth'))||0);
+    var k401pct=Math.max(0,tfhParseNum(U.optVal('pc401'))||0),healthPer=Math.max(0,tfhParseNum(U.optVal('pcHealth'))||0);
     if(!(amount>0)||!isFinite(amount)){U.fail('Enter your gross pay — an amount above zero.');return}
     if(k401pct>100){U.fail('The 401(k) percentage cannot be more than 100% of your pay.');return}
     if(!isFinite(healthPer)){U.fail('The health insurance amount is too large — enter a realistic amount per paycheck.');return}

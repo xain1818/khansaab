@@ -11,7 +11,7 @@ TOOL_MODULES["split-pdf-by-size"]={
     var target;
     if(sel==='custom'){
       var mbRaw=String(U.optVal('opt-split-mb')||'').trim();
-      var mb=mbRaw===''?5:parseFloat(mbRaw);
+      var mb=mbRaw===''?5:tfhParseNum(mbRaw);
       if(!isFinite(mb)||mb<1||mb>100){U.fail('Enter a custom size between 1 and 100 MB.');return}
       target=mb*1048576;
     }else target=parseInt(sel,10);
@@ -52,8 +52,27 @@ TOOL_MODULES["split-pdf-by-size"]={
     tfhFileResultActions('split-pdf-by-size','split-pdf-by-size-for-email');
   },
   guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop your PDF in the box above — one file, under 100 MB.</dd><dt>Target size per part</dt><dd>Pick 25 MB for Gmail, 20 MB for Outlook, or 10 MB for a small limit — or choose Custom size and type your own MB. The tool splits at page boundaries, so a part can only be as small as its pages allow.</dd><dt>Custom size (MB)</dt><dd>Only used when “Custom size…” is picked, e.g. 5. Blank means 5 MB. Between 1 and 100.</dd></dl></div>',
-  howto:'<p><strong>How it works:</strong> the tool adds pages to the first part, in order, and saves it after each page. As soon as adding another page would push the part over your target, that part closes and a new part starts with the page that did not fit. Nothing is re-typed or re-compressed: every part is a real PDF made from your original pages, in your browser.</p><p><strong>Worked example (measured in testing):</strong> a 12-page test PDF of 15,824 bytes (15.5 KB) split at a custom 8 KB target came out as 3 parts — pages 1–7 at 7,668 bytes, pages 8–11 at 7,228 bytes and page 12 at 2,357 bytes. At the 25 MB Gmail preset the same file was already under the limit, so the tool said so and gave the original back instead of pretending to split it.</p><p><strong>If one part is still over the limit:</strong> that means a single page on its own is bigger than your target — usually a full-page scan or photo. A page cannot be split, so that part stays whole and the tool tells you which part it is. Pick a bigger target, or use the Extract Pages tool to drop pages you do not need.</p>',
-  faqs:[['How do I split a PDF by size for email?','Upload the PDF, pick the size limit — 25 MB for Gmail, 20 MB for Outlook — and press Process. The tool splits the PDF into parts under that size, in page order, and you download each part and attach it to a separate email.'],['Will splitting a PDF change my pages?','No. Each part is built from your original pages, in the same order, with the same text and images. Nothing is re-typed, cropped or re-compressed — only the page grouping changes.'],['What if one page alone is bigger than the size limit?','Then that part stays over the limit, and the tool tells you so. A page cannot be split in half — a full-page scan or photo is one page. Pick a bigger target size, or use the Extract Pages tool to remove pages you do not need.'],['How many parts will my PDF split into?','As few as possible: pages are packed into each part until the next page would pass the limit. A 12-page test file split at 8 KB became 3 parts; your file depends on how big its pages are — photo pages make more parts than text pages.'],['Is there a file size limit?','Files up to 100 MB are accepted. Very large PDFs take longer because each part is saved and measured as it is built — all of it happens in your browser, and your file is never uploaded.']],
-  related:['compress-pdf','extract-pages','merge-pdf'],
+  howto:'<p><strong>How it works:</strong> the tool draws the page number onto each page in small, clean type and saves a new PDF. To number pdf pages bottom right is the usual choice for reports and CVs. Your original stays untouched, so you can try a different position and re-run it.</p><p><strong>Skipping the cover page:</strong> tick the box and page 2 becomes “2”, while the cover stays blank — the usual style for theses and formal reports. That is how you add page numbers to pdf skip first page correctly.</p>',
+  faqs:[['How do I add page numbers to a PDF for free?','Upload the PDF, choose the position — bottom right is the usual choice — and press Process. The tool stamps a number on every page and gives you a new PDF to download. It runs in your browser, so there is no signup, no upload and no watermark on the result.'],['Can I skip the cover page when numbering a PDF?','Yes. Tick “Skip the cover page” and the first page is left blank while numbering starts on page 2. That is the standard layout for a thesis, report or application pack, where the cover is counted as page 1 but never shows a number.']],
+  related:['merge-pdf','extract-pages','rotate-pdf'],
+  run:async function(files,U){
+    var doc=await U.loadPDF(files[0]);
+    var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+    var pos=U.optVal('opt-pos')||'br';
+    var start=parseInt(U.optVal('opt-start')||'1')||1;
+    var skip=$('opt-skip')&&$('opt-skip').checked;
+    var pages=doc.getPages();
+    pages.forEach(function(p,i){
+      if(skip&&i===0)return;
+      var num=String(start+i-(skip?1:0));
+      var w=p.getWidth(),h=p.getHeight(),tw=font.widthOfTextAtSize(num,10);
+      var x=pos==='bc'?(w-tw)/2:(w-tw-36);
+      var y=pos==='tr'?h-36:36;
+      p.drawText(num,{x:x,y:y,size:10,font:font,color:PDFLib.rgb(0.35,0.35,0.35)});
+    });
+    U.setProg(80);
+    var bytes=await doc.save();
+    U.done(new Blob([bytes],{type:'application/pdf'}),'numbered.pdf','Added page numbers to '+pages.length+' page(s)'+(skip?' (cover page skipped)':'')+' · Result size: '+U.fmt(bytes.length));
+  }
 };
 window.__TFH_TOOL_FILE="split-pdf-by-size-for-email";

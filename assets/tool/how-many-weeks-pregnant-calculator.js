@@ -42,7 +42,7 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
     if(method==='lmp'){
       var d=this.parseD(U.optVal('wpLmp'));
       if(!d){U.fail('Pick the first day of your last period.');return}
-      var cyc=parseFloat(U.optVal('wpCycle'));
+      var cyc=tfhParseNum(U.optVal('wpCycle'));
       if(!isFinite(cyc))cyc=28;
       if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
       lmp=this.addD(d,Math.round(cyc-28));
@@ -56,7 +56,7 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
       lmp=this.addD(cd,-14);
     }else{
       var ud=this.parseD(U.optVal('wpUsDate'));
-      var uw=parseFloat(U.optVal('wpUsWeeks')),uday=parseFloat(U.optVal('wpUsDays'));
+      var uw=tfhParseNum(U.optVal('wpUsWeeks')),uday=tfhParseNum(U.optVal('wpUsDays'));
       if(!ud||!isFinite(uw)){U.fail('Enter the scan date and the weeks measured at that scan.');return}
       var gaScan=Math.round(uw)*7+(isFinite(uday)?Math.round(uday):0);
       if(gaScan<0||gaScan>300){U.fail('Check the scan measurement — weeks 0 to 42, plus 0 to 6 days.');return}

@@ -46,16 +46,16 @@ TOOL_MODULES["debt-payoff-snowball"]={
     var self=this;
     var debts=[];
     for(var i=0;i<8;i++){
-      var bal=parseFloat(U.optVal('dpBal'+i));
+      var bal=tfhParseNum(U.optVal('dpBal'+i));
       if(!(bal>0))continue; /* blank-balance rows are ignored */
-      var apr=parseFloat(U.optVal('dpApr'+i))||0,min=parseFloat(U.optVal('dpMin'+i))||0;
+      var apr=tfhParseNum(U.optVal('dpApr'+i))||0,min=tfhParseNum(U.optVal('dpMin'+i))||0;
       if(!isFinite(bal)||!isFinite(apr)||!isFinite(min)){U.fail('One of the numbers in debt row '+(i+1)+' is too large — enter a smaller value.');return}
       if(apr<0||min<0){U.fail('APR and minimum payments cannot be negative — check debt row '+(i+1)+'.');return}
       var nm=U.optVal('dpName'+i).trim()||('Debt '+(i+1));
       debts.push({name:nm,bal:Math.round(bal*100)/100,apr:Math.round(apr*10000)/10000,min:Math.round(min*100)/100});
     }
     if(!debts.length){U.fail('Add at least one debt — a row with a balance above zero.');return}
-    var extra=parseFloat(U.optVal('dpExtra'))||0;
+    var extra=tfhParseNum(U.optVal('dpExtra'))||0;
     if(!isFinite(extra)){U.fail('The extra monthly budget is too large — enter a smaller value.');return}
     if(extra<0){U.fail('The extra monthly budget cannot be negative.');return}
     extra=Math.round(extra*100)/100;

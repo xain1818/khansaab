@@ -27,7 +27,7 @@ TOOL_MODULES["credit-card-payoff"]={
   related:['loan-emi','paycheck-calculator','percentage-decrease'],
   run:async function(files,U){
     var self=this;
-    var bal=parseFloat(U.optVal('ccBal')),apr=parseFloat(U.optVal('ccApr')),pay=parseFloat(U.optVal('ccPay')),extra=parseFloat(U.optVal('ccExtra'))||0;
+    var bal=tfhParseNum(U.optVal('ccBal')),apr=tfhParseNum(U.optVal('ccApr')),pay=tfhParseNum(U.optVal('ccPay')),extra=tfhParseNum(U.optVal('ccExtra'))||0;
     var r2=function(n){return Math.round(n*100)/100},r4=function(n){return Math.round(n*10000)/10000};
     bal=r2(bal);apr=r4(apr);pay=r2(pay);extra=r2(extra); /* money to cents, APR to 4dp — no float dust may reach the simulation */
     if((!isNaN(pay)&&!isFinite(pay))||!isFinite(extra)){U.fail('The payment is too large to calculate with — enter a smaller value.');return}

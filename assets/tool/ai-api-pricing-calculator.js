@@ -12,10 +12,10 @@ controls:function(){var L=this.L();
  +f('aapIn',0,1)+f('aapOutT',2,3)+f('aapReq',4,5)
  +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[7])+'</p><div id="aapOut"></div>'},
 run:function(files,U){var L=this.L();
- var num=function(id){return parseFloat(String(($(id)||{}).value||'').replace(/,/g,''))};
+ var num=function(id){return tfhParseNum(($(id)||{}).value||'')};
  var inp=num('aapIn'),out=num('aapOutT'),req=num('aapReq');
- if(!isFinite(inp)||!isFinite(out)||!isFinite(req)||inp<0||out<0||req<=0||(inp+out)<=0){U.fail(L[6]);return}
- var money=function(x){return '$'+(x<0.01?x.toFixed(4):x.toFixed(2))};
+ if(!isFinite(inp)||!isFinite(out)||!isFinite(req)||inp<0||out<0||req<=0||(inp+out)<=0||!Number.isInteger(req)){U.fail(L[6]);return} /* requests are whole (QA) */
+ var money=function(x){return (x>0&&x<0.0001)?'&lt;$0.0001':('$'+(x<0.01?x.toFixed(4):x.toFixed(2)))}; /* never $0.0000 for a real cost */
  var rows=TFH_AI_MODELS.map(function(m){
    var per=(inp*m.in+out*m.out)/1e6;
    return {m:m,per:per,day:per*req,month:per*req*30};
@@ -39,7 +39,7 @@ run:function(files,U){var L=this.L();
   +resultActions('ai-api-pricing-calculator','ai-api-pricing-calculator',true);
  var brief=[L[16],
   L[17].replace('{inp}',inp.toLocaleString('en-US')).replace('{out}',out.toLocaleString('en-US')).replace('{req}',req.toLocaleString('en-US')),
-  L[18].replace('{model}',rows[0].m.name).replace('{day}',money(rows[0].day)).replace('{month}',money(rows[0].month)),
+  L[18].replace('{model}',rows[0].m.name).replace('{day}',money(rows[0].day).replace(/&lt;/g,'<')).replace('{month}',money(rows[0].month).replace(/&lt;/g,'<')),
   L[19]].join('\n');
  $('aapOut').innerHTML=html;
  TFH_RESULT_TEXT['ai-api-pricing-calculator']=brief;

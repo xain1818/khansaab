@@ -30,12 +30,16 @@ TOOL_MODULES["remove-duplicate-lines"]={
     });
     var kept=[];
     if(keep==='first'){
-      var seen={};
-      items.forEach(function(it){if(seen[it.key])dupes++;else{seen[it.key]=1;kept.push(it)}});
+      /* Set/Map, not plain objects (17 Dec 2026, QA TFH-BUG-001):
+         seen['constructor'] / seen['toString'] were truthy from
+         Object.prototype and seen['__proto__']=1 was a no-op, so
+         those lines were silently dropped as false duplicates. */
+      var seen=new Set();
+      items.forEach(function(it){if(seen.has(it.key))dupes++;else{seen.add(it.key);kept.push(it)}});
     }else{
-      var lastIdx={};
-      items.forEach(function(it){lastIdx[it.key]=it.i});
-      items.forEach(function(it){if(lastIdx[it.key]===it.i)kept.push(it);else dupes++});
+      var lastIdx=new Map();
+      items.forEach(function(it){lastIdx.set(it.key,it.i)});
+      items.forEach(function(it){if(lastIdx.get(it.key)===it.i)kept.push(it);else dupes++});
     }
     var outLines=kept.map(function(it){return trim?it.raw.trim():it.raw});
     if(sort)outLines.sort(function(a,b){return a.toLowerCase().localeCompare(b.toLowerCase())});

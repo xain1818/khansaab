@@ -22,9 +22,9 @@ TOOL_MODULES["sales-tax-calculator"]={
   related:['income-tax-calculator','paycheck-calculator','salary-take-home-uk'],
   run:async function(files,U){
     var mode=U.optVal('stMode')||'add';
-    var price=parseFloat(U.optVal('stPrice'));
+    var price=tfhParseNum(U.optVal('stPrice'));
     if(!isFinite(price)||price<0){U.fail('Enter a price of 0 or more, e.g. 100.');return}
-    var rate=parseFloat(U.optVal('stRate'));
+    var rate=tfhParseNum(U.optVal('stRate'));
     if(!isFinite(rate)||rate<0||rate>100){U.fail('Enter a tax rate between 0 and 100 — or tap a preset rate.');return}
     var cur=U.optVal('stCur')||'$';
     var before,tax,total;

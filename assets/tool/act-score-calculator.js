@@ -14,7 +14,7 @@ TOOL_MODULES["act-score-calculator"]={
   },
 run:async function(files,U){
     var L=this.L();
-    function num(id){var v=String(U.optVal(id)||'').trim();return v===''?null:Number(v)}
+    function num(id){var v=String(U.optVal(id)||'').trim();return v===''?null:tfhParseNum(v)}
     function ok(v){return v!==null&&isFinite(v)&&Math.floor(v)===v&&v>=1&&v<=36}
     var e=num('actE'),m=num('actM'),r=num('actR'),s=num('actS'),t=num('actT');
     var ver=U.optVal('actVer')||'enhanced';

@@ -19,7 +19,7 @@ TOOL_MODULES["simple-interest"]={
   related:['loan-emi','percentage-decrease','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    var P=parseFloat(U.optVal('siP')),R=parseFloat(U.optVal('siR')),T=parseFloat(U.optVal('siT')),I=parseFloat(U.optVal('siI'));
+    var P=tfhParseNum(U.optVal('siP')),R=tfhParseNum(U.optVal('siR')),T=tfhParseNum(U.optVal('siT')),I=tfhParseNum(U.optVal('siI'));
     var r2=function(n){return isNaN(n)?n:Math.round(n*100)/100},r4=function(n){return isNaN(n)?n:Math.round(n*10000)/10000};
     P=r2(P);R=r4(R);T=r2(T);I=r2(I); /* money to cents, rate to 4dp — no float dust (e.g. 2.9000000953674316) may reach the maths */
     if([P,R,T,I].some(function(v){return !isNaN(v)&&!isFinite(v)})){U.fail('One of the numbers is too large to calculate with — enter a smaller value.');return}

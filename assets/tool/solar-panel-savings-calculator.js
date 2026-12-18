@@ -15,7 +15,7 @@ TOOL_MODULES["solar-panel-savings-calculator"]={
   },
 run:async function(files,U){
     var L=this.L();
-    function num(id){var v=String(U.optVal(id)||'').trim();return v===''?null:Number(v)}
+    function num(id){var v=String(U.optVal(id)||'').trim();return v===''?null:tfhParseNum(v)}
     var kw=num('solKw'),cost=num('solCost'),gen=num('solGen'),self=num('solSelf'),
         price=num('solPrice'),exp=num('solExport'),inc=num('solInc'),rise=num('solRise'),deg=num('solDeg');
     if(self===null)self=40; if(exp===null)exp=0; if(inc===null)inc=0;

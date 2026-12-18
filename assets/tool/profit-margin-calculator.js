@@ -24,12 +24,12 @@ TOOL_MODULES["profit-margin-calculator"]={
   run:async function(files,U){
     var mode=U.optVal('pmMode')||'margin';
     var cur=U.optVal('pmCur')||'$';
-    var cost=parseFloat(U.optVal('pmCost'));
+    var cost=tfhParseNum(U.optVal('pmCost'));
     function money(n){return (n<0?'-':'')+cur+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
     var self=this;
     if(mode==='price'){
       if(!isFinite(cost)||cost<0){U.fail('Enter a cost of 0 or more, e.g. 600.');return}
-      var target=parseFloat(U.optVal('pmMargin'));
+      var target=tfhParseNum(U.optVal('pmMargin'));
       if(!isFinite(target)||target<0||target>=100){U.fail('Enter a target margin from 0 to under 100%, e.g. 40. A margin of 100% or more is not possible.');return}
       var price=cost/(1-target/100);
       var profitP=price-cost;
@@ -50,7 +50,7 @@ TOOL_MODULES["profit-margin-calculator"]={
       U.done(new Blob([TFH_RESULT_TEXT['profit-margin-calculator']],{type:'text/plain'}),'profit-margin.txt','Sell for '+money(price)+' to make a '+self.fmtPct(target)+' margin on a cost of '+money(cost)+' — profit '+money(profitP)+'.');
       return;
     }
-    var revenue=parseFloat(U.optVal('pmRevenue'));
+    var revenue=tfhParseNum(U.optVal('pmRevenue'));
     if(!isFinite(revenue)||revenue<=0){U.fail('Enter revenue greater than 0, e.g. 1000.');return}
     if(!isFinite(cost)||cost<0){U.fail('Enter a cost of 0 or more, e.g. 600.');return}
     var profit=revenue-cost;

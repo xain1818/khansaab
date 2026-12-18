@@ -2,36 +2,42 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["tokens-to-words-converter"]={
-  i18n:{"en": ["Tokens", "e.g. 100000", "Direction", "Tokens to words", "Words to tokens", "Language / content type", "English prose", "Code", "Urdu / Hindi / Arabic / Bengali", "Enter a number above zero, e.g. 100000.", "Words (range)", "Characters (range)", "Pages (about 500 words each)", "Tokens (range)", "Your conversion is ready.", "Tokens to Words Converter report", "{n} tokens of {type} ≈ {a}–{b} words, about {pages} pages.", "{n} words of {type} ≈ {a}–{b} tokens.", "Ranges are estimates. For exact counts, paste real text into the AI Token Counter."]},
+  i18n:{"en": ["Tokens", "e.g. 100000", "Direction", "Tokens to words", "Words to tokens", "Language / content type", "English prose", "Code", "Urdu / Hindi / Arabic / Bengali", "Enter a number above zero, e.g. 100000.", "Words (range)", "Characters (range)", "Pages (about 500 words each)", "Tokens (range)", "Your conversion is ready.", "Tokens to Words Converter report", "{n} tokens of {type} ≈ {a}–{b} words, about {pages} pages.", "{n} words of {type} ≈ {a}–{b} tokens.", "Ranges are estimates. For exact counts, paste real text into the AI Token Counter.", "Tokens and words are whole numbers — enter a whole number above zero, e.g. 100000."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['tokens-to-words-converter']:null;return (h&&h.strings)||this.i18n.en},
   
 resetState:function(){var o=$('ttwOut');if(o)o.innerHTML=''},
+dirChange:function(){var L=this.L(),d=$('ttwDir'),lab=$('ttwLbl');if(!d||!lab)return;
+ /* Input label follows direction (17 Dec 2026, QA): words-to-tokens
+    must not keep asking for 'Tokens'. Words word reuses L[10]. */
+ lab.textContent=(d.value==='w2t')?L[10].replace(/\s*\([^)]*\)\s*$/,''):L[0];},
 controls:function(){var L=this.L();
  return '<input type="hidden" id="ttwResetHook" oninput="TOOL_MODULES[\'tokens-to-words-converter\'].resetState()"/>'
- +'<label>'+esc(L[2])+'<select id="ttwDir"><option value="t2w">'+esc(L[3])+'</option><option value="w2t">'+esc(L[4])+'</option></select></label>'
- +'<label>'+esc(L[0])+'<input id="ttwN" type="text" inputmode="decimal" style="width:100%;box-sizing:border-box" placeholder="'+esc(L[1])+'"/></label>'
+ +'<label>'+esc(L[2])+'<select id="ttwDir" onchange="TOOL_MODULES[\'tokens-to-words-converter\'].dirChange()"><option value="t2w">'+esc(L[3])+'</option><option value="w2t">'+esc(L[4])+'</option></select></label>'
+ +'<label><span id="ttwLbl">'+esc(L[0])+'</span><input id="ttwN" type="text" inputmode="numeric" style="width:100%;box-sizing:border-box" placeholder="'+esc(L[1])+'"/></label>'
  +'<label>'+esc(L[5])+'<select id="ttwType"><option value="en">'+esc(L[6])+'</option><option value="code">'+esc(L[7])+'</option><option value="nonen">'+esc(L[8])+'</option></select></label>'
  +'<div id="ttwOut"></div>'},
 run:function(files,U){var L=this.L();
- var n=parseFloat(String(($('ttwN')||{}).value||'').replace(/,/g,''));
+ var n=tfhParseNum(($('ttwN')||{}).value||'');
  if(!isFinite(n)||n<=0){U.fail(L[9]);return}
+ if(!Number.isInteger(n)){U.fail(L[19]||L[9]);return}
  var dir=$('ttwDir').value,type=$('ttwType').value;
  var perWord={en:[1.25,1.45],code:[1.6,2.2],nonen:[2.0,4.0]}[type];
  var charsPerWord=type==='code'?7:5.5;
  var fmt=function(x){return Math.round(x).toLocaleString('en-US')};
+ var fmtP=function(x){return x<1?x.toFixed(2):(x<10?x.toFixed(1):fmt(x))}; /* pages under 1 keep decimals, never '0-0' */
  var typeName=type==='en'?L[6]:(type==='code'?L[7]:L[8]);
  var tiles,line;
  if(dir==='t2w'){
   var wLo=n/perWord[1],wHi=n/perWord[0];
   tiles='<div class="statGrid"><div class="stat"><b>'+fmt(wLo)+'–'+fmt(wHi)+'</b><span>'+esc(L[10])+'</span></div>'
    +'<div class="stat"><b>'+fmt(wLo*charsPerWord)+'–'+fmt(wHi*charsPerWord)+'</b><span>'+esc(L[11])+'</span></div>'
-   +'<div class="stat"><b>'+fmt(wLo/500)+'–'+fmt(wHi/500)+'</b><span>'+esc(L[12])+'</span></div></div>';
-  line=L[16].replace('{n}',fmt(n)).replace('{type}',typeName).replace('{a}',fmt(wLo)).replace('{b}',fmt(wHi)).replace('{pages}',fmt(wLo/500)+'–'+fmt(wHi/500));
+   +'<div class="stat"><b>'+fmtP(wLo/500)+'–'+fmtP(wHi/500)+'</b><span>'+esc(L[12])+'</span></div></div>';
+  line=L[16].replace('{n}',fmt(n)).replace('{type}',typeName).replace('{a}',fmt(wLo)).replace('{b}',fmt(wHi)).replace('{pages}',fmtP(wLo/500)+'–'+fmtP(wHi/500));
  }else{
   var tLo=n*perWord[0],tHi=n*perWord[1];
   tiles='<div class="statGrid"><div class="stat"><b>'+fmt(tLo)+'–'+fmt(tHi)+'</b><span>'+esc(L[13])+'</span></div>'
    +'<div class="stat"><b>'+fmt(n*charsPerWord)+'</b><span>'+esc(L[11])+'</span></div>'
-   +'<div class="stat"><b>'+fmt(n/500)+'</b><span>'+esc(L[12])+'</span></div></div>';
+   +'<div class="stat"><b>'+fmtP(n/500)+'</b><span>'+esc(L[12])+'</span></div></div>';
   line=L[17].replace('{n}',fmt(n)).replace('{type}',typeName).replace('{a}',fmt(tLo)).replace('{b}',fmt(tHi));
  }
  var brief=[L[15],line,L[18]].join('\n');

@@ -24,7 +24,7 @@ TOOL_MODULES["percentage-decrease"]={
   run:async function(files,U){
     var self=this;
     var mode=U.optVal('pdMode')||'between';
-    function num(id){return parseFloat(U.optVal(id))}
+    function num(id){return tfhParseNum(U.optVal(id))}
     var steps=[],headline='';
     if(mode==='between'){
       var o=num('pdOld'),nw=num('pdNew');

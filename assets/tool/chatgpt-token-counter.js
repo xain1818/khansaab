@@ -21,17 +21,23 @@ run:async function(files,U){var L=this.L(),el=$('cgtcText'),text=el?el.value:'';
  var p128=Math.min(100,n/128000*100),p1m=Math.min(100,n/1000000*100);
  var fmt=function(x){return x.toLocaleString('en-US')};
  var rng=function(a,b){return fmt(Math.round(n*a))+'–'+fmt(Math.round(n*b))};
+ /* Same estimate relabel as ai-token-counter (QA TFH-BUG-006);
+    the translated estimate word comes from that tool's strings
+    in the same language pack, falling back to English. */
+ var _aiStr=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG]&&HOWTO_I18N[CUR_LANG]['ai-token-counter'])?HOWTO_I18N[CUR_LANG]['ai-token-counter'].strings:null;
+ var estWord=(((_aiStr&&_aiStr[9])||'Claude (estimate)').match(/\(([^)]*)\)/)||[])[1]||'estimate';
+ var mainLbl=loadErr?(L[6].replace(/\s*\([^)]*\)\s*$/,'')+' ('+estWord+')'):L[6];
  var tiles='<div class="statGrid">'
-  +'<div class="stat"><b>'+fmt(n)+'</b><span>'+esc(L[6])+'</span></div>'
+  +'<div class="stat"><b>'+fmt(n)+'</b><span>'+esc(mainLbl)+'</span></div>'
   +'<div class="stat"><b>'+fmt(words)+'</b><span>'+esc(L[7])+'</span></div>'
   +'<div class="stat"><b>'+fmt(chars)+'</b><span>'+esc(L[8])+'</span></div>'
   +'<div class="stat"><b>'+(words?(n/words).toFixed(2):'—')+'</b><span>'+esc(L[11])+'</span></div>'
   +'</div>'
   +tfhAiBar(L[9],p128)+tfhAiBar(L[10],p1m)
   +(loadErr?'<p style="color:#b3261e;font-weight:700">'+esc(L[5])+'</p>':'');
- var lines=[L[13],L[14].replace('{chars}',fmt(chars)).replace('{words}',fmt(words)),
-  L[15].replace('{n}',fmt(n)),
-  L[16].replace('{p128}',p128.toFixed(2)).replace('{p1m}',p1m.toFixed(3)),L[17]];
+ var lines=[L[13]].concat(loadErr?[L[5]]:[]).concat([L[14].replace('{chars}',fmt(chars)).replace('{words}',fmt(words)),
+  loadErr?(mainLbl+': '+fmt(n)):L[15].replace('{n}',fmt(n)),
+  L[16].replace('{p128}',p128.toFixed(2)).replace('{p1m}',p1m.toFixed(3)),L[17]]);
  var brief=lines.join('\n');
  out.innerHTML=tiles+resultActions('chatgpt-token-counter','chatgpt-token-counter',true);
  TFH_RESULT_TEXT['chatgpt-token-counter']=brief;

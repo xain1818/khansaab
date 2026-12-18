@@ -57,7 +57,7 @@ TOOL_MODULES["high-school-gpa-calculator"]={
   related:['final-grade-calculator','student-loan-payoff','simple-interest'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=parseFloat(U.optVal(id));return isFinite(v)?v:null}
+    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:null}
     function fmtG(n){return (Math.round(n*100)/100).toFixed(2)}
     var mode=U.optVal('gpaMode')||'courses';
     var html='',rep=[];

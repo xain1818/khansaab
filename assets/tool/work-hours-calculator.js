@@ -44,12 +44,12 @@ TOOL_MODULES["work-hours-calculator"]={
   run:async function(files,U){
     var daysCount=parseInt(U.optVal('whDays'),10);
     if(!isFinite(daysCount)||daysCount<1||daysCount>7){U.fail('Enter days counted between 1 and 7.');return}
-    var rate=parseFloat(U.optVal('whRate'));if(!isFinite(rate))rate=0;
+    var rate=tfhParseNum(U.optVal('whRate'));if(!isFinite(rate))rate=0;
     if(rate<0){U.fail('Hourly rate cannot be negative.');return}
     var cur=(U.optVal('whCur')||'$').slice(0,3)||'$';
-    var threshold=parseFloat(U.optVal('whThreshold'));if(!isFinite(threshold))threshold=40;
+    var threshold=tfhParseNum(U.optVal('whThreshold'));if(!isFinite(threshold))threshold=40;
     if(threshold<0){U.fail('Overtime threshold cannot be negative.');return}
-    var mult=parseFloat(U.optVal('whMult'));if(!isFinite(mult))mult=1.5;
+    var mult=tfhParseNum(U.optVal('whMult'));if(!isFinite(mult))mult=1.5;
     if(mult<1||mult>5){U.fail('Enter an overtime multiplier between 1 and 5 — 1.5 means time-and-a-half.');return}
     var total=0,worked=0,rows=[],lines=[];
     for(var i=0;i<daysCount;i++){
@@ -58,7 +58,7 @@ TOOL_MODULES["work-hours-calculator"]={
       if(!sRaw||!eRaw){U.fail('Enter both a start and an end time for '+this.days[i]+', or leave the day blank.');return}
       var s=this.parseT(sRaw),e=this.parseT(eRaw);
       if(s===null||e===null){U.fail('Check the times for '+this.days[i]+' — use 24-hour times like 09:00 and 17:30.');return}
-      var brk=parseFloat(U.optVal('whBreak'+i));if(!isFinite(brk))brk=0;
+      var brk=tfhParseNum(U.optVal('whBreak'+i));if(!isFinite(brk))brk=0;
       if(brk<0||brk>1440){U.fail('Break for '+this.days[i]+' must be between 0 and 1440 minutes.');return}
       var mins=e-s;if(mins<0)mins+=1440;
       if(mins>0&&brk>=mins){U.fail('The break on '+this.days[i]+' is as long as the whole shift — check the times and break minutes.');return}

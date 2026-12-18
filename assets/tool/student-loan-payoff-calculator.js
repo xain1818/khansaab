@@ -30,7 +30,7 @@ TOOL_MODULES["student-loan-payoff"]={
   related:['credit-card-payoff','loan-emi','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    var bal=parseFloat(U.optVal('slBal')),apr=parseFloat(U.optVal('slApr'));
+    var bal=tfhParseNum(U.optVal('slBal')),apr=tfhParseNum(U.optVal('slApr'));
     var r2=function(n){return Math.round(n*100)/100},r4=function(n){return Math.round(n*10000)/10000};
     bal=r2(bal);apr=r4(apr); /* money to cents, APR to 4dp — no float dust may reach the simulation */
     if(!(bal>0)||!isFinite(bal)){U.fail('Enter your loan balance — an amount above zero.');return}
@@ -59,7 +59,7 @@ TOOL_MODULES["student-loan-payoff"]={
       U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'student-loan-payoff.txt','To be debt-free in '+n+' months ('+this.payoffDate(n)+') you need '+self.fmt(need)+' a month, with '+self.fmt(resD.interest)+' total interest. Full breakdown in the download.');
       return;
     }
-    var pay=parseFloat(U.optVal('slPay')),extra=parseFloat(U.optVal('slExtra'))||0;
+    var pay=tfhParseNum(U.optVal('slPay')),extra=tfhParseNum(U.optVal('slExtra'))||0;
     pay=r2(pay);extra=r2(extra);
     if((!isNaN(pay)&&!isFinite(pay))||!isFinite(extra)){U.fail('The payment is too large to calculate with — enter a smaller value.');return}
     if(!(pay>0)){U.fail('Enter the fixed monthly payment you can make.');return}

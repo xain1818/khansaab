@@ -16,13 +16,13 @@ TOOL_MODULES["investment-calculator"]={
   faqs:[['How is the future value worked out?','The initial amount is multiplied by (1 + return) for every year, and each year’s contributions are grown the same way from the next year. With $10,000 at 7% for 10 years the initial amount alone becomes $19,671.51; the $200 a month — $2,400 a year — adds the rest, taking the total to $52,830.99.'],['What return should I assume?','A cautious guess is better than an optimistic one. US shares have averaged roughly 7–10% a year over long periods, but with big falls along the way; a savings account pays far less. Try a low return as well as a high one and compare the two results — the gap shows how much the guess matters.'],['Does it include tax, fees or inflation?','No. The result is before tax and fees, and in the money of the future — it does not adjust for inflation. A 7% return in a year of 3% inflation is only about 4% of extra buying power. Fees charged by a fund come out of the return before it reaches you.'],['Monthly contributions or one lump sum — which is better?','A lump sum invested early usually wins, because the whole amount starts earning straight away. Monthly contributions are still powerful: $200 a month for 10 years is $24,000 put in, and at 7% it grows to about $33,159 on its own. The best plan is usually the one you can keep up every month.'],['Can the result be negative?','Only if the return is negative — this calculator takes a return of 0% or more, so the future value is never less than what you put in. A real investment can fall in value, especially in a bad year; the annual return here is an average over the whole period, not a promise for any single year.']],
   related:['roi-calculator','retirement-calculator','401k-calculator'],
   run:async function(files,U){
-    var initial=parseFloat(U.optVal('ivInitial'));
+    var initial=tfhParseNum(U.optVal('ivInitial'));
     if(!isFinite(initial)||initial<0){U.fail('Enter an initial investment of 0 or more, e.g. 10000 — or 0 if you start from nothing.');return}
-    var monthly=parseFloat(U.optVal('ivMonthly'));
+    var monthly=tfhParseNum(U.optVal('ivMonthly'));
     if(!isFinite(monthly)||monthly<0){U.fail('Enter a monthly contribution of 0 or more, e.g. 200 — or 0 if you add nothing.');return}
-    var rate=parseFloat(U.optVal('ivRate'));
+    var rate=tfhParseNum(U.optVal('ivRate'));
     if(!isFinite(rate)||rate<0||rate>100){U.fail('Enter an annual return between 0 and 100%, e.g. 7.');return}
-    var years=parseFloat(U.optVal('ivYears'));
+    var years=tfhParseNum(U.optVal('ivYears'));
     if(!isFinite(years)||years<=0||years>100){U.fail('Enter the years invested, more than 0 and at most 100, e.g. 10.');return}
     var cur=U.optVal('ivCur')||'$';
     var r=rate/100;

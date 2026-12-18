@@ -5,11 +5,11 @@ TOOL_MODULES["pythagorean-theorem-calculator"]={
   i18n:{"en": ["What do you know?", "Two legs — find the hypotenuse", "One leg + hypotenuse — find the other leg", "All three sides — is it a right triangle?", "3D box edges — find the space diagonal", "Two points — find the distance", "Leg a", "Leg b", "Hypotenuse c", "Side a", "Side b", "Side c (longest)", "Length", "Width", "Height", "Point 1 x", "Point 1 y", "Point 2 x", "Point 2 y", "Use one unit throughout (cm, m, inches…). Fractions like 3/4 are accepted.", "Enter positive side lengths, e.g. legs 6 and 8.", "The hypotenuse must be longer than the leg — check the sides are not swapped.", "Enter all four coordinates as numbers, e.g. (0, 0) and (3, 4).", "Hypotenuse c = {value}", "Missing leg = {value}", "Space diagonal = {value}", "Distance = {value}", "Yes — a right triangle: {a}² + {b}² = {c}² ({lhs} = {rhs}).", "No — not a right triangle: {a}² + {b}² = {lhs}, but {c}² = {rhs}. The angle opposite the longest side is {kind}.", "acute (under 90°)", "obtuse (over 90°)", "Steps: {steps}", "Exact form: {exact}", "Angles: {angA}° opposite a, {angB}° opposite b, 90° at the right angle.", "Area = {area} · Perimeter = {perim}", "Right-triangle diagram with sides a, b and c"]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['pythagorean-theorem-calculator']:null;return (h&&h.strings)||this.i18n.en},
   parseNum:function(v){
-    v=String(v||'').trim().replace(',','.');
+    v=String(v||'').trim();
     if(v==='')return null;
-    var m=v.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)$/);
-    if(m){var d=Number(m[2]);return d===0?null:Number(m[1])/d}
-    var n=Number(v);return isFinite(n)?n:null;
+    var m=v.match(/^(.+?)\s*\/\s*(.+)$/);
+    if(m){var d=tfhParseNum(m[2]),num=tfhParseNum(m[1]);return (isFinite(num)&&isFinite(d)&&d!==0)?num/d:null}
+    var n=tfhParseNum(v);return isFinite(n)?n:null;
   },
 fmt:function(x){var r=Math.round(x*1000000)/1000000;return String(r)},
 exact:function(sq){
