@@ -17,3 +17,8 @@ Never claim live/current data without maintenance.
   height monthly (weekly 2028), tax rules yearly, gas presets, API terms quarterly.
 - Internet & Digital Network (when built): IEEE MAC registries monthly, cloud CIDR
   reserved rules, RDAP/DoH/ipify/Globalping terms + endpoints, browser UA reduction.
+- Passport photo maker 2x2 inch (built 18 Dec 2026): US passport photo rules
+  (2x2 in, head 1–1⅜ in, background/glasses rules) — check official rules
+  periodically; tool states acceptance is never guaranteed.
+- Resize image for WhatsApp DP (built 18 Dec 2026): WhatsApp profile size
+  (640×640 recommended) — covered by social image sizes watch above.
