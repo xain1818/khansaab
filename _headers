@@ -1,0 +1,10 @@
+# Shipped in site output root from 18 Dec 2026 (build.mjs copies it).
+# GitHub Pages ignores this file; Cloudflare Workers static assets applies
+# it. CSP stays staged separately (csp-report-only.txt) and merges only
+# after a journey pass, so a rushed CSP cannot break tools.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(self), display-capture=(self), fullscreen=(self), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

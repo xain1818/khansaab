@@ -1,0 +1,10 @@
+# Assets directory is the repo root, so keep non-site files off the web.
+.git
+.wrangler
+node_modules
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+README.md
+cookie-consent-snippet.html
+.env*

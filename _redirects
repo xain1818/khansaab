@@ -1,0 +1,7 @@
+# Shipped in site output root from 18 Dec 2026 (build.mjs copies it).
+# No rules yet, deliberately: Workers static-assets _redirects accepts only
+# RELATIVE URLs (verified locally 18 Dec with wrangler dev: an absolute
+# https://www.miroriva.com/* rule is skipped as invalid). So www -> apex
+# must be a Cloudflare dashboard Redirect Rule / Bulk Redirect after the
+# custom domains are attached — exactly one www -> apex 301 mechanism.
+# Add relative path rules here only when a slug ever moves.
