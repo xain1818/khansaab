@@ -22,3 +22,72 @@ Never claim live/current data without maintenance.
   periodically; tool states acceptance is never guaranteed.
 - Resize image for WhatsApp DP (built 18 Dec 2026): WhatsApp profile size
   (640×640 recommended) — covered by social image sizes watch above.
+- Blog guide "compress PDF for a job application" (19 Dec 2026): Gmail
+  attachment limit (25MB personal total, Google Help checked 19 Dec 2026)
+  and typical job-portal caps (100KB–2MB) — recheck Gmail Help + SERP
+  when guide is refreshed; guide shows Updated date + sources.
+- Context Window Calculator (built 19 Dec 2026): API + chat-app context
+  limits checked 19 Dec 2026 from provider documentation/help pages
+  (OpenAI developers docs + pricing-page reporting for ChatGPT app
+  windows, Anthropic models/context-window docs + Claude Help Center
+  paid-plan windows, Google Gemini Help, xAI Grok docs, DeepSeek
+  docs/model-card reporting). Weekly recheck; tool shows checked date
+  and a stale warning if not rechecked within 14 days (after 2 Jan
+  2027). Chat-app limits change without notice — never call them live.
+  Grok chat-app window unpublished, so not listed (custom window covers).
+- Claude Token Counter (built 19 Dec 2026): Claude model prices +
+  tokenizer guidance checked 19 Dec 2026 from Anthropic models/pricing
+  and token-counting docs (current Opus 4.7+ tokenizer ~30% more tokens
+  than older Claude; 1M current tokens ≈ 555k English words). Weekly
+  recheck; stale warning after 14 days (after 2 Jan 2027). Estimate
+  range only — Anthropic publishes no browser tokenizer; never ask for
+  an API key. Note: ai-token-counter Claude estimate aligned to
+  1.25–1.60× o200k on 19 Dec 2026 (was understated 1.0–1.15×).
+- AI Subscription Comparison (built 19 Dec 2026, tool #134): 18 plan
+  prices checked 19 Dec 2026 (OpenAI, Anthropic, Google, Perplexity,
+  xAI provider pricing/help pages; some figures corroborated via Dec
+  2026 reporting citing those pages). US list before tax; regional,
+  student and app-store prices differ. Weekly recheck; stale warning
+  after 14 days (after 2 Jan 2027). No affiliate/signup links, no
+  "best plan" verdict — price/billing/use-day only.
+- AI Image Generation Cost Calculator (built 19 Dec 2026, tool #135):
+  27 model per-image prices checked 19 Dec 2026 (OpenAI, Google,
+  Black Forest Labs, xAI, Stability AI). Promotions excluded (incl.
+  reported FLUX launch discount); Google Batch halving not applied;
+  OpenAI figures are output-token estimates, prompt tokens extra;
+  Grok fixed input-image fee included, FLUX reference images
+  included, OpenAI/Google input tokens warned as excluded. Weekly
+  recheck; stale warning after 14 days (after 2 Jan 2027).
+- Bitcoin Wallet Address Validator (built 19 Dec 2026, tool #136):
+  address standards BIP-173 (bech32) / BIP-350 (bech32m, Taproot),
+  future witness versions and known burn-address list checked
+  19 Dec 2026. Recheck standards + burn list at least every 90 days;
+  tool shows checked date/source and a stale warning after
+  19 Mar 2027. Public addresses only — never seed/private-key tools.
+- Subnet Calculator (built 19 Dec 2026, tool #137): RFC 1918 private
+  ranges, RFC 3021 /31, IPv6 ULA/link-local/documentation ranges
+  checked 19 Dec 2026. Recheck at least every 90 days; stale warning
+  after 19 Mar 2027. Pure maths — never scanning/ping/location.
+- Check If a PDF Was Edited (built 19 Dec 2026, tool #138):
+  editor/online-service/image-editor Producer fingerprints and
+  ISO 32000 incremental-update/metadata behaviour checked
+  19 Dec 2026. New editors and re-savers appear often — review
+  with the Monday Keyword run and at least every 180 days; tool
+  shows checked date/source and a stale warning after
+  19 Jun 2027. Never claim the fingerprint list is complete.
+  Signature = presence + bytes-after-signing only, never
+  certificate/signer validation. Compressed object streams can
+  hide metadata/fonts — disclosed on the tool. Evidence bands
+  only, never a genuine/fake verdict, IP, AI % or forensic proof.
+- Pension Calculator UK (built 19 Dec 2026, tool #148): 2026/27 figures
+  checked 19 Dec 2026 (GOV.UK/MoneyHelper): full new State Pension
+  £241.30/week (£12,547.60/yr, 35 qualifying years, min 10), annual
+  allowance £60,000, tax-free usually 25% capped £268,275, normal
+  minimum pension age 55 rising to 57 on 6 Apr 2028, State Pension
+  age 66 rising to 67 during 2026-28. Recheck every April (new tax
+  year) and after Budgets; tool shows checked date/source and a
+  stale warning after 5 Apr 2027. Estimate only, never advice.
+- AVIF To JPG (built 19 Dec 2026, tool #144): conversion depends on
+  the visitor browser's own AVIF decoder; browser support widens
+  over time. Recheck support wording every 180 days; tool already
+  shows an honest translated cannot-decode warning, never fakes.

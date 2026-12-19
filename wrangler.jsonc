@@ -1,0 +1,21 @@
+{
+  // Miroriva — Cloudflare Workers static-assets deploy (prepared 18 Dec 2026).
+  // The GitHub repo root IS the built static site (131 tools, each
+  // <slug>/index.html), so assets.directory is "." and there is no Worker
+  // script ("main") and no build command. Dashboard settings must match:
+  // project name "miroriva", build command empty,
+  // deploy "npx wrangler deploy", preview "npx wrangler preview", path "/".
+  // Name decision: "miroriva" (the brand), not "khansaab" (the repo name) —
+  // the workers.dev preview URL and dashboard project carry the brand.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "miroriva",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": ".",
+    // /<slug>/ serves <slug>/index.html; /<slug> 307-redirects to /<slug>/,
+    // matching the canonical trailing-slash URLs in sitemap.xml.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths serve the branded 404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  }
+}
