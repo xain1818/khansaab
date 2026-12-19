@@ -11,9 +11,36 @@ rows:[
     [['Tab','Tab'],['KeyQ','Q'],['KeyW','W'],['KeyE','E'],['KeyR','R'],['KeyT','T'],['KeyY','Y'],['KeyU','U'],['KeyI','I'],['KeyO','O'],['KeyP','P'],['BracketLeft','['],['BracketRight',']'],['Backslash','\\']],
     [['CapsLock','Caps'],['KeyA','A'],['KeyS','S'],['KeyD','D'],['KeyF','F'],['KeyG','G'],['KeyH','H'],['KeyJ','J'],['KeyK','K'],['KeyL','L'],['Semicolon',';'],['Quote',"'"],['Enter','Enter']],
     [['ShiftLeft','Shift'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift']],
-    [['ControlLeft','Ctrl'],['MetaLeft','Win'],['AltLeft','Alt'],['Space','Space'],['AltRight','Alt'],['ControlRight','Ctrl'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→'],['Home','Home'],['End','End'],['PageUp','PgUp'],['PageDown','PgDn']]
+    [['ControlLeft','Ctrl'],['MetaLeft','Win'],['AltLeft','Alt'],['Space','Space'],['AltRight','Alt'],['ControlRight','Ctrl'],['ArrowLeft','←'],['ArrowUp','↑'],['ArrowDown','↓'],['ArrowRight','→'],['Home','Home'],['End','End'],['PageUp','PgUp'],['PageDown','PgDn']],
+    [['NumLock','Num'],['NumpadDivide','Num /'],['NumpadMultiply','Num *'],['NumpadSubtract','Num −'],['Numpad7','Num 7'],['Numpad8','Num 8'],['Numpad9','Num 9'],['NumpadAdd','Num +'],['Numpad4','Num 4'],['Numpad5','Num 5'],['Numpad6','Num 6'],['NumpadEnter','Num Enter'],['Numpad1','Num 1'],['Numpad2','Num 2'],['Numpad3','Num 3'],['Numpad0','Num 0'],['NumpadDecimal','Num .']]
   ],
-fresh:function(){return {checked:{},total:0,last:'',typed:''}},
+  x:{en:['Not working','Tap = mark not working ✗','{k} marked not working ✗ — press it on the real keyboard and it turns green ✓ if it responds.','Not-working mark removed from {k}.','Working','Not tested yet'],
+  es:['No funciona','Tocar = marcar no funciona ✗','{k} marcada no funciona ✗ — púlsala en el teclado real y se pondrá verde ✓ si responde.','Marca quitada de {k}.','Funciona','Sin probar'],
+  hi:['काम नहीं कर रही','टैप = काम नहीं कर रही ✗','{k} काम नहीं कर रही ✗ — असली कीबोर्ड पर दबाएं, जवाब दे तो हरी ✓ होगी।','{k} से निशान हटा।','काम कर रही है','अभी टेस्ट नहीं'],
+  zh:['不工作','点按 = 标记不工作 ✗','{k} 已标记不工作 ✗——在实体键盘上按它，若有反应会变绿 ✓。','已移除 {k} 的标记。','正常工作','尚未测试'],
+  ar:['لا يعمل','اللمس = علامة لا يعمل ✗','عُلّم {k} لا يعمل ✗ — اضغطه على اللوحة الحقيقية وسيخضرّ ✓ إن استجاب.','أُزيلت العلامة عن {k}.','يعمل','لم يُختبر بعد'],
+  pt:['Não funciona','Tocar = marcar não funciona ✗','{k} marcada não funciona ✗ — prima-a no teclado real e fica verde ✓ se responder.','Marca removida de {k}.','Funciona','Por testar'],
+  bn:['কাজ করছে না','ট্যাপ = কাজ করছে না ✗','{k} কাজ করছে না ✗ — আসল কীবোর্ডে চাপুন, সাড়া দিলে সবুজ ✓ হবে।','{k} থেকে চিহ্ন সরেছে।','কাজ করছে','এখনও পরীক্ষা হয়নি'],
+  ru:['Не работает','Нажатие = отметить не работает ✗','{k} отмечена не работает ✗ — нажмите её на настоящей клавиатуре, и она станет зелёной ✓, если отвечает.','Отметка снята с {k}.','Работает','Ещё не проверена'],
+  ja:['動作しない','タップ = 動作しない ✗','{k} を動作しない ✗ と記録——実キーボードで押して反応すれば緑 ✓ になります。','{k} の記録を消しました。','動作中','未テスト'],
+  de:['Funktioniert nicht','Tippen = funktioniert nicht ✗','{k} als funktioniert nicht ✗ markiert — drücken Sie sie auf der echten Tastatur, sie wird grün ✓, wenn sie reagiert.','Markierung bei {k} entfernt.','Funktioniert','Noch nicht getestet'],
+  fr:['Ne marche pas','Toucher = marquer ne marche pas ✗','{k} marquée ne marche pas ✗ — appuyez-la sur le vrai clavier, elle devient verte ✓ si elle répond.','Marque retirée de {k}.','Marche','Pas encore testée'],
+  ur:['کام نہیں کر رہی','ٹیپ = کام نہیں کر رہی ✗','{k} کام نہیں کر رہی ✗ — اصل کی بورڈ پر دبائیں، جواب دے تو سبز ✓ ہوگی۔','{k} سے نشان ہٹا۔','کام کر رہی ہے','ابھی ٹیسٹ نہیں'],
+  id:['Tidak berfungsi','Ketuk = tandai tidak berfungsi ✗','{k} ditandai tidak berfungsi ✗ — tekan di keyboard asli, jadi hijau ✓ jika merespons.','Tanda dihapus dari {k}.','Berfungsi','Belum diuji'],
+  tr:['Çalışmıyor','Dokun = çalışmıyor işaretle ✗','{k} çalışmıyor ✗ işaretlendi — gerçek klavyede basın, yanıt verirse yeşil ✓ olur.','{k} işareti kaldırıldı.','Çalışıyor','Henüz test edilmedi'],
+  it:['Non funziona','Tocca = segna non funziona ✗','{k} segnato non funziona ✗ — premilo sulla tastiera vera e diventa verde ✓ se risponde.','Segno rimosso da {k}.','Funziona','Non ancora provato'],
+  nl:['Werkt niet','Tik = markeer werkt niet ✗','{k} gemarkeerd werkt niet ✗ — druk hem op het echte toetsenbord, hij wordt groen ✓ als hij reageert.','Markering verwijderd van {k}.','Werkt','Nog niet getest'],
+  ko:['작동 안 함','누르기 = 작동 안 함 표시 ✗','{k} 작동 안 함 ✗ 표시 — 실제 키보드에서 누르면 반응 시 녹색 ✓ 됩니다.','{k} 표시를 지웠습니다.','작동 중','아직 테스트 안 함'],
+  vi:['Không hoạt động','Chạm = đánh dấu không hoạt động ✗','{k} đã đánh dấu không hoạt động ✗ — nhấn trên bàn phím thật, sẽ xanh ✓ nếu phản hồi.','Đã xóa dấu khỏi {k}.','Hoạt động','Chưa kiểm tra'],
+  th:['ไม่ทำงาน','แตะ = ทำเครื่องหมายไม่ทำงาน ✗','ทำเครื่องหมาย {k} ไม่ทำงาน ✗ — กดบนคีย์บอร์ดจริง จะเขียว ✓ หากตอบสนอง','ลบเครื่องหมายออกจาก {k} แล้ว','ทำงาน','ยังไม่ทดสอบ'],
+  pl:['Nie działa','Dotknij = oznacz nie działa ✗','{k} oznaczony nie działa ✗ — naciśnij go na prawdziwej klawiaturze, zrobi się zielony ✓, jeśli reaguje.','Usunięto oznaczenie z {k}.','Działa','Jeszcze nie sprawdzony'],
+  fa:['کار نمی‌کند','لمس = علامت کار نمی‌کند ✗','{k} کار نمی‌کند ✗ — روی صفحه‌کلید واقعی بزنید، اگر پاسخ دهد سبز ✓ می‌شود.','علامت از {k} برداشته شد.','کار می‌کند','هنوز تست نشده'],
+  ta:['வேலை செய்யவில்லை','தட்டு = வேலை செய்யவில்லை ✗','{k} வேலை செய்யவில்லை ✗ — உண்மை விசைப்பலகையில் அழுத்துங்கள், பதிலளித்தால் பச்சை ✓ ஆகும்.','{k} குறி நீக்கப்பட்டது.','வேலை செய்கிறது','இன்னும் சோதிக்கவில்லை'],
+  te:['పనిచేయడం లేదు','నొక్కు = పనిచేయడం లేదు ✗','{k} పనిచేయడం లేదు ✗ — నిజమైన కీబోర్డ్‌లో నొక్కండి, స్పందిస్తే ఆకుపచ్చ ✓ అవుతుంది.','{k} గుర్తు తీసివేయబడింది.','పనిచేస్తోంది','ఇంకా పరీక్షించలేదు'],
+  mr:['काम करत नाही','टॅप = काम करत नाही ✗','{k} काम करत नाही ✗ — खऱ्या कीबोर्डवर दाबा, प्रतिसाद दिल्यास हिरवे ✓ होईल.','{k} वरील खूण काढली.','काम करते','अद्याप तपासले नाही'],
+  gu:['કામ કરતું નથી','ટૅપ = કામ કરતું નથી ✗','{k} કામ કરતું નથી ✗ — સાચા કીબોર્ડ પર દબાવો, પ્રતિસાદ આપે તો લીલું ✓ થશે.','{k} પરથી નિશાન દૂર થયું.','કામ કરે છે','હજી ટેસ્ટ નથી']},
+  X:function(i){var a=this.x[CUR_LANG]||this.x.en;return a[i]!==undefined?a[i]:this.x.en[i]},
+fresh:function(){return {checked:{},failed:{},total:0,last:'',lastCode:'',typed:'',tapFail:false}},
 st:function(){if(!this.state)this.state=this.fresh();return this.state},
 allKeys:function(){var out=[];this.rows.forEach(function(r){r.forEach(function(k){out.push(k)})});return out},
 controls:function(){
@@ -23,7 +50,7 @@ controls:function(){
       return '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px">'
         +r.map(function(k){
           var wide=(k[0]==='Space')?'flex:3 1 90px':((k[1].length>3)?'flex:1.6 1 52px':'flex:1 1 34px');
-          return '<span id="ck-'+k[0]+'" style="'+wide+';min-height:38px;display:flex;align-items:center;justify-content:center;padding:4px 2px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:700;text-align:center;overflow-wrap:anywhere">'+esc(k[1])+'</span>';
+          return '<span id="ck-'+k[0]+'" data-code="'+k[0]+'" title="'+esc(k[1]+' ('+k[0]+')')+'" onclick="TOOL_MODULES[\'check-keyboard-keys-online\'].tapKey(\''+k[0]+'\')" style="'+wide+';position:relative;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center;padding:4px 2px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface2,var(--surface));color:var(--ink);font-size:14px;font-weight:800;text-align:center;overflow-wrap:anywhere"><span>'+esc(k[1])+'</span><i id="ckm-'+k[0]+'" style="position:absolute;top:0;inset-inline-end:3px;font-size:11px;font-style:normal;font-weight:900"></i></span>';
         }).join('')+'</div>';
     }).join('');
     return '<input type="hidden" id="ckResetHook" oninput="TOOL_MODULES[\'check-keyboard-keys-online\'].resetState()"/>'
@@ -31,11 +58,15 @@ controls:function(){
     +'<div class="hwAlert" id="ckAlert"></div>'
     +'<div class="note" style="margin:0;text-align:center"><span style="color:var(--muted);font-size:13.5px">'+esc(L[20])+'</span>'
     +'<div id="ckLast" style="font-size:30px;font-weight:900;line-height:1.25;min-height:40px">'+esc(L[2])+'</div></div>'
+    +'<div class="kbLegend"><span><i class="kbSw kbSwIdle"></i>'+esc(this.X(5))+'</span><span><i class="kbSw kbSwPressed"></i>✓ '+esc(this.X(4))+'</span><span><i class="kbSw kbSwFailed"></i>✗ '+esc(this.X(0))+'</span></div>'
+    +'<div class="kbModeBtns"><button type="button" class="sbtn" id="ckModeFail" aria-pressed="false" onclick="TOOL_MODULES[\'check-keyboard-keys-online\'].toggleTapFail()">'+esc(this.X(1))+'</button></div>'
+    +'<p class="hwMsg" id="ckMsg" role="status" aria-live="polite"></p>'
     +'<div id="ckBoard" aria-label="'+esc(L[3])+'">'+board+'</div>'
     +'<div class="statGrid">'
     +'<div class="stat"><b id="ckCount">0</b><span>'+esc(L[3])+'</span></div>'
     +'<div class="stat"><b id="ckPct">0%</b><span>'+esc(L[4].replace('{n}','0').replace('{total}',String(this.allKeys().length)).replace('{pct}','0'))+'</span></div>'
-    +'<div class="stat"><b id="ckTotal">0</b><span>'+esc(L[23])+'</span></div></div>'
+    +'<div class="stat"><b id="ckTotal">0</b><span>'+esc(L[23])+'</span></div>'
+    +'<div class="stat"><b id="ckFailed">0</b><span>✗ '+esc(this.X(0))+'</span></div></div>'
     +'<p style="margin:0;font-size:15px"><strong>'+esc(L[5])+'</strong><br/><span id="ckMissing" style="color:var(--muted)"></span></p>'
     +'<label>'+esc(L[8])+'<input id="ckType" type="text" autocomplete="off" autocapitalize="off" placeholder="'+esc(L[9])+'"/></label>'
     +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[10])+' '+esc(L[22])+' '+esc(L[21])+'</p>'
@@ -85,7 +116,7 @@ press:function(code,key){
     var st=this.st();
     var known=this.allKeys().some(function(k){return k[0]===code});
     st.total++;
-    if(known)st.checked[code]=1;
+    if(known){st.checked[code]=1;if(st.failed)delete st.failed[code];st.lastCode=code}
     st.last=(key===' '?'Space':(key||code));
     var last=$('ckLast');if(last)last.textContent=st.last;
     if(typeof tfhHwClear==='function')tfhHwClear('ckAlert');
@@ -97,17 +128,39 @@ paint:function(){
     var pct=all.length?Math.round(n/all.length*100):0;
     all.forEach(function(k){
       var el=$('ck-'+k[0]);if(!el)return;
-      if(st.checked[k[0]]){el.style.background='#177245';el.style.color='#fff';el.style.borderColor='#177245'}
-      else{el.style.background='var(--surface)';el.style.color='var(--ink)';el.style.borderColor='var(--line)'}
+      var mk=$('ckm-'+k[0]);
+      if(st.checked[k[0]]){el.style.background='#177245';el.style.color='#fff';el.style.borderColor='#177245';if(mk){mk.textContent='✓';mk.style.color='#fff'}}
+      else if(st.failed&&st.failed[k[0]]){el.style.background='#fee2e2';el.style.color='#991b1b';el.style.borderColor='#f87171';if(mk){mk.textContent='✗';mk.style.color='#dc2626'}}
+      else{el.style.background='var(--surface2,var(--surface))';el.style.color='var(--ink)';el.style.borderColor='var(--line)';if(mk)mk.textContent=''}
+      el.style.outline=(st.lastCode===k[0])?'4px solid #7c3aed':'';
+      el.style.outlineOffset='1px';
     });
+    var cf=$('ckFailed');if(cf)cf.textContent=String(Object.keys(st.failed||{}).length);
     var set=function(id,v){var el=$(id);if(el)el.textContent=String(v)};
     set('ckCount',n);set('ckPct',pct+'%');set('ckTotal',st.total);
-    var missing=all.filter(function(k){return !st.checked[k[0]]}).map(function(k){return k[1]});
+    var missing=all.filter(function(k){return !st.checked[k[0]]&&!(st.failed&&st.failed[k[0]])}).map(function(k){return k[1]});
     var m=$('ckMissing');
     if(m)m.textContent=missing.length?missing.join(' · '):L[6];
   },
+toggleTapFail:function(){
+    var st=this.st();st.tapFail=!st.tapFail;
+    var b=$('ckModeFail');if(b)b.setAttribute('aria-pressed',st.tapFail?'true':'false');
+    var m=$('ckMsg');if(m)m.textContent=st.tapFail?this.X(1):'';
+  },
+tapKey:function(code){
+    var st=this.st();if(!st.failed)st.failed={};
+    var label=code;this.allKeys().forEach(function(k){if(k[0]===code)label=k[1]});
+    var m=$('ckMsg');
+    if(st.checked[code]){if(m)m.textContent=label+' ✓ '+this.X(4);return}
+    if(!st.tapFail){if(m)m.textContent=this.X(1);return}
+    if(st.failed[code]){delete st.failed[code];if(m)m.textContent=this.X(3).replace('{k}',label)}
+    else{st.failed[code]=1;if(m)m.textContent=this.X(2).replace('{k}',label)}
+    this.paint();
+  },
 resetState:function(){
     this.state=this.fresh();
+    var mb=$('ckModeFail');if(mb)mb.setAttribute('aria-pressed','false');
+    var mm=$('ckMsg');if(mm)mm.textContent='';
     var out=$('ckOut');if(out)out.innerHTML='';
     var t=$('ckType');if(t)t.value='';
     var last=$('ckLast');if(last)last.textContent=this.L()[2];
@@ -117,15 +170,17 @@ resetState:function(){
 run:function(files,U){
     var st=this.st(),L=this.L(),all=this.allKeys();
     var checked=all.filter(function(k){return st.checked[k[0]]});
-    if(!checked.length){
+    var failedKeys=all.filter(function(k){return st.failed&&st.failed[k[0]]});
+    if(!checked.length&&!failedKeys.length){
       tfhHwAlert('ckAlert','warn',L[11],L[12]);
       U.fail(L[12]);return;
     }
     var pct=Math.round(checked.length/all.length*100);
-    var missing=all.filter(function(k){return !st.checked[k[0]]}).map(function(k){return k[1]});
+    var missing=all.filter(function(k){return !st.checked[k[0]]&&!(st.failed&&st.failed[k[0]])}).map(function(k){return k[1]});
     var lines=[L[13],
       L[14].replace('{n}',String(checked.length)).replace('{total}',String(all.length)).replace('{pct}',String(pct)),
       L[24].replace('{keys}',checked.map(function(k){return k[1]}).join(', ')),
+      failedKeys.length?'✗ '+this.X(0)+': '+failedKeys.map(function(k){return k[1]}).join(', '):'',
       missing.length?L[15].replace('{keys}',missing.join(', ')):L[16]];
     var text=lines.join('\n');
     var html='<div class="statGrid">'

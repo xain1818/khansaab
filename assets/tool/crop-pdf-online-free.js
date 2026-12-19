@@ -9,7 +9,13 @@ fresh:function(){return {total:0,pageWmm:0,pageHmm:0,fileKey:''}},
 st:function(){if(!this.state)this.state=this.fresh();return this.state},
 parsePages:function(raw,total){
     raw=(raw||'').trim();
-    if(!raw){var all=[];for(var i=1;i<=total;i++)all.push(i);return {pages:all}}
+    /* Page cap (19 Dec 2026, F27): at most 1,000 pages per run, so a
+       many-thousand-page PDF cannot freeze the tab. Checked BEFORE
+       expanding ranges, so the cap itself never builds a huge list. */
+    if(!raw){
+      if(total>1000)return {error:'cap'};
+      var all=[];for(var i=1;i<=total;i++)all.push(i);return {pages:all};
+    }
     var out=[],seen={};
     var parts=raw.split(',');
     for(var k=0;k<parts.length;k++){
@@ -20,6 +26,7 @@ parsePages:function(raw,total){
         var a=parseInt(m[1],10),b=parseInt(m[2],10);
         if(a<1||b<a)return {error:'bad'};
         if(b>total)return {error:'outside',page:b};
+        if(b-a+1>1000)return {error:'cap'};
         for(var p=a;p<=b;p++)if(!seen[p]){seen[p]=1;out.push(p)}
       }else if(single){
         var n=parseInt(single[1],10);
@@ -28,6 +35,7 @@ parsePages:function(raw,total){
         if(!seen[n]){seen[n]=1;out.push(n)}
       }else return {error:'bad'};
     }
+    if(out.length>1000)return {error:'cap'};
     out.sort(function(x,y){return x-y});
     return {pages:out};
   },
@@ -115,6 +123,7 @@ run:async function(files,U){
     var total=doc.getPageCount();
     var parsed=this.parsePages(U.optVal('cpPages'),total);
     if(parsed.error==='bad'){U.fail(L[15]);return}
+    if(parsed.error==='cap'){U.fail(T('cropCap').replace('{total}',total));return}
     if(parsed.error==='outside'){U.fail(L[16].replace('{page}',parsed.page).replace('{total}',total));return}
     var mm=72/25.4;
     var pages=doc.getPages();
@@ -138,7 +147,7 @@ run:async function(files,U){
     });
     U.setProg(80);
     var bytes=await doc.save();
-    var base=files[0].name.replace(/\.pdf$/i,'')||'document';
+    var base=files[0].name.replace(/\.pdf$/i,'').replace(/[^\p{L}\p{N}\-_ ]+/gu,'').trim()||'document';
     var info=L[19].replace('{n}',parsed.pages.length)
       .replace('{t}',m.t).replace('{b}',m.b).replace('{l}',m.l).replace('{r}',m.r)
       .replace('{size}',U.fmt(bytes.length));

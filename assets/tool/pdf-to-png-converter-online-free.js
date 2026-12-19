@@ -64,7 +64,7 @@ run:async function(files,U){
     if(parsed.error==='outside'){U.fail(L[10].replace('{page}',parsed.page).replace('{total}',pdf.numPages));return}
     var pages=parsed.pages;
     if(pages.length>100){U.fail(L[11].replace('{total}',pdf.numPages));return}
-    var base=files[0].name.replace(/\.pdf$/i,'').replace(/[^\w\- ]+/g,'').trim()||'document';
+    var base=files[0].name.replace(/\.pdf$/i,'').replace(/[^\p{L}\p{N}\-_ ]+/gu,'').trim()||'document';
     var lines=[],made=0;
     try{
       for(var idx=0;idx<pages.length;idx++){

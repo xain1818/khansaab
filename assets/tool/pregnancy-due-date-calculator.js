@@ -12,6 +12,10 @@ TOOL_MODULES["pregnancy-due-date"]={
   addD:function(d,n){return new Date(d.getTime()+n*86400000)},
   fmtD:function(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})},
   triName:function(weekNum){return weekNum<=13?'First trimester':weekNum<=27?'Second trimester':'Third trimester'},
+  /* Impossible-date warnings [future, over-45-weeks], all 25 languages
+     (Night 5, 18 Dec 2026). This tool's other UI strings are still in
+     the deep-translation backlog, so these live in-module. */
+  dateWarn:{"en":["That date is in the future — please check the date you entered and try again.","Those dates would mean a pregnancy of more than 45 weeks, which is not possible — please check the date you entered (a year typo is common) and try again."],"es":["Esa fecha está en el futuro: comprueba la fecha que has introducido e inténtalo de nuevo.","Esas fechas darían un embarazo de más de 45 semanas, lo cual no es posible: comprueba la fecha que has introducido (un error en el año es frecuente) e inténtalo de nuevo."],"hi":["वह तारीख भविष्य में है — कृपया दर्ज की गई तारीख जांचकर फिर कोशिश करें।","उन तारीखों से गर्भावस्था 45 सप्ताह से अधिक की होगी, जो संभव नहीं है — कृपया दर्ज की गई तारीख जांचें (साल में गलती आम है) और फिर कोशिश करें।"],"zh":["该日期在未来 — 请检查您输入的日期后重试。","按这些日期计算，孕期将超过 45 周，这是不可能的 — 请检查您输入的日期（年份输错很常见）后重试。"],"ar":["هذا التاريخ في المستقبل — يرجى التحقق من التاريخ الذي أدخلته والمحاولة مرة أخرى.","تعني هذه التواريخ حملاً يزيد عن 45 أسبوعاً، وهو أمر غير ممكن — يرجى التحقق من التاريخ الذي أدخلته (الخطأ في السنة شائع) والمحاولة مرة أخرى."],"pt":["Essa data está no futuro — verifique a data que introduziu e tente novamente.","Essas datas dariam uma gravidez de mais de 45 semanas, o que não é possível — verifique a data que introduziu (um erro no ano é comum) e tente novamente."],"bn":["সেই তারিখটি ভবিষ্যতে — অনুগ্রহ করে আপনার দেওয়া তারিখটি যাচাই করে আবার চেষ্টা করুন।","সেই তারিখগুলোতে গর্ভাবস্থা 45 সপ্তাহের বেশি হবে, যা সম্ভব নয় — অনুগ্রহ করে আপনার দেওয়া তারিখটি যাচাই করুন (বছরে ভুল সাধারণ) এবং আবার চেষ্টা করুন।"],"ru":["Эта дата в будущем — проверьте введённую дату и попробуйте снова.","По этим датам беременность длилась бы более 45 недель, что невозможно, — проверьте введённую дату (ошибка в годе встречается часто) и попробуйте снова."],"ja":["その日付は未来です — 入力した日付を確認して、もう一度お試しください。","その日付では妊娠期間が45週間を超えてしまい、あり得ません — 入力した日付（年の入力ミスがよくあります）を確認して、もう一度お試しください。"],"de":["Dieses Datum liegt in der Zukunft — bitte prüfen Sie das eingegebene Datum und versuchen Sie es erneut.","Diese Daten würden eine Schwangerschaft von mehr als 45 Wochen ergeben, was nicht möglich ist — bitte prüfen Sie das eingegebene Datum (ein Tippfehler im Jahr ist häufig) und versuchen Sie es erneut."],"fr":["Cette date est dans le futur — vérifiez la date saisie et réessayez.","Ces dates donneraient une grossesse de plus de 45 semaines, ce qui n'est pas possible — vérifiez la date saisie (une erreur d'année est fréquente) et réessayez."],"ur":["وہ تاریخ مستقبل میں ہے — براہ کرم درج کی گئی تاریخ جانچ کر دوبارہ کوشش کریں۔","ان تاریخوں سے حمل 45 ہفتوں سے زیادہ کا ہوگا، جو ممکن نہیں — براہ کرم درج کی گئی تاریخ جانچیں (سال میں غلطی عام ہے) اور دوبارہ کوشش کریں۔"],"id":["Tanggal itu ada di masa depan — periksa tanggal yang Anda masukkan dan coba lagi.","Tanggal-tanggal itu berarti kehamilan lebih dari 45 minggu, yang tidak mungkin — periksa tanggal yang Anda masukkan (salah ketik tahun sering terjadi) dan coba lagi."],"tr":["Bu tarih gelecekte — lütfen girdiğiniz tarihi kontrol edip tekrar deneyin.","Bu tarihler 45 haftadan uzun bir gebelik anlamına gelir ki bu mümkün değildir — lütfen girdiğiniz tarihi kontrol edin (yıl hatası yaygındır) ve tekrar deneyin."],"it":["Quella data è nel futuro: controlla la data inserita e riprova.","Quelle date darebbero una gravidanza di oltre 45 settimane, il che non è possibile: controlla la data inserita (un errore nell'anno è comune) e riprova."],"nl":["Die datum ligt in de toekomst — controleer de ingevoerde datum en probeer het opnieuw.","Die datums zouden een zwangerschap van meer dan 45 weken geven, wat niet mogelijk is — controleer de ingevoerde datum (een typefout in het jaar komt vaak voor) en probeer het opnieuw."],"ko":["그 날짜는 미래입니다 — 입력한 날짜를 확인하고 다시 시도하세요.","그 날짜로는 임신 기간이 45주를 넘게 되어 불가능합니다 — 입력한 날짜(연도 오타가 흔합니다)를 확인하고 다시 시도하세요."],"vi":["Ngày đó nằm trong tương lai — vui lòng kiểm tra lại ngày bạn đã nhập và thử lại.","Những ngày đó sẽ cho thai kỳ hơn 45 tuần, điều này không thể xảy ra — vui lòng kiểm tra lại ngày bạn đã nhập (gõ sai năm rất thường gặp) và thử lại."],"th":["วันที่นั้นอยู่ในอนาคต — โปรดตรวจสอบวันที่ที่คุณป้อนแล้วลองอีกครั้ง","วันที่เหล่านั้นจะทำให้อายุครรภ์เกิน 45 สัปดาห์ ซึ่งเป็นไปไม่ได้ — โปรดตรวจสอบวันที่ที่คุณป้อน (พิมพ์ปีผิดเกิดขึ้นบ่อย) แล้วลองอีกครั้ง"],"pl":["Ta data jest w przyszłości — sprawdź wpisaną datę i spróbuj ponownie.","Te daty oznaczałyby ciążę dłuższą niż 45 tygodni, co nie jest możliwe — sprawdź wpisaną datę (pomyłka w roku zdarza się często) i spróbuj ponownie."],"fa":["آن تاریخ در آینده است — لطفاً تاریخی را که وارد کرده‌اید بررسی کنید و دوباره تلاش کنید.","آن تاریخ‌ها به معنای بارداری بیش از 45 هفته است که ممکن نیست — لطفاً تاریخی را که وارد کرده‌اید بررسی کنید (اشتباه در سال رایج است) و دوباره تلاش کنید."],"ta":["அந்தத் தேதி எதிர்காலத்தில் உள்ளது — நீங்கள் உள்ளிட்ட தேதியைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.","அந்தத் தேதிகள் 45 வாரங்களுக்கு மேற்பட்ட கர்ப்பத்தைக் குறிக்கும், அது சாத்தியமில்லை — நீங்கள் உள்ளிட்ட தேதியைச் சரிபார்க்கவும் (ஆண்டில் தவறு பொதுவானது) மீண்டும் முயற்சிக்கவும்."],"te":["ఆ తేదీ భవిష్యత్తులో ఉంది — దయచేసి మీరు నమోదు చేసిన తేదీని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.","ఆ తేదీలు 45 వారాలకు పైగా గర్భధారణను సూచిస్తాయి, అది సాధ్యం కాదు — దయచేసి మీరు నమోదు చేసిన తేదీని తనిఖీ చేయండి (సంవత్సరంలో పొరపాటు సాధారణం) మరియు మళ్లీ ప్రయత్నించండి."],"mr":["ती तारीख भविष्यात आहे — कृपया तुम्ही टाकलेली तारीख तपासून पुन्हा प्रयत्न करा.","त्या तारखांमुळे गर्भधारणा 45 आठवड्यांपेक्षा जास्त होईल, जे शक्य नाही — कृपया तुम्ही टाकलेली तारीख तपासा (वर्षात चूक सामान्य आहे) आणि पुन्हा प्रयत्न करा."],"gu":["તે તારીખ ભવિષ્યમાં છે — કૃપા કરીને તમે દાખલ કરેલી તારીખ તપાસીને ફરી પ્રયાસ કરો.","તે તારીખો 45 અઠવાડિયાથી વધુની ગર્ભાવસ્થા દર્શાવશે, જે શક્ય નથી — કૃપા કરીને તમે દાખલ કરેલી તારીખ તપાસો (વર્ષમાં ભૂલ સામાન્ય છે) અને ફરી પ્રયાસ કરો."]},
   showMode:function(){
     var m=$('pdMethod').value;
     ['Lmp','Con','Ivf','Us'].forEach(function(k){$('pd'+k+'Box').style.display='none'});
@@ -39,33 +43,40 @@ TOOL_MODULES["pregnancy-due-date"]={
     var self=this;
     var method=U.optVal('pdMethod')||'lmp';
     var today=new Date();today.setHours(0,0,0,0);
-    var due=null;
+    var due=null,entered=null;
     if(method==='lmp'){
       var d=this.parseD(U.optVal('pdLmp'));
       if(!d){U.fail('Pick the first day of your last period.');return}
       var cyc=tfhParseNum(U.optVal('pdCycle'));
       if(!isFinite(cyc))cyc=28;
       if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
-      due=this.addD(d,280+Math.round(cyc-28));
+      entered=d;due=this.addD(d,280+Math.round(cyc-28));
     }else if(method==='con'){
       var cd=this.parseD(U.optVal('pdCon'));
       if(!cd){U.fail('Pick the date of conception.');return}
-      due=this.addD(cd,266);
+      entered=cd;due=this.addD(cd,266);
     }else if(method==='ivf'){
       var td=this.parseD(U.optVal('pdIvfDate'));
       if(!td){U.fail('Pick the IVF transfer date.');return}
       var embryo=parseInt(U.optVal('pdEmbryo'),10)===3?3:5;
-      due=this.addD(td,embryo===3?263:261);
+      entered=td;due=this.addD(td,embryo===3?263:261);
     }else{
       var ud=this.parseD(U.optVal('pdUsDate'));
       var uw=tfhParseNum(U.optVal('pdUsWeeks')),uday=tfhParseNum(U.optVal('pdUsDays'));
       if(!ud||!isFinite(uw)){U.fail('Enter the scan date and the weeks measured at that scan.');return}
       var gaScan=Math.round(uw)*7+(isFinite(uday)?Math.round(uday):0);
       if(gaScan<0||gaScan>300){U.fail('Check the scan measurement — weeks 0 to 42, plus 0 to 6 days.');return}
-      due=this.addD(ud,280-gaScan);
+      entered=ud;due=this.addD(ud,280-gaScan);
     }
     var start=this.addD(due,-280),con=this.addD(due,-266);
     var gaDays=Math.round((today-start)/86400000);
+    /* Sanity check (Night 5, 18 Dec 2026): a future entered date, or
+       dates implying over 45 weeks, are a typo — warn clearly instead
+       of showing a confident "Done" result. 42-45 weeks keeps the
+       existing past-42-weeks note below. */
+    var warn=this.dateWarn[CUR_LANG]||this.dateWarn.en;
+    if(entered&&entered>today){var o1=$('pdOut');if(o1)o1.innerHTML='';U.fail(warn[0]);return}
+    if(gaDays>315){var o2=$('pdOut');if(o2)o2.innerHTML='';U.fail(warn[1]);return}
     var daysToGo=Math.round((due-today)/86400000);
     var weeks=Math.floor(gaDays/7),days=gaDays%7,weekNum=weeks+1;
     var started=gaDays>=0;

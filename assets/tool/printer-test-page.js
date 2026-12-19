@@ -2,7 +2,7 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["printer-test-page"]={
-  i18n:{"en": ["Print a proper test page for any printer — colour blocks, greyscale gradient, alignment border and nozzle-check lines. A website cannot talk to your printer directly, so this page gives you the sheet to print and compare.", "Test pattern", "Full test page", "Colour blocks", "Greyscale gradient", "Alignment and margins", "Nozzle check lines", "Paper size", "Print test page", "Download PNG", "In the print dialog choose 100% / Actual size and the paper you loaded, so alignment marks land correctly.", "Preview — your printed sheet should match this. Missing or striped colour points to that cartridge; a shifted border points to alignment or paper feed.", "Choose a pattern and print it first, then ask for the summary. If nothing printed, check the printer is on, has paper, and is the one selected in the print dialog.", "Printer test summary ready — compare your printed sheet with the checks above.", "Printer Test Page — summary", "Pattern printed: {pattern} on {paper}.", "Check: every colour solid, gradient smooth without bands, border even on all sides, fine lines unbroken.", "If a colour is missing or striped, run the printer's head-cleaning or calibration cycle and print again. If borders are shifted, check paper guides, paper size and 100% scaling.", "Print dialog opened — pick your printer, paper size and 100% scale.", "PNG downloaded — open it and print at 100% / Actual size.", "Download was blocked in this browser — use Print test page instead, or open this page in Chrome or Safari.", "Cyan", "Magenta", "Yellow", "Black", "Red", "Green", "Blue", "Fine text check — the quick brown fox jumps over the lazy dog 0123456789"]},
+  i18n:{"en": ["Print a proper test page for any printer — colour blocks, greyscale gradient, alignment border and nozzle-check lines. A website cannot talk to your printer directly, so this page gives you the sheet to print and compare.", "Test pattern", "Full test page", "Colour blocks", "Greyscale gradient", "Alignment and margins", "Nozzle check lines", "Paper size", "Print test page", "Download PNG", "In the print dialog choose 100% / Actual size and the paper you loaded, so alignment marks land correctly.", "Preview — your printed sheet should match this. Missing or striped colour points to that cartridge; a shifted border points to alignment or paper feed.", "Choose a pattern and print it first, then ask for the summary. If nothing printed, check the printer is on, has paper, and is the one selected in the print dialog.", "Printer test summary ready — compare your printed sheet with the checks above.", "Printer Test Page — summary", "Pattern printed: {pattern} on {paper}.", "Check: every colour solid, gradient smooth without bands, border even on all sides, fine lines unbroken.", "If a colour is missing or striped, run the printer's head-cleaning or calibration cycle and print again. If borders are shifted, check paper guides, paper size and 100% scaling.", "Print dialog opened — pick your printer, paper size and 100% scale.", "PNG downloaded — open it and print at 100% / Actual size.", "Download was blocked in this browser — use Print test page instead, or open this page in Chrome or Safari.", "Cyan", "Magenta", "Yellow", "Black", "Red", "Green", "Blue", "Fine text check — the quick brown fox jumps over the lazy dog 0123456789", "The print window was blocked in this browser — allow pop-ups for this site, or download the PNG and print that instead, or open this page in Chrome or Safari."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['printer-test-page']:null;return (h&&h.strings)||this.i18n.en},
   state:null,
 fresh:function(){return {printed:false,pattern:'full',paper:'A4'}},
@@ -31,11 +31,14 @@ controls:function(){
     setTimeout(function(){self.changed()},60);
     return html;
   },
+paper:function(){return this.st().paper==='Letter'?'Letter':'A4'},
+pattern:function(){var p=this.st().pattern;return ['full','colour','grey','align','nozzle'].indexOf(p)>-1?p:'full'},
 changed:function(){
     var st=this.st();
     var p=$('ptPattern'),pp=$('ptPaper');
     if(p)st.pattern=p.value;
     if(pp)st.paper=pp.value;
+    st.pattern=this.pattern();st.paper=this.paper();
     var prev=$('ptPreview');
     if(prev)prev.innerHTML=this.sheetHtml(false);
   },
@@ -88,7 +91,7 @@ nozzleLines:function(){
   },
 sheetHtml:function(forPrint){
     var st=this.st(),L=this.L();
-    var ratio=st.paper==='A4'?'210/297':'8.5/11';
+    var ratio=this.paper()==='A4'?'210/297':'8.5/11';
     var body='';
     if(st.pattern==='full'||st.pattern==='colour')body+=this.colourBlocks();
     if(st.pattern==='full'||st.pattern==='grey')body+=this.greyRamp();
@@ -97,22 +100,25 @@ sheetHtml:function(forPrint){
     var patName={full:L[2],colour:L[3],grey:L[4],align:L[5],nozzle:L[6]}[st.pattern];
     return '<div style="background:#fff;color:#000;border:1px solid #999;aspect-ratio:'+ratio+';padding:18px;box-sizing:border-box;overflow:hidden">'
       +'<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-bottom:2px solid #000;padding-bottom:8px;min-width:0">'
-      +'<b style="font-size:18px">ToolForgeHub — '+esc(L[14])+'</b><span style="font-size:13px">'+esc(patName)+' · '+esc(st.paper)+'</span></div>'
+      +'<b style="font-size:18px">ToolForgeHub — '+esc(L[14])+'</b><span style="font-size:13px">'+esc(patName)+' · '+esc(this.paper())+'</span></div>'
       +body
       +'<p style="font-size:11px;color:#333;margin-top:10px">xain1818.github.io/khansaab/printer-test-page/</p></div>';
   },
 printPage:function(){
     var st=this.st(),L=this.L();
+    var paper=this.paper();st.paper=paper;st.pattern=this.pattern();
     var w=window.open('','_blank');
+    if(w){try{w.opener=null}catch(e){}}
     if(!w){
-      tfhToast(L[20],7000);
+      var msg=L[29]||this.i18n.en[29];
+      tfhToast(msg,7000);
       var out=$('ptOut');
-      if(out)out.innerHTML='<div class="note" role="alert" style="border:2px solid #b3261e"><b>⚠ '+esc(L[8])+'</b><br/>'+esc(L[20])+'</div>';
+      if(out)out.innerHTML='<div class="note" role="alert" style="border:2px solid #b3261e"><b>⚠ '+esc(L[8])+'</b><br/>'+esc(msg)+'</div>';
       return;
     }
     st.printed=true;
     w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Printer Test Page</title>'
-      +'<style>@page{size:'+st.paper+';margin:10mm}body{margin:0;font-family:Arial,sans-serif}'
+      +'<style>@page{size:'+paper+';margin:10mm}body{margin:0;font-family:Arial,sans-serif}'
       +'*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>'
       +this.sheetHtml(true)
       +'<script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script>'
@@ -123,7 +129,7 @@ printPage:function(){
 downloadPng:function(){
     var st=this.st(),L=this.L();
     try{
-      var W=1240,H=st.paper==='A4'?1754:1606;
+      var W=1240,H=this.paper()==='A4'?1754:1606;
       var cv=document.createElement('canvas');cv.width=W;cv.height=H;
       var g=cv.getContext('2d');
       g.fillStyle='#ffffff';g.fillRect(0,0,W,H);
@@ -169,7 +175,7 @@ downloadPng:function(){
         if(!blob){tfhToast(L[20],7000);return}
         var a=document.createElement('a');
         a.href=URL.createObjectURL(blob);
-        a.download='printer-test-page-'+st.pattern+'-'+st.paper.toLowerCase()+'.png';
+        a.download=tfhSafeDownloadName('printer-test-page-'+self.pattern()+'-'+self.paper().toLowerCase()+'.png');
         document.body.appendChild(a);a.click();a.remove();
         setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
         self.st().printed=true;
@@ -182,6 +188,7 @@ downloadPng:function(){
 run:function(files,U){
     var st=this.st(),L=this.L();
     if(!st.printed){U.fail(L[12]);return}
+    st.paper=this.paper();st.pattern=this.pattern();
     var patName={full:L[2],colour:L[3],grey:L[4],align:L[5],nozzle:L[6]}[st.pattern];
     var lines=[L[14],
       L[15].replace('{pattern}',patName).replace('{paper}',st.paper),

@@ -128,7 +128,7 @@ run:async function(files,U){
     var jpg=await new Promise(function(res){canvas.toBlob(res,'image/jpeg',0.92)});
     var png=await new Promise(function(res){canvas.toBlob(res,'image/png')});
     if(!jpg){U.fail(L[15]);return}
-    var base=files[0].name.replace(/\.[^.]+$/,'')||'photo';
+    var base=files[0].name.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N}\-_ ]+/gu,'').trim()||'photo';
     U.done(jpg,base+'-whatsapp-dp-'+S+'x'+S+'.jpg',
       L[16].replace('{size}',S).replace('{size}',S));
     if(png)U.extraDownload(png,base+'-whatsapp-dp-'+S+'x'+S+'.png','⬇ '+L[18]);

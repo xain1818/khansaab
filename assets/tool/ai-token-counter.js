@@ -32,7 +32,7 @@ run:async function(files,U){var L=this.L(),el=$('aitcText'),text=el?el.value:'';
   +'<div class="stat"><b>'+fmt(n)+'</b><span>'+esc(mainLbl)+'</span></div>'
   +'<div class="stat"><b>'+fmt(words)+'</b><span>'+esc(L[7])+'</span></div>'
   +'<div class="stat"><b>'+fmt(chars)+'</b><span>'+esc(L[8])+'</span></div>'
-  +'<div class="stat"><b>'+rng(1.0,1.15)+'</b><span>'+esc(L[9])+'</span></div>'
+  +'<div class="stat"><b>'+rng(1.25,1.60)+'</b><span>'+esc(L[9])+'</span></div>'
   +'<div class="stat"><b>'+rng(0.95,1.1)+'</b><span>'+esc(L[10])+'</span></div>'
   +'<div class="stat"><b>'+rng(0.95,1.1)+'</b><span>'+esc(L[11])+'</span></div>'
   +'</div>'
@@ -40,7 +40,7 @@ run:async function(files,U){var L=this.L(),el=$('aitcText'),text=el?el.value:'';
   +(loadErr?'<p style="color:#b3261e;font-weight:700">'+esc(L[5])+'</p>':'');
  var briefMain=L[18];if(loadErr)briefMain=briefMain.replace(/\([^)]*\)/,'('+estWord+')');
  var lines=[L[16]].concat(loadErr?[L[5]]:[]).concat([L[17].replace('{chars}',fmt(chars)).replace('{words}',fmt(words)),
-  briefMain.replace('{n}',fmt(n)).replace('{a}',fmt(Math.round(n*1.0))).replace('{b}',fmt(Math.round(n*1.15))).replace('{c}',fmt(Math.round(n*0.95))).replace('{d}',fmt(Math.round(n*1.1))).replace('{e}',fmt(Math.round(n*0.95))).replace('{f}',fmt(Math.round(n*1.1))),
+  briefMain.replace('{n}',fmt(n)).replace('{a}',fmt(Math.round(n*1.25))).replace('{b}',fmt(Math.round(n*1.60))).replace('{c}',fmt(Math.round(n*0.95))).replace('{d}',fmt(Math.round(n*1.1))).replace('{e}',fmt(Math.round(n*0.95))).replace('{f}',fmt(Math.round(n*1.1))),
   L[19].replace('{p128}',p128.toFixed(2)).replace('{p1m}',p1m.toFixed(3)),L[20]]);
  var brief=lines.join('\n');
  out.innerHTML=tiles+resultActions('ai-token-counter','ai-token-counter',true);
@@ -50,6 +50,6 @@ run:async function(files,U){var L=this.L(),el=$('aitcText'),text=el?el.value:'';
   guide:"<div class=\"enterGuide\"><h3>What to enter</h3><dl><dt>Paste your text</dt><dd>Prompt, document, code or chat history. It is counted on your device and never uploaded.</dd><dt>Exact vs estimate</dt><dd>OpenAI count is exact (o200k tokenizer). Claude, Gemini and Grok publish no browser tokenizer, so they are shown as honest estimate ranges.</dd><dt>Language matters</dt><dd>Urdu, Hindi, Arabic and Bengali text can cost 1.5–3x more tokens than English for the same meaning. Paste the real text.</dd></dl></div>",
   howto:"<ol><li>Paste or type your text in the box.</li><li>Tap Count my tokens — the exact tokenizer loads once, only when the tool starts.</li><li>See exact OpenAI tokens, estimate ranges for other models, words, characters and how much of a 128K / 1M context window it fills.</li></ol><p><strong>Example:</strong> “Hello world, this is a test of the AI token counter.” is 13 OpenAI tokens. <strong>Important:</strong> never paste API keys or passwords into any token counter. This tool never asks for a key and your text never leaves your device. Not affiliated with OpenAI, Anthropic, Google or xAI.</p>",
   faqs:[["What is a token?", "A token is a chunk of text a model reads — roughly 3–4 English characters, or about 0.75 words. Models charge and limit by tokens, not words."], ["Is the count exact?", "The OpenAI count is exact using the o200k tokenizer, loaded on your device. Claude, Gemini and Grok counts are labelled estimate ranges because those providers publish no browser tokenizer."], ["Is my text uploaded?", "No. Counting happens in your browser. Nothing is sent to a server and no API key is asked for."], ["Why does Urdu or Hindi text use more tokens?", "Tokenizers are trained mostly on English, so many non-English scripts split into more, smaller tokens. The same meaning can cost 1.5–3x more tokens."], ["What is a context window?", "The maximum tokens a model can read at once, including your prompt and its reply. This tool shows what share of 128K and 1M windows your text fills."]],
-  related:["tokens-to-words-converter", "ai-api-pricing-calculator", "chatgpt-token-counter"]
+  related:["tokens-to-words-converter", "ai-api-pricing-calculator", "chatgpt-token-counter", "context-window-calculator", "claude-token-counter", "ai-subscription-comparison", "ai-image-generation-cost-calculator"]
 };
 window.__TFH_TOOL_FILE="ai-token-counter";

@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://xain1818.github.io/khansaab
-const TODAY = '2026-12-18';
+const TODAY = '2026-12-19';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,9 +47,22 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 131) throw new Error('expected 131 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 148) throw new Error('expected 148 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
+// Honest dates (19 Dec 2026, trust core): registry updated/checked are
+// real ship/fix/check dates only. Fail loudly on malformed, future, or
+// checked-without-source dates so a fake-fresh date can never ship.
+for (const t of REGISTRY) {
+  for (const f of ['updated', 'checked']) {
+    if (t[f] !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(t[f]) || t[f] > TODAY))
+      throw new Error('registry ' + t.slug + ': ' + f + ' must be a real past ISO date, got ' + t[f]);
+  }
+  if (t.checked && (!t.checkSource || !t.reviewDays))
+    throw new Error('registry ' + t.slug + ': checked needs checkSource + reviewDays');
+  if (!t.checked && (t.checkSource || t.reviewDays))
+    throw new Error('registry ' + t.slug + ': checkSource/reviewDays without checked');
+}
 
 // ---- shared CSS / JS ----
 let css = src.slice(src.indexOf('<style>') + 7, src.indexOf('</style>'));
@@ -176,6 +189,426 @@ const SKIP_STRINGS = {
 };
 for (const l of NON_EN_LANGS) if (!SKIP_STRINGS[l])
   throw new Error('Skip link: missing skipToMain string for ' + l);
+// Trust core + page-cap strings (19 Dec 2026): 13 provided core strings
+// plus crop/extract cap messages, in all 24 non-English languages.
+// English masters live in UI_EN in the source; these are injected into
+// each language file exactly like the share/skip strings above, and
+// the parity capture below deletes them on both sides.
+const TRUST_STRINGS = {
+ "es": {
+  "citeBtn": "Citar esta herramienta",
+  "lastUpdated": "Última actualización: {date}",
+  "checkedOn": "Comprobado el {date}",
+  "staleWarn": "Cifras comprobadas por última vez el {date}: pueden haber cambiado.",
+  "privacyFile": "Privado por diseño: tu archivo no se sube. Se procesa en tu navegador, en este dispositivo; cierra la pestaña y desaparece.",
+  "privacyFileShort": "Sin subida: se procesa en tu dispositivo.",
+  "privacyHealth": "Tus valores se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda. Esta herramienta no diagnostica.",
+  "privacyHardware": "Tu cámara/micrófono se queda en este dispositivo. Nunca se graba, sube ni guarda.",
+  "privacyText": "Tu texto se queda en tu navegador. Nada de lo que pegas o escribes se envía a ningún sitio.",
+  "editorialNav": "Cómo creamos y comprobamos nuestras herramientas",
+  "statusNav": "Estado y ayuda",
+  "verifyNav": "Verificar un informe",
+  "citeNote": "Citar esta herramienta no convierte su resultado en consejo médico o financiero.",
+  "cropCap": "Este PDF tiene {total} páginas. Recorta hasta 1.000 páginas cada vez: escribe un rango como 1-1000 y repite para el resto.",
+  "extractCap": "Solo se escanearon las primeras 500 páginas: este PDF tiene {total} páginas. Divídelo en partes para extraer imágenes del resto."
+ },
+ "hi": {
+  "citeBtn": "इस टूल का उल्लेख करें",
+  "lastUpdated": "अंतिम अपडेट: {date}",
+  "checkedOn": "{date} को जाँचा गया",
+  "staleWarn": "आँकड़े अंतिम बार {date} को जाँचे गए — वे बदल सकते हैं।",
+  "privacyFile": "गोपनीयता डिज़ाइन से: आपकी फ़ाइल अपलोड नहीं होती। यह आपके ब्राउज़र में, इसी डिवाइस पर प्रोसेस होती है — टैब बंद करें और वह समाप्त।",
+  "privacyFileShort": "अपलोड नहीं — आपके डिवाइस पर प्रोसेस होता है।",
+  "privacyHealth": "आपके मान आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या सहेजा जाता। यह टूल निदान नहीं करता।",
+  "privacyHardware": "आपका कैमरा/माइक्रोफ़ोन इसी डिवाइस पर रहता है। यह कभी रिकॉर्ड, अपलोड या सहेजा नहीं जाता।",
+  "privacyText": "आपका टेक्स्ट आपके ब्राउज़र में रहता है। आप जो पेस्ट या लिखते हैं वह कहीं नहीं भेजा जाता।",
+  "editorialNav": "हम अपने टूल कैसे बनाते और जाँचते हैं",
+  "statusNav": "स्थिति और सहायता",
+  "verifyNav": "रिपोर्ट सत्यापित करें",
+  "citeNote": "इस टूल का उल्लेख करने से इसका परिणाम चिकित्सीय या वित्तीय सलाह नहीं बनता।",
+  "cropCap": "इस PDF में {total} पेज हैं। एक बार में 1,000 पेज तक क्रॉप करें — 1-1000 जैसा रेंज लिखें, फिर बाकी के लिए फिर चलाएँ।",
+  "extractCap": "केवल पहले 500 पेज स्कैन हुए — इस PDF में {total} पेज हैं। बाकी से चित्र निकालने के लिए इसे भागों में बाँटें।"
+ },
+ "zh": {
+  "citeBtn": "引用此工具",
+  "lastUpdated": "最后更新：{date}",
+  "checkedOn": "已于 {date} 核查",
+  "staleWarn": "数据最后核查于 {date}，可能已变化。",
+  "privacyFile": "隐私设计：您的文件不会上传。它在您的浏览器中、在此设备上处理——关闭标签页即消失。",
+  "privacyFileShort": "不上传——在您的设备上处理。",
+  "privacyHealth": "您的数值只留在浏览器中。您输入的内容不会发送或存储。此工具不作诊断。",
+  "privacyHardware": "您的摄像头/麦克风只在此设备上使用，绝不录制、上传或存储。",
+  "privacyText": "您的文本只留在浏览器中。您粘贴或输入的内容不会发送到任何地方。",
+  "editorialNav": "我们如何制作和检查工具",
+  "statusNav": "状态与支持",
+  "verifyNav": "验证报告",
+  "citeNote": "引用此工具并不使其结果成为医疗或财务建议。",
+  "cropCap": "此 PDF 有 {total} 页。每次最多裁剪 1,000 页——输入 1-1000 这样的范围，然后对其余部分再次运行。",
+  "extractCap": "仅扫描了前 500 页——此 PDF 有 {total} 页。请将其拆分后提取其余图片。"
+ },
+ "ar": {
+  "citeBtn": "الاستشهاد بهذه الأداة",
+  "lastUpdated": "آخر تحديث: {date}",
+  "checkedOn": "تم التحقق في {date}",
+  "staleWarn": "تم التحقق من الأرقام آخر مرة في {date} — قد تكون تغيّرت.",
+  "privacyFile": "خصوصية بالتصميم: لا يتم رفع ملفك. تتم معالجته في متصفحك على هذا الجهاز — أغلق علامة التبويب فيختفي.",
+  "privacyFileShort": "لا رفع — تتم المعالجة على جهازك.",
+  "privacyHealth": "تبقى قيمك في متصفحك. لا يُرسل ولا يُحفظ أي شيء تكتبه. هذه الأداة لا تُشخّص.",
+  "privacyHardware": "تبقى الكاميرا/الميكروفون على هذا الجهاز. لا تُسجَّل ولا تُرفع ولا تُحفظ أبدًا.",
+  "privacyText": "يبقى نصك في متصفحك. لا يُرسل أي شيء تلصقه أو تكتبه إلى أي مكان.",
+  "editorialNav": "كيف نبني أدواتنا ونتحقق منها",
+  "statusNav": "الحالة والدعم",
+  "verifyNav": "التحقق من تقرير",
+  "citeNote": "الاستشهاد بهذه الأداة لا يجعل نتيجتها نصيحة طبية أو مالية.",
+  "cropCap": "يحتوي ملف PDF هذا على {total} صفحة. قصّ حتى 1,000 صفحة في المرة — اكتب نطاقًا مثل 1-1000 ثم كرّر للباقي.",
+  "extractCap": "تم فحص أول 500 صفحة فقط — يحتوي هذا الملف على {total} صفحة. قسّمه إلى أجزاء لاستخراج صور الباقي."
+ },
+ "pt": {
+  "citeBtn": "Citar esta ferramenta",
+  "lastUpdated": "Última atualização: {date}",
+  "checkedOn": "Verificado em {date}",
+  "staleWarn": "Valores verificados pela última vez em {date} — podem ter mudado.",
+  "privacyFile": "Privado por design: o seu ficheiro não é enviado. É processado no seu navegador, neste dispositivo — feche o separador e desaparece.",
+  "privacyFileShort": "Sem envio — processado no seu dispositivo.",
+  "privacyHealth": "Os seus valores ficam no seu navegador. Nada do que escreve é enviado ou guardado. Esta ferramenta não faz diagnósticos.",
+  "privacyHardware": "A sua câmara/microfone fica neste dispositivo. Nunca é gravada, enviada ou guardada.",
+  "privacyText": "O seu texto fica no seu navegador. Nada do que cola ou escreve é enviado para lado nenhum.",
+  "editorialNav": "Como criamos e verificamos as nossas ferramentas",
+  "statusNav": "Estado e apoio",
+  "verifyNav": "Verificar um relatório",
+  "citeNote": "Citar esta ferramenta não torna o resultado aconselhamento médico ou financeiro.",
+  "cropCap": "Este PDF tem {total} páginas. Recorte até 1.000 páginas de cada vez — escreva um intervalo como 1-1000 e repita para o resto.",
+  "extractCap": "Só foram examinadas as primeiras 500 páginas — este PDF tem {total} páginas. Divida-o em partes para extrair imagens do resto."
+ },
+ "bn": {
+  "citeBtn": "এই টুলটি উদ্ধৃত করুন",
+  "lastUpdated": "সর্বশেষ আপডেট: {date}",
+  "checkedOn": "{date} তারিখে যাচাই করা",
+  "staleWarn": "পরিসংখ্যান সর্বশেষ {date} তারিখে যাচাই করা — বদলে যেতে পারে।",
+  "privacyFile": "নকশাগত গোপনীয়তা: আপনার ফাইল আপলোড হয় না। এটি আপনার ব্রাউজারে, এই ডিভাইসেই প্রসেস হয় — ট্যাব বন্ধ করলেই শেষ।",
+  "privacyFileShort": "আপলোড নয় — আপনার ডিভাইসে প্রসেস হয়।",
+  "privacyHealth": "আপনার মান আপনার ব্রাউজারেই থাকে। আপনি যা লেখেন তা পাঠানো বা সংরক্ষণ করা হয় না। এই টুল রোগ নির্ণয় করে না।",
+  "privacyHardware": "আপনার ক্যামেরা/মাইক্রোফোন এই ডিভাইসেই থাকে। কখনো রেকর্ড, আপলোড বা সংরক্ষণ করা হয় না।",
+  "privacyText": "আপনার লেখা আপনার ব্রাউজারেই থাকে। আপনি যা পেস্ট বা লেখেন তা কোথাও পাঠানো হয় না।",
+  "editorialNav": "আমরা কীভাবে টুল তৈরি ও যাচাই করি",
+  "statusNav": "অবস্থা ও সহায়তা",
+  "verifyNav": "রিপোর্ট যাচাই করুন",
+  "citeNote": "এই টুল উদ্ধৃত করলে এর ফলাফল চিকিৎসা বা আর্থিক পরামর্শ হয় না।",
+  "cropCap": "এই PDF-এ {total} পৃষ্ঠা আছে। একবারে সর্বোচ্চ 1,000 পৃষ্ঠা ক্রপ করুন — 1-1000-এর মতো পরিসর লিখুন, তারপর বাকিটার জন্য আবার চালান।",
+  "extractCap": "শুধু প্রথম 500 পৃষ্ঠা স্ক্যান হয়েছে — এই PDF-এ {total} পৃষ্ঠা আছে। বাকি ছবি বের করতে এটিকে ভাগ করুন।"
+ },
+ "ru": {
+  "citeBtn": "Цитировать этот инструмент",
+  "lastUpdated": "Последнее обновление: {date}",
+  "checkedOn": "Проверено {date}",
+  "staleWarn": "Данные последний раз проверялись {date} — они могли измениться.",
+  "privacyFile": "Приватность по дизайну: ваш файл не загружается. Он обрабатывается в вашем браузере на этом устройстве — закройте вкладку, и его нет.",
+  "privacyFileShort": "Без загрузки — обрабатывается на вашем устройстве.",
+  "privacyHealth": "Ваши значения остаются в браузере. Ничего из введённого не отправляется и не хранится. Инструмент не ставит диагноз.",
+  "privacyHardware": "Камера/микрофон остаются на этом устройстве. Никогда не записываются, не загружаются и не хранятся.",
+  "privacyText": "Ваш текст остаётся в браузере. Ничего из вставленного или введённого никуда не отправляется.",
+  "editorialNav": "Как мы создаём и проверяем инструменты",
+  "statusNav": "Статус и поддержка",
+  "verifyNav": "Проверить отчёт",
+  "citeNote": "Цитирование инструмента не делает его результат медицинской или финансовой рекомендацией.",
+  "cropCap": "В этом PDF {total} страниц. Обрезайте до 1 000 страниц за раз — укажите диапазон, например 1-1000, затем повторите для остальных.",
+  "extractCap": "Проверены только первые 500 страниц — в этом PDF {total} страниц. Разделите его на части, чтобы извлечь остальные изображения."
+ },
+ "ja": {
+  "citeBtn": "このツールを引用",
+  "lastUpdated": "最終更新：{date}",
+  "checkedOn": "{date} に確認済み",
+  "staleWarn": "数値は {date} に最終確認されました。変更されている場合があります。",
+  "privacyFile": "プライバシー設計：ファイルはアップロードされません。ブラウザ内でこのデバイス上でのみ処理され、タブを閉じれば消えます。",
+  "privacyFileShort": "アップロードなし — デバイス上で処理されます。",
+  "privacyHealth": "入力値はブラウザ内に留まります。送信も保存もされません。このツールは診断を行いません。",
+  "privacyHardware": "カメラ/マイクはこのデバイス内でのみ使われます。録画・アップロード・保存はされません。",
+  "privacyText": "テキストはブラウザ内に留まります。貼り付け・入力した内容はどこにも送信されません。",
+  "editorialNav": "ツールの作成と確認の方法",
+  "statusNav": "ステータスとサポート",
+  "verifyNav": "レポートを検証",
+  "citeNote": "このツールを引用しても、結果が医療・金融アドバイスになるわけではありません。",
+  "cropCap": "このPDFは{total}ページあります。一度に最大1,000ページまで切り取れます。1-1000のような範囲を入力し、残りは再度実行してください。",
+  "extractCap": "最初の500ページのみスキャンしました。このPDFは{total}ページあります。残りの画像を取り出すには分割してください。"
+ },
+ "de": {
+  "citeBtn": "Dieses Tool zitieren",
+  "lastUpdated": "Zuletzt aktualisiert: {date}",
+  "checkedOn": "Geprüft am {date}",
+  "staleWarn": "Angaben zuletzt geprüft am {date} — sie können sich geändert haben.",
+  "privacyFile": "Privat per Design: Ihre Datei wird nicht hochgeladen. Sie wird in Ihrem Browser auf diesem Gerät verarbeitet — Tab schließen, und sie ist weg.",
+  "privacyFileShort": "Kein Upload — Verarbeitung auf Ihrem Gerät.",
+  "privacyHealth": "Ihre Werte bleiben in Ihrem Browser. Nichts wird gesendet oder gespeichert. Dieses Tool stellt keine Diagnose.",
+  "privacyHardware": "Kamera/Mikrofon bleiben auf diesem Gerät. Sie werden nie aufgezeichnet, hochgeladen oder gespeichert.",
+  "privacyText": "Ihr Text bleibt in Ihrem Browser. Nichts wird irgendwohin gesendet.",
+  "editorialNav": "Wie wir unsere Tools bauen und prüfen",
+  "statusNav": "Status & Hilfe",
+  "verifyNav": "Bericht prüfen",
+  "citeNote": "Das Zitieren macht das Ergebnis nicht zu medizinischer oder finanzieller Beratung.",
+  "cropCap": "Dieses PDF hat {total} Seiten. Schneiden Sie bis zu 1.000 Seiten auf einmal zu — geben Sie einen Bereich wie 1-1000 ein und wiederholen Sie es für den Rest.",
+  "extractCap": "Nur die ersten 500 Seiten wurden geprüft — dieses PDF hat {total} Seiten. Teilen Sie es, um Bilder aus dem Rest zu holen."
+ },
+ "fr": {
+  "citeBtn": "Citer cet outil",
+  "lastUpdated": "Dernière mise à jour : {date}",
+  "checkedOn": "Vérifié le {date}",
+  "staleWarn": "Chiffres vérifiés pour la dernière fois le {date} — ils ont pu changer.",
+  "privacyFile": "Privé par conception : votre fichier n'est pas envoyé. Il est traité dans votre navigateur, sur cet appareil — fermez l'onglet et il disparaît.",
+  "privacyFileShort": "Aucun envoi — traité sur votre appareil.",
+  "privacyHealth": "Vos valeurs restent dans votre navigateur. Rien n'est envoyé ni enregistré. Cet outil ne pose pas de diagnostic.",
+  "privacyHardware": "Votre caméra/micro reste sur cet appareil. Jamais enregistré, envoyé ni stocké.",
+  "privacyText": "Votre texte reste dans votre navigateur. Rien n'est envoyé nulle part.",
+  "editorialNav": "Comment nous créons et vérifions nos outils",
+  "statusNav": "État et aide",
+  "verifyNav": "Vérifier un rapport",
+  "citeNote": "Citer cet outil ne fait pas de son résultat un avis médical ou financier.",
+  "cropCap": "Ce PDF compte {total} pages. Rognez jusqu'à 1 000 pages à la fois — saisissez une plage comme 1-1000, puis recommencez pour le reste.",
+  "extractCap": "Seules les 500 premières pages ont été examinées — ce PDF compte {total} pages. Divisez-le pour extraire les images du reste."
+ },
+ "ur": {
+  "citeBtn": "اس ٹول کا حوالہ دیں",
+  "lastUpdated": "آخری اپڈیٹ: {date}",
+  "checkedOn": "{date} کو جانچا گیا",
+  "staleWarn": "اعداد آخری بار {date} کو جانچے گئے — بدل سکتے ہیں۔",
+  "privacyFile": "رازداری ڈیزائن سے: آپ کی فائل اپ لوڈ نہیں ہوتی۔ یہ آپ کے براؤزر میں اسی ڈیوائس پر پروسیس ہوتی ہے — ٹیب بند کریں تو ختم۔",
+  "privacyFileShort": "اپ لوڈ نہیں — آپ کی ڈیوائس پر پروسیس ہوتا ہے۔",
+  "privacyHealth": "آپ کی اقدار آپ کے براؤزر میں رہتی ہیں۔ جو لکھتے ہیں وہ نہ بھیجا جاتا ہے نہ محفوظ۔ یہ ٹول تشخیص نہیں کرتا۔",
+  "privacyHardware": "آپ کا کیمرہ/مائیکروفون اسی ڈیوائس پر رہتا ہے۔ کبھی ریکارڈ، اپ لوڈ یا محفوظ نہیں ہوتا۔",
+  "privacyText": "آپ کا متن آپ کے براؤزر میں رہتا ہے۔ جو پیسٹ یا لکھتے ہیں وہ کہیں نہیں بھیجا جاتا۔",
+  "editorialNav": "ہم اپنے ٹول کیسے بناتے اور جانچتے ہیں",
+  "statusNav": "حالت اور مدد",
+  "verifyNav": "رپورٹ کی تصدیق کریں",
+  "citeNote": "اس ٹول کا حوالہ دینے سے اس کا نتیجہ طبی یا مالی مشورہ نہیں بنتا۔",
+  "cropCap": "اس PDF میں {total} صفحات ہیں۔ ایک بار میں 1,000 صفحات تک کراپ کریں — 1-1000 جیسی حد لکھیں، پھر باقی کے لیے دوبارہ چلائیں۔",
+  "extractCap": "صرف پہلے 500 صفحات جانچے گئے — اس PDF میں {total} صفحات ہیں۔ باقی تصاویر نکالنے کے لیے اسے حصوں میں تقسیم کریں۔"
+ },
+ "id": {
+  "citeBtn": "Kutip alat ini",
+  "lastUpdated": "Terakhir diperbarui: {date}",
+  "checkedOn": "Diperiksa pada {date}",
+  "staleWarn": "Angka terakhir diperiksa pada {date} — mungkin telah berubah.",
+  "privacyFile": "Privasi sejak desain: berkas Anda tidak diunggah. Diproses di browser Anda, di perangkat ini — tutup tab dan selesai.",
+  "privacyFileShort": "Tanpa unggah — diproses di perangkat Anda.",
+  "privacyHealth": "Nilai Anda tetap di browser. Tidak ada yang dikirim atau disimpan. Alat ini tidak mendiagnosis.",
+  "privacyHardware": "Kamera/mikrofon Anda tetap di perangkat ini. Tidak pernah direkam, diunggah, atau disimpan.",
+  "privacyText": "Teks Anda tetap di browser. Tidak ada yang dikirim ke mana pun.",
+  "editorialNav": "Cara kami membuat dan memeriksa alat",
+  "statusNav": "Status & dukungan",
+  "verifyNav": "Verifikasi laporan",
+  "citeNote": "Mengutip alat ini tidak menjadikan hasilnya nasihat medis atau keuangan.",
+  "cropCap": "PDF ini memiliki {total} halaman. Potong hingga 1.000 halaman sekali jalan — tulis rentang seperti 1-1000, lalu ulangi untuk sisanya.",
+  "extractCap": "Hanya 500 halaman pertama yang dipindai — PDF ini memiliki {total} halaman. Bagi menjadi beberapa bagian untuk mengambil gambar sisanya."
+ },
+ "tr": {
+  "citeBtn": "Bu aracı alıntıla",
+  "lastUpdated": "Son güncelleme: {date}",
+  "checkedOn": "{date} tarihinde kontrol edildi",
+  "staleWarn": "Rakamlar son olarak {date} tarihinde kontrol edildi — değişmiş olabilir.",
+  "privacyFile": "Tasarım gereği gizli: dosyanız yüklenmez. Tarayıcınızda, bu cihazda işlenir — sekmeyi kapatın, biter.",
+  "privacyFileShort": "Yükleme yok — cihazınızda işlenir.",
+  "privacyHealth": "Değerleriniz tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz. Bu araç tanı koymaz.",
+  "privacyHardware": "Kamera/mikrofonunuz bu cihazda kalır. Asla kaydedilmez, yüklenmez veya saklanmaz.",
+  "privacyText": "Metniniz tarayıcınızda kalır. Yapıştırdığınız veya yazdığınız hiçbir şey gönderilmez.",
+  "editorialNav": "Araçlarımızı nasıl yapıp kontrol ediyoruz",
+  "statusNav": "Durum ve destek",
+  "verifyNav": "Raporu doğrula",
+  "citeNote": "Bu aracı alıntılamak sonucunu tıbbi veya finansal tavsiye yapmaz.",
+  "cropCap": "Bu PDF {total} sayfa. Bir seferde en fazla 1.000 sayfa kırpın — 1-1000 gibi bir aralık yazın, sonra kalanı için tekrar çalıştırın.",
+  "extractCap": "Yalnızca ilk 500 sayfa tarandı — bu PDF {total} sayfa. Kalan görüntüleri çıkarmak için parçalara bölün."
+ },
+ "it": {
+  "citeBtn": "Cita questo strumento",
+  "lastUpdated": "Ultimo aggiornamento: {date}",
+  "checkedOn": "Verificato il {date}",
+  "staleWarn": "Dati verificati l'ultima volta il {date} — potrebbero essere cambiati.",
+  "privacyFile": "Privato per progettazione: il tuo file non viene caricato. Viene elaborato nel browser, su questo dispositivo — chiudi la scheda e sparisce.",
+  "privacyFileShort": "Nessun caricamento — elaborato sul tuo dispositivo.",
+  "privacyHealth": "I tuoi valori restano nel browser. Nulla viene inviato o salvato. Questo strumento non fa diagnosi.",
+  "privacyHardware": "Fotocamera/microfono restano su questo dispositivo. Mai registrati, caricati o salvati.",
+  "privacyText": "Il tuo testo resta nel browser. Nulla viene inviato da nessuna parte.",
+  "editorialNav": "Come creiamo e controlliamo i nostri strumenti",
+  "statusNav": "Stato e assistenza",
+  "verifyNav": "Verifica un rapporto",
+  "citeNote": "Citare questo strumento non rende il risultato un consiglio medico o finanziario.",
+  "cropCap": "Questo PDF ha {total} pagine. Ritaglia fino a 1.000 pagine alla volta — scrivi un intervallo come 1-1000, poi ripeti per il resto.",
+  "extractCap": "Sono state esaminate solo le prime 500 pagine — questo PDF ha {total} pagine. Dividilo in parti per estrarre le immagini restanti."
+ },
+ "nl": {
+  "citeBtn": "Citeer deze tool",
+  "lastUpdated": "Laatst bijgewerkt: {date}",
+  "checkedOn": "Gecontroleerd op {date}",
+  "staleWarn": "Cijfers voor het laatst gecontroleerd op {date} — ze kunnen zijn veranderd.",
+  "privacyFile": "Privé door ontwerp: je bestand wordt niet geüpload. Het wordt in je browser op dit apparaat verwerkt — sluit het tabblad en het is weg.",
+  "privacyFileShort": "Geen upload — verwerkt op je apparaat.",
+  "privacyHealth": "Je waarden blijven in je browser. Niets wordt verzonden of opgeslagen. Deze tool stelt geen diagnose.",
+  "privacyHardware": "Camera/microfoon blijven op dit apparaat. Nooit opgenomen, geüpload of opgeslagen.",
+  "privacyText": "Je tekst blijft in je browser. Niets wordt ergens heen gestuurd.",
+  "editorialNav": "Hoe we onze tools bouwen en controleren",
+  "statusNav": "Status & ondersteuning",
+  "verifyNav": "Rapport verifiëren",
+  "citeNote": "Citeren maakt het resultaat geen medisch of financieel advies.",
+  "cropCap": "Deze PDF heeft {total} pagina's. Knip tot 1.000 pagina's tegelijk — typ een bereik zoals 1-1000 en herhaal voor de rest.",
+  "extractCap": "Alleen de eerste 500 pagina's zijn gescand — deze PDF heeft {total} pagina's. Splits het om afbeeldingen uit de rest te halen."
+ },
+ "ko": {
+  "citeBtn": "이 도구 인용하기",
+  "lastUpdated": "마지막 업데이트: {date}",
+  "checkedOn": "{date}에 확인함",
+  "staleWarn": "수치는 {date}에 마지막으로 확인했습니다 — 변경되었을 수 있습니다.",
+  "privacyFile": "프라이버시 설계: 파일은 업로드되지 않습니다. 브라우저에서 이 기기에서만 처리되며, 탭을 닫으면 사라집니다.",
+  "privacyFileShort": "업로드 없음 — 기기에서 처리됩니다.",
+  "privacyHealth": "입력값은 브라우저에만 남습니다. 전송되거나 저장되지 않습니다. 이 도구는 진단하지 않습니다.",
+  "privacyHardware": "카메라/마이크는 이 기기에서만 사용됩니다. 녹화·업로드·저장되지 않습니다.",
+  "privacyText": "텍스트는 브라우저에만 남습니다. 붙여넣거나 입력한 내용은 어디로도 전송되지 않습니다.",
+  "editorialNav": "도구를 만들고 확인하는 방법",
+  "statusNav": "상태 및 지원",
+  "verifyNav": "보고서 검증",
+  "citeNote": "이 도구를 인용해도 결과가 의료·금융 조언이 되지는 않습니다.",
+  "cropCap": "이 PDF는 {total}페이지입니다. 한 번에 최대 1,000페이지까지 자를 수 있습니다. 1-1000 같은 범위를 입력한 뒤 나머지도 같은 방식으로 실행하세요.",
+  "extractCap": "처음 500페이지만 검사했습니다. 이 PDF는 {total}페이지입니다. 나머지의 이미지를 추출하려면 파일을 나누세요."
+ },
+ "vi": {
+  "citeBtn": "Trích dẫn công cụ này",
+  "lastUpdated": "Cập nhật lần cuối: {date}",
+  "checkedOn": "Đã kiểm tra ngày {date}",
+  "staleWarn": "Số liệu kiểm tra lần cuối ngày {date} — có thể đã thay đổi.",
+  "privacyFile": "Riêng tư theo thiết kế: tệp của bạn không được tải lên. Nó được xử lý trong trình duyệt, trên thiết bị này — đóng thẻ là xong.",
+  "privacyFileShort": "Không tải lên — xử lý trên thiết bị của bạn.",
+  "privacyHealth": "Giá trị của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu. Công cụ này không chẩn đoán.",
+  "privacyHardware": "Camera/micrô ở lại trên thiết bị này. Không bao giờ bị ghi, tải lên hay lưu trữ.",
+  "privacyText": "Văn bản của bạn ở lại trong trình duyệt. Không có gì được gửi đi đâu.",
+  "editorialNav": "Cách chúng tôi tạo và kiểm tra công cụ",
+  "statusNav": "Trạng thái & hỗ trợ",
+  "verifyNav": "Xác minh báo cáo",
+  "citeNote": "Trích dẫn công cụ này không biến kết quả thành lời khuyên y tế hay tài chính.",
+  "cropCap": "PDF này có {total} trang. Cắt tối đa 1.000 trang mỗi lần — nhập khoảng như 1-1000, rồi chạy lại cho phần còn lại.",
+  "extractCap": "Chỉ quét 500 trang đầu — PDF này có {total} trang. Hãy chia nhỏ để trích xuất hình ảnh ở phần còn lại."
+ },
+ "th": {
+  "citeBtn": "อ้างอิงเครื่องมือนี้",
+  "lastUpdated": "อัปเดตล่าสุด: {date}",
+  "checkedOn": "ตรวจสอบเมื่อ {date}",
+  "staleWarn": "ตัวเลขตรวจสอบล่าสุดเมื่อ {date} — อาจเปลี่ยนแปลงแล้ว",
+  "privacyFile": "ความเป็นส่วนตัวโดยการออกแบบ: ไฟล์ของคุณไม่ถูกอัปโหลด ประมวลผลในเบราว์เซอร์บนอุปกรณ์นี้ — ปิดแท็บแล้วจบ",
+  "privacyFileShort": "ไม่อัปโหลด — ประมวลผลบนอุปกรณ์ของคุณ",
+  "privacyHealth": "ค่าของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือจัดเก็บ เครื่องมือนี้ไม่วินิจฉัยโรค",
+  "privacyHardware": "กล้อง/ไมโครโฟนอยู่บนอุปกรณ์นี้ ไม่เคยบันทึก อัปโหลด หรือจัดเก็บ",
+  "privacyText": "ข้อความของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งไปที่ใด",
+  "editorialNav": "เราสร้างและตรวจสอบเครื่องมืออย่างไร",
+  "statusNav": "สถานะและการสนับสนุน",
+  "verifyNav": "ตรวจสอบรายงาน",
+  "citeNote": "การอ้างอิงเครื่องมือนี้ไม่ทำให้ผลลัพธ์เป็นคำแนะนำทางการแพทย์หรือการเงิน",
+  "cropCap": "PDF นี้มี {total} หน้า ครอบตัดได้ครั้งละไม่เกิน 1,000 หน้า — พิมพ์ช่วงเช่น 1-1000 แล้วทำซ้ำสำหรับส่วนที่เหลือ",
+  "extractCap": "สแกนเฉพาะ 500 หน้าแรก — PDF นี้มี {total} หน้า แบ่งไฟล์เพื่อดึงภาพจากส่วนที่เหลือ"
+ },
+ "pl": {
+  "citeBtn": "Cytuj to narzędzie",
+  "lastUpdated": "Ostatnia aktualizacja: {date}",
+  "checkedOn": "Sprawdzono {date}",
+  "staleWarn": "Dane ostatnio sprawdzono {date} — mogły się zmienić.",
+  "privacyFile": "Prywatność z założenia: Twój plik nie jest wysyłany. Jest przetwarzany w przeglądarce na tym urządzeniu — zamknij kartę i znika.",
+  "privacyFileShort": "Bez wysyłania — przetwarzane na Twoim urządzeniu.",
+  "privacyHealth": "Twoje wartości zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane. To narzędzie nie diagnozuje.",
+  "privacyHardware": "Kamera/mikrofon zostają na tym urządzeniu. Nigdy nie są nagrywane, wysyłane ani zapisywane.",
+  "privacyText": "Twój tekst zostaje w przeglądarce. Nic nie jest nigdzie wysyłane.",
+  "editorialNav": "Jak tworzymy i sprawdzamy nasze narzędzia",
+  "statusNav": "Status i pomoc",
+  "verifyNav": "Zweryfikuj raport",
+  "citeNote": "Cytowanie nie czyni wyniku poradą medyczną ani finansową.",
+  "cropCap": "Ten PDF ma {total} stron. Przycinaj do 1 000 stron naraz — wpisz zakres, np. 1-1000, i powtórz dla reszty.",
+  "extractCap": "Przeskanowano tylko pierwsze 500 stron — ten PDF ma {total} stron. Podziel go, aby wyodrębnić obrazy z reszty."
+ },
+ "fa": {
+  "citeBtn": "استناد به این ابزار",
+  "lastUpdated": "آخرین به‌روزرسانی: {date}",
+  "checkedOn": "بررسی‌شده در {date}",
+  "staleWarn": "ارقام آخرین بار در {date} بررسی شدند — ممکن است تغییر کرده باشند.",
+  "privacyFile": "حریم خصوصی در طراحی: فایل شما بارگذاری نمی‌شود. در مرورگر شما روی همین دستگاه پردازش می‌شود — زبانه را ببندید تا تمام شود.",
+  "privacyFileShort": "بدون بارگذاری — روی دستگاه شما پردازش می‌شود.",
+  "privacyHealth": "مقادیر شما در مرورگرتان می‌ماند. چیزی ارسال یا ذخیره نمی‌شود. این ابزار تشخیص نمی‌دهد.",
+  "privacyHardware": "دوربین/میکروفون روی همین دستگاه می‌ماند. هرگز ضبط، بارگذاری یا ذخیره نمی‌شود.",
+  "privacyText": "متن شما در مرورگرتان می‌ماند. چیزی به جایی ارسال نمی‌شود.",
+  "editorialNav": "ابزارهایمان را چگونه می‌سازیم و بررسی می‌کنیم",
+  "statusNav": "وضعیت و پشتیبانی",
+  "verifyNav": "راستی‌آزمایی گزارش",
+  "citeNote": "استناد به این ابزار نتیجه‌اش را توصیه پزشکی یا مالی نمی‌کند.",
+  "cropCap": "این PDF دارای {total} صفحه است. هر بار تا 1,000 صفحه برش بزنید — بازه‌ای مانند 1-1000 بنویسید و برای بقیه تکرار کنید.",
+  "extractCap": "فقط 500 صفحه اول بررسی شد — این PDF دارای {total} صفحه است. برای استخراج تصاویر بقیه، آن را تقسیم کنید."
+ },
+ "ta": {
+  "citeBtn": "இந்தக் கருவியை மேற்கோள் காட்டவும்",
+  "lastUpdated": "கடைசியாகப் புதுப்பிக்கப்பட்டது: {date}",
+  "checkedOn": "{date} அன்று சரிபார்க்கப்பட்டது",
+  "staleWarn": "எண்கள் கடைசியாக {date} அன்று சரிபார்க்கப்பட்டன — மாறியிருக்கலாம்.",
+  "privacyFile": "வடிவமைப்பிலேயே தனியுரிமை: உங்கள் கோப்பு பதிவேற்றப்படாது. உங்கள் உலாவியில், இந்தச் சாதனத்திலேயே செயலாக்கப்படும் — தாவலை மூடினால் முடிந்தது.",
+  "privacyFileShort": "பதிவேற்றம் இல்லை — உங்கள் சாதனத்தில் செயலாக்கப்படும்.",
+  "privacyHealth": "உங்கள் மதிப்புகள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை. இந்தக் கருவி நோயைக் கண்டறியாது.",
+  "privacyHardware": "கேமரா/மைக்ரோஃபோன் இந்தச் சாதனத்திலேயே இருக்கும். ஒருபோதும் பதிவு, பதிவேற்றம் அல்லது சேமிப்பு இல்லை.",
+  "privacyText": "உங்கள் உரை உலாவியிலேயே இருக்கும். எதுவும் எங்கும் அனுப்பப்படாது.",
+  "editorialNav": "எங்கள் கருவிகளை எப்படி உருவாக்கிச் சரிபார்க்கிறோம்",
+  "statusNav": "நிலை மற்றும் ஆதரவு",
+  "verifyNav": "அறிக்கையைச் சரிபார்க்கவும்",
+  "citeNote": "மேற்கோள் காட்டுவதால் முடிவு மருத்துவ அல்லது நிதி ஆலோசனை ஆகாது.",
+  "cropCap": "இந்த PDF-இல் {total} பக்கங்கள் உள்ளன. ஒரே நேரத்தில் 1,000 பக்கங்கள் வரை வெட்டலாம் — 1-1000 போன்ற வரம்பை எழுதி, மீதிக்கு மீண்டும் இயக்கவும்.",
+  "extractCap": "முதல் 500 பக்கங்கள் மட்டுமே ஸ்கேன் செய்யப்பட்டன — இந்த PDF-இல் {total} பக்கங்கள் உள்ளன. மீதிப் படங்களுக்கு இதைப் பிரிக்கவும்."
+ },
+ "te": {
+  "citeBtn": "ఈ సాధనాన్ని ఉదహరించండి",
+  "lastUpdated": "చివరిగా నవీకరించబడింది: {date}",
+  "checkedOn": "{date} న తనిఖీ చేయబడింది",
+  "staleWarn": "సంఖ్యలు చివరిగా {date} న తనిఖీ చేయబడ్డాయి — మారి ఉండవచ్చు.",
+  "privacyFile": "రూపకల్పనలోనే గోప్యత: మీ ఫైల్ అప్‌లోడ్ కాదు. మీ బ్రౌజర్‌లో, ఈ పరికరంలోనే ప్రాసెస్ అవుతుంది — ట్యాబ్ మూస్తే ముగిసింది.",
+  "privacyFileShort": "అప్‌లోడ్ లేదు — మీ పరికరంలో ప్రాసెస్ అవుతుంది.",
+  "privacyHealth": "మీ విలువలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ కాదు. ఈ సాధనం నిర్ధారణ చేయదు.",
+  "privacyHardware": "కెమెరా/మైక్రోఫోన్ ఈ పరికరంలోనే ఉంటుంది. ఎప్పుడూ రికార్డ్, అప్‌లోడ్ లేదా నిల్వ కాదు.",
+  "privacyText": "మీ వచనం బ్రౌజర్‌లోనే ఉంటుంది. ఏదీ ఎక్కడికీ పంపబడదు.",
+  "editorialNav": "మా సాధనాలను ఎలా తయారు చేసి తనిఖీ చేస్తాము",
+  "statusNav": "స్థితి & మద్దతు",
+  "verifyNav": "నివేదికను ధృవీకరించండి",
+  "citeNote": "ఉదహరించడం వల్ల ఫలితం వైద్య లేదా ఆర్థిక సలహా కాదు.",
+  "cropCap": "ఈ PDFలో {total} పేజీలు ఉన్నాయి. ఒకసారి 1,000 పేజీల వరకు క్రాప్ చేయండి — 1-1000 వంటి పరిధిని రాయండి, తర్వాత మిగిలిన వాటికి మళ్లీ నడపండి.",
+  "extractCap": "మొదటి 500 పేజీలు మాత్రమే స్కాన్ అయ్యాయి — ఈ PDFలో {total} పేజీలు ఉన్నాయి. మిగిలిన చిత్రాల కోసం దీన్ని భాగాలుగా విభజించండి."
+ },
+ "mr": {
+  "citeBtn": "या साधनाचा संदर्भ द्या",
+  "lastUpdated": "शेवटचे अद्यतन: {date}",
+  "checkedOn": "{date} रोजी तपासले",
+  "staleWarn": "आकडे शेवटचे {date} रोजी तपासले — बदलले असू शकतात.",
+  "privacyFile": "रचनेतच गोपनीयता: तुमची फाइल अपलोड होत नाही. ती तुमच्या ब्राउझरमध्ये, याच डिव्हाइसवर प्रक्रिया होते — टॅब बंद करा, संपले.",
+  "privacyFileShort": "अपलोड नाही — तुमच्या डिव्हाइसवर प्रक्रिया होते.",
+  "privacyHealth": "तुमची मूल्ये ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही. हे साधन निदान करत नाही.",
+  "privacyHardware": "कॅमेरा/मायक्रोफोन याच डिव्हाइसवर राहतो. कधीही रेकॉर्ड, अपलोड किंवा साठवला जात नाही.",
+  "privacyText": "तुमचा मजकूर ब्राउझरमध्येच राहतो. काहीही कुठेही पाठवले जात नाही.",
+  "editorialNav": "आम्ही साधने कशी बनवतो आणि तपासतो",
+  "statusNav": "स्थिती आणि मदत",
+  "verifyNav": "अहवाल पडताळा",
+  "citeNote": "संदर्भ दिल्याने निकाल वैद्यकीय किंवा आर्थिक सल्ला होत नाही.",
+  "cropCap": "या PDF मध्ये {total} पाने आहेत. एकावेळी 1,000 पानांपर्यंत क्रॉप करा — 1-1000 सारखी श्रेणी लिहा, मग उरलेल्यासाठी पुन्हा चालवा.",
+  "extractCap": "फक्त पहिली 500 पाने तपासली — या PDF मध्ये {total} पाने आहेत. उरलेली चित्रे काढण्यासाठी ते भागांत विभागा."
+ },
+ "gu": {
+  "citeBtn": "આ સાધનનો ઉલ્લેખ કરો",
+  "lastUpdated": "છેલ્લું અપડેટ: {date}",
+  "checkedOn": "{date} ના રોજ ચકાસ્યું",
+  "staleWarn": "આંકડા છેલ્લે {date} ના રોજ ચકાસ્યા — બદલાઈ શકે છે.",
+  "privacyFile": "રચનામાં જ ગોપનીયતા: તમારી ફાઇલ અપલોડ થતી નથી. તે તમારા બ્રાઉઝરમાં, આ જ ઉપકરણ પર પ્રોસેસ થાય છે — ટેબ બંધ કરો એટલે પૂરું.",
+  "privacyFileShort": "અપલોડ નહીં — તમારા ઉપકરણ પર પ્રોસેસ થાય છે.",
+  "privacyHealth": "તમારા મૂલ્યો બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી. આ સાધન નિદાન કરતું નથી.",
+  "privacyHardware": "કેમેરા/માઇક્રોફોન આ જ ઉપકરણ પર રહે છે. ક્યારેય રેકોર્ડ, અપલોડ કે સંગ્રહ થતો નથી.",
+  "privacyText": "તમારું લખાણ બ્રાઉઝરમાં જ રહે છે. કંઈ ક્યાંય મોકલાતું નથી.",
+  "editorialNav": "અમે સાધનો કેવી રીતે બનાવીએ અને ચકાસીએ છીએ",
+  "statusNav": "સ્થિતિ અને સહાય",
+  "verifyNav": "અહેવાલ ચકાસો",
+  "citeNote": "ઉલ્લેખ કરવાથી પરિણામ તબીબી કે નાણાકીય સલાહ બનતું નથી.",
+  "cropCap": "આ PDFમાં {total} પાનાં છે. એક વખતમાં 1,000 પાનાં સુધી ક્રોપ કરો — 1-1000 જેવી શ્રેણી લખો, પછી બાકીના માટે ફરી ચલાવો.",
+  "extractCap": "ફક્ત પહેલાં 500 પાનાં તપાસાયાં — આ PDFમાં {total} પાનાં છે. બાકીની છબીઓ માટે તેને ભાગોમાં વહેંચો."
+ }
+};
+const TRUST_KEYS = ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyFileShort','privacyHealth','privacyHardware','privacyText','editorialNav','statusNav','verifyNav','citeNote','cropCap','extractCap'];
+for (const l of NON_EN_LANGS) {
+  if (!TRUST_STRINGS[l] || TRUST_KEYS.some(k => typeof TRUST_STRINGS[l][k] !== 'string' || !TRUST_STRINGS[l][k]))
+    throw new Error('Trust core: missing string for ' + l);
+}
 const UI_EN_INJECT = "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.'," +
   "toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',"
   + "shareBlocked:'That app could not open here — the link is copied, paste it in the app.',copyManual:'Automatic copy is blocked here — the text is selected, long-press and tap Copy.',"
@@ -441,6 +874,7 @@ const stageA = (() => {
     const [tLoading, tFailed, tRetry] = TOOL_LOAD_STRINGS[l];
     const [sBlocked, cManual] = SHARE_PRINT_STRINGS[l];
     const skipLbl = SKIP_STRINGS[l];
+    const trustAssign = TRUST_KEYS.map(k => 'o.' + k + '=' + JSON.stringify(TRUST_STRINGS[l][k]) + ';').join('');
     langFiles[l] =
       '/* ToolForgeHub language file: ' + l + ' — generated by build.mjs (Stage A,\n' +
       '   13 Dec 2026) from the artifact source. Loaded only when this language\n' +
@@ -450,7 +884,7 @@ const stageA = (() => {
       ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) +
       ';o.toolLoading=' + JSON.stringify(tLoading) + ';o.toolLoadFailed=' + JSON.stringify(tFailed) +
       ';o.toolRetry=' + JSON.stringify(tRetry) + ';o.shareBlocked=' + JSON.stringify(sBlocked) +
-      ';o.copyManual=' + JSON.stringify(cManual) + ';o.skipToMain=' + JSON.stringify(skipLbl) + ';return o;};}\n' +
+      ';o.copyManual=' + JSON.stringify(cManual) + ';o.skipToMain=' + JSON.stringify(skipLbl) + ';' + trustAssign + 'return o;};}\n' +
       'if(window.__tfhMaterialiseLang)window.__tfhMaterialiseLang(' + JSON.stringify(l) + ');\n' +
       'window.__TFH_LANG_FILE=' + JSON.stringify(l) + ';\n';
     acorn.parse(langFiles[l], { ecmaVersion: 2022 }); // must parse standalone
@@ -461,7 +895,7 @@ const stageA = (() => {
   const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
   const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={', UI_EN_INJECT);
   const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
-    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;delete ui.citeBtn;delete ui.lastUpdated;delete ui.checkedOn;delete ui.staleWarn;delete ui.privacyFile;delete ui.privacyFileShort;delete ui.privacyHealth;delete ui.privacyHardware;delete ui.privacyText;delete ui.editorialNav;delete ui.statusNav;delete ui.verifyNav;delete ui.citeNote;delete ui.cropCap;delete ui.extractCap;' +
     'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
   const counts = (json) => {
     const o = JSON.parse(json);
@@ -715,8 +1149,8 @@ try{var __q=new URLSearchParams(location.search).get('q');if(__q){var __s=$('sea
 if (!js.includes("$('search').addEventListener('input',applyFilters);")) throw new Error('search listener not found — source changed');
 js = js.replace("$('search').addEventListener('input',applyFilters);",
   "$('search').addEventListener('input',applyFilters);" + qPatch);
-const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report','categories'].indexOf(seg)>=0)return seg;if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))return seg;return '';}catch(e){return '';}}
-window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report','categories'].indexOf(seg)>=0)depth=1;else if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth?'../':'')+slug+'/';};
+const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');if(/\\/blog\\/?$/.test(p))return 'blog';var bm=p.match(/\\/blog\\/([a-z0-9-]+)\\/?$/);if(bm)return 'blog/'+bm[1];if(/\\/insights\\/?$/.test(p))return 'insights';var im=p.match(/\\/insights\\/([a-z0-9-]+)\\/?$/);if(im)return 'insights/'+im[1];var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report','categories','blog','insights'].indexOf(seg)>=0)return seg;if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))return seg;return '';}catch(e){return '';}}
+window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=(window.__PAGE_SLUG.indexOf('blog/')===0||window.__PAGE_SLUG.indexOf('insights/')===0)?2:1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report','categories','blog','insights'].indexOf(seg)>=0)depth=1;else if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth===2?'../../':depth?'../':'')+slug+'/';};
 `;
 if (!js.includes("var h=location.hash.replace(/^#\\//,'');")) throw new Error('route() signature not found — source changed');
 js = js.replace(
@@ -881,7 +1315,7 @@ function transformPage(html, opts) {
   if (opts.pageSlug !== 'categories') out = out.replace('<h1 id="catsTitle">Browse categories</h1>', '<p id="catsTitle" class="infoH1">Browse categories</p>');
   const HUB_SLUGS = CAT_HUBS_S.map(h => h.slug);
   if (!HUB_SLUGS.includes(opts.pageSlug)) out = out.replace('<h1 id="hubTitle"></h1>', '<p id="hubTitle"></p>');
-  const isToolPage = opts.pageSlug !== null && !INFO_H1[opts.pageSlug] && opts.pageSlug !== 'categories' && !HUB_SLUGS.includes(opts.pageSlug);
+  const isToolPage = opts.pageSlug !== null && !INFO_H1[opts.pageSlug] && opts.pageSlug !== 'categories' && opts.pageSlug !== 'blog' && !String(opts.pageSlug).startsWith('blog/') && opts.pageSlug !== 'insights' && !String(opts.pageSlug).startsWith('insights/') && !HUB_SLUGS.includes(opts.pageSlug);
   if (!isToolPage) {
     out = out.replace('<h1 id="tTitle"></h1>', '<p id="tTitle"></p>');
   }
@@ -889,6 +1323,10 @@ function transformPage(html, opts) {
   // skip link; point it at THIS page's visible view (route() re-points
   // it at runtime in the SPA) and make that view a focus target.
   const skipView = opts.pageSlug === null ? 'view-home'
+    : opts.pageSlug === 'blog' ? 'view-blog'
+    : String(opts.pageSlug).startsWith('blog/') ? 'view-blog-post'
+    : opts.pageSlug === 'insights' ? 'view-insights'
+    : String(opts.pageSlug).startsWith('insights/') ? 'view-insights-post'
     : opts.pageSlug === 'categories' ? 'view-categories'
     : HUB_SLUGS.includes(opts.pageSlug) ? 'view-category'
     : INFO_H1[opts.pageSlug] ? 'view-' + opts.pageSlug
@@ -1028,7 +1466,7 @@ const pages = []; // {path, file}
     html = html.replace(re, label + ' (' + n + ')');
   }
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
-  pages.push({ path: '/', file: 'index.html' });
+  pages.push({ path: '/', file: 'index.html', lastmod: REGISTRY.map(x => x.updated).filter(Boolean).sort().pop() });
 }
 
 // ---------- tool pages ----------
@@ -1047,14 +1485,31 @@ for (const t of REGISTRY) {
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'WebPage', name: t.title,
     description: meta, inLanguage: 'en',
+    ...(t.updated ? { dateModified: t.updated } : {}),
     mainEntity: faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })),
   });
   const prefill = (out) => {
+    // Trust core static prefill (19 Dec 2026): privacy line + honest
+    // dates visible before/without JS; app.js re-renders localised.
+    const privKey = !t.noFile ? 'privacyFile'
+      : (t.cat === 'medical-tests' || t.cat === 'health-fitness') ? 'privacyHealth'
+      : t.cat === 'hardware-tests' ? (/(webcam|camera|microphone)/.test(t.id) ? 'privacyHardware' : 'privacyFileShort')
+      : (t.cat === 'text-tools' || t.cat === 'ai-world' || t.cat === 'digital-money-crypto' || t.cat === 'internet-network') ? 'privacyText' : 'privacyFileShort';
+    out = out.replace('<p class="privacyLine" id="privacyLine"></p>',
+      `<p class="privacyLine" id="privacyLine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>${esc(UI_EN[privKey])} <a href="../privacy/">${esc(UI_EN.navPrivacy)}</a></span></p>`);
+    const dateEn = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const dateParts = [];
+    if (t.updated) dateParts.push(`<time datetime="${t.updated}">${esc(UI_EN.lastUpdated.replace('{date}', dateEn(t.updated)))}</time>`);
+    if (t.checked) dateParts.push(`<time datetime="${t.checked}">${esc(UI_EN.checkedOn.replace('{date}', dateEn(t.checked)) + (t.checkSource ? ' (' + t.checkSource + ')' : ''))}</time>`);
+    if (dateParts.length) out = out.replace('<span id="trustDates"></span>',
+      `<span id="trustDates">${dateParts.join(' <span aria-hidden="true">·</span> ')}</span>`);
     out = out.replace('<h1 id="tTitle"></h1>', `<h1 id="tTitle">${esc(t.title)}</h1>`);
     out = out.replace('<p id="tDesc"></p>', `<p id="tDesc">${esc(t.desc)}</p>`);
     out = out.replace('<span class="slug" id="tSlugTop"></span>', `<span class="slug" id="tSlugTop">/${t.slug}</span>`);
     const hub = CAT_HUBS_S.find(h => h.subs.includes(t.cat));
-    if (hub) out = out.replace('<span id="tCatCrumb"></span>', `<span id="tCatCrumb"><a href="../${hub.slug}/">${esc(UI_EN[hub.nameKey])}</a> · ${esc(UI_EN[CAT_LABEL_S[t.cat]])}</span>`);
+    const umb = ['ai-world','digital-money-crypto','internet-network'].includes(t.cat)
+      ? `<a href="../digital-and-ai-world-tools-online/">${esc(UI_EN.hubDigitalAiWorld)}</a> · ` : '';
+    if (hub) out = out.replace('<span id="tCatCrumb"></span>', `<span id="tCatCrumb">${umb}<a href="../${hub.slug}/">${esc(UI_EN[hub.nameKey])}</a> · ${esc(UI_EN[CAT_LABEL_S[t.cat]])}</span>`);
     out = out.replace('<code id="tKeyword"></code>', `<code id="tKeyword">${esc(t.keyword)}</code>`);
     out = out.replace('<code id="tSlug"></code>', `<code id="tSlug">/${t.slug}</code>`);
     out = out.replace('<span class="badge" id="tBadge"></span>',
@@ -1076,7 +1531,7 @@ for (const t of REGISTRY) {
   });
   fs.mkdirSync(path.join(OUT, t.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, t.slug, 'index.html'), html);
-  pages.push({ path: `/${t.slug}/`, file: `${t.slug}/index.html` });
+  pages.push({ path: `/${t.slug}/`, file: `${t.slug}/index.html`, lastmod: t.updated });
 }
 
 
@@ -1123,7 +1578,7 @@ for (const hub of CAT_HUBS_S) {
   });
   fs.mkdirSync(path.join(OUT, hub.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, hub.slug, 'index.html'), html);
-  pages.push({ path: `/${hub.slug}/`, file: `${hub.slug}/index.html` });
+  pages.push({ path: `/${hub.slug}/`, file: `${hub.slug}/index.html`, lastmod: tools.map(x => x.updated).filter(Boolean).sort().pop() });
 }
 {
   const meta = 'Browse ToolForgeHub categories: free PDF, image, finance, health, hardware, medical, text and math tools online — no signup, files stay on your device.';
@@ -1137,15 +1592,163 @@ for (const hub of CAT_HUBS_S) {
   });
   fs.mkdirSync(path.join(OUT, 'categories'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'categories', 'index.html'), html);
-  pages.push({ path: '/categories/', file: 'categories/index.html' });
+  pages.push({ path: '/categories/', file: 'categories/index.html', lastmod: REGISTRY.map(x => x.updated).filter(Boolean).sort().pop() });
+}
+
+
+// ---------- blog hub + guides (19 Dec 2026) ----------
+// Static English prefill mirrors renderBlog()/renderBlogPost() in the
+// source so the pages are crawlable without JS; app.js re-renders in the
+// visitor's language (guide text lives in UI_EN + UI_T20 packs).
+const BLOG_POSTS_S = evalDeclarator('BLOG_POSTS');
+const blogDateEn = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const blogMetaHtmlS = (p) => `<div class="blogMeta"><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>`;
+{
+  const meta = 'Practical guides tied to free online tools: fix file-size limits, upload errors and everyday document problems — no signup, files stay on your device.';
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Blog', name: UI_EN.blogTitle, description: meta, inLanguage: 'en',
+    blogPost: BLOG_POSTS_S.map(p => ({ '@type': 'BlogPosting', headline: UI_EN[p.titleKey], description: UI_EN[p.dekKey],
+      datePublished: p.date, dateModified: p.date, url: BASE + '/blog/' + p.slug + '/',
+      author: { '@type': 'Organization', name: 'ToolForgeHub' } })),
+  });
+  const prefill = (out) => out.replace('<div id="blogHub"></div>',
+    `<div id="blogHub"><div class="blogHero"><span class="blogEyebrow">${esc(UI_EN.navBlog)}</span><h1 id="blogTitle">${esc(UI_EN.blogTitle)}</h1><p>${esc(UI_EN.blogDek)}</p></div>` +
+    `<div class="blogGrid">${BLOG_POSTS_S.map(p =>
+      `<a class="blogCard" href="../blog/${p.slug}/"><span class="blogCat">${esc(UI_EN[p.catKey])}</span><h2>${esc(UI_EN[p.titleKey])}</h2><p>${esc(UI_EN[p.dekKey])}</p>${blogMetaHtmlS(p)}<p style="margin:14px 0 0"><span class="blogRead">${esc(UI_EN.blogReadGuide)} →</span></p></a>`).join('')}</div>` +
+    `<div class="blogEditorial">${esc(UI_EN.blogEditorial)}</div></div>`);
+  const html = transformPage(src, {
+    rel: '../', title: `${UI_EN.blogTitle} — ToolForgeHub`, meta,
+    canonicalPath: '/blog/', jsonLd, pageSlug: 'blog', prefill,
+  });
+  fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'blog', 'index.html'), html);
+  pages.push({ path: '/blog/', file: 'blog/index.html', lastmod: BLOG_POSTS_S.map(p => p.date).sort().pop() });
+}
+for (const p of BLOG_POSTS_S) {
+  const meta = 'Compress a PDF for a job application: find the portal limit, shrink an exported CV below 200KB, handle scans honestly, and check readability first.';
+  const faqs = [1, 2, 3, 4].map(n => [UI_EN['g1Faq' + n + 'Q'], UI_EN['g1Faq' + n + 'A']]);
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BlogPosting', headline: UI_EN[p.titleKey], description: meta, inLanguage: 'en',
+        datePublished: p.date, dateModified: p.date, mainEntityOfPage: BASE + '/blog/' + p.slug + '/',
+        author: { '@type': 'Organization', name: 'ToolForgeHub' },
+        publisher: { '@type': 'Organization', name: 'ToolForgeHub' } },
+      { '@type': 'FAQPage', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) },
+    ],
+  });
+  const rows = [
+    ['100 KB', '~90 KB', 'compress-pdf-below-100kb-for-email', 'g1Row1'],
+    ['200 KB', '~180 KB', 'compress-pdf-to-200kb-for-job-application', 'g1Row2'],
+    ['1 MB', '~900 KB', 'compress-pdf-to-1mb-online-free', 'g1Row3'],
+  ];
+  const table = `<div class="blogTableWrap"><table class="blogTable"><thead><tr><th>${esc(UI_EN.g1ColLimit)}</th><th>${esc(UI_EN.g1ColAim)}</th><th>${esc(UI_EN.g1ColTool)}</th></tr></thead><tbody>` +
+    rows.map(r => { const t = REGISTRY.find(x => x.slug === r[2]);
+      return `<tr><td><b>${r[0]}</b><br/><span style="color:var(--muted)">${esc(UI_EN[r[3]])}</span></td><td><b>${r[1]}</b></td><td><a href="../../${r[2]}/">${esc(t.title)}</a></td></tr>`; }).join('') +
+    `</tbody></table></div>`;
+  const steps = [1, 2, 3, 4, 5].map(n => `<h3>${esc(UI_EN['g1S' + n + 'H'])}</h3><p>${esc(UI_EN['g1S' + n])}</p>`).join('');
+  const toolCards = p.tools.map(slug => REGISTRY.find(x => x.slug === slug)).filter(Boolean)
+    .map(t => cardStatic('../../', t)).join('');
+  const article = `<article class="blogArticle">` +
+    `<p class="crumb"><a href="../../blog/">${esc(UI_EN.blogBack)}</a></p>` +
+    `<span class="blogEyebrow">${esc(UI_EN[p.catKey])}</span>` +
+    `<h1 id="blogPostTitle">${esc(UI_EN[p.titleKey])}</h1>` +
+    `<p class="blogDek">${esc(UI_EN[p.dekKey])}</p>` +
+    `<div class="blogByline"><b>${esc(UI_EN.blogByline)}</b><span aria-hidden="true">·</span><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>` +
+    `<div class="blogQuick"><h2>${esc(UI_EN.g1QuickH)}</h2><p>${esc(UI_EN.g1Quick)}</p></div>` +
+    `<h2>${esc(UI_EN.g1WhyH)}</h2><p>${esc(UI_EN.g1Why)}</p>` +
+    `<h2>${esc(UI_EN.g1TableH)}</h2>${table}` +
+    `<h2>${esc(UI_EN.g1StepsH)}</h2>${steps}` +
+    `<div class="blogWarn"><h2>⚠ ${esc(UI_EN.g1WarnH)}</h2><p>${esc(UI_EN.g1Warn)}</p></div>` +
+    `<h2>${esc(UI_EN.g1StillH)}</h2><p>${esc(UI_EN.g1Still)}</p>` +
+    `<h2>${esc(UI_EN.blogToolsH)}</h2><div class="grid">${toolCards}</div>` +
+    `<h2>${esc(UI_EN.blogFaqH)}</h2><div class="blogFaq">${faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>` +
+    `<h2>${esc(UI_EN.blogSourcesH)}</h2><ul class="blogSources"><li><a href="https://support.google.com/mail/answer/6584" rel="noopener" target="_blank">${esc(UI_EN.g1Src1)}</a></li><li>${esc(UI_EN.g1Src2)}</li></ul>` +
+    `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.blogEditorial)}</div></article>`;
+  const prefill = (out) => out.replace('<div id="blogPost"></div>', `<div id="blogPost">${article}</div>`);
+  const html = transformPage(src, {
+    rel: '../../', title: `${UI_EN[p.titleKey]} — ToolForgeHub`, meta,
+    canonicalPath: `/blog/${p.slug}/`, jsonLd, pageSlug: `blog/${p.slug}`, prefill,
+  });
+  fs.mkdirSync(path.join(OUT, 'blog', p.slug), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'blog', p.slug, 'index.html'), html);
+  pages.push({ path: `/blog/${p.slug}/`, file: `blog/${p.slug}/index.html`, lastmod: p.date });
+}
+
+
+// ---------- Miroriva Insights (19 Dec 2026, Zain: no filter, blogger look) ----------
+// Magazine hub + articles; static English prefill mirrors renderInsights()/
+// renderInsightsPost() so pages crawl without JS; app.js re-renders UI in
+// the visitor's language (article bodies English first, honest note shown).
+const INSIGHTS_POSTS_S = evalDeclarator('INSIGHTS_POSTS');
+const insCatEn = (c) => UI_EN[c === 'AI' ? 'insCatAI' : c === 'Blockchain' ? 'insCatChain' : c === 'Future' ? 'insCatFuture' : 'insCatTech'];
+const insArtEn = (c) => c === 'AI' ? 'insArtAI' : c === 'Blockchain' ? 'insArtChain' : c === 'Future' ? 'insArtFuture' : 'insArtTech';
+const insGlyphEn = (c) => c === 'AI' ? 'AI' : c === 'Blockchain' ? '₿' : c === 'Future' ? '◎' : '⌘';
+const insMetaEn = (p) => `<div class="insMeta"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>`;
+const insArtHtmlEn = (p) => `<div class="insArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>`;
+{
+  const meta = 'Miroriva Insights: clear original articles on tech, AI, blockchain and the future, tied to free tools. No copied news, no price predictions.';
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Blog', name: UI_EN.insTitle, description: meta, inLanguage: 'en',
+    blogPost: INSIGHTS_POSTS_S.map(p => ({ '@type': 'BlogPosting', headline: p.title, description: p.dek,
+      datePublished: p.date, dateModified: p.date, url: BASE + '/insights/' + p.slug + '/',
+      author: { '@type': 'Organization', name: 'Miroriva Editorial' } })),
+  });
+  const f = INSIGHTS_POSTS_S[0];
+  const prefill = (out) => out.replace('<div id="insightsHub"></div>',
+    `<div id="insightsHub"><div class="insMast"><span class="insKicker">${esc(UI_EN.navInsights)}</span><h1 id="insTitle">${esc(UI_EN.insTitle)}</h1><p>${esc(UI_EN.insDek)}</p>` +
+    `<a class="insFeat" href="../insights/${f.slug}/">${insArtHtmlEn(f)}<div class="insFeatBody"><span class="insCat">${esc(UI_EN.insFeatured)} · ${esc(insCatEn(f.category))}</span><h2>${esc(f.title)}</h2><p>${esc(f.dek)}</p>${insMetaEn(f)}<p style="margin:16px 0 0"><span class="blogRead">${esc(UI_EN.insRead)} →</span></p></div></a>` +
+    `<h2 class="insLatestH">${esc(UI_EN.insLatest)}</h2><div class="insGrid">${INSIGHTS_POSTS_S.slice(1).map(p =>
+      `<a class="insCard" href="../insights/${p.slug}/">${insArtHtmlEn(p)}<div class="insCardBody"><span class="insCat">${esc(insCatEn(p.category))}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p>${insMetaEn(p)}<p style="margin:14px 0 0;flex:none"><span class="blogRead">${esc(UI_EN.insRead)} →</span></p></div></a>`).join('')}</div>` +
+    `<div class="blogEditorial">${esc(UI_EN.insEditorial)}</div></div>`);
+  const html = transformPage(src, {
+    rel: '../', title: `${UI_EN.insTitle} — Tech, AI, Blockchain & Future`, meta,
+    canonicalPath: '/insights/', jsonLd, pageSlug: 'insights', prefill,
+  });
+  fs.mkdirSync(path.join(OUT, 'insights'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'insights', 'index.html'), html);
+  pages.push({ path: '/insights/', file: 'insights/index.html', lastmod: INSIGHTS_POSTS_S.map(p => p.date).sort().pop() });
+}
+for (const p of INSIGHTS_POSTS_S) {
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.dek,
+    inLanguage: 'en', datePublished: p.date, dateModified: p.date,
+    mainEntityOfPage: BASE + '/insights/' + p.slug + '/',
+    author: { '@type': 'Organization', name: 'Miroriva Editorial' },
+    publisher: { '@type': 'Organization', name: 'ToolForgeHub' },
+  });
+  const toolCards = p.tools.map(slug => REGISTRY.find(x => x.slug === slug)).filter(Boolean)
+    .map(t => cardStatic('../../', t)).join('');
+  const more = INSIGHTS_POSTS_S.filter(x => x.slug !== p.slug).map(x =>
+    `<a class="insCard" href="../../insights/${x.slug}/">${insArtHtmlEn(x)}<div class="insCardBody"><span class="insCat">${esc(insCatEn(x.category))}</span><h3>${esc(x.title)}</h3><p>${esc(x.dek)}</p>${insMetaEn(x)}</div></a>`).join('');
+  const article = `<article class="insArticle">` +
+    `<p class="crumb"><a href="../../insights/">${esc(UI_EN.insBack)}</a></p>` +
+    `<span class="blogEyebrow">${esc(insCatEn(p.category))}</span>` +
+    `<h1 id="insPostTitle">${esc(p.title)}</h1>` +
+    `<p class="blogDek">${esc(p.dek)}</p>` +
+    `<div class="blogByline"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>` +
+    `<div class="insArt insHeroArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>` +
+    p.sections.map(sec => `<h2>${esc(sec.h)}</h2><p>${esc(sec.p)}</p>`).join('') +
+    `<div class="insTake"><h2>${esc(UI_EN.insTakeaway)}</h2><p>${esc(p.takeaway)}</p></div>` +
+    `<h2>${esc(UI_EN.insRelatedTools)}</h2><div class="grid">${toolCards}</div>` +
+    `<h2>${esc(UI_EN.insSources)}</h2><ul class="blogSources">${p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}</a></li>`).join('')}</ul>` +
+    `<h2>${esc(UI_EN.insMore)}</h2><div class="insGrid">${more}</div>` +
+    `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.insEditorial)}</div></article>`;
+  const prefill = (out) => out.replace('<div id="insightsPost"></div>', `<div id="insightsPost">${article}</div>`);
+  const html = transformPage(src, {
+    rel: '../../', title: `${p.title} — ${UI_EN.insTitle}`, meta: p.dek.slice(0, 155),
+    canonicalPath: `/insights/${p.slug}/`, jsonLd, pageSlug: `insights/${p.slug}`, prefill,
+  });
+  fs.mkdirSync(path.join(OUT, 'insights', p.slug), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'insights', p.slug, 'index.html'), html);
+  pages.push({ path: `/insights/${p.slug}/`, file: `insights/${p.slug}/index.html`, lastmod: p.date });
 }
 
 // ---------- info pages ----------
 const INFO = [
-  { slug: 'about', title: 'About — ToolForgeHub', meta: 'About ToolForgeHub — free PDF and image tools that run in your browser. No signup, no upload, files stay on your device.' },
+  { slug: 'about', lastmod: '2026-12-19', title: 'About — ToolForgeHub', meta: 'About ToolForgeHub — free PDF and image tools that run in your browser. No signup, no upload, files stay on your device.' },
   { slug: 'contact', title: 'Contact — ToolForgeHub', meta: 'Contact ToolForgeHub — a question, a tool that failed, or a tool you wish existed? Email us; your files stay on your device.' },
-  { slug: 'privacy', title: 'Privacy Policy — ToolForgeHub', meta: 'ToolForgeHub Privacy Policy — your files are processed in your browser and never uploaded. No accounts, no signup, no tracking.' },
-  { slug: 'terms', title: 'Terms of Service — ToolForgeHub', meta: 'ToolForgeHub Terms of Service — free tools provided as-is, files processed on your device, use only files you have the right to use.' },
+  { slug: 'privacy', lastmod: '2026-12-11', title: 'Privacy Policy — ToolForgeHub', meta: 'ToolForgeHub Privacy Policy — your files are processed in your browser and never uploaded. No accounts, no signup, no tracking.' },
+  { slug: 'terms', lastmod: '2026-11-29', title: 'Terms of Service — ToolForgeHub', meta: 'ToolForgeHub Terms of Service — free tools provided as-is, files processed on your device, use only files you have the right to use.' },
   { slug: 'verify-report', title: 'Verify this report — ToolForgeHub', meta: 'Verify a ToolForgeHub report: scan the QR code, paste the report text, and check the checksum on your device. Nothing is uploaded.' },
   { slug: 'disclaimer', title: 'Disclaimer — ToolForgeHub', meta: 'ToolForgeHub Disclaimer — results are provided as-is, calculator results are estimates, not financial, legal or medical advice.' },
 ];
@@ -1157,7 +1760,7 @@ for (const info of INFO) {
   });
   fs.mkdirSync(path.join(OUT, info.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, info.slug, 'index.html'), html);
-  pages.push({ path: `/${info.slug}/`, file: `${info.slug}/index.html` });
+  pages.push({ path: `/${info.slug}/`, file: `${info.slug}/index.html`, lastmod: info.lastmod });
 }
 
 // ---------- 404 page (2 Dec 2026) ----------
@@ -1218,11 +1821,27 @@ ${absolutize(footerHtml)}
 }
 
 // ---------- sitemap + robots ----------
+// Honest lastmod (19 Dec 2026, trust core): only a real per-page date
+// (registry updated / guide date / info-page date) is emitted; pages
+// without a known genuine-change date omit <lastmod> entirely instead
+// of stamping every URL with the build date.
+for (const p of pages) {
+  if (p.lastmod !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(p.lastmod) || p.lastmod > TODAY))
+    throw new Error('sitemap lastmod must be a real past ISO date for ' + p.path + ', got ' + p.lastmod);
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  pages.map(p => `  <url><loc>${esc(BASE + p.path)}</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n') +
+  pages.map(p => `  <url><loc>${esc(BASE + p.path)}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ''}<changefreq>weekly</changefreq><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n') +
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
+
+// ---------- Cloudflare Workers static-assets deploy files ----------
+// Canonical copies live in domain-day/; copied into output root every build
+// so the GitHub repo root deploys as-is on Cloudflare (assets.directory ".").
+// GitHub Pages ignores _headers/_redirects/wrangler.jsonc/.assetsignore.
+for (const f of ['wrangler.jsonc', '_headers', '_redirects', '.assetsignore']) {
+  fs.copyFileSync(path.join(__dirname, 'domain-day', f), path.join(OUT, f));
+}
 
 console.log(JSON.stringify({
   tools: REGISTRY.length, pages: pages.length,

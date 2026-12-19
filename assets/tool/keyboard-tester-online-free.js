@@ -92,7 +92,7 @@ press:function(code,key,location,typed){
     if(!typed){st.held[code]=1;st.heldSince[code]=now;delete st['stuck_'+code]}
     var heldN=Object.keys(st.held).length;
     if(heldN>st.most)st.most=heldN;
-    st.recent.unshift(name);st.recent=st.recent.slice(0,12);
+    st.recent.unshift('✓ '+name);st.recent=st.recent.slice(0,12);
     var last=$('kbFreeLast');if(last)last.textContent=name;
     var meta=$('kbFreeMeta');
     if(meta){
@@ -118,7 +118,7 @@ run:function(files,U){
       tfhHwAlert('kbFreeAlert','warn',L[20],L[21]);
       U.fail(L[21]);return;
     }
-    var keys=Object.keys(st.counts).map(function(c){return st.names[c]+' ×'+st.counts[c]});
+    var keys=Object.keys(st.counts).map(function(c){return '✓ '+st.names[c]+' ×'+st.counts[c]});
     var lines=[L[25],L[26].replace('{n}',Object.keys(st.counts).length),
       L[27].replace('{n}',st.total),L[28].replace('{n}',st.most),
       L[29].replace('{n}',st.chatter),L[30].replace('{keys}',keys.join(', '))];

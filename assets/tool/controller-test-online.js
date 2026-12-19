@@ -6,7 +6,7 @@ TOOL_MODULES["controller-test-online"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['controller-test-online']:null;return (h&&h.strings)||this.i18n.en},
   state:null,_timer:null,
 NAMES:['A','B','X','Y','LB','RB','LT','RT','Back','Start','L3','R3','D-Up','D-Down','D-Left','D-Right','Home'],
-fresh:function(){return {index:null,pressed:{},axesSeen:{},name:'',mapping:'',totalButtons:0,totalAxes:0,drift:false,restSince:0,prevAxes:null,wasConnected:false}},
+fresh:function(){return {index:null,pressed:{},axesSeen:{},name:'',mapping:'',totalButtons:0,totalAxes:0,drift:false,restSince:0,prevAxes:null,wasConnected:false,lastBtn:-1}},
 st:function(){if(!this.state)this.state=this.fresh();return this.state},
 controls:function(){
     var L=this.L();this.st();
@@ -102,13 +102,16 @@ poll:function(){
     var anyPressed=false;
     for(var i=0;i<gp.buttons.length&&i<this.NAMES.length;i++){
       var b=gp.buttons[i];
-      if(b.pressed||b.value>0.15){st.pressed[i]=true;anyPressed=true}
+      if(b.pressed||b.value>0.15){st.pressed[i]=true;anyPressed=true;st.lastBtn=i}
       var el=$('ct-b-'+i);
       if(el){
         var live=b.pressed||b.value>0.15;
         el.style.background=live?'#177245':(st.pressed[i]?'#bfe3cf':'var(--surface2,var(--surface))');
         el.style.color=live?'#fff':'var(--ink)';
         el.style.borderColor=st.pressed[i]?'#177245':'var(--line)';
+        el.style.outline=(st.lastBtn===i)?'4px solid #7c3aed':'';
+        el.style.outlineOffset='1px';
+        el.textContent=this.NAMES[i]+(st.pressed[i]?' ✓':'');
       }
     }
     var axes=gp.axes||[];
@@ -147,7 +150,7 @@ paintCounts:function(){
 paintButtons:function(){
     for(var i=0;i<this.NAMES.length;i++){
       var el=$('ct-b-'+i);
-      if(el){el.style.background='var(--surface2,var(--surface))';el.style.color='var(--ink)';el.style.borderColor='var(--line)'}
+      if(el){el.style.background='var(--surface2,var(--surface))';el.style.color='var(--ink)';el.style.borderColor='var(--line)';el.style.outline='';el.textContent=this.NAMES[i]}
     }
     this.paintCounts();
   },

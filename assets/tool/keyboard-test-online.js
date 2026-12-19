@@ -10,7 +10,38 @@ TOOL_MODULES["keyboard-test-online"]={
     [['ShiftLeft','Shift',2.2],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyV','V'],['KeyB','B'],['KeyN','N'],['KeyM','M'],['Comma',','],['Period','.'],['Slash','/'],['ShiftRight','Shift',2.6]],
     [['ControlLeft','Ctrl',1.4],['MetaLeft','Win ⌘',1.4],['AltLeft','Alt',1.4],['Space','Space',6],['AltRight','Alt',1.4],['MetaRight','Win ⌘',1.4],['ContextMenu','Menu',1.4],['ControlRight','Ctrl',1.4]]
   ],
-  nav:[['Insert','Ins'],['Home','Home'],['PageUp','PgUp'],['Delete','Del'],['End','End'],['PageDown','PgDn'],['',''],['ArrowUp','↑'],['',''],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']],
+  nav:[['Insert','Ins'],['Home','Home'],['PageUp','PgUp'],['Delete','Del'],['End','End'],['PageDown','PgDn'],['',''],['',''],['',''],['',''],['ArrowUp','↑'],['',''],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']],
+  numpad:[['NumLock','Num'],['NumpadDivide','/'],['NumpadMultiply','*'],['NumpadSubtract','−'],['Numpad7','7'],['Numpad8','8'],['Numpad9','9'],['NumpadAdd','+'],['Numpad4','4'],['Numpad5','5'],['Numpad6','6'],['Numpad1','1'],['Numpad2','2'],['Numpad3','3'],['NumpadEnter','Enter'],['Numpad0','0'],['NumpadDecimal','.']],
+  /* 19 Dec 2026 Zain clarity fix strings. Order: 0 not tested yet,
+     1 not working, 2 tap=hand, 3 tap=not working, 4 marked {k},
+     5 unmarked {k}, 6 working, 7 reset board. */
+  x:{
+  en:['Not tested yet','Not working','Tap = checked by hand','Tap = mark not working ✗','{k} marked not working ✗ — press it on the real keyboard and it turns green ✓ if it responds.','Not-working mark removed from {k}.','Working','Reset board'],
+  es:['Sin probar','No funciona','Tocar = revisada a mano','Tocar = marcar no funciona ✗','{k} marcada no funciona ✗ — púlsala en el teclado real y se pondrá verde ✓ si responde.','Marca de no funciona quitada de {k}.','Funciona','Reiniciar tablero'],
+  hi:['अभी टेस्ट नहीं','काम नहीं कर रही','टैप = हाथ से जांची','टैप = काम नहीं कर रही ✗','{k} काम नहीं कर रही ✗ — असली कीबोर्ड पर दबाएं, जवाब दे तो हरी ✓ होगी।','{k} से काम-नहीं का निशान हटा।','काम कर रही है','बोर्ड रीसेट'],
+  zh:['尚未测试','不工作','点按 = 手动检查','点按 = 标记不工作 ✗','{k} 已标记不工作 ✗——在实体键盘上按它，若有反应会变绿 ✓。','已移除 {k} 的不工作标记。','正常工作','重置键盘图'],
+  ar:['لم يُختبر بعد','لا يعمل','اللمس = فُحص باليد','اللمس = علامة لا يعمل ✗','عُلّم {k} لا يعمل ✗ — اضغطه على اللوحة الحقيقية وسيخضرّ ✓ إن استجاب.','أُزيلت علامة لا يعمل عن {k}.','يعمل','إعادة تعيين اللوحة'],
+  pt:['Por testar','Não funciona','Tocar = verificada à mão','Tocar = marcar não funciona ✗','{k} marcada não funciona ✗ — prima-a no teclado real e fica verde ✓ se responder.','Marca de não funciona removida de {k}.','Funciona','Repor quadro'],
+  bn:['এখনও পরীক্ষা হয়নি','কাজ করছে না','ট্যাপ = হাতে পরীক্ষিত','ট্যাপ = কাজ করছে না ✗','{k} কাজ করছে না ✗ — আসল কীবোর্ডে চাপুন, সাড়া দিলে সবুজ ✓ হবে।','{k} থেকে কাজ-না-করার চিহ্ন সরেছে।','কাজ করছে','বোর্ড রিসেট'],
+  ru:['Ещё не проверена','Не работает','Нажатие = проверена вручную','Нажатие = отметить не работает ✗','{k} отмечена не работает ✗ — нажмите её на настоящей клавиатуре, и она станет зелёной ✓, если отвечает.','Отметка «не работает» снята с {k}.','Работает','Сбросить схему'],
+  ja:['未テスト','動作しない','タップ = 手で確認','タップ = 動作しない ✗','{k} を動作しない ✗ と記録——実キーボードで押して反応すれば緑 ✓ になります。','{k} の動作しない記録を消しました。','動作中','ボードをリセット'],
+  de:['Noch nicht getestet','Funktioniert nicht','Tippen = von Hand geprüft','Tippen = funktioniert nicht ✗','{k} als funktioniert nicht ✗ markiert — drücken Sie sie auf der echten Tastatur, sie wird grün ✓, wenn sie reagiert.','Markierung bei {k} entfernt.','Funktioniert','Abbildung zurücksetzen'],
+  fr:['Pas encore testée','Ne marche pas','Toucher = vérifiée à la main','Toucher = marquer ne marche pas ✗','{k} marquée ne marche pas ✗ — appuyez-la sur le vrai clavier, elle devient verte ✓ si elle répond.','Marque retirée de {k}.','Marche','Réinitialiser le schéma'],
+  ur:['ابھی ٹیسٹ نہیں','کام نہیں کر رہی','ٹیپ = ہاتھ سے جانچی','ٹیپ = کام نہیں کر رہی ✗','{k} کام نہیں کر رہی ✗ — اصل کی بورڈ پر دبائیں، جواب دے تو سبز ✓ ہوگی۔','{k} سے کام نہ کرنے کا نشان ہٹا۔','کام کر رہی ہے','بورڈ ری سیٹ'],
+  id:['Belum diuji','Tidak berfungsi','Ketuk = diperiksa manual','Ketuk = tandai tidak berfungsi ✗','{k} ditandai tidak berfungsi ✗ — tekan di keyboard asli, jadi hijau ✓ jika merespons.','Tanda tidak berfungsi dihapus dari {k}.','Berfungsi','Atur ulang papan'],
+  tr:['Henüz test edilmedi','Çalışmıyor','Dokun = elle kontrol','Dokun = çalışmıyor işaretle ✗','{k} çalışmıyor ✗ işaretlendi — gerçek klavyede basın, yanıt verirse yeşil ✓ olur.','{k} çalışmıyor işareti kaldırıldı.','Çalışıyor','Tahtayı sıfırla'],
+  it:['Non ancora provato','Non funziona','Tocca = controllato a mano','Tocca = segna non funziona ✗','{k} segnato non funziona ✗ — premilo sulla tastiera vera e diventa verde ✓ se risponde.','Segno rimosso da {k}.','Funziona','Azzera plancia'],
+  nl:['Nog niet getest','Werkt niet','Tik = met de hand gecontroleerd','Tik = markeer werkt niet ✗','{k} gemarkeerd werkt niet ✗ — druk hem op het echte toetsenbord, hij wordt groen ✓ als hij reageert.','Markering verwijderd van {k}.','Werkt','Bord resetten'],
+  ko:['아직 테스트 안 함','작동 안 함','누르기 = 손으로 확인','누르기 = 작동 안 함 표시 ✗','{k} 작동 안 함 ✗ 표시 — 실제 키보드에서 누르면 반응 시 녹색 ✓ 됩니다.','{k} 표시를 지웠습니다.','작동 중','보드 초기화'],
+  vi:['Chưa kiểm tra','Không hoạt động','Chạm = kiểm tra bằng tay','Chạm = đánh dấu không hoạt động ✗','{k} đã đánh dấu không hoạt động ✗ — nhấn trên bàn phím thật, sẽ xanh ✓ nếu phản hồi.','Đã xóa dấu khỏi {k}.','Hoạt động','Đặt lại bảng'],
+  th:['ยังไม่ทดสอบ','ไม่ทำงาน','แตะ = ตรวจด้วยมือ','แตะ = ทำเครื่องหมายไม่ทำงาน ✗','ทำเครื่องหมาย {k} ไม่ทำงาน ✗ — กดบนคีย์บอร์ดจริง จะเขียว ✓ หากตอบสนอง','ลบเครื่องหมายออกจาก {k} แล้ว','ทำงาน','รีเซ็ตบอร์ด'],
+  pl:['Jeszcze nie sprawdzony','Nie działa','Dotknij = sprawdzony ręcznie','Dotknij = oznacz nie działa ✗','{k} oznaczony nie działa ✗ — naciśnij go na prawdziwej klawiaturze, zrobi się zielony ✓, jeśli reaguje.','Usunięto oznaczenie z {k}.','Działa','Resetuj planszę'],
+  fa:['هنوز تست نشده','کار نمی‌کند','لمس = بررسی دستی','لمس = علامت کار نمی‌کند ✗','{k} کار نمی‌کند ✗ — روی صفحه‌کلید واقعی بزنید، اگر پاسخ دهد سبز ✓ می‌شود.','علامت از {k} برداشته شد.','کار می‌کند','بازنشانی تخته'],
+  ta:['இன்னும் சோதிக்கவில்லை','வேலை செய்யவில்லை','தட்டு = கையால் சரிபார்த்தது','தட்டு = வேலை செய்யவில்லை ✗','{k} வேலை செய்யவில்லை ✗ — உண்மை விசைப்பலகையில் அழுத்துங்கள், பதிலளித்தால் பச்சை ✓ ஆகும்.','{k} குறி நீக்கப்பட்டது.','வேலை செய்கிறது','பலகையை மீட்டமை'],
+  te:['ఇంకా పరీక్షించలేదు','పనిచేయడం లేదు','నొక్కు = చేతితో తనిఖీ','నొక్కు = పనిచేయడం లేదు ✗','{k} పనిచేయడం లేదు ✗ — నిజమైన కీబోర్డ్‌లో నొక్కండి, స్పందిస్తే ఆకుపచ్చ ✓ అవుతుంది.','{k} గుర్తు తీసివేయబడింది.','పనిచేస్తోంది','బోర్డు రీసెట్'],
+  mr:['अद्याप तपासले नाही','काम करत नाही','टॅप = हाताने तपासले','टॅप = काम करत नाही ✗','{k} काम करत नाही ✗ — खऱ्या कीबोर्डवर दाबा, प्रतिसाद दिल्यास हिरवे ✓ होईल.','{k} वरील खूण काढली.','काम करते','बोर्ड रीसेट'],
+  gu:['હજી ટેસ્ટ નથી','કામ કરતું નથી','ટૅપ = હાથે ચકાસ્યું','ટૅપ = કામ કરતું નથી ✗','{k} કામ કરતું નથી ✗ — સાચા કીબોર્ડ પર દબાવો, પ્રતિસાદ આપે તો લીલું ✓ થશે.','{k} પરથી નિશાન દૂર થયું.','કામ કરે છે','બોર્ડ રીસેટ']},
+  X:function(i){var a=this.x[CUR_LANG]||this.x.en;return a[i]!==undefined?a[i]:this.x.en[i]},
   labels:{},
   /* Mobile-mode strings in all 25 languages (11 Dec 2026). Order:
      0 notice title, 1 notice body, 2 type button, 3 tap button,
@@ -82,9 +113,10 @@ TOOL_MODULES["keyboard-test-online"]={
   },
   markTyped:function(code,label){
     var st=this.state;
-    st.typed[code]=1;delete st.manual[code];st.typedPresses++;
+    st.typed[code]=1;delete st.manual[code];if(st.failed)delete st.failed[code];st.typedPresses++;
+    var prevT=st.lastCode;st.lastCode=code;
     st.last=label+' ('+code+')';
-    this.paint(code);this.stats();
+    this.paintLast(prevT,code);this.stats();
     var lt=$('kbLastTyped');if(lt)lt.textContent=label;
     var tc=$('kbTypedCount');if(tc)tc.textContent=Object.keys(st.typed).length;
     this.msg(this.L(15).replace('{k}',label));
@@ -115,17 +147,18 @@ TOOL_MODULES["keyboard-test-online"]={
     }
   },
   state:null,
-  fresh:function(){return {tested:{},typed:{},manual:{},held:{},counts:{},last:'—',maxTogether:0,presses:0,typedPresses:0}},
-  total:function(){var n=0;this.rows.forEach(function(r){n+=r.length});this.nav.forEach(function(k){if(k[0])n++});return n},
+  fresh:function(){return {tested:{},typed:{},manual:{},failed:{},held:{},counts:{},last:'—',lastCode:'',tapMode:'hand',maxTogether:0,presses:0,typedPresses:0}},
+  total:function(){var n=0;this.rows.forEach(function(r){n+=r.length});this.nav.forEach(function(k){if(k[0])n++});n+=this.numpad.length;return n},
   controls:function(){
     var self=this;if(!this.state)this.state=this.fresh();
     if(!this.state.typed)this.state.typed={};
     this._prevType='';
-    this.rows.concat([this.nav]).forEach(function(r){r.forEach(function(k){if(k[0])self.labels[k[0]]=k[1]})});
+    this.rows.concat([this.nav,this.numpad]).forEach(function(r){r.forEach(function(k){if(k[0])self.labels[k[0]]=k[1]})});
+    if(!this.state.failed)this.state.failed={};if(!this.state.tapMode)this.state.tapMode='hand';
     setTimeout(function(){self.init()},0);
     var kbSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M5.5 9.5h.01M9 9.5h.01M12.5 9.5h.01M16 9.5h.01M19 9.5h.01M5.5 12.5h.01M19 12.5h.01M8 15.5h8"/></svg>';
     return '<input type="hidden" id="kbResetHook" oninput="TOOL_MODULES[\'keyboard-test-online\'].resetState()"/>'
-    +'<p style="margin:0;font-size:15.5px"><strong>Press keys on your real keyboard.</strong> A key turns <strong>coral orange</strong> while you hold it and <strong>green</strong> once it has been pressed and released — green means that key works. On a phone or tablet, use the mobile keyboard test below instead.</p>'
+    +'<p style="margin:0;font-size:15.5px"><strong>Press keys on your real keyboard.</strong> Every key is labelled like a real keyboard: grey = not tested yet, <strong>coral orange</strong> = held right now, <strong>green ✓</strong> = working. If a key never responds, switch tap mode below and tap it on the board to mark it <strong>red ✗ not working</strong>. On a phone or tablet, use the mobile keyboard test below instead.</p>'
     +'<div class="kbNotice" id="kbNotice" role="alertdialog" aria-labelledby="kbNoticeTitle" hidden>'
     +'<span class="kbNoticeIcon">'+kbSvg+'</span>'
     +'<div><h3 id="kbNoticeTitle">'+esc(this.L(0))+'</h3><p>'+esc(this.L(1))+'</p>'
@@ -134,25 +167,31 @@ TOOL_MODULES["keyboard-test-online"]={
     +'<button type="button" class="btn ghost" onclick="TOOL_MODULES[\'keyboard-test-online\'].dismissNotice()">'+esc(this.L(4))+'</button></div></div>'
     +'<button type="button" class="kbNoticeX" aria-label="'+esc(this.L(4))+'" onclick="TOOL_MODULES[\'keyboard-test-online\'].dismissNotice()">✕</button></div>'
     +'<div class="hwAlert" id="kbAlert"></div>'
-    +'<div class="statGrid"><div class="stat"><b id="kbCount">0 / '+this.total()+'</b><span>Keys tested</span></div><div class="stat"><b id="kbLast">—</b><span>Last key pressed</span></div><div class="stat"><b id="kbHeld">0</b><span>Held right now</span></div><div class="stat"><b id="kbMax">0</b><span>Most held together</span></div></div>'
+    +'<div class="statGrid"><div class="stat"><b id="kbCount">0 / '+this.total()+'</b><span>Keys tested</span></div><div class="stat"><b id="kbLast">—</b><span>Last key pressed</span></div><div class="stat"><b id="kbHeld">0</b><span>Held right now</span></div><div class="stat"><b id="kbMax">0</b><span>Most held together</span></div><div class="stat"><b id="kbFailed">0</b><span>✗ '+esc(this.X(1))+'</span></div></div>'
+    +'<div class="kbModeBtns" role="group" aria-label="Tap mode"><button type="button" class="sbtn" id="kbModeHand" aria-pressed="true" onclick="TOOL_MODULES[\'keyboard-test-online\'].setTapMode(\'hand\')">'+esc(this.X(2))+'</button><button type="button" class="sbtn" id="kbModeFail" aria-pressed="false" onclick="TOOL_MODULES[\'keyboard-test-online\'].setTapMode(\'fail\')">'+esc(this.X(3))+'</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'keyboard-test-online\'].resetState()">'+esc(this.X(7))+'</button></div>'
     +'<div class="kbScroll" id="kbScroll"><div class="kbWrap" id="kbBoard" onclick="TOOL_MODULES[\'keyboard-test-online\'].tap(event)"></div></div>'
     +'<p class="kbSwipe">'+esc(this.L(13))+'</p>'
-    +'<div class="kbLegend"><span><i class="kbSw kbSwHeld"></i>'+esc(this.L(9))+'</span><span><i class="kbSw kbSwPressed"></i>'+esc(this.L(10))+'</span><span><i class="kbSw kbSwTyped"></i>'+esc(this.L(11))+'</span><span><i class="kbSw kbSwTapped"></i>'+esc(this.L(12))+'</span></div>'
+    +'<div class="kbLegend"><span><i class="kbSw kbSwIdle"></i>'+esc(this.X(0))+'</span><span><i class="kbSw kbSwHeld"></i>'+esc(this.L(9))+'</span><span><i class="kbSw kbSwPressed"></i>✓ '+esc(this.X(6))+'</span><span><i class="kbSw kbSwTyped"></i>'+esc(this.L(11))+'</span><span><i class="kbSw kbSwTapped"></i>'+esc(this.L(12))+'</span><span><i class="kbSw kbSwFailed"></i>✗ '+esc(this.X(1))+'</span></div>'
     +'<div class="kbTypePanel"><label for="kbType">'+esc(this.L(5))+'</label><p>'+esc(this.L(6))+'</p>'
     +'<input id="kbType" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="'+esc(this.L(7))+'" oninput="TOOL_MODULES[\'keyboard-test-online\'].typedInput(event)" onkeydown="TOOL_MODULES[\'keyboard-test-online\'].typedKey(event)"/>'
     +'<div class="kbTypeMeta"><span>'+esc(this.L(8))+': <b id="kbLastTyped">—</b></span><span><b id="kbTypedCount">'+Object.keys(this.state.typed).length+'</b> '+esc(this.L(16))+'</span></div></div>'
     +'<p id="kbMsg" style="margin:0;color:var(--muted);font-size:14.5px" role="status" aria-live="polite">Tip: hold several keys at once to see how many your keyboard can register together (key rollover). Tapping a board key marks it checked by hand (yellow); typing in the mobile box lights keys teal.</p>'
     +'<div id="kbOut"></div>';
   },
+  keyCls:function(code){
+    var st=this.state;
+    return 'kbKey'+(st.held[code]?' held':(st.tested[code]?' tested':((st.typed&&st.typed[code])?' typed':(st.failed&&st.failed[code]?' failed':(st.manual[code]?' manual':'')))))+(st.lastCode===code?' last':'');
+  },
   keyHTML:function(k){
     if(!k[0])return '<span class="kbKey blank"></span>';
-    var st=this.state,cls='kbKey'+(st.held[k[0]]?' held':(st.tested[k[0]]?' tested':((st.typed&&st.typed[k[0]])?' typed':(st.manual[k[0]]?' manual':''))));
-    return '<span class="'+cls+'" data-code="'+k[0]+'" style="flex-grow:'+(k[2]||1)+'" title="'+esc(k[0])+'">'+esc(k[1])+'</span>';
+    var st=this.state,mark=(st.tested[k[0]]||(st.typed&&st.typed[k[0]]))?'✓':(st.failed&&st.failed[k[0]]?'✗':'');
+    return '<span class="'+this.keyCls(k[0])+'" data-code="'+k[0]+'" style="flex-grow:'+(k[2]||1)+'" title="'+esc(k[1]+' ('+k[0]+')')+'" aria-label="'+esc(k[1])+'"><span class="kbLbl">'+esc(k[1])+'</span><i class="kbMark" aria-hidden="true">'+mark+'</i></span>';
   },
   render:function(){
     var b=$('kbBoard');if(!b)return;var self=this;
     b.innerHTML='<div class="kbMain">'+this.rows.map(function(r){return '<div class="kbRow">'+r.map(function(k){return self.keyHTML(k)}).join('')+'</div>'}).join('')+'</div>'
-      +'<div class="kbNav">'+this.nav.map(function(k){return self.keyHTML(k)}).join('')+'</div>';
+      +'<div class="kbNav">'+this.nav.map(function(k){return self.keyHTML(k)}).join('')+'</div>'
+      +'<div class="kbNum">'+this.numpad.map(function(k){return self.keyHTML(k)}).join('')+'</div>';
     this.stats();
   },
   stats:function(){
@@ -161,12 +200,27 @@ TOOL_MODULES["keyboard-test-online"]={
     var c=$('kbCount');if(c)c.textContent=Object.keys(seen).length+' / '+this.total()+((ty||m)?' ('+n+' pressed, '+ty+' typed, '+m+' by hand)':'');
     var l=$('kbLast');if(l)l.textContent=st.last;
     var h=$('kbHeld');if(h)h.textContent=Object.keys(st.held).length;
+    var fd=$('kbFailed');if(fd)fd.textContent=Object.keys(st.failed||{}).length;
     var x=$('kbMax');if(x)x.textContent=st.maxTogether;
   },
   msg:function(t){var m=$('kbMsg');if(m)m.textContent=t},
   paint:function(code){
     var el=document.querySelector('#kbBoard [data-code="'+code+'"]');if(!el)return;var st=this.state;
-    el.className='kbKey'+(st.held[code]?' held':(st.tested[code]?' tested':((st.typed&&st.typed[code])?' typed':(st.manual[code]?' manual':''))));
+    el.className=this.keyCls(code);
+    var mk=el.querySelector('.kbMark');
+    if(mk)mk.textContent=(st.tested[code]||(st.typed&&st.typed[code]))?'✓':(st.failed&&st.failed[code]?'✗':'');
+  },
+  paintLast:function(prev,code){
+    if(prev&&prev!==code)this.paint(prev);
+    this.paint(code);
+  },
+  setTapMode:function(mode){
+    if(!this.state)this.state=this.fresh();
+    this.state.tapMode=mode;
+    var h=$('kbModeHand'),f=$('kbModeFail');
+    if(h)h.setAttribute('aria-pressed',mode==='hand'?'true':'false');
+    if(f)f.setAttribute('aria-pressed',mode==='fail'?'true':'false');
+    this.msg(mode==='fail'?this.X(3):this.X(2));
   },
   init:function(){
     this.render();
@@ -186,13 +240,14 @@ TOOL_MODULES["keyboard-test-online"]={
       if(e.repeat)return;
       self.physicalDetected();
       var st=self.state;
+      var prevK=st.lastCode;st.lastCode=e.code;if(st.failed)delete st.failed[e.code];
       st.held[e.code]=Date.now();st.presses++;
       st.counts[e.code]=(st.counts[e.code]||0)+1;
       st.last=(self.labels[e.code]||e.key||e.code)+' ('+e.code+')';
       var together=Object.keys(st.held).length;
       if(together>st.maxTogether)st.maxTogether=together;
       if(!self.labels[e.code])self.msg('Your keyboard sent a key that is not on this board: '+e.code+' — it still counts as working, it is just not drawn here (common on laptop and gaming keyboards).');
-      self.paint(e.code);self.stats();
+      self.paintLast(prevK,e.code);self.stats();
       setTimeout(function(){
         if(cur&&cur.id==='keyboard-test-online'&&self.state.held[e.code]&&Date.now()-self.state.held[e.code]>11000){
           var kn=self.labels[e.code]||e.code;
@@ -220,7 +275,15 @@ TOOL_MODULES["keyboard-test-online"]={
     var el=e.target.closest?e.target.closest('.kbKey'):null;
     if(!el||!el.getAttribute('data-code'))return;
     var code=el.getAttribute('data-code'),st=this.state;
+    if(!st.failed)st.failed={};
+    if(st.tapMode==='fail'){
+      if(st.tested[code]||(st.typed&&st.typed[code])){this.msg((this.labels[code]||code)+' ✓ '+this.X(6));return}
+      if(st.failed[code]){delete st.failed[code];this.paint(code);this.stats();this.msg(this.X(5).replace('{k}',this.labels[code]||code));return}
+      st.failed[code]=1;delete st.manual[code];this.paint(code);this.stats();
+      this.msg(this.X(4).replace('{k}',this.labels[code]||code));return;
+    }
     if(st.tested[code]||(st.typed&&st.typed[code])){this.msg((this.labels[code]||code)+' is already lit — it has been '+(st.tested[code]?'pressed on a real keyboard.':'typed on the mobile keyboard.'));return}
+    if(st.failed[code]){delete st.failed[code];this.paint(code);this.stats();this.msg(this.X(5).replace('{k}',this.labels[code]||code));return}
     if(st.manual[code])delete st.manual[code];else st.manual[code]=1;
     this.paint(code);this.stats();
     this.msg(st.manual[code]?(this.labels[code]||code)+' marked checked by hand (yellow). Pressing it on a real keyboard turns it green instead.':'Hand mark removed from '+(this.labels[code]||code)+'.');
@@ -231,26 +294,28 @@ TOOL_MODULES["keyboard-test-online"]={
     var lt=$('kbLastTyped');if(lt)lt.textContent='—';
     var tc=$('kbTypedCount');if(tc)tc.textContent='0';
     var out=$('kbOut');if(out)out.innerHTML='';
-    tfhHwClear('kbAlert');
+    tfhHwClear('kbAlert');this.setTapMode('hand');
     this.msg('Cleared. Press keys on your real keyboard, type in the mobile box, or tap the board to start again.');
   },
   run:function(files,U){
-    var st=this.state,tested=Object.keys(st.tested),typed=Object.keys(st.typed||{}),manual=Object.keys(st.manual),total=this.total();
+    var st=this.state,tested=Object.keys(st.tested),typed=Object.keys(st.typed||{}),manual=Object.keys(st.manual),failed=Object.keys(st.failed||{}),total=this.total();
     var seenAll={};[st.tested,st.typed||{},st.manual].forEach(function(o){Object.keys(o).forEach(function(k){seenAll[k]=1})});var litCount=Object.keys(seenAll).length;
-    if(!litCount){U.fail('Press a few keys first — on a real keyboard, in the mobile typing box, or by tapping the board — then press the summary button.');return}
+    if(!litCount&&!failed.length){U.fail('Press a few keys first — on a real keyboard, in the mobile typing box, or by tapping the board — then press the summary button.');return}
     var self=this,untested=[];
-    this.rows.concat([this.nav]).forEach(function(r){r.forEach(function(k){if(k[0]&&!seenAll[k[0]])untested.push(self.labels[k[0]]||k[0])})});
+    this.rows.concat([this.nav,this.numpad]).forEach(function(r){r.forEach(function(k){if(k[0]&&!seenAll[k[0]]&&!(st.failed&&st.failed[k[0]]))untested.push(self.labels[k[0]]||k[0])})});
     var lines=['KEYBOARD TEST ONLINE — SUMMARY',
       'Keys tested: '+litCount+' of '+total+' ('+tested.length+' pressed on a real keyboard, '+typed.length+' typed on the mobile keyboard, '+manual.length+' tapped by hand)',
       'Total real key presses: '+st.presses,
       'Total typed characters: '+(st.typedPresses||0),
       'Most keys held together: '+st.maxTogether,
+      failed.length?'✗ Not working (marked by you): '+failed.map(function(c){return self.labels[c]||c}).join(', '):'No keys marked not working.',
       untested.length?'Not tested yet: '+untested.join(', '):'Every key on the board was tested.'];
     var html='<div class="statGrid"><div class="stat"><b>'+litCount+' / '+total+'</b><span>Keys tested</span></div>'
       +'<div class="stat"><b>'+tested.length+'</b><span>Pressed (real)</span></div>'
       +'<div class="stat"><b>'+typed.length+'</b><span>Typed (mobile)</span></div>'
       +'<div class="stat"><b>'+manual.length+'</b><span>Tapped by hand</span></div>'
-      +'<div class="stat"><b>'+st.maxTogether+'</b><span>Most held together</span></div></div>'
+      +'<div class="stat"><b>'+st.maxTogether+'</b><span>Most held together</span></div><div class="stat"><b>'+failed.length+'</b><span>✗ Not working</span></div></div>'
+      +(failed.length?'<p style="margin:12px 0 0;font-size:14.5px;color:#991b1b"><strong>✗ Not working:</strong> '+esc(failed.map(function(c){return self.labels[c]||c}).join(', '))+'. Clean around the keycap, try another USB port or re-pair Bluetooth, and test again.</p>':'')
       +(untested.length?'<p style="margin:12px 0 0;font-size:14.5px"><strong>Not tested yet ('+untested.length+'):</strong> '+esc(untested.join(', '))+'. Press each one — if a key never turns green after a few firm presses, it may be faulty, stuck, or remapped by software.</p>'
         :'<p style="margin:12px 0 0;font-size:14.5px"><strong>Every key on the board works.</strong> If typing still feels wrong, check your keyboard language/layout in your device settings.</p>');
     TFH_RESULT_TEXT['keyboard-test-online']=lines.join('\n');

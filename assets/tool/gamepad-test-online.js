@@ -70,7 +70,7 @@ TOOL_MODULES["gamepad-test-online"]={
       var on=b.pressed||b.value>0.5,seen=st.pressed[i];
       var style='display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13.5px;'
         +(on?'background:#16a34a;color:#fff':(seen?'background:#dcfce7;color:#166534':'background:var(--surface2);color:var(--muted)'));
-      return '<span style="'+style+'">'+esc(self.NAMES[i]||('B'+i))+'</span>';
+      return '<span style="'+style+(on?';outline:3px solid var(--brand);outline-offset:1px':'')+'">'+esc(self.NAMES[i]||('B'+i))+(seen?' ✓':'')+'</span>';
     }).join(' ');
     function stick(x,y,label){
       var cx=50+Math.max(-1,Math.min(1,x||0))*38,cy=50+Math.max(-1,Math.min(1,y||0))*38;

@@ -85,12 +85,19 @@ run:async function(files,U){
     [OPS.paintImageXObject,OPS.paintInlineImageXObject,OPS.paintJpegXObject].forEach(function(op){
       if(op!==undefined)wanted[op]=1;
     });
-    var found=[],seen={},capped=false;
+    var found=[],seen={},capped=false,stop=false;
+    /* Page cap + early stop (19 Dec 2026, F27): scan at most the
+       first 500 pages, and stop as soon as one more unique image
+       proves the 100-image cap is exceeded — never keep scanning a
+       huge PDF for images that will not be shown. */
+    var scanPages=Math.min(pdf.numPages,500),scannedPages=0;
+    var pageCapped=pdf.numPages>scanPages;
     try{
-      for(var pno=1;pno<=pdf.numPages;pno++){
+      for(var pno=1;pno<=scanPages&&!stop;pno++){
+        scannedPages=pno;
         var page=await pdf.getPage(pno);
         var ops=await page.getOperatorList();
-        for(var k=0;k<ops.fnArray.length;k++){
+        for(var k=0;k<ops.fnArray.length&&!stop;k++){
           if(!wanted[ops.fnArray[k]])continue;
           var arg=ops.argsArray[k]&&ops.argsArray[k][0];
           var img=null;
@@ -117,18 +124,18 @@ run:async function(files,U){
           var fp=this.fingerprint(img);
           if(seen[fp])continue;
           seen[fp]=1;
-          if(found.length>=100){capped=true;continue}
+          if(found.length>=100){capped=true;stop=true;break}
           var blob=await this.imgToBlob(img);
           if(!blob)continue;
           found.push({page:pno,w:img.width,h:img.height,blob:blob});
         }
-        U.setProg(10+Math.round((pno/pdf.numPages)*80));
+        U.setProg(10+Math.round((pno/scanPages)*80));
       }
     }catch(e){
       U.fail(L[6].replace('{msg}',(e&&e.message)||'unknown error'));return;
     }
-    if(!found.length){U.fail(L[7]);return}
-    var base=files[0].name.replace(/\.pdf$/i,'').replace(/[^\w\- ]+/g,'').trim()||'document';
+    if(!found.length){U.fail(L[7]+(pageCapped?' '+T('extractCap').replace('{total}',pdf.numPages):''));return}
+    var base=files[0].name.replace(/\.pdf$/i,'').replace(/[^\p{L}\p{N}\-_ ]+/gu,'').trim()||'document';
     var lines=[],thumbs='';
     for(var i=0;i<found.length;i++){
       var f=found[i],n=i+1;
@@ -147,8 +154,8 @@ run:async function(files,U){
     U.setProg(100);
     var out=$('eiOut');
     if(out)out.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:10px 0">'+thumbs+'</div>';
-    var info=L[8].replace('{n}',found.length).replace('{pages}',pdf.numPages)
-      +(capped?' '+L[14]:'')+' '+lines.join(' · ');
+    var info=L[8].replace('{n}',found.length).replace('{pages}',scannedPages)
+      +(capped?' '+L[14]:'')+(pageCapped?' '+T('extractCap').replace('{total}',pdf.numPages):'')+' '+lines.join(' · ');
     $('resultInfo').textContent=info;
     $('status').textContent=L[9].replace('{n}',found.length);
     TFH_RESULT_TEXT['extract-images-from-pdf-online-free']=L[15]+'\n'
