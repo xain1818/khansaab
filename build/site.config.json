@@ -1,1 +1,6 @@
-{"baseUrl":"https://xain1818.github.io/khansaab","note":"The ONLY place an absolute URL lives. All internal links in the site are relative. To point the site at a new .com later: change baseUrl to the new domain (e.g. https://tooldockly.com), re-run `node build.mjs`, push the output. That updates canonical tags, hreflang and sitemap.xml in one step."}
+{
+  "baseUrl": "https://miroriva.com",
+  "brand": "Miroriva",
+  "tagline": "Free online tools, AI & verification",
+  "note": "Cutover 19 Dec 2026: miroriva.com live on Cloudflare Workers HTTPS verified. baseUrl is the ONLY absolute URL source; canonical/hreflang/sitemap/robots/share regenerate from it. github.io keeps serving same output with canonicals to miroriva.com; repo stays public until indexed (old PDF QRs)."
+}

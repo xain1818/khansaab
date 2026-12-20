@@ -52,27 +52,8 @@ TOOL_MODULES["split-pdf-by-size"]={
     tfhFileResultActions('split-pdf-by-size','split-pdf-by-size-for-email');
   },
   guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop your PDF in the box above — one file, under 100 MB.</dd><dt>Target size per part</dt><dd>Pick 25 MB for Gmail, 20 MB for Outlook, or 10 MB for a small limit — or choose Custom size and type your own MB. The tool splits at page boundaries, so a part can only be as small as its pages allow.</dd><dt>Custom size (MB)</dt><dd>Only used when “Custom size…” is picked, e.g. 5. Blank means 5 MB. Between 1 and 100.</dd></dl></div>',
-  howto:'<p><strong>How it works:</strong> the tool draws the page number onto each page in small, clean type and saves a new PDF. To number pdf pages bottom right is the usual choice for reports and CVs. Your original stays untouched, so you can try a different position and re-run it.</p><p><strong>Skipping the cover page:</strong> tick the box and page 2 becomes “2”, while the cover stays blank — the usual style for theses and formal reports. That is how you add page numbers to pdf skip first page correctly.</p>',
-  faqs:[['How do I add page numbers to a PDF for free?','Upload the PDF, choose the position — bottom right is the usual choice — and press Process. The tool stamps a number on every page and gives you a new PDF to download. It runs in your browser, so there is no signup, no upload and no watermark on the result.'],['Can I skip the cover page when numbering a PDF?','Yes. Tick “Skip the cover page” and the first page is left blank while numbering starts on page 2. That is the standard layout for a thesis, report or application pack, where the cover is counted as page 1 but never shows a number.']],
-  related:['merge-pdf','extract-pages','rotate-pdf'],
-  run:async function(files,U){
-    var doc=await U.loadPDF(files[0]);
-    var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
-    var pos=U.optVal('opt-pos')||'br';
-    var start=parseInt(U.optVal('opt-start')||'1')||1;
-    var skip=$('opt-skip')&&$('opt-skip').checked;
-    var pages=doc.getPages();
-    pages.forEach(function(p,i){
-      if(skip&&i===0)return;
-      var num=String(start+i-(skip?1:0));
-      var w=p.getWidth(),h=p.getHeight(),tw=font.widthOfTextAtSize(num,10);
-      var x=pos==='bc'?(w-tw)/2:(w-tw-36);
-      var y=pos==='tr'?h-36:36;
-      p.drawText(num,{x:x,y:y,size:10,font:font,color:PDFLib.rgb(0.35,0.35,0.35)});
-    });
-    U.setProg(80);
-    var bytes=await doc.save();
-    U.done(new Blob([bytes],{type:'application/pdf'}),'numbered.pdf','Added page numbers to '+pages.length+' page(s)'+(skip?' (cover page skipped)':'')+' · Result size: '+U.fmt(bytes.length));
-  }
+  howto:'<p><strong>How it works:</strong> pick the limit, press Process and the tool groups whole pages into parts under that size; every part is a real PDF you can attach and send. The first part is the main download button and the rest are the extra buttons next to it. It splits PDFs up to 1,000 pages, and everything runs in your browser.</p><p><strong>If it is already under the limit:</strong> the tool says so and gives you the original back — it never pretends to split it. If a single page alone exceeds the target, that page stays whole in its own part with an honest warning: a page cannot be split.</p>',
+  faqs:[['How do I split a PDF by size for email?','Upload the PDF, pick 25 MB (Gmail), 20 MB (Outlook), 10 MB or a custom size, and press Process. Download each part and attach it separately.'],['What custom size can I use?','Between 1 and 100 MB; blank means 5 MB. The tool splits at page boundaries, so the real size of each part depends on its pages.'],['What if my PDF is already under the limit?','The tool tells you and gives you the original file as the download — it never pretends to split it.'],['Why is one part still over the limit?','Because a single page alone is bigger than the target, and a page cannot be split. That part stays whole with a warning; try a larger limit or compress that page.'],['Is my PDF uploaded anywhere?','No. The whole job runs in your browser — the file stays on your device and disappears when you close the tab.']],
+  related:['compress-pdf','extract-pages','merge-pdf']
 };
 window.__TFH_TOOL_FILE="split-pdf-by-size-for-email";
