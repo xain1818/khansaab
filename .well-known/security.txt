@@ -1,0 +1,5 @@
+Contact: mailto:security@miroriva.com
+Expires: 2027-12-19T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://miroriva.com/.well-known/security.txt
+Policy: https://miroriva.com/privacy/
