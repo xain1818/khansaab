@@ -91,3 +91,17 @@ Never claim live/current data without maintenance.
   the visitor browser's own AVIF decoder; browser support widens
   over time. Recheck support wording every 180 days; tool already
   shows an honest translated cannot-decode warning, never fakes.
+- LDL Cholesterol Calculator (built 20 Dec 2026, tool #149): Friedewald
+  formula + NCEP ATP III LDL bands checked 20 Dec 2026; TG >=400 mg/dL
+  unreliable warning. Recheck bands/formula guidance every 180 days;
+  newer Martin-Hopkins/Sampson equations may replace Friedewald in labs.
+- Creatinine Clearance Calculator (built 20 Dec 2026, tool #151):
+  Cockcroft-Gault (1976) checked 20 Dec 2026; still used for drug
+  dosing while eGFR stages CKD. Recheck guidance every 180 days.
+- Vitamin D Level Checker (built 20 Dec 2026, tool #153): Endocrine
+  Society bands vs IOM disagreement noted on tool, checked 20 Dec 2026.
+  Recheck guideline bands every 180 days; never present one target as
+  settled science.
+- Screen Resolution Checker / Refresh Rate Test (built 20 Dec 2026,
+  tools #150/#152): browser CSS-pixel/DPR and rAF timing behaviour;
+  recheck honest-limit wording when browser APIs change, every 180 days.
