@@ -122,7 +122,7 @@ TOOL_MODULES["compress-png-100kb"]={
       wrap.appendChild(mk(prevAfter,'After · '+U.fmt(best.blob.size)));
       pv.appendChild(wrap);
     }
-    var note=best.blob.size<=target?'🎉 Under the '+Math.round(target/1024)+' KB target, transparency kept.':'Still over the target even at the smallest palette and a reduced size. If this PNG is a photograph, JPG will reach the target more easily — see the “when to convert to JPG” note on this page.';
+    var note=(best.blob.size<f.size&&best.blob.size<=target)?'🎉 Under the '+Math.round(target/1024)+' KB target, transparency kept.':'Still over the target even at the smallest palette and a reduced size. If this PNG is a photograph, JPG will reach the target more easily — see the “when to convert to JPG” note on this page.';
     U.done(best.blob,f.name.replace(/\.png$/i,'')+'-compressed.png','Palette PNG-8 with '+best.colors+' colours · '+best.w+' × '+best.h+' px · Before: '+U.fmt(f.size)+' → After: '+U.fmt(best.blob.size)+'. '+note);
   }
 };

@@ -2,11 +2,27 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["compress-pdf"]={
-  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Target: under 100 KB. The tool re-saves the PDF in its most compact form and reports the real before/after size — if a file can’t reach 100 KB in-browser (common for scanned PDFs), it will say so rather than pretend.</p>'},
+  mode:'balanced',
+  setMode:function(m,btn){this.mode=m;var bs=document.querySelectorAll('.qualityPills button');bs.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+    var n=$('cmpModeNote');if(n)n.textContent=m==='smallest'?'Smallest file: compact re-save and document info removed for the smallest result.':(m==='quality'?'Best quality: keeps document info and structure — the file may stay larger.':'Balanced: compact re-save, document info kept. Text stays sharp.');},
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Target: under 100 KB. The tool re-saves the PDF in its most compact form and reports the real before/after size — if a file can’t reach 100 KB in-browser (common for scanned PDFs), it will say so rather than pretend.</p>'
+    +'<div class="qualityPills" role="group" aria-label="Compression mode">'
+    +'<button type="button" aria-pressed="false" onclick="TOOL_MODULES[\'compress-pdf\'].setMode(\'smallest\',this)">Smallest file</button>'
+    +'<button type="button" aria-pressed="true" onclick="TOOL_MODULES[\'compress-pdf\'].setMode(\'balanced\',this)">✓ Balanced</button>'
+    +'<button type="button" aria-pressed="false" onclick="TOOL_MODULES[\'compress-pdf\'].setMode(\'quality\',this)">Best quality</button></div>'
+    +'<p id="cmpModeNote" style="margin:0;color:var(--muted);font-size:14px">Balanced: compact re-save, document info kept. Text stays sharp.</p><div id="cmpOut"></div>'},
   run:async function(files,U){
     var doc=await U.loadPDF(files[0]);U.setProg(60);
-    var bytes=await U.saveCompact(doc);
-    var note=bytes.length<=102400?'🎉 Under 100 KB — ready to email.':'Result is '+U.fmt(bytes.length)+' — still over 100 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    var mode=this.mode||'balanced',bytes;
+    if(mode==='smallest'){try{doc.setTitle('');doc.setAuthor('');doc.setSubject('');doc.setKeywords([]);doc.setProducer('Miroriva');doc.setCreator('Miroriva')}catch(e){}
+      bytes=await doc.save({useObjectStreams:true,addDefaultPage:false});}
+    else if(mode==='quality'){bytes=await doc.save({useObjectStreams:false,addDefaultPage:false});}
+    else{bytes=await U.saveCompact(doc);}
+    var before=files[0].size,after=bytes.length,pct=before>0?Math.max(0,Math.round((1-after/before)*100)):0;
+    var out=$('cmpOut');if(out)out.innerHTML='<div class="baBars"><div class="baRow"><span>Original</span><span class="baTrack"><span class="baFill" style="display:block;width:100%"></span></span><b dir="ltr" class="bidiNum">'+U.fmt(before)+'</b></div>'
+      +'<div class="baRow"><span>Compressed</span><span class="baTrack"><span class="baFill after" style="display:block;width:'+Math.max(2,Math.min(100,after/Math.max(1,before)*100))+'%"></span></span><b dir="ltr" class="bidiNum">'+U.fmt(after)+'</b></div>'
+      +'<p style="margin:2px 0 0">'+(after<before?'✓ <span dir="ltr" class="bidiNum">'+pct+'%</span> smaller':'No smaller result was possible in the browser for this file.')+' · Mode: '+mode+'</p></div>';
+    var note=(bytes.length<files[0].size&&bytes.length<=102400)?'🎉 Under 100 KB — ready to email.':(bytes.length>=files[0].size?'No smaller copy was possible — your original is already '+(files[0].size<=102400?'under 100 KB, so keep and email the original.':'as small as browser compression can make it; try splitting the PDF with the Extract Pages tool.'):'Result is '+U.fmt(bytes.length)+' — still over 100 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.');
     U.done(new Blob([bytes],{type:'application/pdf'}),'compressed.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
   }
 };

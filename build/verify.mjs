@@ -195,7 +195,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 196, 'sitemap should list 196 URLs (187 + help/accessibility/request/whats-new), got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 204, 'sitemap should list 204 URLs (196 + 6 Insights + 2 Guides, 21 Dec expansion), got ' + (sitemap.match(/<loc>/g) || []).length);
 check(sitemap.includes(BASE + '/blog/</loc>'), 'sitemap missing /blog/');
 check(sitemap.includes(BASE + '/blog/compress-pdf-for-job-application/</loc>'), 'sitemap missing first guide');
 check(sitemap.includes(BASE + '/insights/</loc>'), 'sitemap missing /insights/');
@@ -214,8 +214,8 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-11</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
   check(!sitemap.includes(BASE + '/bmr-calculator/</loc><lastmod>'), 'sitemap must omit lastmod where no real date is known (bmr)');
-  notes.push('sitemap honest lastmod: ' + lastmods.length + '/196 URLs carry a real date');
-  for (const k of ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyHealth','privacyHardware','privacyText','citeNote','cropCap','extractCap'])
+  notes.push('sitemap honest lastmod: ' + lastmods.length + '/204 URLs carry a real date');
+  for (const k of ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyHealth','privacyHardware','privacyText','privacyCalc','hubUmbrellaTpl','citeNote','cropCap','extractCap'])
     check(appJs.includes(k), 'core missing trust string key ' + k);
   for (const fn of ['tfhOpenCite','tfhCiteFormats','tfhTrustRender','tfhPrivacyKey','tfhSafeDownloadName'])
     check(appJs.includes('function ' + fn), 'core missing ' + fn);
@@ -523,7 +523,7 @@ for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online'
   if (errors.length) fails.push('blog JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-blog')?.classList.contains('on'), 'blog: view not active');
   check((text(doc, '#blogTitle') || '').length > 10, 'blog: H1 empty');
-  check(doc.querySelectorAll('#blogHub .blogCard').length === 1, 'blog: should list 1 guide card, got ' + doc.querySelectorAll('#blogHub .blogCard').length);
+  check(doc.querySelectorAll('#blogHub .blogCard').length === 3, 'blog: should list 3 guide cards, got ' + doc.querySelectorAll('#blogHub .blogCard').length);
   check((doc.querySelector('#blogHub .blogCard')?.getAttribute('href') || '').endsWith('blog/compress-pdf-for-job-application/'), 'blog: guide card href wrong: ' + doc.querySelector('#blogHub .blogCard')?.getAttribute('href'));
   dom.window.close();
 }
@@ -567,8 +567,8 @@ for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online'
   check(doc.querySelector('#view-insights')?.classList.contains('on'), 'insights: view not active');
   check((text(doc, '#insTitle') || '').includes('Insights'), 'insights: H1 wrong');
   check(doc.querySelectorAll('#insightsHub .insFeat').length === 1, 'insights: featured story missing');
-  check(doc.querySelectorAll('#insightsHub .insCard').length === 3, 'insights: should list 3 latest cards');
-  check(doc.querySelectorAll('#insightsHub input, #insightsHub select, #insightsHub button').length === 0, 'insights: NO filter controls allowed (Zain)');
+  check(doc.querySelectorAll('#insightsHub .insCard').length === 9, 'insights: should list 9 latest cards (10 total - featured)');
+  check(doc.querySelectorAll('#insightsHub select, #insightsHub button').length === 0 && doc.querySelectorAll('#insightsHub [data-blog-search]').length === 1, 'insights: NO category filter controls allowed (Zain); story search only');
   check(doc.querySelectorAll('a[data-i18n="navInsights"]').length >= 1, 'insights: nav link missing');
   dom.window.close();
 }
@@ -579,7 +579,7 @@ for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online'
   check(doc.querySelector('#view-insights-post')?.classList.contains('on'), 'insights article: view not active');
   check((text(doc, '#insPostTitle') || '').includes('AI Tokens'), 'insights article: H1 wrong');
   check(doc.querySelectorAll('#insightsPost .grid .card').length === 6, 'insights article: should link 6 tools');
-  check(doc.querySelectorAll('#insightsPost .insCard').length === 3, 'insights article: more-from-Insights should list 3');
+  check(doc.querySelectorAll('#insightsPost .insCard').length === 9, 'insights article: more-from-Insights should list 9');
   check(doc.querySelectorAll('#insightsPost .blogSources li').length >= 2, 'insights article: sources missing');
   for (const lang of ['es', 'ur']) {
     const sc = doc.createElement('script'); sc.textContent = langCode[lang]; doc.head.appendChild(sc);
@@ -1055,6 +1055,100 @@ async function runToolPage(slug) {
   check(appJs.includes('function tfhToast(msg,ms,type)'), 'typed tfhToast signature missing');
   check(appJs.includes("'star':'removed'") || appJs.includes("added?'star':'removed'"), 'favourite star/removed toast types missing');
 }
+
+// Download-format guard (21 Dec 2026, Zain catch: Refresh Rate gave
+// .txt). EVERY registry tool is classified: result downloads must be
+// branded PDF reports (calc/proof profile or the tool's own
+// TFH_REPORT, medical included); real converted files stay real;
+// .txt only where text IS the requested output. A future tool in a
+// new category, or a result tool with no PDF path, fails verify —
+// it cannot ship with the wrong download format unnoticed.
+{
+  const CALC_CATS = ['loan-finance','income-tax','saving-investing','student-education','health-fitness','math','time-date'];
+  const PROOF_CATS = ['hardware-tests','ai-world','digital-money-crypto','internet-network','digital-authenticity-forensics'];
+  const FILE_CATS = ['pdf-compress','pdf-convert','pdf-edit','image-compress','image-resize','image-convert','image-edit'];
+  const TXT_REAL = ['extract-text-scanned-pdf','remove-duplicate-lines','image-to-text'];
+  const GUIDE_ONLY = ['word-to-pdf','protect-pdf','heic-to-jpg']; // honest guide, no download promised
+  for (const c of [...CALC_CATS, ...PROOF_CATS])
+    check(appJs.includes("'" + c + "'"), 'download guard: core tfhReportProfileFor missing category ' + c);
+  check(appJs.includes("tool.id==='character-counter'"), 'download guard: character-counter proof profile missing');
+  check(appJs.includes('function tfhBuildReportFromText'), 'download guard: tfhBuildReportFromText missing');
+  const reg = [];
+  for (const ln of appJs.split('\n')) {
+    if (!ln.includes('cat:') && !ln.includes('"cat":')) continue;
+    const id = (ln.match(/(?:^|[,{]\s*)"?id"?\s*:\s*['"]([^'"]+)['"]/) || [])[1];
+    const slug = (ln.match(/(?:^|[,{]\s*)"?slug"?\s*:\s*['"]([^'"]+)['"]/) || [])[1];
+    const cat = (ln.match(/(?:^|[,{]\s*)"?cat"?\s*:\s*['"]([^'"]+)['"]/) || [])[1];
+    if (id && slug && cat && toolCode[slug] !== undefined) reg.push({ id, slug, cat });
+  }
+  const seen = new Set(); const tools = reg.filter(t => !seen.has(t.id) && seen.add(t.id));
+  check(tools.length === toolSlugsB.length, 'download guard: registry parsed ' + tools.length + ' of ' + toolSlugsB.length + ' tools');
+  let pdfReports = 0, realFiles = 0, txtReal = 0, guideOnly = 0;
+  for (const t of tools) {
+    const code = toolCode[t.slug] || '';
+    const hasTxtDone = /(?:U|SharedUtils)\.done\([^)]*\.txt/.test(code) || code.includes("type:'text/plain'}),") && code.includes('.txt');
+    const hasDone = /(?:U|SharedUtils)\.done\(/.test(code) || code.includes('tfhDispRun') || code.includes('extraDownload');
+    if (GUIDE_ONLY.includes(t.id)) { guideOnly++; continue; }
+    if (FILE_CATS.includes(t.cat)) {
+      realFiles++;
+      check(hasDone, 'download guard: file tool ' + t.id + ' has no download path');
+      check(!CALC_CATS.includes(t.cat) && !PROOF_CATS.includes(t.cat), 'download guard: file tool ' + t.id + ' wrongly in report profile');
+    } else if (TXT_REAL.includes(t.id)) {
+      txtReal++;
+      check(hasTxtDone, 'download guard: text-output tool ' + t.id + ' lost its .txt output');
+    } else if (CALC_CATS.includes(t.cat) || PROOF_CATS.includes(t.cat) || t.id === 'character-counter') {
+      pdfReports++;
+      check(hasTxtDone || code.includes('TFH_REPORT') || /tfh(Disp|Scr|Vp|Tv)Run/.test(code),
+        'download guard: result tool ' + t.id + ' (' + t.cat + ') has no .txt brief for the PDF interceptor / no TFH_REPORT');
+    } else if (t.cat === 'medical-tests') {
+      pdfReports++;
+      check(code.includes('TFH_REPORT') || code.includes('cfg:') || code.includes('kind:'),
+        'download guard: medical tool ' + t.id + ' has no TFH_REPORT / shared medical runner');
+    } else {
+      check(false, 'download guard: tool ' + t.id + ' category ' + t.cat + ' is unclassified — decide PDF report vs real file before shipping');
+    }
+  }
+  notes.push('Download-format ledger: ' + tools.length + ' tools = ' + pdfReports + ' PDF reports + ' + realFiles + ' real converted files + ' + txtReal + ' txt-as-output + ' + guideOnly + ' guide-only (21 Dec 2026 guard)');
+}
+
+
+// QA design checklist guard (21 Dec 2026, Zain-approved adapted plan):
+// 44px tap targets + 8px gaps, tabular numbers, umbrella count honesty,
+// archetype privacy copy. Hacker gate covers 390/768/1440/1920 overflow,
+// print, related relevance journeys before push.
+{
+  check(appCss.includes('.sbtn{min-height:44px'), 'QA: .sbtn tap target must be 44px');
+  check(appCss.includes('#langSelect{min-height:44px}'), 'QA: language select tap target must be 44px');
+  check(appCss.includes('.bugModalClose{width:44px;height:44px'), 'QA: modal close tap target must be 44px');
+  check(appCss.includes('.btnRow{gap:8px}'), 'QA: action button gap must be 8px');
+  check(appCss.includes('font-variant-numeric:tabular-nums'), 'QA: tabular numbers missing');
+  check(appCss.includes('.badge{padding:4px 12px}'), 'QA: pill horizontal padding must be 12px');
+  check(appJs.includes("hub.slug==='digital-and-ai-world-tools-online'"), 'QA: umbrella tile labelling missing in core');
+  check(appJs.includes("return 'privacyCalc'"), 'QA: archetype privacy copy (no upload wording on calculators) missing');
+  const catsHtml = fs.readFileSync(path.join(SITE, 'categories/index.html'), 'utf8');
+  check(catsHtml.includes('Umbrella group'), 'QA: categories page umbrella label missing');
+  check(catsHtml.includes(toolSlugsB.length + ' free tools in 12 categories'), 'QA: categories intro must reconcile tool total / 12 categories (umbrella excluded)');
+  const tileCounts = [...catsHtml.matchAll(/<span>(\d+) free tools?<\/span>/g)].map(m => +m[1]);
+  check(tileCounts.reduce((a, b) => a + b, 0) === toolSlugsB.length, 'QA: category tile counts must sum to tool total, got ' + tileCounts.reduce((a, b) => a + b, 0) + ' from ' + tileCounts.join('+'));
+  check(appCss.includes('QA design rollout ALL pages'), 'QA rollout: all-pages design layer missing');
+  check(appCss.includes('body[data-arch="health"]{--arch:#0e7c86}'), 'QA rollout: health teal accent missing');
+  check(appCss.includes('#tControls div[id$="Out"]:not(:empty)'), 'QA rollout: unified result output panel missing');
+  check(appJs.includes('function tfhArchFor(cat)'), 'QA rollout: archetype mapping missing');
+  check(appJs.includes('document.body.dataset.arch=tfhArchFor(t.cat)'), 'QA rollout: archetype not applied on tool open');
+  // QA evaluator 6 visual bugs (21 Dec 2026 22:02): never regress
+  check(appCss.includes('.bugRow{display:flex;flex-wrap:wrap;gap:8px'), 'QA6 bug1: feedback row 8px gap missing');
+  check(appCss.includes('.navlinks a.drawerOnly{display:none}'), 'QA6 bug2: drawer-only links must hide on desktop (specificity)');
+  check(appCss.includes('.navlinks a{white-space:nowrap'), 'QA6 bug2: nav links must not wrap');
+  check(appCss.includes('#tControls>p,#tControls>.note'), 'QA6 bug3: paired-grid intro full width missing');
+  const cmpJs = fs.readFileSync(path.join(SITE, 'assets/tool/compress-pdf-below-100kb-for-email.js'), 'utf8');
+  check(!cmpJs.includes("var note=bytes.length<=102400?'🎉"), 'QA6 bug4: compress celebration must guard output<input');
+  check(cmpJs.includes("bytes.length<files[0].size&&bytes.length<=102400"), 'QA6 bug4: compress-100KB smaller guard missing');
+  const vitJs = fs.readFileSync(path.join(SITE, 'assets/tool/vitamin-d-level-checker.js'), 'utf8');
+  check(!vitJs.includes('tfhMedRangeBar(ng,30,100)'), 'QA6 bug5: Vitamin D must show single gauge (no old medBar)');
+  check(appJs.includes(":'privacyInputs'"), 'QA6 bug6: hardware privacy noun must be inputs');
+  notes.push('QA design guard: 44px taps, 8px gaps, tabular numbers, umbrella counts sum to tool total, all-pages archetype rollout, evaluator 6-bug guards');
+}
+
 
 console.log('NOTES:\n' + notes.join('\n'));
 if (fails.length) {

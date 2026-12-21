@@ -8,7 +8,7 @@ TOOL_MODULES["compress-image-50kb"]={
   related:['compress-image-20kb','compress-image-200kb','compress-image'],
   run:async function(files,U){
     var blob=await U.compressImageTo(files[0],51200);
-    U.done(blob,'compressed-50kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=51200?' · 🎉 Under 50 KB — ready to upload.':' · Still over 50 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter and try again, or use the 100 KB job-application tool if your portal allows the larger limit.'));
+    U.done(blob,'compressed-50kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<files[0].size&&blob.size<=51200?' · 🎉 Under 50 KB — ready to upload.':' · Still over 50 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter and try again, or use the 100 KB job-application tool if your portal allows the larger limit.'));
   }
 };
 window.__TFH_TOOL_FILE="compress-image-to-50kb";

@@ -8,7 +8,7 @@ TOOL_MODULES["compress-image-200kb"]={
   related:['compress-image-50kb','compress-image','compress-pdf-200kb'],
   run:async function(files,U){
     var blob=await U.compressImageTo(files[0],204800);
-    U.done(blob,'compressed-200kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=204800?' · 🎉 Under 200 KB — ready to upload.':' · Still over 200 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter or resize it smaller and try again.'));
+    U.done(blob,'compressed-200kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<files[0].size&&blob.size<=204800?' · 🎉 Under 200 KB — ready to upload.':' · Still over 200 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter or resize it smaller and try again.'));
   }
 };
 window.__TFH_TOOL_FILE="compress-image-to-200kb";

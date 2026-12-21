@@ -6,7 +6,7 @@ TOOL_MODULES["compress-image"]={
   run:async function(files,U){
     var target=(parseInt(U.optVal('opt-kb')||'100'))*1024;
     var blob=await U.compressImageTo(files[0],target);
-    U.done(blob,'compressed-100kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=target?' · 🎉 Under the target size.':' · Could not go lower without making the photo unusable.'));
+    U.done(blob,'compressed-100kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<files[0].size&&blob.size<=target?' · 🎉 Under the target size.':' · Could not go lower without making the photo unusable.'));
   },
   guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop a JPG or PNG image in the box above — one file, under 100 MB.</dd><dt>Target size (KB)</dt><dd>The size to aim for, e.g. 100. Blank means 100 KB. Between 10 and 2000.</dd></dl></div>',
 };

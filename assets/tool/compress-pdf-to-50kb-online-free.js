@@ -6,7 +6,7 @@ TOOL_MODULES["compress-pdf-50kb"]={
   run:async function(files,U){
     var doc=await U.loadPDF(files[0]);U.setProg(60);
     var bytes=await U.saveCompact(doc);
-    var note=bytes.length<=51200?'🎉 Under 50 KB — ready to upload.':'Result is '+U.fmt(bytes.length)+' — still over 50 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Split PDF by Size tool, or drop pages you do not need with Extract Pages.';
+    var note=(bytes.length<files[0].size&&bytes.length<=51200)?'🎉 Under 50 KB — ready to upload.':(bytes.length>=files[0].size?'No smaller copy was possible — your original is already '+(files[0].size<=51200?'under 50 KB, so keep and use the original.':'as small as browser compression can make it; try splitting the PDF with the Extract Pages tool.'):'Result is '+U.fmt(bytes.length)+' — still over 50 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Split PDF by Size tool, or drop pages you do not need with Extract Pages.');
     TFH_RESULT_TEXT['compress-pdf-50kb']='Compressed '+files[0].name+': before '+U.fmt(files[0].size)+', after '+U.fmt(bytes.length)+(bytes.length<=51200?' — under the 50 KB target.':' — still over the 50 KB target.');
     U.done(new Blob([bytes],{type:'application/pdf'}),'compressed-50kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
     tfhFileResultActions('compress-pdf-50kb','compress-pdf-to-50kb-online-free');

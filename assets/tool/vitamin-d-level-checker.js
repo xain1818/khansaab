@@ -70,10 +70,16 @@ run:function(files,U){
       +'<div class="stat"><b>'+esc(nmolTxt)+'</b><span>nmol/L</span></div></div>';
     if(urgent)html+='<div class="note" role="alert" style="border:2px solid #b3261e">'+esc(urgent)+'</div>';
     if(childNote)html+='<div class="note">'+esc(childNote)+'</div>';
+    var _cap=120,_pos=Math.max(0,Math.min(100,ng/_cap*100));
+    var _bands=[[12,'#b3261e',L[2]],[8,'#d97706',L[3]],[10,'#eab308',L[4]],[70,'#0e7c86',L[5]],[20,'#7c3aed',L[6]]];
+    html+='<div class="vitGauge" role="img" aria-label="'+esc(band)+' '+esc(ngTxt)+' ng/mL"><div class="vitGaugeTrack">'
+      +_bands.map(function(b){return '<span class="vitBand" style="width:'+(b[0]/_cap*100)+'%;background:'+b[1]+'" title="'+esc(b[2])+'"></span>'}).join('')
+      +'<span class="vitPin" style="inset-inline-start:'+_pos+'%"></span></div>'
+      +'<div class="vitGaugeLbls">'+_bands.map(function(b,i){return '<span><i style="background:'+b[1]+'"></i>'+esc(b[2])+(i===3?' 30–100':'')+'</span>'}).join('')+'</div></div>';
     html+='<div class="medTable"><div class="medRow '+cls+'"><b>'+esc(band)+'</b>'
       +'<span class="medVal '+cls+'">'+esc(ngTxt)+' <small>ng/mL</small> <small>= '+esc(nmolTxt)+' nmol/L</small></span>'
       +'<span class="medRange">'+esc(T('typicalRange'))+': '+esc(L[24])+'</span>'
-      +tfhStatusChip(status)+tfhMedRangeBar(ng,30,100)
+      +tfhStatusChip(status)
       +'<p class="medWhy">'+esc(why)+'</p><p class="medWhy">'+esc(L[25])+'</p></div></div>'
       +'<pre class="medBrief">'+esc(text)+'</pre>'
       +tfhMedReportButtons('vitamin-d-level-checker')

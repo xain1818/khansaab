@@ -7,7 +7,7 @@ TOOL_MODULES["reduce-pdf-500kb"]={
   run:async function(files,U){
     var doc=await U.loadPDF(files[0]);U.setProg(60);
     var bytes=await U.saveCompact(doc);
-    var note=bytes.length<=512000?'🎉 Under 500 KB — ready to upload.':'Result is '+U.fmt(bytes.length)+' — still over 500 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    var note=(bytes.length<files[0].size&&bytes.length<=512000)?'🎉 Under 500 KB — ready to upload.':(bytes.length>=files[0].size?'No smaller copy was possible — your original is already '+(files[0].size<=512000?'under 500 KB, so keep and use the original.':'as small as browser compression can make it; try splitting the PDF with the Extract Pages tool.'):'Result is '+U.fmt(bytes.length)+' — still over 500 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.');
     U.done(new Blob([bytes],{type:'application/pdf'}),'reduced-below-500kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
   }
 };

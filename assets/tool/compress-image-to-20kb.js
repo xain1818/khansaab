@@ -8,7 +8,7 @@ TOOL_MODULES["compress-image-20kb"]={
   related:['compress-image-50kb','compress-image','passport-photo'],
   run:async function(files,U){
     var blob=await U.compressImageTo(files[0],20480);
-    U.done(blob,'compressed-20kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<=20480?' · 🎉 Under 20 KB — ready to upload.':' · Still over 20 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter and try again, or use the 50 KB tool if your form allows the larger limit.'));
+    U.done(blob,'compressed-20kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<files[0].size&&blob.size<=20480?' · 🎉 Under 20 KB — ready to upload.':' · Still over 20 KB: this photo could not be shrunk any further without becoming unusable. Crop it tighter and try again, or use the 50 KB tool if your form allows the larger limit.'));
   }
 };
 window.__TFH_TOOL_FILE="compress-image-to-20kb";

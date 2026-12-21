@@ -172,6 +172,7 @@ TOOL_MODULES["keyboard-test-online"]={
     +'<div class="kbScroll" id="kbScroll"><div class="kbWrap" id="kbBoard" onclick="TOOL_MODULES[\'keyboard-test-online\'].tap(event)"></div></div>'
     +'<p class="kbSwipe">'+esc(this.L(13))+'</p>'
     +'<div class="kbLegend"><span><i class="kbSw kbSwIdle"></i>'+esc(this.X(0))+'</span><span><i class="kbSw kbSwHeld"></i>'+esc(this.L(9))+'</span><span><i class="kbSw kbSwPressed"></i>✓ '+esc(this.X(6))+'</span><span><i class="kbSw kbSwTyped"></i>'+esc(this.L(11))+'</span><span><i class="kbSw kbSwTapped"></i>'+esc(this.L(12))+'</span><span><i class="kbSw kbSwFailed"></i>✗ '+esc(this.X(1))+'</span></div>'
+    +'<div class="kbAlso" id="kbAlso" hidden></div>'
     +'<div class="kbTypePanel"><label for="kbType">'+esc(this.L(5))+'</label><p>'+esc(this.L(6))+'</p>'
     +'<input id="kbType" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="'+esc(this.L(7))+'" oninput="TOOL_MODULES[\'keyboard-test-online\'].typedInput(event)" onkeydown="TOOL_MODULES[\'keyboard-test-online\'].typedKey(event)"/>'
     +'<div class="kbTypeMeta"><span>'+esc(this.L(8))+': <b id="kbLastTyped">—</b></span><span><b id="kbTypedCount">'+Object.keys(this.state.typed).length+'</b> '+esc(this.L(16))+'</span></div></div>'
@@ -202,6 +203,13 @@ TOOL_MODULES["keyboard-test-online"]={
     var h=$('kbHeld');if(h)h.textContent=Object.keys(st.held).length;
     var fd=$('kbFailed');if(fd)fd.textContent=Object.keys(st.failed||{}).length;
     var x=$('kbMax');if(x)x.textContent=st.maxTogether;
+    var also=$('kbAlso');
+    if(also){var self=this,extra=[];
+      Object.keys(st.failed||{}).forEach(function(c){extra.push('✗ '+(self.labels[c]||c))});
+      Object.keys(st.tested).forEach(function(c){if(/^(F\d+|Numpad|NumLock|PrintScreen|ScrollLock|Pause|Insert|Home|PageUp|PageDown|End|Delete|ContextMenu)/.test(c))extra.push('✓ '+(self.labels[c]||c))});
+      if(extra.length){also.hidden=false;also.innerHTML='Also tested (keys off the small-screen board): '+extra.map(function(t){return '<span class="kbChip">'+esc(t)+'</span>'}).join('')}
+      else{also.hidden=true;also.innerHTML=''}
+    }
   },
   msg:function(t){var m=$('kbMsg');if(m)m.textContent=t},
   paint:function(code){

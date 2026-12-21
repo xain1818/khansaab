@@ -133,9 +133,28 @@ run:function(files,U){
       +resultActions('refresh-rate-test-online','refresh-rate-test-online',true);
     $('rrxOut').innerHTML=html;
     TFH_RESULT_TEXT['refresh-rate-test-online']=text;
+    /* Explicit PDF v2 proof report (21 Dec 2026 Zain catch): real
+       measured values, expected = closest common rate, real test
+       conditions. Neutral Info status — a measured Hz is not a
+       PASS/FAIL verdict on the panel. */
+    TFH_REPORT['refresh-rate-test-online']={text:text,filename:'refresh-rate-summary.txt',
+      msg:T('reportDownloaded'),_explicit:true,
+      proof:{title:toolText(cur).title,slug:'refresh-rate-test-online',
+        summary:L[15].replace('{hz}',r.hz).replace('{ms}',r.ms).replace('{frames}',String(r.frames)).replace('{dropped}',String(r.dropped)),
+        category:T('catHardwareTests'),counts:{checked:0,within:0,outside:0},
+        conditions:[[L[6],String(r.frames)],[L[5],r.ms+' ms'],[L[18],r.jitter+' ms'],[L[7],String(r.dropped)]],
+        rows:[
+          {name:L[4],value:r.hz+' Hz',rangeText:L[8]+': '+r.common+' Hz',status:'Info',statusWord:T('summaryLabel')},
+          {name:L[8],value:r.common+' Hz',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
+          {name:L[5],value:r.ms+' ms',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
+          {name:L[18],value:r.jitter+' ms',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
+          {name:L[6],value:String(r.frames),rangeText:'',status:'Info',statusWord:T('summaryLabel')},
+          {name:L[7],value:String(r.dropped),rangeText:'',status:'Info',statusWord:T('summaryLabel')}],
+        notes:[L[9].replace('{hz}',r.hz).replace('{common}',r.common),L[10]],
+        disclaimer:L[16]}};
     U.done(new Blob([text],{type:'text/plain'}),'refresh-rate-summary.txt',L[13]);
     $('status').textContent=L[13];
-    var dl=$('dlBtn');if(dl)dl.textContent=T('downloadResult');
+    var dl=$('dlBtn');if(dl)dl.textContent=T('downloadReport');
   },
   guide:"<div class=\"enterGuide\"><h3>What to do</h3><dl><dt>Press Start</dt><dd>Keep this tab in front for a few seconds while real frame timing is measured.</dd><dt>Read the Hz</dt><dd>60 Hz is standard, 90–120 Hz on many phones, 144 Hz and above on gaming monitors.</dd><dt>Watch the box</dt><dd>The moving box shows smoothness with your own eyes — smaller steps mean higher refresh.</dd></dl></div>",
   howto:"<ol><li>Plug in if you can and turn off battery saver, which often caps refresh rate.</li><li>Press Start and keep this tab visible until the result appears.</li><li>Compare the measured Hz with your display's advertised rate and copy the summary if needed.</li></ol><p><strong>Worked example:</strong> frames arriving every 8.3 ms mean about 120 Hz; every 16.7 ms means 60 Hz. <strong>Honest limit:</strong> this measures what the browser actually receives — display settings, cable limits and power saving can all cap it below the panel's maximum, and no web page can force a higher rate.</p>",

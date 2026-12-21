@@ -9,7 +9,7 @@ TOOL_MODULES["compress-pdf-200kb"]={
   run:async function(files,U){
     var doc=await U.loadPDF(files[0]);U.setProg(60);
     var bytes=await U.saveCompact(doc);
-    var note=bytes.length<=204800?'🎉 Under 200 KB — ready to upload to the job portal.':'Result is '+U.fmt(bytes.length)+' — still over 200 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.';
+    var note=(bytes.length<files[0].size&&bytes.length<=204800)?'🎉 Under 200 KB — ready to upload to the job portal.':(bytes.length>=files[0].size?'No smaller copy was possible — your original is already '+(files[0].size<=204800?'under 200 KB, so keep and use the original.':'as small as browser compression can make it; try splitting the PDF with the Extract Pages tool.'):'Result is '+U.fmt(bytes.length)+' — still over 200 KB. Browser-only compression can’t shrink scanned/image PDFs further without a server step; try splitting the PDF with the Extract Pages tool, or wait for our server compressor.');
     U.done(new Blob([bytes],{type:'application/pdf'}),'compressed-200kb.pdf','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(bytes.length)+'. '+note);
   }
 };

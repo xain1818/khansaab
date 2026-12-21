@@ -221,6 +221,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Tus valores se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda. Esta herramienta no diagnostica.",
   "privacyHardware": "Tu cámara/micrófono se queda en este dispositivo. Nunca se graba, sube ni guarda.",
   "privacyText": "Tu texto se queda en tu navegador. Nada de lo que pegas o escribes se envía a ningún sitio.",
+  "privacyCalc": "Tus números se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda.",
+  "hubUmbrellaTpl": "Grupo paraguas · {n} herramientas, contadas en las familias de abajo",
   "editorialNav": "Cómo creamos y comprobamos nuestras herramientas",
   "statusNav": "Estado y ayuda",
   "verifyNav": "Verificar un informe",
@@ -238,6 +240,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "आपके मान आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या सहेजा जाता। यह टूल निदान नहीं करता।",
   "privacyHardware": "आपका कैमरा/माइक्रोफ़ोन इसी डिवाइस पर रहता है। यह कभी रिकॉर्ड, अपलोड या सहेजा नहीं जाता।",
   "privacyText": "आपका टेक्स्ट आपके ब्राउज़र में रहता है। आप जो पेस्ट या लिखते हैं वह कहीं नहीं भेजा जाता।",
+  "privacyCalc": "आपके नंबर आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या रखा जाता।",
+  "hubUmbrellaTpl": "छत्र समूह · {n} टूल, नीचे दिए परिवारों में गिने गए",
   "editorialNav": "हम अपने टूल कैसे बनाते और जाँचते हैं",
   "statusNav": "स्थिति और सहायता",
   "verifyNav": "रिपोर्ट सत्यापित करें",
@@ -255,6 +259,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "您的数值只留在浏览器中。您输入的内容不会发送或存储。此工具不作诊断。",
   "privacyHardware": "您的摄像头/麦克风只在此设备上使用，绝不录制、上传或存储。",
   "privacyText": "您的文本只留在浏览器中。您粘贴或输入的内容不会发送到任何地方。",
+  "privacyCalc": "您的数字只留在浏览器中。您输入的内容不会被发送或存储。",
+  "hubUmbrellaTpl": "总类 · {n} 个工具，已计入下方各类别",
   "editorialNav": "我们如何制作和检查工具",
   "statusNav": "状态与支持",
   "verifyNav": "验证报告",
@@ -272,6 +278,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "تبقى قيمك في متصفحك. لا يُرسل ولا يُحفظ أي شيء تكتبه. هذه الأداة لا تُشخّص.",
   "privacyHardware": "تبقى الكاميرا/الميكروفون على هذا الجهاز. لا تُسجَّل ولا تُرفع ولا تُحفظ أبدًا.",
   "privacyText": "يبقى نصك في متصفحك. لا يُرسل أي شيء تلصقه أو تكتبه إلى أي مكان.",
+  "privacyCalc": "تبقى أرقامك في متصفحك. لا يُرسل أو يُحفظ أي شيء تكتبه.",
+  "hubUmbrellaTpl": "مجموعة شاملة · {n} أداة، محسوبة في العائلات أدناه",
   "editorialNav": "كيف نبني أدواتنا ونتحقق منها",
   "statusNav": "الحالة والدعم",
   "verifyNav": "التحقق من تقرير",
@@ -289,6 +297,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Os seus valores ficam no seu navegador. Nada do que escreve é enviado ou guardado. Esta ferramenta não faz diagnósticos.",
   "privacyHardware": "A sua câmara/microfone fica neste dispositivo. Nunca é gravada, enviada ou guardada.",
   "privacyText": "O seu texto fica no seu navegador. Nada do que cola ou escreve é enviado para lado nenhum.",
+  "privacyCalc": "Os seus números ficam no navegador. Nada do que escreve é enviado ou guardado.",
+  "hubUmbrellaTpl": "Grupo guarda-chuva · {n} ferramentas, contadas nas famílias abaixo",
   "editorialNav": "Como criamos e verificamos as nossas ferramentas",
   "statusNav": "Estado e apoio",
   "verifyNav": "Verificar um relatório",
@@ -306,6 +316,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "আপনার মান আপনার ব্রাউজারেই থাকে। আপনি যা লেখেন তা পাঠানো বা সংরক্ষণ করা হয় না। এই টুল রোগ নির্ণয় করে না।",
   "privacyHardware": "আপনার ক্যামেরা/মাইক্রোফোন এই ডিভাইসেই থাকে। কখনো রেকর্ড, আপলোড বা সংরক্ষণ করা হয় না।",
   "privacyText": "আপনার লেখা আপনার ব্রাউজারেই থাকে। আপনি যা পেস্ট বা লেখেন তা কোথাও পাঠানো হয় না।",
+  "privacyCalc": "আপনার সংখ্যা ব্রাউজারেই থাকে। যা লেখেন তা কোথাও পাঠানো বা রাখা হয় না।",
+  "hubUmbrellaTpl": "ছাতা গোষ্ঠী · {n} টুল, নিচের পরিবারগুলোতে গণনা করা",
   "editorialNav": "আমরা কীভাবে টুল তৈরি ও যাচাই করি",
   "statusNav": "অবস্থা ও সহায়তা",
   "verifyNav": "রিপোর্ট যাচাই করুন",
@@ -323,6 +335,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Ваши значения остаются в браузере. Ничего из введённого не отправляется и не хранится. Инструмент не ставит диагноз.",
   "privacyHardware": "Камера/микрофон остаются на этом устройстве. Никогда не записываются, не загружаются и не хранятся.",
   "privacyText": "Ваш текст остаётся в браузере. Ничего из вставленного или введённого никуда не отправляется.",
+  "privacyCalc": "Ваши числа остаются в браузере. Ничего из введённого не отправляется и не хранится.",
+  "hubUmbrellaTpl": "Зонтичная группа · {n} инструментов, учтены в семьях ниже",
   "editorialNav": "Как мы создаём и проверяем инструменты",
   "statusNav": "Статус и поддержка",
   "verifyNav": "Проверить отчёт",
@@ -340,6 +354,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "入力値はブラウザ内に留まります。送信も保存もされません。このツールは診断を行いません。",
   "privacyHardware": "カメラ/マイクはこのデバイス内でのみ使われます。録画・アップロード・保存はされません。",
   "privacyText": "テキストはブラウザ内に留まります。貼り付け・入力した内容はどこにも送信されません。",
+  "privacyCalc": "数字はブラウザ内に留まります。入力内容が送信・保存されることはありません。",
+  "hubUmbrellaTpl": "総称グループ · {n} ツール（下の各カテゴリに含まれます）",
   "editorialNav": "ツールの作成と確認の方法",
   "statusNav": "ステータスとサポート",
   "verifyNav": "レポートを検証",
@@ -357,6 +373,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Ihre Werte bleiben in Ihrem Browser. Nichts wird gesendet oder gespeichert. Dieses Tool stellt keine Diagnose.",
   "privacyHardware": "Kamera/Mikrofon bleiben auf diesem Gerät. Sie werden nie aufgezeichnet, hochgeladen oder gespeichert.",
   "privacyText": "Ihr Text bleibt in Ihrem Browser. Nichts wird irgendwohin gesendet.",
+  "privacyCalc": "Ihre Zahlen bleiben im Browser. Nichts wird gesendet oder gespeichert.",
+  "hubUmbrellaTpl": "Dachgruppe · {n} Tools, in den Familien unten gezählt",
   "editorialNav": "Wie wir unsere Tools bauen und prüfen",
   "statusNav": "Status & Hilfe",
   "verifyNav": "Bericht prüfen",
@@ -374,6 +392,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Vos valeurs restent dans votre navigateur. Rien n'est envoyé ni enregistré. Cet outil ne pose pas de diagnostic.",
   "privacyHardware": "Votre caméra/micro reste sur cet appareil. Jamais enregistré, envoyé ni stocké.",
   "privacyText": "Votre texte reste dans votre navigateur. Rien n'est envoyé nulle part.",
+  "privacyCalc": "Vos chiffres restent dans votre navigateur. Rien n'est envoyé ni conservé.",
+  "hubUmbrellaTpl": "Groupe parapluie · {n} outils, comptés dans les familles ci-dessous",
   "editorialNav": "Comment nous créons et vérifions nos outils",
   "statusNav": "État et aide",
   "verifyNav": "Vérifier un rapport",
@@ -391,6 +411,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "آپ کی اقدار آپ کے براؤزر میں رہتی ہیں۔ جو لکھتے ہیں وہ نہ بھیجا جاتا ہے نہ محفوظ۔ یہ ٹول تشخیص نہیں کرتا۔",
   "privacyHardware": "آپ کا کیمرہ/مائیکروفون اسی ڈیوائس پر رہتا ہے۔ کبھی ریکارڈ، اپ لوڈ یا محفوظ نہیں ہوتا۔",
   "privacyText": "آپ کا متن آپ کے براؤزر میں رہتا ہے۔ جو پیسٹ یا لکھتے ہیں وہ کہیں نہیں بھیجا جاتا۔",
+  "privacyCalc": "آپ کے اعداد آپ کے براؤزر میں رہتے ہیں۔ جو لکھتے ہیں وہ کہیں بھیجا یا محفوظ نہیں ہوتا۔",
+  "hubUmbrellaTpl": "چھتری گروپ · {n} ٹولز، نیچے والے خاندانوں میں شمار",
   "editorialNav": "ہم اپنے ٹول کیسے بناتے اور جانچتے ہیں",
   "statusNav": "حالت اور مدد",
   "verifyNav": "رپورٹ کی تصدیق کریں",
@@ -408,6 +430,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Nilai Anda tetap di browser. Tidak ada yang dikirim atau disimpan. Alat ini tidak mendiagnosis.",
   "privacyHardware": "Kamera/mikrofon Anda tetap di perangkat ini. Tidak pernah direkam, diunggah, atau disimpan.",
   "privacyText": "Teks Anda tetap di browser. Tidak ada yang dikirim ke mana pun.",
+  "privacyCalc": "Angka Anda tetap di browser. Tidak ada yang dikirim atau disimpan.",
+  "hubUmbrellaTpl": "Grup payung · {n} alat, dihitung dalam keluarga di bawah",
   "editorialNav": "Cara kami membuat dan memeriksa alat",
   "statusNav": "Status & dukungan",
   "verifyNav": "Verifikasi laporan",
@@ -425,6 +449,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Değerleriniz tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz. Bu araç tanı koymaz.",
   "privacyHardware": "Kamera/mikrofonunuz bu cihazda kalır. Asla kaydedilmez, yüklenmez veya saklanmaz.",
   "privacyText": "Metniniz tarayıcınızda kalır. Yapıştırdığınız veya yazdığınız hiçbir şey gönderilmez.",
+  "privacyCalc": "Sayılarınız tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz.",
+  "hubUmbrellaTpl": "Şemsiye grup · {n} araç, aşağıdaki ailelerde sayılır",
   "editorialNav": "Araçlarımızı nasıl yapıp kontrol ediyoruz",
   "statusNav": "Durum ve destek",
   "verifyNav": "Raporu doğrula",
@@ -442,6 +468,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "I tuoi valori restano nel browser. Nulla viene inviato o salvato. Questo strumento non fa diagnosi.",
   "privacyHardware": "Fotocamera/microfono restano su questo dispositivo. Mai registrati, caricati o salvati.",
   "privacyText": "Il tuo testo resta nel browser. Nulla viene inviato da nessuna parte.",
+  "privacyCalc": "I tuoi numeri restano nel browser. Nulla viene inviato o salvato.",
+  "hubUmbrellaTpl": "Gruppo ombrello · {n} strumenti, conteggiati nelle famiglie sotto",
   "editorialNav": "Come creiamo e controlliamo i nostri strumenti",
   "statusNav": "Stato e assistenza",
   "verifyNav": "Verifica un rapporto",
@@ -459,6 +487,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Je waarden blijven in je browser. Niets wordt verzonden of opgeslagen. Deze tool stelt geen diagnose.",
   "privacyHardware": "Camera/microfoon blijven op dit apparaat. Nooit opgenomen, geüpload of opgeslagen.",
   "privacyText": "Je tekst blijft in je browser. Niets wordt ergens heen gestuurd.",
+  "privacyCalc": "Je cijfers blijven in je browser. Niets wordt verzonden of opgeslagen.",
+  "hubUmbrellaTpl": "Paraplugroep · {n} tools, geteld in de families hieronder",
   "editorialNav": "Hoe we onze tools bouwen en controleren",
   "statusNav": "Status & ondersteuning",
   "verifyNav": "Rapport verifiëren",
@@ -476,6 +506,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "입력값은 브라우저에만 남습니다. 전송되거나 저장되지 않습니다. 이 도구는 진단하지 않습니다.",
   "privacyHardware": "카메라/마이크는 이 기기에서만 사용됩니다. 녹화·업로드·저장되지 않습니다.",
   "privacyText": "텍스트는 브라우저에만 남습니다. 붙여넣거나 입력한 내용은 어디로도 전송되지 않습니다.",
+  "privacyCalc": "숫자는 브라우저에만 남습니다. 입력한 내용은 전송·저장되지 않습니다.",
+  "hubUmbrellaTpl": "통합 그룹 · 도구 {n}개, 아래 카테고리에 포함",
   "editorialNav": "도구를 만들고 확인하는 방법",
   "statusNav": "상태 및 지원",
   "verifyNav": "보고서 검증",
@@ -493,6 +525,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Giá trị của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu. Công cụ này không chẩn đoán.",
   "privacyHardware": "Camera/micrô ở lại trên thiết bị này. Không bao giờ bị ghi, tải lên hay lưu trữ.",
   "privacyText": "Văn bản của bạn ở lại trong trình duyệt. Không có gì được gửi đi đâu.",
+  "privacyCalc": "Số của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu.",
+  "hubUmbrellaTpl": "Nhóm tổng · {n} công cụ, đã tính trong các nhóm dưới",
   "editorialNav": "Cách chúng tôi tạo và kiểm tra công cụ",
   "statusNav": "Trạng thái & hỗ trợ",
   "verifyNav": "Xác minh báo cáo",
@@ -510,6 +544,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "ค่าของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือจัดเก็บ เครื่องมือนี้ไม่วินิจฉัยโรค",
   "privacyHardware": "กล้อง/ไมโครโฟนอยู่บนอุปกรณ์นี้ ไม่เคยบันทึก อัปโหลด หรือจัดเก็บ",
   "privacyText": "ข้อความของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งไปที่ใด",
+  "privacyCalc": "ตัวเลขของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือเก็บข้อมูล",
+  "hubUmbrellaTpl": "กลุ่มรวม · {n} เครื่องมือ นับในกลุ่มด้านล่าง",
   "editorialNav": "เราสร้างและตรวจสอบเครื่องมืออย่างไร",
   "statusNav": "สถานะและการสนับสนุน",
   "verifyNav": "ตรวจสอบรายงาน",
@@ -527,6 +563,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "Twoje wartości zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane. To narzędzie nie diagnozuje.",
   "privacyHardware": "Kamera/mikrofon zostają na tym urządzeniu. Nigdy nie są nagrywane, wysyłane ani zapisywane.",
   "privacyText": "Twój tekst zostaje w przeglądarce. Nic nie jest nigdzie wysyłane.",
+  "privacyCalc": "Twoje liczby zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane.",
+  "hubUmbrellaTpl": "Grupa parasolowa · {n} narzędzi, liczone w rodzinach poniżej",
   "editorialNav": "Jak tworzymy i sprawdzamy nasze narzędzia",
   "statusNav": "Status i pomoc",
   "verifyNav": "Zweryfikuj raport",
@@ -544,6 +582,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "مقادیر شما در مرورگرتان می‌ماند. چیزی ارسال یا ذخیره نمی‌شود. این ابزار تشخیص نمی‌دهد.",
   "privacyHardware": "دوربین/میکروفون روی همین دستگاه می‌ماند. هرگز ضبط، بارگذاری یا ذخیره نمی‌شود.",
   "privacyText": "متن شما در مرورگرتان می‌ماند. چیزی به جایی ارسال نمی‌شود.",
+  "privacyCalc": "عددهای شما در مرورگر می‌مانند. چیزی ارسال یا ذخیره نمی‌شود.",
+  "hubUmbrellaTpl": "گروه چتری · {n} ابزار، در خانواده‌های زیر شمرده شده",
   "editorialNav": "ابزارهایمان را چگونه می‌سازیم و بررسی می‌کنیم",
   "statusNav": "وضعیت و پشتیبانی",
   "verifyNav": "راستی‌آزمایی گزارش",
@@ -561,6 +601,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "உங்கள் மதிப்புகள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை. இந்தக் கருவி நோயைக் கண்டறியாது.",
   "privacyHardware": "கேமரா/மைக்ரோஃபோன் இந்தச் சாதனத்திலேயே இருக்கும். ஒருபோதும் பதிவு, பதிவேற்றம் அல்லது சேமிப்பு இல்லை.",
   "privacyText": "உங்கள் உரை உலாவியிலேயே இருக்கும். எதுவும் எங்கும் அனுப்பப்படாது.",
+  "privacyCalc": "உங்கள் எண்கள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை.",
+  "hubUmbrellaTpl": "குடை குழு · {n} கருவிகள், கீழுள்ள குடும்பங்களில் எண்ணப்பட்டவை",
   "editorialNav": "எங்கள் கருவிகளை எப்படி உருவாக்கிச் சரிபார்க்கிறோம்",
   "statusNav": "நிலை மற்றும் ஆதரவு",
   "verifyNav": "அறிக்கையைச் சரிபார்க்கவும்",
@@ -578,6 +620,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "మీ విలువలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ కాదు. ఈ సాధనం నిర్ధారణ చేయదు.",
   "privacyHardware": "కెమెరా/మైక్రోఫోన్ ఈ పరికరంలోనే ఉంటుంది. ఎప్పుడూ రికార్డ్, అప్‌లోడ్ లేదా నిల్వ కాదు.",
   "privacyText": "మీ వచనం బ్రౌజర్‌లోనే ఉంటుంది. ఏదీ ఎక్కడికీ పంపబడదు.",
+  "privacyCalc": "మీ సంఖ్యలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ చేయబడదు.",
+  "hubUmbrellaTpl": "గొడుగు సమూహం · {n} సాధనాలు, కింద కుటుంబాల్లో లెక్కించబడ్డాయి",
   "editorialNav": "మా సాధనాలను ఎలా తయారు చేసి తనిఖీ చేస్తాము",
   "statusNav": "స్థితి & మద్దతు",
   "verifyNav": "నివేదికను ధృవీకరించండి",
@@ -595,6 +639,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "तुमची मूल्ये ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही. हे साधन निदान करत नाही.",
   "privacyHardware": "कॅमेरा/मायक्रोफोन याच डिव्हाइसवर राहतो. कधीही रेकॉर्ड, अपलोड किंवा साठवला जात नाही.",
   "privacyText": "तुमचा मजकूर ब्राउझरमध्येच राहतो. काहीही कुठेही पाठवले जात नाही.",
+  "privacyCalc": "तुमचे आकडे ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही.",
+  "hubUmbrellaTpl": "छत्र गट · {n} साधने, खालील कुटुंबांत मोजलेली",
   "editorialNav": "आम्ही साधने कशी बनवतो आणि तपासतो",
   "statusNav": "स्थिती आणि मदत",
   "verifyNav": "अहवाल पडताळा",
@@ -612,6 +658,8 @@ const TRUST_STRINGS = {
   "privacyHealth": "તમારા મૂલ્યો બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી. આ સાધન નિદાન કરતું નથી.",
   "privacyHardware": "કેમેરા/માઇક્રોફોન આ જ ઉપકરણ પર રહે છે. ક્યારેય રેકોર્ડ, અપલોડ કે સંગ્રહ થતો નથી.",
   "privacyText": "તમારું લખાણ બ્રાઉઝરમાં જ રહે છે. કંઈ ક્યાંય મોકલાતું નથી.",
+  "privacyCalc": "તમારા આંકડા બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી.",
+  "hubUmbrellaTpl": "છત્ર જૂથ · {n} સાધનો, નીચેના પરિવારોમાં ગણેલા",
   "editorialNav": "અમે સાધનો કેવી રીતે બનાવીએ અને ચકાસીએ છીએ",
   "statusNav": "સ્થિતિ અને સહાય",
   "verifyNav": "અહેવાલ ચકાસો",
@@ -620,7 +668,7 @@ const TRUST_STRINGS = {
   "extractCap": "ફક્ત પહેલાં 500 પાનાં તપાસાયાં — આ PDFમાં {total} પાનાં છે. બાકીની છબીઓ માટે તેને ભાગોમાં વહેંચો."
  }
 };
-const TRUST_KEYS = ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyFileShort','privacyHealth','privacyHardware','privacyText','editorialNav','statusNav','verifyNav','citeNote','cropCap','extractCap'];
+const TRUST_KEYS = ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyFileShort','privacyHealth','privacyHardware','privacyText','privacyCalc','hubUmbrellaTpl','editorialNav','statusNav','verifyNav','citeNote','cropCap','extractCap'];
 for (const l of NON_EN_LANGS) {
   if (!TRUST_STRINGS[l] || TRUST_KEYS.some(k => typeof TRUST_STRINGS[l][k] !== 'string' || !TRUST_STRINGS[l][k]))
     throw new Error('Trust core: missing string for ' + l);
@@ -948,7 +996,7 @@ const stageA = (() => {
   const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
   const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={', UI_EN_INJECT);
   const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
-    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;delete ui.citeBtn;delete ui.lastUpdated;delete ui.checkedOn;delete ui.staleWarn;delete ui.privacyFile;delete ui.privacyFileShort;delete ui.privacyHealth;delete ui.privacyHardware;delete ui.privacyText;delete ui.editorialNav;delete ui.statusNav;delete ui.verifyNav;delete ui.citeNote;delete ui.cropCap;delete ui.extractCap;delete ui.navHelp;delete ui.navAccessibility;delete ui.navRequestTool;delete ui.navWhatsNew;' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;delete ui.citeBtn;delete ui.lastUpdated;delete ui.checkedOn;delete ui.staleWarn;delete ui.privacyFile;delete ui.privacyFileShort;delete ui.privacyHealth;delete ui.privacyHardware;delete ui.privacyText;delete ui.privacyCalc;delete ui.hubUmbrellaTpl;delete ui.editorialNav;delete ui.statusNav;delete ui.verifyNav;delete ui.citeNote;delete ui.cropCap;delete ui.extractCap;delete ui.navHelp;delete ui.navAccessibility;delete ui.navRequestTool;delete ui.navWhatsNew;' +
     'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
   const counts = (json) => {
     const o = JSON.parse(json);
@@ -1531,8 +1579,16 @@ function relatedTools(t) {
   const mod = MODULES[t.id] || {};
   const seo = SEO_CONTENT[t.id] || {};
   const ids = (mod.related || seo.related || null);
-  const list = ids ? ids.map(id => REGISTRY.find(x => x.id === id)).filter(Boolean)
-    : REGISTRY.filter(x => x.id !== t.id).slice(0, 3);
+  const list = ids ? ids.map(id => REGISTRY.find(x => x.id === id)).filter(Boolean) : [];
+  // QA P0 (21 Dec 2026): fill from same category, then same hub families.
+  if (list.length < 3) {
+    const seen = new Set([t.id, ...list.map(x => x.id)]);
+    const hub = CAT_HUBS_S.find(h => h.subs.includes(t.cat));
+    const pool = REGISTRY.filter(x => x.cat === t.cat)
+      .concat(hub ? REGISTRY.filter(x => hub.subs.includes(x.cat)) : [])
+      .concat(REGISTRY);
+    for (const x of pool) { if (list.length >= 3) break; if (!seen.has(x.id)) { seen.add(x.id); list.push(x); } }
+  }
   return list;
 }
 const TOOL_ICON_S = evalDeclarator('TOOL_ICON'); // 11 Dec 2026: unique icon per tool
@@ -1591,7 +1647,10 @@ function homeGridStatic() {
 function hubTileStatic(rel, hub) {
   const n = REGISTRY.filter(t => hub.subs.includes(t.cat)).length;
   const icon = IC_MAP[hub.icon] || '';
-  return `<a class="hubTile" style="--hubAccent:${hub.accent}" href="${rel}${hub.slug}/"><span class="ic">${icon}</span><span><b>${esc(UI_EN[hub.nameKey])}</b><span>${n===1?'1 free tool':n+' free tools'}</span></span></a>`;
+  const count = hub.slug === 'digital-and-ai-world-tools-online'
+    ? `<span class="hubUmb">${esc(UI_EN.hubUmbrellaTpl.replace('{n}', n))}</span>`
+    : `<span>${n===1?'1 free tool':n+' free tools'}</span>`;
+  return `<a class="hubTile" style="--hubAccent:${hub.accent}" href="${rel}${hub.slug}/"><span class="ic">${icon}</span><span><b>${esc(UI_EN[hub.nameKey])}</b>${count}</span></a>`;
 }
 const homePrefill = (out) => out
   .replace('<div class="hubTiles" id="hubTiles"></div>', `<div class="hubTiles" id="hubTiles">${CAT_HUBS_S.map(h => hubTileStatic('', h)).join('')}</div>`)
@@ -1673,8 +1732,8 @@ for (const t of REGISTRY) {
     // dates visible before/without JS; app.js re-renders localised.
     const privKey = !t.noFile ? 'privacyFile'
       : (t.cat === 'medical-tests' || t.cat === 'health-fitness') ? 'privacyHealth'
-      : t.cat === 'hardware-tests' ? (/(webcam|camera|microphone)/.test(t.id) ? 'privacyHardware' : 'privacyFileShort')
-      : (t.cat === 'text-tools' || t.cat === 'ai-world' || t.cat === 'digital-money-crypto' || t.cat === 'internet-network') ? 'privacyText' : 'privacyFileShort';
+      : t.cat === 'hardware-tests' ? (/(webcam|camera|microphone)/.test(t.id) ? 'privacyHardware' : 'privacyCalc')
+      : (t.cat === 'text-tools' || t.cat === 'ai-world' || t.cat === 'digital-money-crypto' || t.cat === 'internet-network') ? 'privacyText' : 'privacyCalc';
     out = out.replace('<p class="privacyLine" id="privacyLine"></p>',
       `<p class="privacyLine" id="privacyLine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>${esc(UI_EN[privKey])} <a href="../privacy/">${esc(UI_EN.navPrivacy)}</a></span></p>`);
     const dateEn = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -1767,7 +1826,7 @@ for (const hub of CAT_HUBS_S) {
   const meta = 'Browse Miroriva categories: free PDF, image, finance, health, hardware, medical, text and math tools online — no signup, files stay on your device.';
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Browse categories', description: meta, inLanguage: 'en' });
   const prefill = (out) => out
-    .replace('<div class="hubIntro" id="catsIntro"></div>', `<div class="hubIntro" id="catsIntro"><p>${REGISTRY.length} free tools in ${CAT_HUBS_S.length} categories, all running in your browser — no signup and no upload.</p></div>`)
+    .replace('<div class="hubIntro" id="catsIntro"></div>', `<div class="hubIntro" id="catsIntro"><p>${REGISTRY.length} free tools in ${CAT_HUBS_S.length - 1} categories, all running in your browser — no signup and no upload.</p></div>`)
     .replace('<div class="hubTiles" id="catsTiles"></div>', `<div class="hubTiles" id="catsTiles">${CAT_HUBS_S.map(h => hubTileStatic('../', h)).join('')}</div>`);
   const html = transformPage(src, {
     rel: '../', title: 'Browse Categories — Miroriva', meta,
@@ -1786,18 +1845,33 @@ for (const hub of CAT_HUBS_S) {
 const BLOG_POSTS_S = evalDeclarator('BLOG_POSTS');
 const blogDateEn = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const blogMetaHtmlS = (p) => `<div class="blogMeta"><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>`;
+
+const blogActionsS = () => `<div class="blogActions"><button type="button" class="blogActBtn" data-blog-act="share">↗ Share</button><button type="button" class="blogActBtn" data-blog-act="save" aria-pressed="false">★ Save</button><button type="button" class="blogActBtn" data-blog-act="copy">⧉ Copy link</button><button type="button" class="blogActBtn" data-blog-act="print">⎙ Print</button></div>`;
+const blogAuthorS = () => `<div class="blogAuthorBox"><div class="blogAuthorAvatar" aria-hidden="true">M</div><div><h2>Written by a human, checked like a tool</h2><p>Miroriva stories are written and edited by our small human team, sourced, and tied to tools you can try on your own device. No copied news, no price predictions, no fake certainty. — Zain, founder</p></div></div>`;
+const blogNewsS = () => `<div class="blogNews"><h2>One thoughtful email, now and then</h2><p>New guides and future stories, without spam. Email us and we will add you by hand — no account, no tracking pixels.</p><a href="mailto:support@miroriva.com?subject=Miroriva%20stories%20by%20email">Join by email</a></div>`;
+const blogSearchS = (rss) => `<div class="blogToolsBar"><label class="blogSearch"><span aria-hidden="true">⌕</span><input type="search" data-blog-search placeholder="Search stories…" aria-label="Search stories"></label><a class="blogBarBtn" href="${rss}">◉ RSS feed</a></div><p class="blogNoResults" data-blog-noresults>No stories match that search yet.</p>`;
+const blogTocS = (secs) => secs && secs.length >= 3 ? `<nav class="blogToc" aria-label="In this story"><h2>In this story</h2><ol>${secs.map((x, i) => `<li><a href="#story-sec-${i}">${esc(x.h)}</a></li>`).join('')}</ol></nav>` : '';
+const xmlEsc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function writeRss(relPath, title, desc, items) {
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${xmlEsc(title)}</title><link>${BASE}/</link><description>${xmlEsc(desc)}</description>` +
+    items.map(it => `<item><title>${xmlEsc(it.title)}</title><link>${it.url}</link><guid>${it.url}</guid><pubDate>${new Date(it.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${xmlEsc(it.dek)}</description></item>`).join('') +
+    `</channel></rss>\n`;
+  fs.writeFileSync(path.join(OUT, relPath), rss);
+}
 {
   const meta = 'Practical guides tied to free online tools: fix file-size limits, upload errors and everyday document problems — no signup, files stay on your device.';
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Blog', name: UI_EN.blogTitle, description: meta, inLanguage: 'en',
-    blogPost: BLOG_POSTS_S.map(p => ({ '@type': 'BlogPosting', headline: UI_EN[p.titleKey], description: UI_EN[p.dekKey],
+    blogPost: BLOG_POSTS_S.map(p => ({ '@type': 'BlogPosting', headline: p.titleKey ? UI_EN[p.titleKey] : p.title, description: p.dekKey ? UI_EN[p.dekKey] : p.dek,
       datePublished: p.date, dateModified: p.date, url: BASE + '/blog/' + p.slug + '/',
       author: { '@type': 'Organization', name: 'Miroriva' } })),
   });
   const prefill = (out) => out.replace('<div id="blogHub"></div>',
     `<div id="blogHub"><div class="blogHero"><span class="blogEyebrow">${esc(UI_EN.navBlog)}</span><h1 id="blogTitle">${esc(UI_EN.blogTitle)}</h1><p>${esc(UI_EN.blogDek)}</p></div>` +
+    blogSearchS('../blog/rss.xml') +
     `<div class="blogGrid">${BLOG_POSTS_S.map(p =>
-      `<a class="blogCard" href="../blog/${p.slug}/"><span class="blogCat">${esc(UI_EN[p.catKey])}</span><h2>${esc(UI_EN[p.titleKey])}</h2><p>${esc(UI_EN[p.dekKey])}</p>${blogMetaHtmlS(p)}<p style="margin:14px 0 0"><span class="blogRead">${esc(UI_EN.blogReadGuide)} →</span></p></a>`).join('')}</div>` +
+      `<a class="blogCard" href="../blog/${p.slug}/"><div class="blogCardArt insArtTech" aria-hidden="true"><span>✎</span></div><span class="blogCat">${esc(p.catKey ? UI_EN[p.catKey] : (p.cat || 'Guides'))}</span><h2>${esc(p.titleKey ? UI_EN[p.titleKey] : p.title)}</h2><p>${esc(p.dekKey ? UI_EN[p.dekKey] : p.dek)}</p>${blogMetaHtmlS(p)}<p style="margin:14px 0 0"><span class="blogRead">${esc(UI_EN.blogReadGuide)} →</span></p></a>`).join('')}</div>` +
+    blogNewsS() +
     `<div class="blogEditorial">${esc(UI_EN.blogEditorial)}</div></div>`);
   const html = transformPage(src, {
     rel: '../', title: `${UI_EN.blogTitle} — Miroriva`, meta,
@@ -1806,8 +1880,40 @@ const blogMetaHtmlS = (p) => `<div class="blogMeta"><span>${esc(UI_EN.blogUpdate
   fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'blog', 'index.html'), html);
   pages.push({ path: '/blog/', file: 'blog/index.html', lastmod: BLOG_POSTS_S.map(p => p.date).sort().pop() });
+  writeRss('blog/rss.xml', 'Miroriva Guides', meta, BLOG_POSTS_S.map(p => ({ title: p.titleKey ? UI_EN[p.titleKey] : p.title, dek: p.dekKey ? UI_EN[p.dekKey] : p.dek, date: p.date, url: BASE + '/blog/' + p.slug + '/' })));
 }
 for (const p of BLOG_POSTS_S) {
+  if (p.sections) {
+    const faqsG = p.faqs || [];
+    const jsonLdG = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+      { '@type': 'BlogPosting', headline: p.title, description: p.dek, inLanguage: 'en', datePublished: p.date, dateModified: p.date,
+        mainEntityOfPage: BASE + '/blog/' + p.slug + '/', author: { '@type': 'Organization', name: 'Miroriva Editorial' },
+        publisher: { '@type': 'Organization', name: 'Miroriva' } },
+      ...(faqsG.length ? [{ '@type': 'FAQPage', mainEntity: faqsG.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }] : []),
+    ] });
+    const toolCardsG = p.tools.map(slug => REGISTRY.find(x => x.slug === slug)).filter(Boolean).map(t => cardStatic('../../', t)).join('');
+    const secsG = p.sections.map((sec, i) => `<h2 id="story-sec-${i}">${esc(sec.h)}</h2>` + sec.p.split('\n\n').map((par, j) => `<p${i === 0 && j === 0 ? ' class="blogLead"' : ''}>${esc(par)}</p>`).join('')).join('');
+    const articleG = `<article class="blogArticle">` +
+      `<p class="crumb"><a href="../../blog/">${esc(UI_EN.blogBack)}</a></p>` +
+      `<span class="blogEyebrow">${esc(p.cat || 'Guides')}</span><h1 id="blogPostTitle">${esc(p.title)}</h1>` +
+      `<p class="blogDek">${esc(p.dek)}</p>` +
+      `<div class="blogByline"><b>${esc(UI_EN.blogByline)}</b><span aria-hidden="true">·</span><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>` +
+      blogActionsS() +
+      `<div class="blogQuick"><h2>${esc(UI_EN.g1QuickH)}</h2><p>${esc(p.quick)}</p></div>` +
+      blogTocS(p.sections) + secsG +
+      `<h2>${esc(UI_EN.blogToolsH)}</h2><div class="grid">${toolCardsG}</div>` +
+      (faqsG.length ? `<h2>${esc(UI_EN.blogFaqH)}</h2><div class="blogFaq">${faqsG.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>` : '') +
+      ((p.sources || []).length ? `<h2>${esc(UI_EN.blogSourcesH)}</h2><ul class="blogSources">${p.sources.map(x => `<li><a href="${esc(x[1])}" rel="noopener" target="_blank">${esc(x[0])}</a></li>`).join('')}</ul>` : '') +
+      blogAuthorS() + blogNewsS() +
+      `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.blogEditorial)}</div></article>`;
+    const htmlG = transformPage(src, { rel: '../../', title: `${p.title} — Miroriva`, meta: p.dek.slice(0, 155),
+      canonicalPath: `/blog/${p.slug}/`, jsonLd: jsonLdG, pageSlug: `blog/${p.slug}`,
+      prefill: (out) => out.replace('<div id="blogPost"></div>', `<div id="blogPost">${articleG}</div>`) });
+    fs.mkdirSync(path.join(OUT, 'blog', p.slug), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'blog', p.slug, 'index.html'), htmlG);
+    pages.push({ path: `/blog/${p.slug}/`, file: `blog/${p.slug}/index.html`, lastmod: p.date });
+    continue;
+  }
   const meta = 'Compress a PDF for a job application: find the portal limit, shrink an exported CV below 200KB, handle scans honestly, and check readability first.';
   const faqs = [1, 2, 3, 4].map(n => [UI_EN['g1Faq' + n + 'Q'], UI_EN['g1Faq' + n + 'A']]);
   const jsonLd = JSON.stringify({
@@ -1863,9 +1969,9 @@ for (const p of BLOG_POSTS_S) {
 // renderInsightsPost() so pages crawl without JS; app.js re-renders UI in
 // the visitor's language (article bodies English first, honest note shown).
 const INSIGHTS_POSTS_S = evalDeclarator('INSIGHTS_POSTS');
-const insCatEn = (c) => UI_EN[c === 'AI' ? 'insCatAI' : c === 'Blockchain' ? 'insCatChain' : c === 'Future' ? 'insCatFuture' : 'insCatTech'];
-const insArtEn = (c) => c === 'AI' ? 'insArtAI' : c === 'Blockchain' ? 'insArtChain' : c === 'Future' ? 'insArtFuture' : 'insArtTech';
-const insGlyphEn = (c) => c === 'AI' ? 'AI' : c === 'Blockchain' ? '₿' : c === 'Future' ? '◎' : '⌘';
+const insCatEn = (c) => UI_EN[c === 'AI' ? 'insCatAI' : c === 'Blockchain' ? 'insCatChain' : c === 'Future' ? 'insCatFuture' : c === 'Security' ? 'insCatSecurity' : c === 'Surveillance' ? 'insCatSurveillance' : c === 'Robots' ? 'insCatRobots' : 'insCatTech'] || c;
+const insArtEn = (c) => c === 'AI' ? 'insArtAI' : c === 'Blockchain' ? 'insArtChain' : c === 'Future' ? 'insArtFuture' : c === 'Security' ? 'insArtSecurity' : c === 'Surveillance' ? 'insArtSurveillance' : c === 'Robots' ? 'insArtRobots' : 'insArtTech';
+const insGlyphEn = (c) => c === 'AI' ? 'AI' : c === 'Blockchain' ? '₿' : c === 'Future' ? '◎' : c === 'Security' ? '⛨' : c === 'Surveillance' ? '◉' : c === 'Robots' ? '⚙' : '⌘';
 const insMetaEn = (p) => `<div class="insMeta"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>`;
 const insArtHtmlEn = (p) => `<div class="insArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>`;
 {
@@ -1878,10 +1984,12 @@ const insArtHtmlEn = (p) => `<div class="insArt ${insArtEn(p.category)}" aria-hi
   });
   const f = INSIGHTS_POSTS_S[0];
   const prefill = (out) => out.replace('<div id="insightsHub"></div>',
-    `<div id="insightsHub"><div class="insMast"><span class="insKicker">${esc(UI_EN.navInsights)}</span><h1 id="insTitle">${esc(UI_EN.insTitle)}</h1><p>${esc(UI_EN.insDek)}</p>` +
+    `<div id="insightsHub"><div class="insMast"><span class="insKicker">${esc(UI_EN.navInsights)}</span><h1 id="insTitle">${esc(UI_EN.insTitle)}</h1><p>${esc(UI_EN.insDek)}</p>` + blogSearchS('../insights/rss.xml') + `</div>` +
     `<a class="insFeat" href="../insights/${f.slug}/">${insArtHtmlEn(f)}<div class="insFeatBody"><span class="insCat">${esc(UI_EN.insFeatured)} · ${esc(insCatEn(f.category))}</span><h2>${esc(f.title)}</h2><p>${esc(f.dek)}</p>${insMetaEn(f)}<p style="margin:16px 0 0"><span class="blogRead">${esc(UI_EN.insRead)} →</span></p></div></a>` +
+    `<h2 class="insLatestH">Start here</h2><div class="insRail">${INSIGHTS_POSTS_S.slice(0, 4).map(p => `<a href="../insights/${p.slug}/"><span class="insCat">${esc(insCatEn(p.category))}</span><b>${esc(p.title)}</b>${insMetaEn(p)}</a>`).join('')}</div>` +
     `<h2 class="insLatestH">${esc(UI_EN.insLatest)}</h2><div class="insGrid">${INSIGHTS_POSTS_S.slice(1).map(p =>
       `<a class="insCard" href="../insights/${p.slug}/">${insArtHtmlEn(p)}<div class="insCardBody"><span class="insCat">${esc(insCatEn(p.category))}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p>${insMetaEn(p)}<p style="margin:14px 0 0;flex:none"><span class="blogRead">${esc(UI_EN.insRead)} →</span></p></div></a>`).join('')}</div>` +
+    blogNewsS() +
     `<div class="blogEditorial">${esc(UI_EN.insEditorial)}</div></div>`);
   const html = transformPage(src, {
     rel: '../', title: `${UI_EN.insTitle} — Tech, AI, Blockchain & Future`, meta,
@@ -1890,6 +1998,7 @@ const insArtHtmlEn = (p) => `<div class="insArt ${insArtEn(p.category)}" aria-hi
   fs.mkdirSync(path.join(OUT, 'insights'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'insights', 'index.html'), html);
   pages.push({ path: '/insights/', file: 'insights/index.html', lastmod: INSIGHTS_POSTS_S.map(p => p.date).sort().pop() });
+  writeRss('insights/rss.xml', 'Miroriva Insights', meta, INSIGHTS_POSTS_S.map(p => ({ title: p.title, dek: p.dek, date: p.date, url: BASE + '/insights/' + p.slug + '/' })));
 }
 for (const p of INSIGHTS_POSTS_S) {
   const jsonLd = JSON.stringify({
@@ -1909,12 +2018,14 @@ for (const p of INSIGHTS_POSTS_S) {
     `<h1 id="insPostTitle">${esc(p.title)}</h1>` +
     `<p class="blogDek">${esc(p.dek)}</p>` +
     `<div class="blogByline"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>` +
-    `<div class="insArt insHeroArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>` +
-    p.sections.map(sec => `<h2>${esc(sec.h)}</h2><p>${esc(sec.p)}</p>`).join('') +
+    `<div class="insArt insHeroArt ${insArtEn(p.category)}" role="img" aria-label="${esc(p.title)}"><span class="insGlyph" aria-hidden="true">${insGlyphEn(p.category)}</span></div>` +
+    blogActionsS() + blogTocS(p.sections) +
+    p.sections.map((sec, i) => `<h2 id="story-sec-${i}">${esc(sec.h)}</h2>` + sec.p.split('\n\n').map((par, j) => `<p${i === 0 && j === 0 ? ' class="blogLead"' : ''}>${esc(par)}</p>`).join('') + (i === 1 ? `<blockquote class="blogPull">${esc(p.takeaway)}</blockquote>` : '')).join('') +
     `<div class="insTake"><h2>${esc(UI_EN.insTakeaway)}</h2><p>${esc(p.takeaway)}</p></div>` +
     `<h2>${esc(UI_EN.insRelatedTools)}</h2><div class="grid">${toolCards}</div>` +
     `<h2>${esc(UI_EN.insSources)}</h2><ul class="blogSources">${p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}</a></li>`).join('')}</ul>` +
     `<h2>${esc(UI_EN.insMore)}</h2><div class="insGrid">${more}</div>` +
+    blogAuthorS() + blogNewsS() +
     `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.insEditorial)}</div></article>`;
   const prefill = (out) => out.replace('<div id="insightsPost"></div>', `<div id="insightsPost">${article}</div>`);
   const html = transformPage(src, {

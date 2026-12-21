@@ -242,6 +242,11 @@ updateReport:function(){if(!this.last)return;
  var inc=$('pdfEdIncAuthor');
  var brief=this.brief(!!(inc&&inc.checked));
  TFH_RESULT_TEXT['check-if-pdf-was-edited']=brief;
+ if(typeof TFH_REPORT!=='undefined'&&TFH_REPORT['check-if-pdf-was-edited']&&!TFH_REPORT['check-if-pdf-was-edited']._explicit){
+   TFH_REPORT['check-if-pdf-was-edited'].text=brief;
+   if(TFH_REPORT['check-if-pdf-was-edited'].proof)TFH_REPORT['check-if-pdf-was-edited'].proof.rows=
+     tfhBuildReportFromText(cur,brief,'check-if-pdf-was-edited-report.txt','').proof.rows;
+ }
  var url=URL.createObjectURL(new Blob([brief],{type:'text/plain'}));
  var d=$('dlBtn');
  if(d){if(SharedUtils._dlUrl)URL.revokeObjectURL(SharedUtils._dlUrl);
