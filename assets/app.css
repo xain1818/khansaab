@@ -824,6 +824,50 @@ html[data-theme="dark"] .stat b.medGood{color:#86efac}
 @media (max-width:760px){.insFeat{grid-template-columns:1fr}.insArt{min-height:200px}.insFeatBody{padding:24px 22px}.insMast{padding:38px 0 22px}.insGrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.insFeat,.insCard{transition:none}.insFeat:hover,.insCard:hover{transform:none}}
 
+
+/* Guides+Insights humanized expansion (21 Dec 2026, Zain approved):
+   attractive blogging vibe, per-story themes, essential functionality. */
+.blogToolsBar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:26px auto 4px;max-width:760px}
+.blogSearch{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 8px 6px 20px}
+.blogSearch:focus-within{border-color:var(--brand)}
+.blogSearch input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;min-height:44px;outline:none;min-width:0}
+.blogBarBtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;text-decoration:none;cursor:pointer;font:inherit}
+.blogBarBtn:hover{border-color:var(--brand);text-decoration:none}
+.blogActions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.blogActBtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font:inherit;font-size:14.5px}
+.blogActBtn:hover{border-color:var(--brand)}
+.blogActBtn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.blogAuthorBox{display:flex;gap:16px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:34px 0}
+.blogAuthorAvatar{flex:none;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#f97316,#e11d48);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+.blogAuthorBox h2{margin:0 0 6px;font-size:17px}.blogAuthorBox p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+.blogToc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 30px}
+.blogToc h2{margin:0 0 10px;font-size:16px}.blogToc ol{margin:0;padding-inline-start:20px;line-height:1.9}
+.blogToc a{color:var(--ink);text-decoration:none}.blogToc a:hover{color:var(--brand);text-decoration:underline}
+.blogPull{font-size:clamp(21px,3vw,27px);line-height:1.4;font-weight:800;letter-spacing:-.02em;border-inline-start:5px solid var(--brand);padding:6px 0 6px 22px;margin:34px 0;color:var(--ink)}
+[dir="rtl"] .blogPull{padding:6px 22px 6px 0}
+.insArticle .blogLead::first-letter,.blogArticle .blogLead::first-letter{font-size:3.1em;line-height:.85;float:inline-start;padding-inline-end:12px;padding-top:6px;font-weight:800;color:var(--brand)}
+.blogPrevNext{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:34px 0}
+.blogPrevNext a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:inherit;text-decoration:none;min-height:44px}
+.blogPrevNext a:hover{border-color:var(--brand);text-decoration:none}
+.blogPrevNext small{display:block;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px;margin:0 0 6px}
+.blogNews{background:linear-gradient(135deg,#fff7ed,#ffe4e6);border:1px solid var(--line);border-radius:20px;padding:26px;margin:36px auto;max-width:820px;text-align:center;color:#1c1917}
+.blogNews h2{margin:0 0 8px;font-size:22px}.blogNews p{color:#57534e;line-height:1.65;margin:0 auto 16px;max-width:560px}
+.blogNews a{display:inline-flex;min-height:44px;align-items:center;padding:11px 22px;border-radius:999px;background:var(--brand);color:#fff;font-weight:800;text-decoration:none}
+.insArtSecurity{background:linear-gradient(135deg,#0e7c86,#134e4a 60%,#042f2e)}
+.insArtSurveillance{background:linear-gradient(135deg,#7c3aed,#4c1d95 60%,#1e1b4b)}
+.insArtRobots{background:linear-gradient(135deg,#16a34a,#166534 60%,#052e16)}
+.insArt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 18%,rgba(255,255,255,.35),transparent 42%),radial-gradient(circle at 84% 88%,rgba(0,0,0,.28),transparent 46%)}
+.insArt .insGlyph{position:relative;z-index:1}
+.insRail{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0 8px}
+.insRail a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none}
+.insRail a:hover{border-color:var(--brand);text-decoration:none}
+.insRail b{display:block;line-height:1.35;margin:6px 0}
+.blogCardArt{min-height:130px;border-radius:14px;margin:0 0 18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.blogCardArt span{font-size:54px;font-weight:800;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.blogNoResults{display:none;text-align:center;color:var(--muted);padding:28px 0}
+@media (max-width:640px){.blogPrevNext{grid-template-columns:1fr}.blogAuthorBox{flex-direction:column}}
+@media print{.blogActions,.blogToolsBar,.blogNews,.blogPrevNext{display:none!important}}
+
 /* Homepage Option 4+1 hybrid (18 Dec 2026, Zain approved mockup):
    minimal premium hero, big search, ONE chip row, More filters hidden,
    subtle personal sections, clean grid. Only data that matters on screen:
@@ -957,6 +1001,139 @@ html[data-theme="dark"] .medRow.ok{color:#bbf7d0;background:#0f2417}
 .medRow.ok b{color:inherit}
 footer .footerGrid>div:last-child{max-width:620px;line-height:2}
 
+
+/* QA design P0 shared-shell (21 Dec 2026, Zain-approved adapted plan):
+   44px tap targets, 8px action gaps, pill padding, tabular numbers,
+   unified result panel. Coral primary everywhere; accents muted. */
+.sbtn{min-height:44px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#langSelect{min-height:44px}
+.bugModalClose{width:44px;height:44px;min-width:44px;min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+.badge{padding:4px 12px}
+.hubChip{padding:7px 12px}
+.btnRow{gap:8px}
+.result{border-top:4px solid var(--brand)}
+.result .btnRow{border-top:1px solid var(--line);padding-top:14px}
+#resultBox>a.btn,#resultBox>button.btn,#extraDl .btn,#extraDl .sbtn{margin:0 8px 8px 0}
+.result,.stat b,table,.hubChip,.catN,.hubTile,.cardCat,.badge{font-variant-numeric:tabular-nums}
+.hubTile .hubUmb{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--brandDeep)}
+@media(prefers-color-scheme:dark){.hubTile .hubUmb{color:var(--brand)}}
+
+/* QA design pilots 21 Dec 2026 (Zain + evaluator approved): EMI donut,
+   Vitamin D gauge, Compress PDF quality pills, Keyboard legend/also-tested.
+   Coral primary, health teal, balanced actions, RTL-safe numbers. */
+.bidiNum{unicode-bidi:isolate;direction:ltr;display:inline-block;font-variant-numeric:tabular-nums}
+.pilotDonutWrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
+.pilotDonut{position:relative;width:148px;height:148px;flex:0 0 auto}
+.pilotDonut svg{width:148px;height:148px;transform:rotate(-90deg)}
+.pilotDonutMid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pilotDonutMid b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pilotDonutMid span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pilotLegend{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+.pilotLegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px}
+.pilotSave{background:var(--brandSoft);border:1px solid var(--line);border-inline-start:4px solid var(--brand);border-radius:10px;padding:10px 14px;margin:12px 0 0;font-weight:600}
+.vitGauge{margin:14px 0 6px}
+.vitGaugeTrack{position:relative;display:flex;height:26px;border-radius:8px;overflow:visible;border:1px solid var(--line)}
+.vitBand{height:100%}
+.vitBand:first-child{border-radius:7px 0 0 7px}
+.vitBand:last-child{border-radius:0 7px 7px 0}
+[dir=rtl] .vitBand:first-child{border-radius:0 7px 7px 0}
+[dir=rtl] .vitBand:last-child{border-radius:7px 0 0 7px}
+.vitPin{position:absolute;top:-14px;width:14px;height:14px;margin-inline-start:-7px;background:var(--ink);border:2px solid var(--surface);border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35);z-index:2}
+.vitPin::after{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--ink)}
+.vitGaugeLbls{display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.qualityPills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 8px}
+.qualityPills button{min-height:48px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:8px 10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.qualityPills button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.qualityPills button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.baBars{margin:12px 0 4px;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600}
+.baRow{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center}
+.baTrack{height:16px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.baFill{height:100%;background:#94a3b8;border-radius:999px}
+.baFill.after{background:var(--brand)}
+.kbAlso{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.kbAlso .kbChip{display:inline-block;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:3px 10px;margin:3px 4px 0 0;color:var(--ink)}
+@media(max-width:640px){
+ .pilotDonutWrap{flex-direction:column;align-items:center;text-align:center}
+ .pilotLegend{align-items:center}
+ .btnRow{display:grid;grid-template-columns:1fr 1fr}
+ .btnRow .sbtn{width:100%;justify-content:center;text-align:center}
+ .kbLegend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+ .qualityPills{grid-template-columns:repeat(3,1fr)}
+ .qualityPills button{font-size:13px;padding:8px 4px}
+ .baRow{grid-template-columns:92px 1fr auto;font-size:13px}
+}
+.result #againBtn{margin-inline-start:8px}
+@media(max-width:640px){.result #againBtn{display:block;margin:10px 0 0}}
+/* QA design rollout ALL pages 21 Dec 2026 (Zain: implement all pages
+   before push). Shared-shell only: archetype accent, paired inputs,
+   balanced result actions, homepage/card polish. No function, URL,
+   button or download behaviour changed. Coral stays primary. */
+body{--arch:#bc3f21}
+body[data-arch="file"]{--arch:#a63a2c}
+body[data-arch="finance"]{--arch:#a9742c}
+body[data-arch="health"]{--arch:#0e7c86}
+body[data-arch="hardware"]{--arch:#6b5d54}
+body[data-arch="text"]{--arch:#3a7d8c}
+body[data-arch="math"]{--arch:#6b4a8a}
+body[data-arch="ai"]{--arch:#c65a2e}
+.toolPanel{box-shadow:inset 0 4px 0 var(--arch),var(--shadowSm)}
+.toolPanel .badge{border:1px solid color-mix(in srgb,var(--arch) 45%,var(--line))}
+.result{border-top:4px solid var(--arch)}
+#tControls div[id$="Out"]:not(:empty){border-top:3px solid var(--arch);background:var(--surface2);border-radius:12px;padding:16px;margin-top:4px;font-variant-numeric:tabular-nums}
+#tControls div[id$="Out"] .btnRow{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.btnRow{gap:8px;align-items:stretch}
+.btnRow>.btn,.btnRow>.sbtn{min-height:44px}
+#resultBox.show{display:block}
+#resultBox .btn,#extraDl .btn,#extraDl .sbtn{min-height:44px;margin:0 8px 8px 0}
+#resultBox #againBtn{margin-inline-start:auto}
+.controls input,.controls select{min-height:44px}
+.controls input,.controls select,.controls textarea{box-sizing:border-box}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+@media(min-width:721px){
+ body[data-arch="finance"] #tControls,body[data-arch="health"] #tControls,body[data-arch="math"] #tControls,body[data-arch="ai"] #tControls{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ body[data-arch="finance"] #tControls>*:has(textarea),body[data-arch="health"] #tControls>*:has(textarea),body[data-arch="math"] #tControls>*:has(textarea),body[data-arch="ai"] #tControls>*:has(textarea),
+ body[data-arch="finance"] #tControls>div[id$="Out"],body[data-arch="health"] #tControls>div[id$="Out"],body[data-arch="math"] #tControls>div[id$="Out"],body[data-arch="ai"] #tControls>div[id$="Out"],
+ #tControls>.btnRow,#tControls>.statGrid,#tControls>canvas,#tControls>.drop{grid-column:1/-1}
+ #tControls>*{min-width:0}
+}
+@media(max-width:720px){
+ .controls{padding:20px 16px}
+ .controls input,.controls select,.controls textarea{font-size:16px}
+ #resultBox #againBtn{display:block;width:100%;margin:2px 0 0}
+ #resultBox #dlBtn,#extraDl .btn,#extraDl .sbtn{margin:0 8px 8px 0}
+}
+/* Homepage / hubs / cards polish */
+.hero .trustPills,.trustPills{gap:8px}
+.searchBox{box-shadow:var(--shadowSm)}
+.card{border-top:3px solid transparent}
+.card:hover{border-top-color:var(--brand)}
+.cardCat{font-variant-numeric:tabular-nums}
+.hubTile{border-top:3px solid var(--cat,var(--brand))}
+.catH{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+@media print{.toolPanel{box-shadow:none}.result{border-top:0}#tControls div[id$="Out"]:not(:empty){background:#fff}}
+
+
+/* QA evaluator 6 visual bugs (21 Dec 2026): feedback-row gap, header
+   drawer-only specificity + nowrap, paired-grid intro full width,
+   single aligned Vitamin D gauge, EMI mini-card equal height. */
+.bugRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.bugRow .btn,.bugRow .sbtn{margin:0}
+.navlinks a{white-space:nowrap;flex:none}
+.navlinks a.drawerOnly{display:none}
+.logo,.langWrap,.themeToggle{flex:none}
+@media(max-width:860px){.navlinks a.drawerOnly{display:flex}}
+@media(min-width:721px){
+ #tControls>p,#tControls>.note,#tControls>.enterGuide,#tControls>.privacyLine{grid-column:1/-1}
+}
+.vitGaugeLbls{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
+.vitGaugeLbls span{display:inline-flex;align-items:center;gap:6px;text-align:start;padding:0;line-height:1.3}
+.vitGaugeLbls i{width:11px;height:11px;border-radius:3px;flex:none;display:inline-block}
+.medVal{white-space:nowrap}
+.statGrid{align-items:stretch}
+.statGrid .stat{height:100%;box-sizing:border-box}
+@media(max-width:640px){.result,#tControls div[id$="Out"]:not(:empty){padding-bottom:72px}}
 
 a.card{color:inherit}a.card:hover{text-decoration:none}
 .hero .heroH1{font-size:clamp(32px,5vw,44px);line-height:1.15;margin:0 auto 16px;letter-spacing:-.02em;font-weight:700;max-width:760px;text-wrap:balance}
