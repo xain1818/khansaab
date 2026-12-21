@@ -99,7 +99,21 @@ TOOL_MODULES["blood-pressure-checker-by-age"]={
     $('bpOut').innerHTML=html;
     TFH_RESULT_TEXT['blood-pressure-checker-by-age']=text;
     var fname=tfhMedFileName('Blood-Pressure-Report',person.name,person.date);
-    TFH_REPORT['blood-pressure-checker-by-age']={text:text,filename:fname,msg:T('reportDownloaded')};
+    TFH_REPORT['blood-pressure-checker-by-age']={text:text,filename:fname,msg:T('reportDownloaded'),
+      pdf:{title:'Blood Pressure Checker by Age',slug:'blood-pressure-checker-by-age',
+        name:person.name,date:person.date,
+        extra:[T('ageLabel')+': '+age,(sexLabel?T('sexLabel')+': '+sexLabel:'')],
+        summary:cat+' — '+sys+'/'+dia+' mmHg',
+        counts:{checked:1,within:cls==='ok'?1:0,outside:cls==='ok'?0:1},
+        rows:[{name:L[34],value:entered,conv:'= '+converted,
+          rangeText:L[43]+' · 120–129/<80 · 130–139/80–89 · ≥140/90',
+          status:cls==='ok'?'Normal':(cls==='low'?'Low':'High'),
+          statusWord:(cls==='ok'?'✓ ':'⚠ ')+status,cat:cat,
+          why:(sys>180||dia>120)?'':advice,v:sys,lo:90,hi:120}],
+        urgent:(sys>180||dia>120)?advice:'',
+        notes:[ageNote,L[37]+': '+pp+' mmHg · '+L[38]+': '+map+' mmHg'
+          +(pulse!==null?' · '+L[39]+': '+pulse+' bpm':'')],
+        source:L[40],disclaimer:L[41]}};
     U.done(new Blob([text],{type:'text/plain'}),fname,L[42]);
     $('status').textContent=L[42];var d=$('dlBtn');if(d)d.textContent=T('downloadReport');
   },

@@ -183,7 +183,7 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 153, 'static checkbox counts must total 153 tools, got ' + total + ' (C1b)');
+  check(total === 163, 'static checkbox counts must total 163 tools, got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -195,7 +195,7 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 186, 'sitemap should list 186 URLs (182 + help/accessibility/request/whats-new), got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 196, 'sitemap should list 196 URLs (187 + help/accessibility/request/whats-new), got ' + (sitemap.match(/<loc>/g) || []).length);
 check(sitemap.includes(BASE + '/blog/</loc>'), 'sitemap missing /blog/');
 check(sitemap.includes(BASE + '/blog/compress-pdf-for-job-application/</loc>'), 'sitemap missing first guide');
 check(sitemap.includes(BASE + '/insights/</loc>'), 'sitemap missing /insights/');
@@ -208,13 +208,13 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 // the printer/crop/extract/whatsapp fixes in their tool files.
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
-  check(lastmods.length > 0 && lastmods.length < 186, 'sitemap lastmod must be honest per-page (some, not all 186), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-20'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.length > 0 && lastmods.length < 196, 'sitemap lastmod must be honest per-page (some, not all 196), got ' + lastmods.length);
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-21'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-11</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
   check(!sitemap.includes(BASE + '/bmr-calculator/</loc><lastmod>'), 'sitemap must omit lastmod where no real date is known (bmr)');
-  notes.push('sitemap honest lastmod: ' + lastmods.length + '/186 URLs carry a real date');
+  notes.push('sitemap honest lastmod: ' + lastmods.length + '/196 URLs carry a real date');
   for (const k of ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyHealth','privacyHardware','privacyText','citeNote','cropCap','extractCap'])
     check(appJs.includes(k), 'core missing trust string key ' + k);
   for (const fn of ['tfhOpenCite','tfhCiteFormats','tfhTrustRender','tfhPrivacyKey','tfhSafeDownloadName'])
@@ -327,7 +327,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 153, 'homepage grid should have 153 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 163, 'homepage grid should have 163 cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(!doc.querySelector('script[src*="assets/tool/"]'), 'Stage B: homepage must not fetch any tool module');
   check(Object.keys(dom.window.TOOL_MODULES || {}).length === 0, 'Stage B: homepage must load zero tool modules, got ' + Object.keys(dom.window.TOOL_MODULES || {}).length);
   check(doc.querySelectorAll('.catOpt').length === 21, 'homepage should have 21 category checkboxes');
@@ -348,16 +348,16 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 153, 'clearing search should show all 153 tools');
+    check(runSearch('') === 163, 'clearing search should show all 163 tools');
   }
   // T9 (8 Dec 2026): More filters modal + one icon per category on cards
   {
     check(doc.querySelectorAll('.modalCheck').length === 21, 'filter modal should have 21 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
     check(doc.querySelectorAll('.catOptExtra').length === 13, '13 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
     check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
-    check(doc.querySelectorAll('#view-home .card .ic svg').length === 153, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 163, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
     const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
-    check(icons.size === 153, 'cards should use 153 distinct per-tool icons, got ' + icons.size);
+    check(icons.size === 163, 'cards should use 163 distinct per-tool icons, got ' + icons.size);
     const btn = doc.querySelector('#moreFiltersBtn');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
@@ -371,12 +371,12 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
     doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
-    check(doc.querySelectorAll('#view-home .card').length === 153, 'modal Clear all + Apply should restore all 153 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 163, 'modal Clear all + Apply should restore all 163 tools, got ' + doc.querySelectorAll('#view-home .card').length);
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('.modalCheck[value="math"]').checked = true;
     doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
-    check(doc.querySelectorAll('#view-home .card').length === 153, 'Escape should not apply modal changes');
+    check(doc.querySelectorAll('#view-home .card').length === 163, 'Escape should not apply modal changes');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
@@ -414,7 +414,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.documentElement.lang === 'es', 'document lang should be es after switch');
     check(doc.documentElement.dir === 'ltr', 'Spanish should be ltr');
     check((text(doc, '.hero h1') || '').includes('herramientas'), 'hero H1 should be Spanish after switch, got ' + text(doc, '.hero h1'));
-    check(doc.querySelectorAll('#view-home .card').length === 153, 'grid should still show 153 cards in Spanish');
+    check(doc.querySelectorAll('#view-home .card').length === 163, 'grid should still show 163 cards in Spanish');
     sel.value = 'en';
     sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
     check(doc.documentElement.lang === 'en', 'switching back to English should work');
@@ -480,7 +480,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/153`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/163`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report']) {
@@ -493,7 +493,7 @@ for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verif
 
 // Category hubs (17 Dec 2026): each hub page active, cards = category count,
 // FAQ present, categories index lists 13 hubs.
-for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online',17],['finance-calculators-online-free',25],['health-calculators-online-free',9],['hardware-test-tools-online',27],['medical-test-checkers-online',23],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',8],['digital-money-and-crypto-tools-online',1],['internet-and-digital-network-tools-online',1],['digital-authenticity-and-forensics-tools-online',1],['digital-and-ai-world-tools-online',11]]) {
+for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online',17],['finance-calculators-online-free',29],['health-calculators-online-free',10],['hardware-test-tools-online',30],['medical-test-checkers-online',25],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',8],['digital-money-and-crypto-tools-online',1],['internet-and-digital-network-tools-online',1],['digital-authenticity-and-forensics-tools-online',1],['digital-and-ai-world-tools-online',11]]) {
   const { dom, errors } = await render(slug + '/index.html', 'https://example.com/khansaab/' + slug + '/');
   const doc = dom.window.document;
   if (errors.length) fails.push(slug + ' JS errors: ' + errors.join(' | '));
@@ -852,7 +852,7 @@ async function runToolPage(slug) {
     check(doc.documentElement.dir === (RTL.has(l) ? 'rtl' : 'ltr'), 'Stage A: dir wrong for ' + l + ': ' + doc.documentElement.dir);
     check(sel.value === l, 'Stage A: selector should show ' + l);
     check((text(doc, '.hero h1') || '').length > 5, 'Stage A: hero H1 empty in ' + l);
-    check(doc.querySelectorAll('#view-home .card').length === 153, 'Stage A: grid should show 153 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 163, 'Stage A: grid should show 163 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
     check((doc.querySelector('#search')?.getAttribute('aria-label') || '').length > 3, 'Stage A: search label empty in ' + l);
     check(dom.window.localStorage.getItem('tfh-lang') === l, 'Stage A: tfh-lang should persist ' + l);
   }
@@ -1009,12 +1009,51 @@ async function runToolPage(slug) {
   const proof = fs.readFileSync(path.join(SITE, 'privacy-proof/index.html'), 'utf8');
   check(proof.includes('netTestBtn') && proof.includes('never leave your device'), 'privacy proof page incomplete');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  check((llms.match(/miroriva\.com\//g) || []).length >= 153, 'llms.txt missing tools');
+  check((llms.match(/miroriva\.com\//g) || []).length >= 163, 'llms.txt missing tools');
   const sec = fs.readFileSync(path.join(SITE, '.well-known/security.txt'), 'utf8');
   check(sec.includes('Contact:') && sec.includes('Expires:'), 'security.txt incomplete');
   check(fs.existsSync(path.join(SITE, '.github/dependabot.yml')), 'dependabot.yml missing');
   const appJs = appPartNames.map(n => fs.readFileSync(path.join(SITE, 'assets', n), 'utf8')).join('');
   check(appJs.includes('tfh-noresult') && appJs.includes('wrongBtn') && appJs.includes('deviceBadge'), 'domain-day feature patch missing');
+}
+
+// NEW badge 10-day rule (Zain, 20 Dec 2026): NEW only for the first 10
+// calendar days from registry added date; no manual isNew flag anywhere.
+{
+  check(!appJs.includes('isNew:true') && !appJs.includes('"isNew": true'), 'manual isNew flag still in app JS');
+  const m = appJs.match(/function isNewTool\(t\)\{[\s\S]*?\n\}/);
+  check(!!m, 'isNewTool function missing from app JS');
+  if (m) {
+    const isNewTool = eval('(' + m[0].replace('function isNewTool', 'function') + ')');
+    const iso = (daysAgo) => { const d = new Date(); d.setDate(d.getDate() - daysAgo);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    check(isNewTool({ added: iso(0) }) === true, 'NEW badge: added today must show NEW');
+    check(isNewTool({ added: iso(9) }) === true, 'NEW badge: added 9 days ago (10th day) must show NEW');
+    check(isNewTool({ added: iso(10) }) === false, 'NEW badge: added 10 days ago must NOT show NEW');
+    check(isNewTool({ added: iso(30) }) === false, 'NEW badge: added 30 days ago must NOT show NEW');
+    check(isNewTool({}) === false, 'NEW badge: no added date must NOT show NEW');
+    check(isNewTool({ added: iso(-1) }) === false, 'NEW badge: future added date must NOT show NEW');
+  }
+  const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const newBadges = (home.match(/class="badge new"/g) || []).length;
+  notes.push('Homepage static NEW badges: ' + newBadges + ' (10-day rule; was 136 with manual flag)');
+  check(newBadges > 0 && newBadges < 100, 'homepage NEW badge count implausible: ' + newBadges);
+}
+
+// Toast redesign (Zain, 21 Dec 2026): bottom floating card with typed
+// icon/progress, clears back-to-top corner, RTL progress origin,
+// reduced-motion safe; old top-centre pill must never return.
+{
+  const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  check(home.includes('class="tfhToastIcon"') && home.includes('class="tfhToastText"') && home.includes('class="tfhToastProgress"'), 'toast icon/text/progress markup missing');
+  check(home.includes('id="tfhToast" role="status" aria-live="polite"'), 'toast aria-live status missing');
+  check(appCss.includes('#tfhToast{position:fixed;bottom:') && appCss.includes('right:76px'), 'toast bottom mobile position / back-to-top clearance missing');
+  check(appCss.includes('@media(min-width:768px){#tfhToast{left:auto;right:84px'), 'toast desktop bottom-right (clear of back-to-top) missing');
+  check(appCss.includes('html[dir="rtl"] .tfhToastProgress{transform-origin:right}'), 'toast RTL progress origin missing');
+  check(appCss.includes('@media(prefers-reduced-motion:reduce){#tfhToast{transform:none'), 'toast reduced-motion rule missing');
+  check(!appCss.includes('#tfhToast{position:fixed;top:'), 'old top-centre toast pill returned');
+  check(appJs.includes('function tfhToast(msg,ms,type)'), 'typed tfhToast signature missing');
+  check(appJs.includes("'star':'removed'") || appJs.includes("added?'star':'removed'"), 'favourite star/removed toast types missing');
 }
 
 console.log('NOTES:\n' + notes.join('\n'));

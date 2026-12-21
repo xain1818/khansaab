@@ -89,7 +89,20 @@ TOOL_MODULES["fasting-blood-sugar-normal-range-checker"]={
     $('sgOut').innerHTML=html;
     TFH_RESULT_TEXT['fasting-blood-sugar-normal-range-checker']=text;
     var fname=tfhMedFileName('Fasting-Blood-Sugar-Report',person.name,person.date);
-    TFH_REPORT['fasting-blood-sugar-normal-range-checker']={text:text,filename:fname,msg:T('reportDownloaded')};
+    TFH_REPORT['fasting-blood-sugar-normal-range-checker']={text:text,filename:fname,msg:T('reportDownloaded'),
+      pdf:{title:'Fasting Blood Sugar Normal Range Checker',
+        slug:'fasting-blood-sugar-normal-range-checker',
+        name:person.name,date:person.date,
+        extra:[(age!==null?T('ageLabel')+': '+age:'')],
+        summary:cat+' — '+entered,
+        counts:{checked:1,within:status==='Normal'?1:0,outside:status==='Normal'?0:1},
+        rows:[{name:L[24],value:entered,conv:'= '+converted,
+          rangeText:'70–99 mg/dL (3.9–5.5 mmol/L)',status:status,
+          statusWord:tfhStatusWord(status),cat:cat,why:advice,
+          v:mgdl,lo:70,hi:ctx==='pregnant'?92:99}],
+        urgent:mgdl>=250?L[30]:'',
+        notes:[L[27]+': '+(ctx==='pregnant'?L[5]:L[4])],
+        source:L[32],disclaimer:''}};
     U.done(new Blob([text],{type:'text/plain'}),fname,L[29]);
     $('status').textContent=L[29];var d=$('dlBtn');if(d)d.textContent=T('downloadReport');
   },

@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-20';
+const TODAY = '2026-12-21';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 153) throw new Error('expected 153 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 163) throw new Error('expected 163 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 // Honest dates (19 Dec 2026, trust core): registry updated/checked are
@@ -62,6 +62,22 @@ for (const t of REGISTRY) {
     throw new Error('registry ' + t.slug + ': checked needs checkSource + reviewDays');
   if (!t.checked && (t.checkSource || t.reviewDays))
     throw new Error('registry ' + t.slug + ': checkSource/reviewDays without checked');
+}
+// NEW badge rule (Zain, 20 Dec 2026): NEW shows only for the first 10
+// calendar days from the registry added date (added day + next 9).
+// No manual isNew flag may come back; added must be a real past date.
+// Tools #1-21 predate the dated records (existed by 29 Nov 2026, exact
+// day not recorded) and carry no added date, so they never show NEW.
+// Every future tool MUST set added to its real ship date.
+for (const t of REGISTRY) {
+  if ('isNew' in t) throw new Error('registry ' + t.slug + ': isNew flag removed 20 Dec 2026 — set added date instead');
+  if (t.added !== undefined && (!/^\d{4}-\d{2}-\d{2}$/.test(t.added) || t.added > TODAY))
+    throw new Error('registry ' + t.slug + ': added must be a real past ISO date, got ' + t.added);
+}
+function isNewTool(t) {
+  if (!t || !t.added) return false;
+  const age = Math.round((Date.parse(TODAY + 'T00:00:00Z') - Date.parse(t.added + 'T00:00:00Z')) / 86400000);
+  return age >= 0 && age < 10;
 }
 
 // ---- shared CSS / JS ----
@@ -609,6 +625,42 @@ for (const l of NON_EN_LANGS) {
   if (!TRUST_STRINGS[l] || TRUST_KEYS.some(k => typeof TRUST_STRINGS[l][k] !== 'string' || !TRUST_STRINGS[l][k]))
     throw new Error('Trust core: missing string for ' + l);
 }
+
+// Footer visitor links (20 Dec 2026, Hacker Night 7): Help / Accessibility /
+// Request a tool / What's new now live in the shared footer on every page
+// (source shell), so their labels are injected into every language file
+// exactly like the trust strings above. English masters live in UI_EN.
+const FOOTER_STRINGS = {
+  es: ['Ayuda','Accesibilidad','Solicitar una herramienta','Novedades'],
+  hi: ['सहायता','सुलभता','टूल का अनुरोध करें','नया क्या है'],
+  zh: ['帮助','无障碍','申请工具','最新动态'],
+  ar: ['المساعدة','إمكانية الوصول','اطلب أداة','ما الجديد'],
+  pt: ['Ajuda','Acessibilidade','Pedir uma ferramenta','Novidades'],
+  bn: ['সহায়তা','অ্যাক্সেসিবিলিটি','টুলের অনুরোধ করুন','নতুন কী'],
+  ru: ['Помощь','Доступность','Запросить инструмент','Что нового'],
+  ja: ['ヘルプ','アクセシビリティ','ツールをリクエスト','新着情報'],
+  de: ['Hilfe','Barrierefreiheit','Tool anfragen','Neuigkeiten'],
+  fr: ['Aide','Accessibilité','Demander un outil','Nouveautés'],
+  ur: ['مدد','رسائی','ٹول کی درخواست کریں','نیا کیا ہے'],
+  id: ['Bantuan','Aksesibilitas','Minta alat','Yang baru'],
+  tr: ['Yardım','Erişilebilirlik','Araç isteyin','Yenilikler'],
+  it: ['Aiuto','Accessibilità','Richiedi uno strumento','Novità'],
+  nl: ['Hulp','Toegankelijkheid','Tool aanvragen','Nieuw'],
+  ko: ['도움말','접근성','도구 요청','새 소식'],
+  vi: ['Trợ giúp','Khả năng tiếp cận','Yêu cầu công cụ','Có gì mới'],
+  th: ['ความช่วยเหลือ','การเข้าถึง','ขอเครื่องมือ','มีอะไรใหม่'],
+  pl: ['Pomoc','Dostępność','Poproś o narzędzie','Co nowego'],
+  fa: ['راهنما','دسترس‌پذیری','درخواست ابزار','تازه‌ها'],
+  ta: ['உதவி','அணுகல்தன்மை','கருவியைக் கோரவும்','புதியது என்ன'],
+  te: ['సహాయం','ప్రాప్యత','సాధనాన్ని అభ్యర్థించండి','కొత్తది ఏమిటి'],
+  mr: ['मदत','सुलभता','साधनाची विनंती करा','नवीन काय आहे'],
+  gu: ['મદદ','સુલભતા','સાધનની વિનંતી કરો','નવું શું છે'],
+};
+const FOOTER_KEYS = ['navHelp','navAccessibility','navRequestTool','navWhatsNew'];
+for (const l of NON_EN_LANGS) {
+  if (!FOOTER_STRINGS[l] || FOOTER_STRINGS[l].length !== 4 || FOOTER_STRINGS[l].some(v => !v))
+    throw new Error('Footer links: missing string for ' + l);
+}
 const UI_EN_INJECT = "var UI_EN={langLoading:'Loading language…',langLoadFailed:'That language could not be loaded — check your connection and try again.'," +
   "toolLoading:'Loading this tool…',toolLoadFailed:'This tool could not be loaded — check your connection and tap Try again.',toolRetry:'Try again',"
   + "shareBlocked:'That app could not open here — the link is copied, paste it in the app.',copyManual:'Automatic copy is blocked here — the text is selected, long-press and tap Copy.',"
@@ -784,11 +836,11 @@ const stageA = (() => {
     '  var req=++TFH_LANG_REQ;',
     '  var sel=$(\'langSelect\');',
     '  if(sel){sel.value=lang;sel.disabled=true;sel.setAttribute(\'aria-busy\',\'true\');}',
-    '  try{if(window.tfhToast)tfhToast(T(\'langLoading\'),4000);}catch(e){}',
+    '  try{if(window.tfhToast)tfhToast(T(\'langLoading\'),4000,\'info\');}catch(e){}',
     '  ensureLangPack(lang).then(function(ok){',
     '    if(req!==TFH_LANG_REQ)return;',
     '    if(sel){sel.disabled=false;sel.removeAttribute(\'aria-busy\');}',
-    '    if(!ok){if(sel)sel.value=CUR_LANG;try{if(window.tfhToast)tfhToast(T(\'langLoadFailed\'),6000);}catch(e){}return;}',
+    '    if(!ok){if(sel)sel.value=CUR_LANG;try{if(window.tfhToast)tfhToast(T(\'langLoadFailed\'),6000,\'error\');}catch(e){}return;}',
     '    /* skipRoute is only safe when synchronous (init, route() follows).',
     '       After an async load the current view must re-render translated. */',
     '    applyLanguageNow(lang,false);',
@@ -875,6 +927,7 @@ const stageA = (() => {
     const [sBlocked, cManual] = SHARE_PRINT_STRINGS[l];
     const skipLbl = SKIP_STRINGS[l];
     const trustAssign = TRUST_KEYS.map(k => 'o.' + k + '=' + JSON.stringify(TRUST_STRINGS[l][k]) + ';').join('');
+    const footerAssign = FOOTER_KEYS.map((k, i) => 'o.' + k + '=' + JSON.stringify(FOOTER_STRINGS[l][i]) + ';').join('');
     langFiles[l] =
       '/* Miroriva language file: ' + l + ' — generated by build.mjs (Stage A,\n' +
       '   13 Dec 2026) from the artifact source. Loaded only when this language\n' +
@@ -884,7 +937,7 @@ const stageA = (() => {
       ']=function(){var o=__tfhOrigUi();o.langLoading=' + JSON.stringify(loading) + ';o.langLoadFailed=' + JSON.stringify(failed) +
       ';o.toolLoading=' + JSON.stringify(tLoading) + ';o.toolLoadFailed=' + JSON.stringify(tFailed) +
       ';o.toolRetry=' + JSON.stringify(tRetry) + ';o.shareBlocked=' + JSON.stringify(sBlocked) +
-      ';o.copyManual=' + JSON.stringify(cManual) + ';o.skipToMain=' + JSON.stringify(skipLbl) + ';' + trustAssign + 'return o;};}\n' +
+      ';o.copyManual=' + JSON.stringify(cManual) + ';o.skipToMain=' + JSON.stringify(skipLbl) + ';' + trustAssign + footerAssign + 'return o;};}\n' +
       'if(window.__tfhMaterialiseLang)window.__tfhMaterialiseLang(' + JSON.stringify(l) + ');\n' +
       'window.__TFH_LANG_FILE=' + JSON.stringify(l) + ';\n';
     acorn.parse(langFiles[l], { ecmaVersion: 2022 }); // must parse standalone
@@ -895,7 +948,7 @@ const stageA = (() => {
   const fnText = (n) => stmtText(stmts.find(st => st.type === 'FunctionDeclaration' && st.id.name === n));
   const uiEnText = stmtByVar('UI_EN').replace('var UI_EN={', UI_EN_INJECT);
   const capture = (lang) => '(function(lang){var seo={};Object.keys(SEO_I18N).forEach(function(id){if(SEO_I18N[id]&&SEO_I18N[id][lang])seo[id]=SEO_I18N[id][lang];});' +
-    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;delete ui.citeBtn;delete ui.lastUpdated;delete ui.checkedOn;delete ui.staleWarn;delete ui.privacyFile;delete ui.privacyFileShort;delete ui.privacyHealth;delete ui.privacyHardware;delete ui.privacyText;delete ui.editorialNav;delete ui.statusNav;delete ui.verifyNav;delete ui.citeNote;delete ui.cropCap;delete ui.extractCap;' +
+    'var ui=Object.assign({},UI_STRINGS[lang]);delete ui.langLoading;delete ui.langLoadFailed;delete ui.toolLoading;delete ui.toolLoadFailed;delete ui.toolRetry;delete ui.shareBlocked;delete ui.copyManual;delete ui.skipToMain;delete ui.citeBtn;delete ui.lastUpdated;delete ui.checkedOn;delete ui.staleWarn;delete ui.privacyFile;delete ui.privacyFileShort;delete ui.privacyHealth;delete ui.privacyHardware;delete ui.privacyText;delete ui.editorialNav;delete ui.statusNav;delete ui.verifyNav;delete ui.citeNote;delete ui.cropCap;delete ui.extractCap;delete ui.navHelp;delete ui.navAccessibility;delete ui.navRequestTool;delete ui.navWhatsNew;' +
     'return JSON.stringify({ui:ui,tool:TOOL_I18N[lang]||null,howto:HOWTO_I18N[lang]||null,seo:seo,guide:GUIDE_H[lang]||null,details:DETAILS_H[lang]||null,newNote:NEW_NOTE[lang]||null,phase2Done:PHASE2_DONE});})(' + JSON.stringify(lang) + ')';
   const counts = (json) => {
     const o = JSON.parse(json);
@@ -1079,7 +1132,7 @@ const stageB = (() => {
     '    if(rb){rb.disabled=false;rb.removeAttribute(\'aria-busy\');}',
     '    if(!ok){',
     '      if(ctl){ctl.innerHTML=\'<div class="alertBox" role="alert"><strong>⚠ \'+esc(T(\'toolLoadFailed\'))+\'</strong> <button type="button" class="sbtn" onclick="openTool(cur)">\'+esc(T(\'toolRetry\'))+\'</button></div>\';ctl.style.display=\'grid\';}',
-    '      try{if(window.tfhToast)tfhToast(T(\'toolLoadFailed\'),6000);}catch(e){}',
+    '      try{if(window.tfhToast)tfhToast(T(\'toolLoadFailed\'),6000,\'error\');}catch(e){}',
     '      return;',
     '    }',
     '    var keepFiles=SharedUtils.files.slice();',
@@ -1398,8 +1451,8 @@ function transformPage(html, opts) {
   out = out.replace(/<script>\n\/\* =+[\s\S]*?<\/script>\n<\/body>/,
     `${boot}\n${appScripts}\n</body>`);
   // Privacy proof link in footer (19 Dec 2026 Domain-Day)
-  out = out.replace('data-i18n="verifyNav">Verify a report</a></div>',
-    'data-i18n="verifyNav">Verify a report</a> · <a href="' + opts.rel + 'privacy-proof/">Privacy proof</a></div>');
+  out = out.replace('data-i18n="verifyNav">Verify a report</a> · <a href="#/help"',
+    'data-i18n="verifyNav">Verify a report</a> · <a href="' + opts.rel + 'privacy-proof/">Privacy proof</a> · <a href="#/help"');
   // --- hash links -> relative pretty links ---
   const rewriteHashLinks = (html) => html.replace(/href="#\/([^"]*)"/g, (m, target) => {
     const t = target.replace(/\/$/, '');
@@ -1489,8 +1542,17 @@ function iconDiv(t) {
   const bg = TOOL_COLOR_S[t.id] ? ` style="--ic:${TOOL_COLOR_S[t.id]}"` : '';
   return `<div class="ic"${bg}>${svg}</div>`;
 }
+const PARTIAL_LABEL_S = evalDeclarator('PARTIAL_LABEL');
+function badgeStatic(t) {
+  return t.partial ? `<span class="badge partial">${esc(UI_EN[PARTIAL_LABEL_S[t.id]] || UI_EN.badgePartial)}</span>`
+    : isNewTool(t) ? `<span class="badge new">${esc(UI_EN.badgeNew)}</span>`
+    : `<span class="badge">${esc(UI_EN.badgeOk)}</span>`;
+}
+function cardCatStatic(t) {
+  return `<span class="cardCat"><i aria-hidden="true"></i>${esc(UI_EN[CAT_LABEL_S[t.cat]] || t.cat)}</span>`;
+}
 function cardStatic(rel, t) {
-  return `<article class="card" style="position:relative"><button type="button" class="favStar" data-fav="${t.id}" aria-pressed="false" aria-label="Add to favourites" onclick="tfhToggleFav(event,'${t.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p><span class="slug">/${t.slug}</span></a></article>`;
+  return `<article class="card" style="position:relative"><button type="button" class="favStar" data-fav="${t.id}" aria-pressed="false" aria-label="Add to favourites" onclick="tfhToggleFav(event,'${t.id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button><a href="${rel}${t.slug}/" style="display:block;color:inherit;text-decoration:none">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p>${badgeStatic(t)}${cardCatStatic(t)}</a></article>`;
 }
 
 // ---- T5 (30 Nov 2026): static homepage grid --------------------------------
@@ -1513,10 +1575,7 @@ const IC_MAP = (() => {
   return ic;
 })();
 function homeCardStatic(t) {
-  const badge = t.partial ? `<span class="badge partial">${esc(UI_EN.badgePartial)}</span>`
-    : t.isNew ? `<span class="badge new">${esc(UI_EN.badgeNew)}</span>`
-    : `<span class="badge">${esc(UI_EN.badgeOk)}</span>`;
-  return `<a class="card" href="${t.slug}/" style="color:inherit">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p>${badge}<span class="slug">/${t.slug}</span></a>`;
+  return `<a class="card" href="${t.slug}/" style="color:inherit">${iconDiv(t)}<h3>${esc(t.title)}</h3><p>${esc(t.desc.split('.')[0])}.</p>${badgeStatic(t)}${cardCatStatic(t)}</a>`;
 }
 function homeGridStatic() {
   let html = '';
@@ -1628,15 +1687,16 @@ for (const t of REGISTRY) {
     out = out.replace('<p id="tDesc"></p>', `<p id="tDesc">${esc(t.desc)}</p>`);
     out = out.replace('<span class="slug" id="tSlugTop"></span>', `<span class="slug" id="tSlugTop">/${t.slug}</span>`);
     const hub = CAT_HUBS_S.find(h => h.subs.includes(t.cat));
-    const umb = ['ai-world','digital-money-crypto','internet-network'].includes(t.cat)
+    const umb = ['ai-world','digital-money-crypto','internet-network','digital-authenticity-forensics'].includes(t.cat)
       ? `<a href="../digital-and-ai-world-tools-online/">${esc(UI_EN.hubDigitalAiWorld)}</a> · ` : '';
-    if (hub) out = out.replace('<span id="tCatCrumb"></span>', `<span id="tCatCrumb">${umb}<a href="../${hub.slug}/">${esc(UI_EN[hub.nameKey])}</a> · ${esc(UI_EN[CAT_LABEL_S[t.cat]])}</span>`);
+    if (hub) { const hn = UI_EN[hub.nameKey], cn = UI_EN[CAT_LABEL_S[t.cat]];
+      out = out.replace('<span id="tCatCrumb"></span>', `<span id="tCatCrumb">${umb}<a href="../${hub.slug}/">${esc(hn)}</a>${cn && cn !== hn ? ' · ' + esc(cn) : ''}</span>`); }
     out = out.replace('<code id="tKeyword"></code>', `<code id="tKeyword">${esc(t.keyword)}</code>`);
     // Hacker Night 6 (19 Dec 2026): About-this-tool box shows the
     // canonical page address, never the raw internal slug.
     out = out.replace('<code id="tSlug"></code>', `<code id="tSlug">${BASE}/${t.slug}/</code>`);
     out = out.replace('<span class="badge" id="tBadge"></span>',
-      `<span class="badge${t.partial ? ' partial' : ''}" id="tBadge">${t.partial ? 'Partial tool' : (t.isNew ? 'New' : 'Free tool')}</span>`);
+      `<span class="badge${t.partial ? ' partial' : (isNewTool(t) ? ' new' : '')}" id="tBadge">${t.partial ? esc(UI_EN[PARTIAL_LABEL_S[t.id]] || UI_EN.badgePartial) : (isNewTool(t) ? 'New' : 'Free tool')}</span>`);
     if (guide) out = out.replace('<div id="tGuide"></div>', `<div id="tGuide">${guide}</div>`);
     if (howto) {
       out = out.replace('<section class="block" id="tHowtoWrap" style="display:none">',
@@ -1956,8 +2016,8 @@ ${absolutize(footerHtml)}
   const absolutize = (html) => html.replace(/href="#\/([^"]*)"/g, (m, t) => {
     const clean = t.replace(/\/$/, '');
     return 'href="' + BASE + (clean ? '/' + clean + '/' : '/') + '"';
-  }).replace('data-i18n="verifyNav">Verify a report</a></div>',
-    'data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/privacy-proof/">Privacy proof</a></div>');
+  }).replace('data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/help/"',
+    'data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/privacy-proof/">Privacy proof</a> · <a href="' + BASE + '/help/"');
   const meta = 'Miroriva privacy proof: tools run in your browser and your files and inputs never leave your device. Run the live network test and see every request this page made.';
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy proof — Miroriva', description: meta, inLanguage: 'en', url: BASE + '/privacy-proof/' });
   const page = `<!doctype html>
@@ -2040,8 +2100,8 @@ document.getElementById('netTestBtn').addEventListener('click',function(){
   const absolutize = (html) => html.replace(/href="#\/([^"]*)"/g, (m, t) => {
     const clean = t.replace(/\/$/, '');
     return 'href="' + BASE + (clean ? '/' + clean + '/' : '/') + '"';
-  }).replace('data-i18n="verifyNav">Verify a report</a></div>',
-    'data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/privacy-proof/">Privacy proof</a> · <a href="' + BASE + '/help/">Help</a> · <a href="' + BASE + '/accessibility/">Accessibility</a> · <a href="' + BASE + '/request-a-tool/">Request a tool</a> · <a href="' + BASE + '/whats-new/">What\'s new</a></div>');
+  }).replace('data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/help/"',
+    'data-i18n="verifyNav">Verify a report</a> · <a href="' + BASE + '/privacy-proof/">Privacy proof</a> · <a href="' + BASE + '/help/"');
   const VISITOR_PAGES = [
     { slug:'help', title:'Help centre', meta:'Miroriva help: how tools work on your device, upload, copy, share, print, PDF reports, languages, dark mode and reporting a problem.',
       body:`<h1>Help centre</h1>

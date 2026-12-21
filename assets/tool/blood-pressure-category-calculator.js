@@ -111,7 +111,21 @@ TOOL_MODULES["blood-pressure-category-calculator"]={
     $('bpcOut').innerHTML=html;
     TFH_RESULT_TEXT['blood-pressure-category-calculator']=text;
     var fname='Blood-Pressure-Report-'+(name?name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')+'-':'')+date+'.txt';
-    TFH_REPORT['blood-pressure-category-calculator']={text:text,filename:fname,msg:L[45]};
+    TFH_REPORT['blood-pressure-category-calculator']={text:text,filename:fname,msg:L[45],
+      pdf:{title:'Blood Pressure Category Calculator',
+        slug:'blood-pressure-category-calculator',name:name,date:date,
+        extra:[(age!==null?L[50]+': '+age:''),(sexLabel?L[51]+': '+sexLabel:'')],
+        summary:cat+' — '+sys+'/'+dia+' mmHg',
+        counts:{checked:1,within:chip==='green'?1:0,outside:chip==='green'?0:1},
+        rows:[{name:L[30],value:entered,conv:'= '+converted,
+          rangeText:L[59]+' · 120–129/<80 · 130–139/80–89 · ≥140/90',
+          status:chip==='green'?'Normal':((sys<90||dia<60)?'Low':'High'),
+          statusWord:symbol+status,cat:cat,
+          why:(sys>180||dia>120)?'':advice,v:sys,lo:90,hi:120}],
+        urgent:(sys>180||dia>120)?advice:'',
+        notes:[L[33]+': '+pp+' mmHg · '+L[34]+': '+map+' mmHg'
+          +(pulse!==null?' · '+L[35]+': '+pulse+' bpm':'')],
+        source:L[56],disclaimer:L[57]}};
     U.done(new Blob([text],{type:'text/plain'}),fname,L[42]);
     $('status').textContent=L[42];var d=$('dlBtn');if(d)d.textContent=L[43];
   },

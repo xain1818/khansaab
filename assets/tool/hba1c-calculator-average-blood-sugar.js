@@ -131,7 +131,18 @@ TOOL_MODULES["hba1c-calculator-average-blood-sugar"]={
     $('hbOut').innerHTML=html;
     TFH_RESULT_TEXT['hba1c-calculator-average-blood-sugar']=text;
     var fname='HbA1c-Report-'+(name?name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'')+'-':'')+date+'.txt';
-    TFH_REPORT['hba1c-calculator-average-blood-sugar']={text:text,filename:fname,msg:L[42]};
+    TFH_REPORT['hba1c-calculator-average-blood-sugar']={text:text,filename:fname,msg:L[42],
+      pdf:{title:'HbA1c Calculator Average Blood Sugar',
+        slug:'hba1c-calculator-average-blood-sugar',name:name,date:date,
+        extra:[(age!==null?L[47]+': '+age:''),(sexLabel?L[48]+': '+sexLabel:'')],
+        summary:cat,
+        counts:{checked:1,within:chip==='green'?1:0,outside:chip==='green'?0:1},
+        rows:[{name:'HbA1c',value:a1cTxt,conv:L[29]+': '+eagTxt,
+          rangeText:L[56]+' · 5.7–6.4 % · ≥6.5 %',
+          status:chip==='green'?'Normal':(pct<4?'Low':'High'),
+          statusWord:symbol+status,cat:cat,why:advice,v:pct,lo:4,hi:5.7}],
+        urgent:'',notes:[L[27]+': '+entered+' · '+L[28]+': '+converted],
+        source:L[53],disclaimer:L[54]}};
     U.done(new Blob([text],{type:'text/plain'}),fname,L[39]);
     $('status').textContent=L[39];var d=$('dlBtn');if(d)d.textContent=L[40];
   },
