@@ -105,3 +105,9 @@ Never claim live/current data without maintenance.
 - Screen Resolution Checker / Refresh Rate Test (built 20 Dec 2026,
   tools #150/#152): browser CSS-pixel/DPR and rAF timing behaviour;
   recheck honest-limit wording when browser APIs change, every 180 days.
+- Vitamin B12 + iron/ferritin checkers (built 21 Dec 2026, Batch 12): adult
+  bands checked 21 Dec 2026 against NIH ODS B12 fact sheet cut-offs and
+  commonly printed laboratory ferritin/iron ranges; recheck if guidelines
+  or major lab ranges change. Battery test (21 Dec 2026): Battery Status
+  API support is browser-dependent (Chrome/Edge yes, Safari/Firefox no) —
+  recheck browser support periodically; tool states the honest limit.

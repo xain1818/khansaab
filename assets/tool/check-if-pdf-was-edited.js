@@ -268,12 +268,12 @@ downloadReport:async function(){if(!this.last)return;
  }
  tfhSaveBlob(new Blob([brief],{type:'text/plain'}),
   'check-if-pdf-was-edited-report.txt');
- tfhToast(T('pdfFallback'),8000)},
+ tfhToast(T('pdfFallback'),8000,'warning')},
 makePdf:async function(brief){var L=this.L(),st=this.last,r=st.r,self=this;
  var clean=function(s){return tfhPdfClean(String(s||''))};
  var allText=clean(brief);
  if(!tfhPdfEncodable(allText))return null;
- await ensurePdfLib();
+ await ensurePdfLib(true);
  var checksum=await tfhPdfChecksum(brief);
  var doc=await PDFLib.PDFDocument.create();
  var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);

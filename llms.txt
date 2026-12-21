@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 153 tools that run in your browser — no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 163 tools that run in your browser — no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
@@ -166,3 +166,13 @@
 - [Creatinine Clearance Calculator](https://miroriva.com/creatinine-clearance-calculator/)
 - [Refresh Rate Test Online](https://miroriva.com/refresh-rate-test-online/)
 - [Vitamin D Level Checker](https://miroriva.com/vitamin-d-level-checker/)
+- [FPS Test Online](https://miroriva.com/fps-test-online/)
+- [Vitamin B12 Normal Range Checker](https://miroriva.com/vitamin-b12-normal-range-checker/)
+- [Battery Test Online Laptop](https://miroriva.com/battery-test-online-laptop/)
+- [Iron Ferritin Normal Range Checker](https://miroriva.com/iron-ferritin-normal-range-checker/)
+- [Double Click Test Mouse](https://miroriva.com/double-click-test-mouse/)
+- [Freelance Rate Calculator](https://miroriva.com/freelance-rate-calculator/)
+- [Overtime Pay Calculator](https://miroriva.com/overtime-pay-calculator/)
+- [Inflation Calculator](https://miroriva.com/inflation-calculator/)
+- [Business Days Calculator](https://miroriva.com/business-days-calculator/)
+- [Water Intake Calculator](https://miroriva.com/water-intake-calculator/)
