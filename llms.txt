@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 163 tools that run in your browser — no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 173 tools that run in your browser — no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
@@ -176,3 +176,13 @@
 - [Inflation Calculator](https://miroriva.com/inflation-calculator/)
 - [Business Days Calculator](https://miroriva.com/business-days-calculator/)
 - [Water Intake Calculator](https://miroriva.com/water-intake-calculator/)
+- [Uric Acid Normal Range Checker](https://miroriva.com/uric-acid-normal-range-checker/)
+- [Scroll Wheel Test](https://miroriva.com/scroll-wheel-test/)
+- [Bilirubin Normal Range Checker](https://miroriva.com/bilirubin-normal-range-checker/)
+- [Key Rollover Test](https://miroriva.com/key-rollover-test/)
+- [CRP Normal Range Checker](https://miroriva.com/crp-normal-range-checker/)
+- [1099 Tax Calculator](https://miroriva.com/1099-tax-calculator/)
+- [Daily Calorie Calculator for Weight Loss](https://miroriva.com/daily-calorie-calculator-for-weight-loss/)
+- [GLP-1 Weight Loss Calculator](https://miroriva.com/glp-1-weight-loss-calculator/)
+- [Protein Intake Calculator](https://miroriva.com/protein-intake-calculator/)
+- [50/30/20 Budget Calculator](https://miroriva.com/50-30-20-budget-calculator/)
