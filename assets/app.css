@@ -864,6 +864,17 @@ html[data-theme="dark"] .stat b.medGood{color:#86efac}
 .insRail b{display:block;line-height:1.35;margin:6px 0}
 .blogCardArt{min-height:130px;border-radius:14px;margin:0 0 18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .blogCardArt span{font-size:54px;font-weight:800;color:rgba(255,255,255,.92);position:relative;z-index:1}
+/* Story banners (21 Dec 2026, Zain catch): unique original SVG scene per
+   Guide/Insight story — no repeated pencil/gradient template. */
+.storyArt{position:relative;overflow:hidden;padding:0}
+.storyArt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.insArt.storyArt::after{display:none}
+.blogCardArt.storyArt{min-height:0;aspect-ratio:16/9}
+.insCard .insArt.storyArt{min-height:0;aspect-ratio:16/9}
+.insFeat .insArt.storyArt{min-height:300px}
+.insArticle .insHeroArt.storyArt{min-height:0;aspect-ratio:16/9;border-radius:20px}
+.blogArticle .insHeroArt.storyArt{min-height:0;aspect-ratio:16/9;border-radius:20px;margin:6px 0 26px}
+@media (max-width:760px){.insFeat .insArt.storyArt{min-height:200px}}
 .blogNoResults{display:none;text-align:center;color:var(--muted);padding:28px 0}
 @media (max-width:640px){.blogPrevNext{grid-template-columns:1fr}.blogAuthorBox{flex-direction:column}}
 @media print{.blogActions,.blogToolsBar,.blogNews,.blogPrevNext{display:none!important}}

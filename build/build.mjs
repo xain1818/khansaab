@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-21';
+const TODAY = '2026-12-22';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 163) throw new Error('expected 163 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 173) throw new Error('expected 173 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 // Honest dates (19 Dec 2026, trust core): registry updated/checked are
@@ -1843,21 +1843,47 @@ for (const hub of CAT_HUBS_S) {
 // source so the pages are crawlable without JS; app.js re-renders in the
 // visitor's language (guide text lives in UI_EN + UI_T20 packs).
 const BLOG_POSTS_S = evalDeclarator('BLOG_POSTS');
+const STORY_ART_S = evalDeclarator('STORY_ART'); // unique original SVG banner per story slug
+const storyArtS = (slug, cls, label) => STORY_ART_S[slug] ? `<div class="storyArt ${cls}"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${STORY_ART_S[slug]}</div>` : '';
 const blogDateEn = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const blogMetaHtmlS = (p) => `<div class="blogMeta"><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>`;
 
 const blogActionsS = () => `<div class="blogActions"><button type="button" class="blogActBtn" data-blog-act="share">↗ Share</button><button type="button" class="blogActBtn" data-blog-act="save" aria-pressed="false">★ Save</button><button type="button" class="blogActBtn" data-blog-act="copy">⧉ Copy link</button><button type="button" class="blogActBtn" data-blog-act="print">⎙ Print</button></div>`;
 const blogAuthorS = () => `<div class="blogAuthorBox"><div class="blogAuthorAvatar" aria-hidden="true">M</div><div><h2>Written by a human, checked like a tool</h2><p>Miroriva stories are written and edited by our small human team, sourced, and tied to tools you can try on your own device. No copied news, no price predictions, no fake certainty. — Zain, founder</p></div></div>`;
 const blogNewsS = () => `<div class="blogNews"><h2>One thoughtful email, now and then</h2><p>New guides and future stories, without spam. Email us and we will add you by hand — no account, no tracking pixels.</p><a href="mailto:support@miroriva.com?subject=Miroriva%20stories%20by%20email">Join by email</a></div>`;
-const blogSearchS = (rss) => `<div class="blogToolsBar"><label class="blogSearch"><span aria-hidden="true">⌕</span><input type="search" data-blog-search placeholder="Search stories…" aria-label="Search stories"></label><a class="blogBarBtn" href="${rss}">◉ RSS feed</a></div><p class="blogNoResults" data-blog-noresults>No stories match that search yet.</p>`;
+const blogSearchS = (rss) => `<div class="blogToolsBar"><label class="blogSearch"><span aria-hidden="true">⌕</span><input type="search" data-blog-search placeholder="Search stories…" aria-label="Search stories"></label><button type="button" class="blogBarBtn" data-rss-copy="${rss}">◉ RSS feed</button></div><p class="blogNoResults" data-blog-noresults>No stories match that search yet.</p>`;
 const blogTocS = (secs) => secs && secs.length >= 3 ? `<nav class="blogToc" aria-label="In this story"><h2>In this story</h2><ol>${secs.map((x, i) => `<li><a href="#story-sec-${i}">${esc(x.h)}</a></li>`).join('')}</ol></nav>` : '';
 const xmlEsc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function writeRss(relPath, title, desc, items) {
-  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${xmlEsc(title)}</title><link>${BASE}/</link><description>${xmlEsc(desc)}</description>` +
+  // Valid RSS 2.0 for feed readers + XSLT stylesheet so a human who opens
+  // the feed URL sees a styled Miroriva page, never raw XML (Zain catch
+  // 21 Dec 2026 23:08). Feed readers ignore the stylesheet instruction.
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="../rss-feed.xsl"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${xmlEsc(title)}</title><link>${BASE}/</link><atom:link href="${BASE}/${relPath}" rel="self" type="application/rss+xml"/><description>${xmlEsc(desc)}</description>` +
     items.map(it => `<item><title>${xmlEsc(it.title)}</title><link>${it.url}</link><guid>${it.url}</guid><pubDate>${new Date(it.date + 'T00:00:00Z').toUTCString()}</pubDate><description>${xmlEsc(it.dek)}</description></item>`).join('') +
     `</channel></rss>\n`;
   fs.writeFileSync(path.join(OUT, relPath), rss);
+  fs.writeFileSync(path.join(OUT, 'rss-feed.xsl'), RSS_XSL);
 }
+const RSS_XSL = `<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:output method="html" encoding="UTF-8"/>
+<xsl:template match="/">
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title><xsl:value-of select="rss/channel/title"/> — RSS feed</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f1;color:#22303c;margin:0;padding:24px 16px 48px}.wrap{max-width:720px;margin:0 auto}.brand{font-weight:800;font-size:22px}.brand span{color:#e4572e}h1{font-size:30px;line-height:1.2;margin:18px 0 8px}.note{background:#fff;border:1.5px solid #ead9c8;border-radius:16px;padding:18px 20px;line-height:1.6}.note b{color:#b3401f}code{background:#f3e9dc;padding:2px 8px;border-radius:8px;word-break:break-all}.item{background:#fff;border:1.5px solid #eee2d4;border-radius:16px;padding:18px 20px;margin:14px 0}.item a{color:#22303c;text-decoration:none;font-size:20px;font-weight:750;line-height:1.3}.item p{color:#5a6a76;line-height:1.6;margin:8px 0 0}.date{color:#8a97a2;font-size:14px;margin-top:10px}.back{display:inline-block;margin-top:22px;background:#e4572e;color:#fff;text-decoration:none;font-weight:750;padding:12px 22px;border-radius:999px}</style>
+</head><body><div class="wrap">
+<div class="brand"><span>M</span> Miroriva</div>
+<h1><xsl:value-of select="rss/channel/title"/></h1>
+<div class="note">This is an <b>RSS feed</b> — a subscription link for feed-reader apps, not a normal web page. To follow new stories, copy this page's address from your browser and paste it into your feed reader. Or simply read the latest stories below.</div>
+<xsl:for-each select="rss/channel/item">
+<div class="item"><a><xsl:attribute name="href"><xsl:value-of select="link"/></xsl:attribute><xsl:value-of select="title"/></a>
+<p><xsl:value-of select="description"/></p><div class="date"><xsl:value-of select="pubDate"/></div></div>
+</xsl:for-each>
+<a class="back" href="https://miroriva.com/">← Back to Miroriva</a>
+</div></body></html>
+</xsl:template>
+</xsl:stylesheet>
+`;
 {
   const meta = 'Practical guides tied to free online tools: fix file-size limits, upload errors and everyday document problems — no signup, files stay on your device.';
   const jsonLd = JSON.stringify({
@@ -1870,7 +1896,7 @@ function writeRss(relPath, title, desc, items) {
     `<div id="blogHub"><div class="blogHero"><span class="blogEyebrow">${esc(UI_EN.navBlog)}</span><h1 id="blogTitle">${esc(UI_EN.blogTitle)}</h1><p>${esc(UI_EN.blogDek)}</p></div>` +
     blogSearchS('../blog/rss.xml') +
     `<div class="blogGrid">${BLOG_POSTS_S.map(p =>
-      `<a class="blogCard" href="../blog/${p.slug}/"><div class="blogCardArt insArtTech" aria-hidden="true"><span>✎</span></div><span class="blogCat">${esc(p.catKey ? UI_EN[p.catKey] : (p.cat || 'Guides'))}</span><h2>${esc(p.titleKey ? UI_EN[p.titleKey] : p.title)}</h2><p>${esc(p.dekKey ? UI_EN[p.dekKey] : p.dek)}</p>${blogMetaHtmlS(p)}<p style="margin:14px 0 0"><span class="blogRead">${esc(UI_EN.blogReadGuide)} →</span></p></a>`).join('')}</div>` +
+      `<a class="blogCard" href="../blog/${p.slug}/">${storyArtS(p.slug, 'blogCardArt')}<span class="blogCat">${esc(p.catKey ? UI_EN[p.catKey] : (p.cat || 'Guides'))}</span><h2>${esc(p.titleKey ? UI_EN[p.titleKey] : p.title)}</h2><p>${esc(p.dekKey ? UI_EN[p.dekKey] : p.dek)}</p>${blogMetaHtmlS(p)}<p style="margin:14px 0 0"><span class="blogRead">${esc(UI_EN.blogReadGuide)} →</span></p></a>`).join('')}</div>` +
     blogNewsS() +
     `<div class="blogEditorial">${esc(UI_EN.blogEditorial)}</div></div>`);
   const html = transformPage(src, {
@@ -1898,6 +1924,7 @@ for (const p of BLOG_POSTS_S) {
       `<span class="blogEyebrow">${esc(p.cat || 'Guides')}</span><h1 id="blogPostTitle">${esc(p.title)}</h1>` +
       `<p class="blogDek">${esc(p.dek)}</p>` +
       `<div class="blogByline"><b>${esc(UI_EN.blogByline)}</b><span aria-hidden="true">·</span><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>` +
+      storyArtS(p.slug, 'insArt insHeroArt', p.title) +
       blogActionsS() +
       `<div class="blogQuick"><h2>${esc(UI_EN.g1QuickH)}</h2><p>${esc(p.quick)}</p></div>` +
       blogTocS(p.sections) + secsG +
@@ -1943,6 +1970,7 @@ for (const p of BLOG_POSTS_S) {
     `<h1 id="blogPostTitle">${esc(UI_EN[p.titleKey])}</h1>` +
     `<p class="blogDek">${esc(UI_EN[p.dekKey])}</p>` +
     `<div class="blogByline"><b>${esc(UI_EN.blogByline)}</b><span aria-hidden="true">·</span><span>${esc(UI_EN.blogUpdated)} ${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.blogMinRead.replace('{n}', p.readMins))}</span></div>` +
+    storyArtS(p.slug, 'insArt insHeroArt', UI_EN[p.titleKey]) +
     `<div class="blogQuick"><h2>${esc(UI_EN.g1QuickH)}</h2><p>${esc(UI_EN.g1Quick)}</p></div>` +
     `<h2>${esc(UI_EN.g1WhyH)}</h2><p>${esc(UI_EN.g1Why)}</p>` +
     `<h2>${esc(UI_EN.g1TableH)}</h2>${table}` +
@@ -1973,7 +2001,7 @@ const insCatEn = (c) => UI_EN[c === 'AI' ? 'insCatAI' : c === 'Blockchain' ? 'in
 const insArtEn = (c) => c === 'AI' ? 'insArtAI' : c === 'Blockchain' ? 'insArtChain' : c === 'Future' ? 'insArtFuture' : c === 'Security' ? 'insArtSecurity' : c === 'Surveillance' ? 'insArtSurveillance' : c === 'Robots' ? 'insArtRobots' : 'insArtTech';
 const insGlyphEn = (c) => c === 'AI' ? 'AI' : c === 'Blockchain' ? '₿' : c === 'Future' ? '◎' : c === 'Security' ? '⛨' : c === 'Surveillance' ? '◉' : c === 'Robots' ? '⚙' : '⌘';
 const insMetaEn = (p) => `<div class="insMeta"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>`;
-const insArtHtmlEn = (p) => `<div class="insArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>`;
+const insArtHtmlEn = (p) => storyArtS(p.slug, 'insArt') || `<div class="insArt ${insArtEn(p.category)}" aria-hidden="true"><span class="insGlyph">${insGlyphEn(p.category)}</span></div>`;
 {
   const meta = 'Miroriva Insights: clear original articles on tech, AI, blockchain and the future, tied to free tools. No copied news, no price predictions.';
   const jsonLd = JSON.stringify({
@@ -2018,7 +2046,7 @@ for (const p of INSIGHTS_POSTS_S) {
     `<h1 id="insPostTitle">${esc(p.title)}</h1>` +
     `<p class="blogDek">${esc(p.dek)}</p>` +
     `<div class="blogByline"><b>${esc(UI_EN.insByline)}</b><span aria-hidden="true">·</span><span>${esc(blogDateEn(p.date))}</span><span aria-hidden="true">·</span><span>${esc(UI_EN.insMinRead.replace('{n}', p.readMins))}</span></div>` +
-    `<div class="insArt insHeroArt ${insArtEn(p.category)}" role="img" aria-label="${esc(p.title)}"><span class="insGlyph" aria-hidden="true">${insGlyphEn(p.category)}</span></div>` +
+    storyArtS(p.slug, 'insArt insHeroArt', p.title) +
     blogActionsS() + blogTocS(p.sections) +
     p.sections.map((sec, i) => `<h2 id="story-sec-${i}">${esc(sec.h)}</h2>` + sec.p.split('\n\n').map((par, j) => `<p${i === 0 && j === 0 ? ' class="blogLead"' : ''}>${esc(par)}</p>`).join('') + (i === 1 ? `<blockquote class="blogPull">${esc(p.takeaway)}</blockquote>` : '')).join('') +
     `<div class="insTake"><h2>${esc(UI_EN.insTakeaway)}</h2><p>${esc(p.takeaway)}</p></div>` +
