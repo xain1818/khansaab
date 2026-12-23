@@ -111,3 +111,25 @@ Never claim live/current data without maintenance.
   or major lab ranges change. Battery test (21 Dec 2026): Battery Status
   API support is browser-dependent (Chrome/Edge yes, Safari/Firefox no) —
   recheck browser support periodically; tool states the honest limit.
+- 1099 Tax Calculator (built 22 Dec 2026, Batch 15): 2025+2026 federal
+  brackets/standard deductions checked 22 Dec 2026 against IRS Rev. Proc.
+  2025-32; SE tax 15.3% on 92.35% of profit. Recheck every January and
+  when IRS publishes new inflation adjustments; add new tax year, retire
+  oldest. QBI/credits/wage-base cap excluded and labelled on-page.
+- GLP-1 Weight Loss Calculator (built 22 Dec 2026, Batch 15): STEP 1
+  semaglutide -14.9%/68wk, SURMOUNT-1 tirzepatide -20.9%/72wk (highest
+  dose) checked 22 Dec 2026. Recheck when new pivotal trials/labels
+  publish; averages only, never a prediction or dosing advice.
+- Daily Calorie / Protein calculators (22 Dec 2026): Mifflin-St Jeor,
+  0.8 g/kg RDA, ISSN-style goal ranges. Recheck guidance yearly.
+- PSA Normal Range by Age (built 23 Dec 2026, Batch 16): age-specific
+  upper limits 2.5/3.5/4.5/6.5 ng/mL (40s/50s/60s/70s) + general <4.0,
+  checked 23 Dec 2026 against commonly cited urology/laboratory
+  references. Recheck screening guidance yearly; screening is a personal
+  decision, never present PSA as diagnosis.
+- Calcium Normal Range Checker (built 23 Dec 2026, Batch 16): adult
+  total calcium 8.5–10.5 mg/dL, Payne corrected-calcium formula,
+  checked 23 Dec 2026. Recheck lab ranges/formula guidance every
+  180 days; ionised calcium is a separate test, labelled on-page.
+- Roth IRA contribution limits (built 23 Dec 2026): $7,500 / $8,600 age 50+ for 2026, IRS-checked 23 Dec 2026 on irs.gov. Recheck yearly (Nov IRS announcement) + phase-outs; update tool + checked date.
+- Email header auth / AI metadata markers (built 23 Dec 2026): SPF/DKIM/DMARC + C2PA/IPTC DigitalSourceType markers checked 23 Dec 2026; recheck on platform-label changes, quarterly.
