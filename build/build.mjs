@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-22';
+const TODAY = '2026-12-23';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -47,7 +47,7 @@ const MODULES = evalDeclarator('TOOL_MODULES');
 const SEO_CONTENT = evalDeclarator('SEO_CONTENT');
 const UI_EN = evalDeclarator('UI_EN');
 
-if (REGISTRY.length !== 173) throw new Error('expected 173 registry entries, got ' + REGISTRY.length);
+if (REGISTRY.length !== 183) throw new Error('expected 183 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 // Honest dates (19 Dec 2026, trust core): registry updated/checked are
@@ -1853,6 +1853,11 @@ const blogAuthorS = () => `<div class="blogAuthorBox"><div class="blogAuthorAvat
 const blogNewsS = () => `<div class="blogNews"><h2>One thoughtful email, now and then</h2><p>New guides and future stories, without spam. Email us and we will add you by hand — no account, no tracking pixels.</p><a href="mailto:support@miroriva.com?subject=Miroriva%20stories%20by%20email">Join by email</a></div>`;
 const blogSearchS = (rss) => `<div class="blogToolsBar"><label class="blogSearch"><span aria-hidden="true">⌕</span><input type="search" data-blog-search placeholder="Search stories…" aria-label="Search stories"></label><button type="button" class="blogBarBtn" data-rss-copy="${rss}">◉ RSS feed</button></div><p class="blogNoResults" data-blog-noresults>No stories match that search yet.</p>`;
 const blogTocS = (secs) => secs && secs.length >= 3 ? `<nav class="blogToc" aria-label="In this story"><h2>In this story</h2><ol>${secs.map((x, i) => `<li><a href="#story-sec-${i}">${esc(x.h)}</a></li>`).join('')}</ol></nav>` : '';
+// More-guides static links (23 Dec 2026, CEO indexing audit E1): Guides had
+// only 1 static inbound link (the hub) vs Insights 10-11, so crawlers saw
+// them as near-orphans. Every guide now links to every other guide in
+// static HTML; app.js re-render keeps the same links for visitors.
+const moreGuidesS = (cur) => { const others = BLOG_POSTS_S.filter(x => x.slug !== cur); return others.length ? `<nav class="blogMore" aria-label="More guides"><h2>More guides</h2><ul>${others.map(x => `<li><a href="../../blog/${x.slug}/">${esc(x.titleKey ? UI_EN[x.titleKey] : x.title)}</a></li>`).join('')}</ul></nav>` : ''; };
 const xmlEsc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function writeRss(relPath, title, desc, items) {
   // Valid RSS 2.0 for feed readers + XSLT stylesheet so a human who opens
@@ -1931,7 +1936,7 @@ for (const p of BLOG_POSTS_S) {
       `<h2>${esc(UI_EN.blogToolsH)}</h2><div class="grid">${toolCardsG}</div>` +
       (faqsG.length ? `<h2>${esc(UI_EN.blogFaqH)}</h2><div class="blogFaq">${faqsG.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>` : '') +
       ((p.sources || []).length ? `<h2>${esc(UI_EN.blogSourcesH)}</h2><ul class="blogSources">${p.sources.map(x => `<li><a href="${esc(x[1])}" rel="noopener" target="_blank">${esc(x[0])}</a></li>`).join('')}</ul>` : '') +
-      blogAuthorS() + blogNewsS() +
+      blogAuthorS() + blogNewsS() + moreGuidesS(p.slug) +
       `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.blogEditorial)}</div></article>`;
     const htmlG = transformPage(src, { rel: '../../', title: `${p.title} — Miroriva`, meta: p.dek.slice(0, 155),
       canonicalPath: `/blog/${p.slug}/`, jsonLd: jsonLdG, pageSlug: `blog/${p.slug}`,
@@ -1980,6 +1985,7 @@ for (const p of BLOG_POSTS_S) {
     `<h2>${esc(UI_EN.blogToolsH)}</h2><div class="grid">${toolCards}</div>` +
     `<h2>${esc(UI_EN.blogFaqH)}</h2><div class="blogFaq">${faqs.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>` +
     `<h2>${esc(UI_EN.blogSourcesH)}</h2><ul class="blogSources"><li><a href="https://support.google.com/mail/answer/6584" rel="noopener" target="_blank">${esc(UI_EN.g1Src1)}</a></li><li>${esc(UI_EN.g1Src2)}</li></ul>` +
+    moreGuidesS(p.slug) +
     `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.blogEditorial)}</div></article>`;
   const prefill = (out) => out.replace('<div id="blogPost"></div>', `<div id="blogPost">${article}</div>`);
   const html = transformPage(src, {
@@ -2053,7 +2059,7 @@ for (const p of INSIGHTS_POSTS_S) {
     `<h2>${esc(UI_EN.insRelatedTools)}</h2><div class="grid">${toolCards}</div>` +
     `<h2>${esc(UI_EN.insSources)}</h2><ul class="blogSources">${p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}</a></li>`).join('')}</ul>` +
     `<h2>${esc(UI_EN.insMore)}</h2><div class="insGrid">${more}</div>` +
-    blogAuthorS() + blogNewsS() +
+    blogAuthorS() + blogNewsS() + moreGuidesS(p.slug) +
     `<div class="blogEditorial" style="margin-top:28px">${esc(UI_EN.insEditorial)}</div></article>`;
   const prefill = (out) => out.replace('<div id="insightsPost"></div>', `<div id="insightsPost">${article}</div>`);
   const html = transformPage(src, {
