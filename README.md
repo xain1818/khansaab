@@ -239,3 +239,5 @@ only. Nothing is faked.
 21 Dec 2026 night extra sync: 163 tools, sitemap 204 URLs. PDF download fix 42 tools + download ledger, QA design P0 + 4 pilots + rollout all pages, Guides/Insights expansion 8 articles, QA evaluator 6 visual bugs fixed, Hacker night retest CLEAR FOR PUSH 121/121. Rollback previous head 9f9bdba97746d15b5f449ee67c03a90cefa5f34f.
 
 22 Dec 2026: Miroriva 173 tools (Batch 14 uric acid/scroll wheel/bilirubin/key rollover/CRP + Batch 15 Keyword ranks 1-5: 1099 tax, daily calorie, GLP-1, protein, 50/30/20 budget), sitemap 214, RSS copy-link + unique story banners, 25 icons (dual-tone 90/173). Hacker 15:00 CLEAR FOR PUSH, verify 173/173. Live https://miroriva.com
+
+23 Dec 2026: Miroriva 183 tools (Batch 16 microphone free/PSA/webcam free/calcium/stereo speaker + Batch 17 savings goal/Roth IRA/email header analyzer/AI metadata checker/EXIF viewer), sitemap 226, report-clarity fix all reports, Protect PDF/Word honest guide-only, HEIC real conversion attempt, 25 icons (dual-tone 125/183), 2 Guides, honest privacy wording. Hacker 15:00 CLEAR FOR PUSH, verify 183/183. Live https://miroriva.com
