@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 173 tools that run in your browser — no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 183 tools that run in your browser — no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
@@ -186,3 +186,13 @@
 - [GLP-1 Weight Loss Calculator](https://miroriva.com/glp-1-weight-loss-calculator/)
 - [Protein Intake Calculator](https://miroriva.com/protein-intake-calculator/)
 - [50/30/20 Budget Calculator](https://miroriva.com/50-30-20-budget-calculator/)
+- [Microphone Test Online Free No Download](https://miroriva.com/microphone-test-online-free-no-download/)
+- [PSA Normal Range by Age](https://miroriva.com/psa-normal-range-by-age/)
+- [Webcam Test Online Free No Signup](https://miroriva.com/webcam-test-online-free-no-signup/)
+- [Calcium Normal Range Checker](https://miroriva.com/calcium-normal-range-checker/)
+- [Speaker Test Stereo Left Right Online](https://miroriva.com/speaker-test-stereo-left-right-online/)
+- [Savings Goal Calculator](https://miroriva.com/savings-goal-calculator/)
+- [Roth IRA Calculator](https://miroriva.com/roth-ira-calculator/)
+- [Email Header Analyzer](https://miroriva.com/email-header-analyzer/)
+- [AI Metadata Checker](https://miroriva.com/ai-metadata-checker/)
+- [EXIF Viewer Online](https://miroriva.com/exif-viewer-online/)
