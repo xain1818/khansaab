@@ -144,12 +144,12 @@ run:function(files,U){
         category:T('catHardwareTests'),counts:{checked:0,within:0,outside:0},
         conditions:[[L[6],String(r.frames)],[L[5],r.ms+' ms'],[L[18],r.jitter+' ms'],[L[7],String(r.dropped)]],
         rows:[
-          {name:L[4],value:r.hz+' Hz',rangeText:L[8]+': '+r.common+' Hz',status:'Info',statusWord:T('summaryLabel')},
-          {name:L[8],value:r.common+' Hz',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
-          {name:L[5],value:r.ms+' ms',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
-          {name:L[18],value:r.jitter+' ms',rangeText:'',status:'Info',statusWord:T('summaryLabel')},
-          {name:L[6],value:String(r.frames),rangeText:'',status:'Info',statusWord:T('summaryLabel')},
-          {name:L[7],value:String(r.dropped),rangeText:'',status:'Info',statusWord:T('summaryLabel')}],
+          {name:L[4],value:r.hz+' Hz',rangeText:L[8]+': '+r.common+' Hz',status:'Info',statusWord:'• Recorded'},
+          {name:L[8],value:r.common+' Hz',rangeText:'',status:'Info',statusWord:'• Recorded'},
+          {name:L[5],value:r.ms+' ms',rangeText:'',status:'Info',statusWord:'• Recorded'},
+          {name:L[18],value:r.jitter+' ms',rangeText:'',status:'Info',statusWord:'• Recorded'},
+          {name:L[6],value:String(r.frames),rangeText:'',status:'Info',statusWord:'• Recorded'},
+          {name:L[7],value:String(r.dropped),rangeText:'',status:'Info',statusWord:'• Recorded'}],
         notes:[L[9].replace('{hz}',r.hz).replace('{common}',r.common),L[10]],
         disclaimer:L[16]}};
     U.done(new Blob([text],{type:'text/plain'}),'refresh-rate-summary.txt',L[13]);

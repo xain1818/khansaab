@@ -2,14 +2,28 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["heic-to-jpg"]={
-  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> a true Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet. Uploading a .docx here will not produce a fake PDF — the tool explains the free workaround instead. To convert docx to pdf for cv submission in Word, use File → Save As → PDF; in Google Docs, use File → Download → PDF Document.</p>'},
-  howto:'<p><strong>Why PDF for a job application?</strong> Recruiters open CVs on phones, tablets and office computers, and a PDF looks identical on all of them. A Word file can reflow, so the recruiter may see a different CV from the one you sent.</p><p><strong>How to convert until the built-in converter is ready:</strong> in Word, choose File → Save As → PDF; in Google Docs, choose File → Download → PDF Document. If you need word to pdf for resume submission, the same steps apply. Then shrink the finished PDF with our <a href="../compress-pdf-to-200kb-for-job-application/">Compress PDF to 200KB</a> tool if the portal caps the file size.</p>',
-  faqs:[['How do I convert a Word CV to PDF for a job application?','In Word: File → Save As → PDF. In Google Docs: File → Download → PDF Document. Both are free and keep your CV layout intact. Our built-in converter is not ready yet — it needs a rendering engine that runs on a server — so this page will not pretend to convert your file.'],['Should I send my CV as Word or PDF?','PDF, almost always. A Word file can reflow — fonts change, spacing shifts, and the recruiter may see a different CV from the one you designed. A PDF looks identical everywhere and cannot be accidentally edited. Send Word only if the job ad explicitly asks for .docx.']],
-  related:['pdf-to-word','compress-pdf-200kb','reduce-pdf-500kb'],
+  controls:function(){return '<label>JPG quality<select id="opt-q"><option value="0.92" selected>High quality (best look)</option><option value="0.8">Medium (smaller file)</option><option value="0.65">Smaller file (for upload forms)</option></select></label><p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest limit:</strong> this tool tries to decode your HEIC photo in your browser and convert it to JPG here — nothing is uploaded. Safari can usually decode HEIC; most desktop Chrome/Edge cannot. If your browser cannot, you will get a clear message and workarounds, never a fake file.</p>'},
+  guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop one .heic or .heif iPhone photo in the box above, under 100 MB. It stays on your device.</dd><dt>JPG quality</dt><dd>High quality is the default. Choose smaller file for upload forms.</dd><dt>If conversion fails</dt><dd>Your browser probably cannot decode HEIC. Open this page in Safari, or on your iPhone share/email the photo to yourself (iOS usually sends a JPG).</dd></dl></div>',
+  howto:'<p><strong>Why HEIC photos get rejected:</strong> iPhones save photos as HEIC because the files are smaller, but many job portals, websites and Windows programs still cannot open them. A JPG opens everywhere.</p><p><strong>How this converter works:</strong> add your .heic photo, choose JPG quality, and press Process. If your browser can decode HEIC (Safari usually can), the photo is converted to JPG entirely on your device. If it cannot decode HEIC, this page says so plainly instead of giving you a broken file. Workarounds: use Safari, share/email the photo from your iPhone to yourself so iOS sends a JPG, or set iPhone Settings → Camera → Formats → Most Compatible for future photos.</p>',
+  faqs:[['How do I convert HEIC to JPG free?','Add your .heic photo here, choose quality, and press Process. If your browser can decode HEIC, you download a real JPG. Safari usually works; most desktop Chrome and Edge cannot decode HEIC yet.'],['Why did HEIC conversion fail in my browser?','Most desktop browsers cannot decode HEIC photos. That is a browser limit, not a problem with your photo. Open this page in Safari, or share/email the photo from your iPhone to yourself — iOS usually sends a JPG.']],
+  related:['heic-to-png-converter','compress-image','webp-to-jpg'],
   run:async function(files,U){
-    var f=files[0];
-    if(!/\.docx$/i.test(f.name)){U.fail('Please upload a .docx Word file. Older .doc files cannot be read here either — open the .doc in Word or Google Docs and save it as .docx (or straight to PDF) first.');return}
-    U.fail('This tool cannot convert your .docx to a real PDF yet — Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet, and we will not hand you a fake file. Free workaround (30 seconds): open the document in Microsoft Word → File → Save As → PDF, or upload it to Google Docs → File → Download → PDF Document. Then come back here to compress the PDF if the portal has a size limit.');
+    var f=files&&files[0];
+    if(!f){U.fail('Add a HEIC photo first — drag & drop it or tap Upload file.');return}
+    if(!/\.(heic|heif)$/i.test(f.name)&&!/heic|heif/.test(f.type||'')){U.fail('Please add a .heic or .heif iPhone photo. This tool converts HEIC to JPG; other file types will not work here.');return}
+    var q=parseFloat(U.optVal('opt-q')||'0.92');
+    var bmp=null;
+    try{if(window.createImageBitmap)bmp=await createImageBitmap(f)}catch(e){bmp=null}
+    var w=0,h=0,src=null;
+    if(bmp){w=bmp.width;h=bmp.height;src=bmp}
+    else{try{var img=await U.loadImg(f);w=img.naturalWidth;h=img.naturalHeight;src=img}catch(e){src=null}}
+    if(!src||!w||!h){U.fail('Your browser could not decode this HEIC photo, so it cannot be converted on this device — and we will not hand you a fake file. Try Safari, or on your iPhone share/email the photo to yourself (iOS usually sends a JPG), or set Settings → Camera → Formats → Most Compatible for future photos.');return}
+    if(w>16000||h>16000||w*h>100000000){U.fail('This HEIC photo is too large to convert safely in the browser. Try a smaller copy, or share/email it from your iPhone so iOS sends a JPG.');return}
+    var canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(src,0,0);
+    var blob=await new Promise(function(r){canvas.toBlob(r,'image/jpeg',q)});
+    if(!blob){U.fail('Your browser decoded the photo but could not save it as JPG. Try Safari or a smaller copy of the photo.');return}
+    U.done(blob,f.name.replace(/\.(heic|heif)$/i,'')+'.jpg','Converted '+U.fmt(f.size)+' HEIC photo to JPG ('+w+' × '+h+' px) · Result size: '+U.fmt(blob.size));
   }
 };
 window.__TFH_TOOL_FILE="heic-to-jpg-converter-online-free-no-signup";
