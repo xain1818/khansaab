@@ -2,13 +2,54 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["protect-pdf"]={
-  controls:function(){if(CUR_LANG!=='en')return '';return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Guide only — do not upload your PDF here.</strong> True PDF password encryption cannot be done with the libraries available in this browser build, so this page will not pretend to lock your file. Use the free steps below on your own computer: in Microsoft Word, File → Save As → PDF → Options → “Encrypt the document with a password”; in LibreOffice, File → Export as PDF → Security → Set Passwords.</p>'},
-  guide:'<div class="enterGuide"><h3>What to do</h3><p><strong>Do not upload your PDF here.</strong> This page is a guide only. To add a real password, open the document in Microsoft Word and use File → Save As → PDF → Options → “Encrypt the document with a password”, or in LibreOffice use File → Export as PDF → Security → Set Passwords. Send the password to the reader through a different channel from the PDF itself.</p></div>',
-  howto:'<p><strong>The safe way today — Microsoft Word:</strong> open the document, choose File → Save As → PDF, click Options, and tick “Encrypt the document with a password”. In LibreOffice: File → Export as PDF → Security → Set Passwords. Both are free and the encryption is real — this is how to add a password to a pdf for email safely.</p><p><strong>What not to do:</strong> never upload a sensitive PDF to a random “encrypt pdf online free” site and trust the result — you have no way to know whether it was really encrypted, or who kept a copy. This Miroriva page does not ask for your file at all.</p>',
-  faqs:[['How do I protect a PDF with a password free?','In Word: File → Save As → PDF → Options → “Encrypt the document with a password”. In LibreOffice: Export as PDF → Security → Set Passwords. Both are free and encrypt the file properly on your own computer. This page is a guide only — it does not accept or encrypt your PDF here.'],['Is it safe to protect a PDF online — will my file be uploaded?','It depends on the site, and that is exactly the risk. Many free tools upload your file to their server to encrypt it there, and you cannot verify what happened to the original. This page never asks you to upload your PDF.']],
+  controls:function(){return '<label>Password for this PDF<input id="opt-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters recommended"/></label><label>Type the password again<input id="opt-pw2" type="password" autocomplete="new-password" placeholder="Same password again"/></label><p style="margin:0;color:var(--muted);font-size:14.5px">Real <strong>AES-256 encryption</strong>, done entirely in your browser — your PDF and password are never uploaded or stored. If you forget the password, nobody (including us) can open the file, so keep it somewhere safe and send it to the reader through a different channel from the PDF.</p>'},
+  guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop your PDF in the box above — one file, under 100 MB. It stays on your device.</dd><dt>Password</dt><dd>Type a password (8+ characters recommended) and type it again to confirm. This is the password the reader must enter to open the PDF.</dd><dt>Then</dt><dd>Press Process and download the protected PDF. Open it once yourself to confirm the password works before you send it.</dd></dl></div>',
+  howto:'<p><strong>How it works:</strong> add your PDF, choose a password, and press Process. The file is encrypted with AES-256 — the same standard banks and governments use — entirely inside your browser, and you download the locked PDF. Anyone opening it must enter your password first. Your file and password never leave your device.</p><p><strong>Stay safe:</strong> send the password through a different channel from the PDF itself (for example, PDF by email, password by message). Use a long password you do not reuse elsewhere, and keep a copy — a forgotten PDF password cannot be recovered, by us or anyone else.</p>',
+  faqs:[['How do I protect a PDF with a password free?','Add your PDF above, type a password twice, and press Process. You download a copy locked with real AES-256 encryption — opening it asks for your password. It is free, needs no signup, and runs in your browser.'],['Is it safe to protect a PDF online — will my file be uploaded?','Here, no. The encryption happens on your device; your PDF and password are never uploaded, stored or sent anywhere. That is the safe way to lock a sensitive file — unlike sites that upload your document to their server to encrypt it there.'],['What if I forget the password?','Then the protected PDF cannot be opened — AES-256 encryption has no back door and we never see your password. Keep your original unprotected copy and store the password somewhere safe.']],
   related:['unlock-pdf','compress-pdf','merge-pdf'],
   run:async function(files,U){
-    U.fail('This page is a guide only and does not accept or encrypt files. In Microsoft Word use File → Save As → PDF → Options → “Encrypt the document with a password”, or in LibreOffice use File → Export as PDF → Security → Set Passwords.');
+    var f=files&&files[0];
+    if(!f){U.fail('Add a PDF file first — drag & drop it or tap Upload file.');return}
+    if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){U.fail('Please add a PDF file. This tool adds a password to a PDF; other file types will not work here.');return}
+    var pwEl=document.getElementById('opt-pw'),pw2El=document.getElementById('opt-pw2');
+    var pw=pwEl?pwEl.value:'',pw2=pw2El?pw2El.value:'';
+    if(!pw){U.fail('Type a password first — that is the password the reader must enter to open the PDF.');if(pwEl)pwEl.focus();return}
+    if(pw.length<4){U.fail('That password is too short to protect anything. Use at least 8 characters — a short phrase is best.');if(pwEl)pwEl.focus();return}
+    if(pw!==pw2){U.fail('The two passwords do not match. Type the same password in both boxes so you do not lock yourself out with a typo.');if(pw2El)pw2El.focus();return}
+    try{await ensureEncryptLib()}catch(e){U.fail(e.message||'The encryption library did not load (check your connection and try again).');return}
+    U.setProg(40);
+    var doc;
+    try{
+      doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+    }catch(e){
+      if(e&&/encrypt/i.test(e.message||''))U.fail('This PDF is already password-protected. Remove its current password first (with the Unlock PDF tool, if you know the password), then protect it again here.');
+      else U.fail('This file could not be read as a PDF — it may be corrupt or renamed from another format. Try a fresh copy of the PDF. Nothing was uploaded.');
+      return;
+    }
+    var pages,bytes;
+    try{
+      pages=doc.getPageCount();
+      var ownerPw=pw+'-'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+      doc.encrypt({userPassword:pw,ownerPassword:ownerPw,permissions:{printing:'highResolution',modifying:false,copying:false,annotating:false,fillingForms:false,contentAccessibility:true,documentAssembly:false}});
+      bytes=await doc.save();
+    }catch(e){
+      U.fail('This file could not be read as a PDF — it may be corrupt or renamed from another format. Try a fresh copy of the PDF. Nothing was uploaded.');
+      return;
+    }
+    U.setProg(85);
+    /* verify the lock really works before handing the file over */
+    var verified=false;
+    try{
+      var check=await PDFLib.PDFDocument.load(bytes,{password:pw});
+      verified=check.getPageCount()===pages;
+      var locked=false;
+      try{await PDFLib.PDFDocument.load(bytes)}catch(e2){locked=true}
+      verified=verified&&locked;
+    }catch(e){verified=false}
+    if(!verified){U.fail('The protected file could not be verified, so it was not handed over. Please try again — your original PDF is unchanged.');return}
+    var outName=f.name.replace(/\.pdf$/i,'')+'-protected.pdf';
+    U.done(new Blob([bytes],{type:'application/pdf'}),outName,
+      'Done — your '+pages+'-page PDF is now locked with AES-256 encryption ('+U.fmt(bytes.length)+'), and the password was verified before download. Open it once to confirm, keep the password safe, and send it to the reader through a different channel from the PDF.');
   }
 };
 window.__TFH_TOOL_FILE="protect-pdf-with-password-online-free";

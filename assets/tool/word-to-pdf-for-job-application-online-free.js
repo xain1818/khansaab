@@ -2,13 +2,411 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["word-to-pdf"]={
-  controls:function(){if(CUR_LANG!=='en')return '';return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest status:</strong> a true Word-to-PDF conversion needs a document rendering engine (a server step) that is not built yet. This page does not ask you to upload your .docx and will not produce a fake PDF — it explains the free workaround instead. To convert docx to pdf for cv submission in Word, use File → Save As → PDF; in Google Docs, use File → Download → PDF Document.</p>'},
-  guide:'<div class="enterGuide"><h3>What to do</h3><p><strong>Do not upload your Word file here.</strong> This page is a guide only. In Microsoft Word use File → Save As → PDF. In Google Docs use File → Download → PDF Document. Then use a Miroriva PDF tool below if you need to compress or edit the finished PDF.</p></div>',
-  howto:'<p><strong>Why PDF for a job application?</strong> Recruiters open CVs on phones, tablets and office computers, and a PDF looks identical on all of them. A Word file can reflow, so the recruiter may see a different CV from the one you sent.</p><p><strong>How to convert until the built-in converter is ready:</strong> in Word, choose File → Save As → PDF; in Google Docs, choose File → Download → PDF Document. If you need word to pdf for resume submission, the same steps apply. Then shrink the finished PDF with our <a href="../compress-pdf-to-200kb-for-job-application/">Compress PDF to 200KB</a> tool if the portal caps the file size.</p>',
-  faqs:[['How do I convert a Word CV to PDF for a job application?','In Word: File → Save As → PDF. In Google Docs: File → Download → PDF Document. Both are free and keep your CV layout intact. Our built-in converter is not ready yet — it needs a rendering engine that runs on a server — so this page will not pretend to convert your file.'],['Should I send my CV as Word or PDF?','PDF, almost always. A Word file can reflow — fonts change, spacing shifts, and the recruiter may see a different CV from the one you designed. A PDF looks identical everywhere and cannot be accidentally edited. Send Word only if the job ad explicitly asks for .docx.']],
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px">Add your Word <strong>.docx</strong> file and press Process — you download a real PDF with selectable text. Headings, bold/italic, alignment, lists, tables and images are kept. Your file is converted on your device and never uploaded. Old .doc files are not supported — save as .docx first.</p>'},
+  guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop your Word .docx file in the box above — one file, under 100 MB. It stays on your device.</dd><dt>Then</dt><dd>Press Process and download the PDF. Open it and check the layout before you submit — very complex Word designs (text boxes, columns) can shift.</dd></dl></div>',
+  howto:"<p><strong>How it works:</strong> this tool reads your .docx file in your browser — headings, font sizes, bold and italic, centred titles, bullet and numbered lists, tables, links and images — and typesets a real PDF with selectable text, the kind recruiters and job portals accept. Nothing is uploaded, so your CV stays private.</p><p><strong>Honest limit:</strong> it is a clean re-typeset, not a pixel-perfect copy of Word. Standard CVs and letters convert beautifully; documents built from text boxes, multi-column layouts or floating shapes can shift. Always open the PDF and check it before submitting.</p>",
+  faqs:[["How do I convert a Word CV to PDF for a job application?","Add your .docx file above, press Process, and download the PDF. It is converted entirely in your browser — no signup and no upload — and the text stays selectable, which helps applicant-tracking systems read your CV. Open the PDF and check the layout before you submit it."],["Should I send my CV as Word or PDF?","PDF, almost always. A Word file can reflow — fonts change, spacing shifts, and the recruiter may see a different CV from the one you designed. A PDF looks identical everywhere and cannot be accidentally edited. Send Word only if the job ad explicitly asks for .docx."]],
   related:['pdf-to-word','compress-pdf-200kb','reduce-pdf-500kb'],
   run:async function(files,U){
-    U.fail('This page is a guide only and does not accept or convert files. In Microsoft Word use File → Save As → PDF, or in Google Docs use File → Download → PDF Document.');
+    var f=files&&files[0];
+    if(!f){U.fail('Add a Word .docx file first — drag & drop it or tap Upload file.');return}
+    if(/\.doc$/i.test(f.name)){U.fail('This is an old .doc file, which this converter cannot read. Open it in Word or Google Docs, save/download it as .docx, then convert that file here.');return}
+    if(!/\.docx$/i.test(f.name)){U.fail('Please add a Word .docx file. This tool converts Word documents to PDF; other file types will not work here.');return}
+    try{await ensurePdfLib()}catch(e){U.fail(e.message||'The PDF library did not load (check your connection and try again).');return}
+    U.setProg(30);
+/* Miroriva docx -> PDF converter (own code, 23 Dec 2026).
+   Parses the .docx zip + WordprocessingML in the browser and typesets
+   a real selectable-text PDF with pdf-lib. Preserves headings, font
+   sizes, bold/italic/underline, colour, alignment, lists, tables,
+   hyperlinks and embedded JPG/PNG images. No upload. */
+async function mirorivaDocxToPdf(arrayBuffer){
+  var bytes=new Uint8Array(arrayBuffer);
+  function u16(o){return bytes[o]|(bytes[o+1]<<8)}
+  function u32(o){return (bytes[o]|(bytes[o+1]<<8)|(bytes[o+2]<<16)|(bytes[o+3]<<24))>>>0}
+  /* --- unzip (central directory + DecompressionStream) --- */
+  var eocd=-1;
+  for(var i=bytes.length-22;i>=Math.max(0,bytes.length-66000);i--){
+    if(u32(i)===0x06054b50){eocd=i;break}
+  }
+  if(eocd<0)throw new Error('notzip');
+  var count=u16(eocd+10),cdOff=u32(eocd+16),entries={},p=cdOff;
+  for(var n=0;n<count;n++){
+    if(u32(p)!==0x02014b50)break;
+    var method=u16(p+10),csize=u32(p+20),nlen=u16(p+28),elen=u16(p+30),clen=u16(p+32),lho=u32(p+42);
+    var name=new TextDecoder().decode(bytes.subarray(p+46,p+46+nlen));
+    entries[name]={method:method,csize:csize,lho:lho};
+    p+=46+nlen+elen+clen;
+  }
+  async function readEntry(name){
+    var e=entries[name];if(!e)return null;
+    var lnlen=u16(e.lho+26),lelen=u16(e.lho+28),start=e.lho+30+lnlen+lelen;
+    var data=bytes.subarray(start,start+e.csize);
+    if(e.method===0)return data.slice();
+    if(e.method!==8)throw new Error('zipmethod');
+    if(typeof DecompressionStream==='undefined')throw new Error('nodecompress');
+    var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  var docXmlBytes=await readEntry('word/document.xml');
+  if(!docXmlBytes)throw new Error('notdocx');
+  var parser=new DOMParser();
+  function parseXml(b){return b?parser.parseFromString(new TextDecoder().decode(b),'text/xml'):null}
+  var docXml=parseXml(docXmlBytes);
+  var stylesXml=parseXml(await readEntry('word/styles.xml'));
+  var numberingXml=parseXml(await readEntry('word/numbering.xml'));
+  var relsXml=parseXml(await readEntry('word/_rels/document.xml.rels'));
+  var rels={};
+  if(relsXml){var rl=relsXml.getElementsByTagName('Relationship');
+    for(var ri=0;ri<rl.length;ri++)rels[rl[ri].getAttribute('Id')]=rl[ri].getAttribute('Target');}
+  function kids(el,tag){var out=[];if(!el)return out;for(var c=el.firstChild;c;c=c.nextSibling)if(c.nodeType===1&&(!tag||c.localName===tag))out.push(c);return out}
+  function kid(el,tag){var k=kids(el,tag);return k.length?k[0]:null}
+  function attr(el,name){if(!el)return null;var v=el.getAttribute('w:'+name);if(v===null)v=el.getAttribute(name);return v}
+  function val(el){return el?attr(el,'val'):null}
+  /* --- styles --- */
+  var styles={};
+  if(stylesXml){var sl=stylesXml.getElementsByTagNameNS('*','style');
+    for(var si=0;si<sl.length;si++){var st=sl[si],sid=attr(st,'styleId');if(!sid)continue;
+      styles[sid]={name:val(kid(st,'name'))||sid,basedOn:val(kid(st,'basedOn')),rPr:kid(st,'rPr'),pPr:kid(st,'pPr')};}}
+  function styleChain(sid){var chain=[],seen={},cur=sid;
+    while(cur&&styles[cur]&&!seen[cur]){seen[cur]=1;chain.unshift(styles[cur]);cur=styles[cur].basedOn}
+    return chain}
+  /* --- numbering --- */
+  var numFmt={}; /* numId -> {ilvl: format} */
+  if(numberingXml){
+    var abstracts={};
+    var abs=numberingXml.getElementsByTagNameNS('*','abstractNum');
+    for(var ai=0;ai<abs.length;ai++){var aid=attr(abs[ai],'abstractNumId'),lv={};
+      var lvls=kids(abs[ai],'lvl');
+      for(var li=0;li<lvls.length;li++)lv[attr(lvls[li],'ilvl')]=val(kid(lvls[li],'numFmt'))||'bullet';
+      abstracts[aid]=lv;}
+    var nums=numberingXml.getElementsByTagNameNS('*','num');
+    for(var ni=0;ni<nums.length;ni++){var nid=attr(nums[ni],'numId'),aRef=val(kid(nums[ni],'abstractNumId'));
+      if(nid&&abstracts[aRef])numFmt[nid]=abstracts[aRef];}
+  }
+  /* --- run properties --- */
+  function runProps(rPrList){
+    var rp={bold:false,italic:false,underline:false,size:11,color:null,serif:false,superSub:0};
+    rPrList.forEach(function(rPr){
+      if(!rPr)return;
+      var b=kid(rPr,'b');if(b)rp.bold=val(b)!=='0'&&val(b)!=='false';
+      var it=kid(rPr,'i');if(it)rp.italic=val(it)!=='0'&&val(it)!=='false';
+      var u=kid(rPr,'u');if(u)rp.underline=val(u)!=='none';
+      var sz=kid(rPr,'sz');if(sz&&val(sz))rp.size=Math.max(6,Math.min(48,parseInt(val(sz),10)/2||11));
+      var col=kid(rPr,'color');if(col&&val(col)&&/^[0-9A-Fa-f]{6}$/.test(val(col)))rp.color=val(col);
+      var fonts=kid(rPr,'rFonts');
+      if(fonts){var f=(attr(fonts,'ascii')||attr(fonts,'hAnsi')||'').toLowerCase();
+        if(/times|georgia|garamond|serif|cambria|book/.test(f))rp.serif=true;
+        else if(f)rp.serif=false;}
+      var va=kid(rPr,'vertAlign');if(va){rp.superSub=val(va)==='superscript'?1:(val(va)==='subscript'?-1:0)}
+    });
+    return rp;
+  }
+  function paraProps(pPrList){
+    var pp={align:'left',before:0,after:6,left:0,firstLine:0,styleId:null,numId:null,ilvl:0};
+    pPrList.forEach(function(pPr){
+      if(!pPr)return;
+      var ps=kid(pPr,'pStyle');if(ps)pp.styleId=val(ps);
+      var jc=kid(pPr,'jc');if(jc){var j=val(jc);pp.align=(j==='center'||j==='right'||j==='both')?j:'left'}
+      var sp=kid(pPr,'spacing');
+      if(sp){var bf=attr(sp,'before'),af=attr(sp,'after');
+        if(bf!==null)pp.before=Math.min(72,parseInt(bf,10)/20||0);
+        if(af!==null)pp.after=Math.min(72,parseInt(af,10)/20||0);}
+      var ind=kid(pPr,'ind');
+      if(ind){var lf=attr(ind,'left'),fl=attr(ind,'firstLine'),hg=attr(ind,'hanging');
+        if(lf!==null)pp.left=Math.max(0,Math.min(200,parseInt(lf,10)/20||0));
+        if(fl!==null)pp.firstLine=Math.max(0,Math.min(100,parseInt(fl,10)/20||0));
+        if(hg!==null)pp.firstLine=-Math.min(100,parseInt(hg,10)/20||0);}
+      var numPr=kid(pPr,'numPr');
+      if(numPr){var ni2=kid(numPr,'numId'),il=kid(numPr,'ilvl');
+        if(ni2)pp.numId=val(ni2);if(il)pp.ilvl=parseInt(val(il),10)||0;}
+    });
+    return pp;
+  }
+  /* --- collect blocks --- */
+  var body=docXml.getElementsByTagNameNS('*','body')[0];
+  if(!body)throw new Error('notdocx');
+  var blocks=[],listCounters={};
+  function collectRuns(pEl,chainRPr){
+    var runs=[];
+    function addRun(rEl,link){
+      var rp=runProps(chainRPr.concat([kid(rEl,'rPr')]));
+      kids(rEl).forEach(function(c){
+        if(c.localName==='t')runs.push({text:c.textContent||'',rp:rp,link:link});
+        else if(c.localName==='tab')runs.push({text:'    ',rp:rp,link:link});
+        else if(c.localName==='br'||c.localName==='cr'){
+          if(attr(c,'type')==='page')runs.push({pageBreak:true,rp:rp});
+          else runs.push({text:'\n',rp:rp,link:link});}
+        else if(c.localName==='drawing'||c.localName==='pict'){
+          var blips=c.getElementsByTagNameNS('*','blip');
+          var ext=c.getElementsByTagNameNS('*','extent')[0];
+          for(var bi=0;bi<blips.length;bi++){
+            var rid=blips[bi].getAttribute('r:embed')||blips[bi].getAttribute('embed');
+            if(rid&&rels[rid])runs.push({image:rels[rid],
+              w:ext?parseInt(ext.getAttribute('cx'),10)/9525:0,
+              h:ext?parseInt(ext.getAttribute('cy'),10)/9525:0,rp:rp});
+          }
+        }
+      });
+    }
+    kids(pEl).forEach(function(c){
+      if(c.localName==='r')addRun(c,null);
+      else if(c.localName==='hyperlink'){
+        var rid=c.getAttribute('r:id')||c.getAttribute('id');
+        kids(c,'r').forEach(function(r){addRun(r,rid?rels[rid]:null)});
+      }else if(c.localName==='smartTag'||c.localName==='sdt'){
+        var inner=c.getElementsByTagNameNS('*','r');
+        for(var ii=0;ii<inner.length;ii++)addRun(inner[ii],null);
+      }
+    });
+    return runs;
+  }
+  function collectPara(pEl){
+    var pPr=kid(pEl,'pPr');
+    var styleId=pPr?val(kid(pPr,'pStyle')):null;
+    var chain=styleId?styleChain(styleId):[];
+    var pp=paraProps(chain.map(function(s){return s.pPr}).concat([pPr]));
+    var styleName=styleId&&styles[styleId]?styles[styleId].name:'';
+    var heading=/^heading\s*([1-6])$/i.exec(styleName||'')||/^heading([1-6])$/i.exec(styleId||'');
+    var isTitle=/^title$/i.test(styleName||'')||/^title$/i.test(styleId||'');
+    var chainRPr=chain.map(function(s){return s.rPr});
+    var runs=collectRuns(pEl,chainRPr);
+    if(isTitle)runs.forEach(function(r){if(r.rp&&r.rp.size<=11){r.rp=Object.assign({},r.rp,{size:26,bold:true})}});
+    else if(heading){var hs=[20,16,13.5,12,11.5,11][parseInt(heading[1],10)-1];
+      runs.forEach(function(r){if(r.rp){r.rp=Object.assign({},r.rp);if(r.rp.size<=11)r.rp.size=hs;r.rp.bold=true}});}
+    var marker=null;
+    if(pp.numId&&pp.numId!=='0'){
+      var fmt=(numFmt[pp.numId]&&numFmt[pp.numId][pp.ilvl])||'bullet';
+      if(fmt==='bullet'||fmt==='none')marker='•';
+      else{var key=pp.numId+':'+pp.ilvl;listCounters[key]=(listCounters[key]||0)+1;
+        marker=fmt==='lowerLetter'?String.fromCharCode(96+listCounters[key])+'.':listCounters[key]+'.';}
+    }
+    return {type:'para',pp:pp,runs:runs,marker:marker,heading:!!heading||isTitle};
+  }
+  kids(body).forEach(function(c){
+    if(c.localName==='p')blocks.push(collectPara(c));
+    else if(c.localName==='tbl'){
+      var grid=kid(c,'tblGrid'),cols=[];
+      if(grid)kids(grid,'gridCol').forEach(function(g){cols.push((parseInt(attr(g,'w'),10)||0)/20)});
+      var rows=kids(c,'tr').map(function(tr){
+        return kids(tr,'tc').map(function(tc){
+          var paras=kids(tc,'p').map(collectPara);
+          var tcPr=kid(tc,'tcPr'),span=1;
+          if(tcPr){var gs=kid(tcPr,'gridSpan');if(gs)span=parseInt(val(gs),10)||1}
+          return {paras:paras,span:span};
+        });
+      });
+      blocks.push({type:'table',cols:cols,rows:rows});
+    }
+  });
+  /* page setup */
+  var pageW=595.28,pageH=841.89,margin=56;
+  var sect=body.getElementsByTagNameNS('*','sectPr')[0];
+  if(sect){var pgSz=kid(sect,'pgSz'),pgMar=kid(sect,'pgMar');
+    if(pgSz){var w=parseInt(attr(pgSz,'w'),10),h=parseInt(attr(pgSz,'h'),10);
+      if(w>0&&h>0){pageW=w/20;pageH=h/20}}
+    if(pgMar){var ml=parseInt(attr(pgMar,'left'),10);if(ml>0)margin=Math.max(28,Math.min(110,ml/20))}}
+  /* --- typeset --- */
+  var doc=await PDFLib.PDFDocument.create();
+  var F={
+    sans:await doc.embedFont(PDFLib.StandardFonts.Helvetica),
+    sansB:await doc.embedFont(PDFLib.StandardFonts.HelveticaBold),
+    sansI:await doc.embedFont(PDFLib.StandardFonts.HelveticaOblique),
+    sansBI:await doc.embedFont(PDFLib.StandardFonts.HelveticaBoldOblique),
+    serif:await doc.embedFont(PDFLib.StandardFonts.TimesRoman),
+    serifB:await doc.embedFont(PDFLib.StandardFonts.TimesRomanBold),
+    serifI:await doc.embedFont(PDFLib.StandardFonts.TimesRomanItalic),
+    serifBI:await doc.embedFont(PDFLib.StandardFonts.TimesRomanBoldItalic)
+  };
+  function fontFor(rp){var base=rp.serif?'serif':'sans';
+    return F[base+(rp.bold&&rp.italic?'BI':rp.bold?'B':rp.italic?'I':'')]}
+  var replaced=0;
+  var CHARMAP={'‘':"'",'’':"'",'“':'"','”':'"','–':'-','—':'-','…':'...','•':'•',' ':' ','€':'EUR ','£':'£','✓':'Yes','→':'->','×':'x','≤':'<=','≥':'>='};
+  function sanitize(t){
+    var out='';
+    for(var ci=0;ci<t.length;ci++){var ch=t[ci],code=t.charCodeAt(ci);
+      if(code<128||(code>=160&&code<=255)){out+=ch}
+      else if(CHARMAP[ch]!==undefined){out+=CHARMAP[ch]}
+      else{out+='?';replaced++}}
+    return out;
+  }
+  function colorOf(rp,link){
+    if(link)return PDFLib.rgb(0.1,0.3,0.75);
+    if(rp.color){var n=parseInt(rp.color,16);
+      return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255)}
+    return PDFLib.rgb(0.08,0.08,0.1);
+  }
+  var page=null,y=0;
+  function newPage(){page=doc.addPage([pageW,pageH]);y=pageH-margin}
+  newPage();
+  var contentW=pageW-margin*2;
+  function ensureSpace(h){if(y-h<margin)newPage()}
+  /* wrap runs into lines of word tokens */
+  function layoutLines(runs,availW,firstAvailW){
+    var tokens=[];
+    runs.forEach(function(r){
+      if(r.pageBreak){tokens.push({pageBreak:true});return}
+      if(r.image){tokens.push({image:r.image,w:r.w,h:r.h});return}
+      var text=sanitize(r.text||'');
+      text.split('\n').forEach(function(seg,idx){
+        if(idx>0)tokens.push({lineBreak:true});
+        seg.split(/(\s+)/).forEach(function(part){
+          if(!part)return;
+          tokens.push({text:part,rp:r.rp,link:r.link,space:/^\s+$/.test(part)});
+        });
+      });
+    });
+    var lines=[],line=[],lineW=0,avail=firstAvailW;
+    function pushLine(){lines.push({tokens:line,width:lineW});line=[];lineW=0;avail=availW}
+    tokens.forEach(function(tok){
+      if(tok.pageBreak){if(line.length)pushLine();lines.push({pageBreak:true});return}
+      if(tok.lineBreak){pushLine();return}
+      if(tok.image){if(line.length)pushLine();lines.push({image:tok});return}
+      var font=fontFor(tok.rp);
+      tok.w=font.widthOfTextAtSize(tok.text,tok.rp.size);
+      if(tok.space&&line.length===0)return;
+      if(lineW+tok.w>avail&&line.length){
+        while(line.length&&line[line.length-1].space){lineW-=line[line.length-1].w;line.pop()}
+        pushLine();
+        if(tok.space)return;
+      }
+      /* single word wider than line: hard-split */
+      while(tok.w>avail&&tok.text.length>1){
+        var fit=tok.text;
+        while(fit.length>1&&font.widthOfTextAtSize(fit,tok.rp.size)>avail)fit=fit.slice(0,-1);
+        var fw=font.widthOfTextAtSize(fit,tok.rp.size);
+        line.push({text:fit,rp:tok.rp,link:tok.link,w:fw});lineW+=fw;pushLine();
+        tok={text:tok.text.slice(fit.length),rp:tok.rp,link:tok.link,space:false};
+        tok.w=font.widthOfTextAtSize(tok.text,tok.rp.size);
+      }
+      line.push(tok);lineW+=tok.w;
+    });
+    if(line.length)pushLine();
+    return lines;
+  }
+  async function drawPara(blk,x0,availW){
+    var pp=blk.pp;
+    var indent=Math.min(pp.left,availW*0.5);
+    var markerW=blk.marker?16:0;
+    var textX=x0+indent+markerW;
+    var textW=Math.max(60,availW-indent-markerW);
+    var firstW=Math.max(60,textW-pp.firstLine);
+    var lines=layoutLines(blk.runs,textW,firstW);
+    var maxSize=11;
+    blk.runs.forEach(function(r){if(r.rp&&r.rp.size>maxSize)maxSize=r.rp.size});
+    if(!lines.length){ensureSpace(maxSize*0.7);y-=maxSize*0.7;return}
+    y-=pp.before;
+    var first=true;
+    for(var li=0;li<lines.length;li++){
+      var ln=lines[li];
+      if(ln.pageBreak){newPage();continue}
+      if(ln.image){
+        var target=ln.image.target||ln.image.image;
+        var imgBytes=await readEntry(target.indexOf('word/')===0?target:'word/'+target.replace(/^\//,''));
+        if(!imgBytes)continue;
+        var embedded=null;
+        try{
+          if(/\.png$/i.test(target))embedded=await doc.embedPng(imgBytes);
+          else if(/\.jpe?g$/i.test(target))embedded=await doc.embedJpg(imgBytes);
+        }catch(e){embedded=null}
+        if(!embedded)continue;
+        var iw=ln.image.w>0?ln.image.w:embedded.width*0.75;
+        var ih=ln.image.h>0?ln.image.h:embedded.height*0.75;
+        var scale=Math.min(1,textW/iw,(pageH-margin*2)/ih);
+        iw*=scale;ih*=scale;
+        ensureSpace(ih+6);
+        page.drawImage(embedded,{x:textX,y:y-ih,width:iw,height:ih});
+        y-=ih+6;first=false;continue;
+      }
+      var lineSize=11;
+      ln.tokens.forEach(function(t){if(t.rp&&t.rp.size>lineSize)lineSize=t.rp.size});
+      var lh=lineSize*1.28;
+      ensureSpace(lh);
+      var startX=textX+(first?pp.firstLine:0);
+      if(pp.align==='center')startX=x0+indent+Math.max(0,(availW-indent-ln.width)/2);
+      else if(pp.align==='right')startX=x0+availW-ln.width;
+      if(first&&blk.marker){
+        var mFont=fontFor({serif:false,bold:false,italic:false});
+        page.drawText(blk.marker,{x:x0+indent,y:y-lineSize,size:Math.min(lineSize,12),font:mFont,color:PDFLib.rgb(0.08,0.08,0.1)});
+      }
+      var cx=startX,baseline=y-lineSize;
+      ln.tokens.forEach(function(t){
+        if(!t.space){
+          var size=t.rp.superSub?t.rp.size*0.75:t.rp.size;
+          var dy=t.rp.superSub===1?lineSize*0.35:(t.rp.superSub===-1?-lineSize*0.15:0);
+          page.drawText(t.text,{x:cx,y:baseline+dy,size:size,font:fontFor(t.rp),color:colorOf(t.rp,t.link)});
+          if(t.rp.underline||t.link){
+            page.drawLine({start:{x:cx,y:baseline-2},end:{x:cx+t.w,y:baseline-2},
+              thickness:0.6,color:colorOf(t.rp,t.link)});
+          }
+        }
+        cx+=t.w;
+      });
+      y-=lh;first=false;
+    }
+    y-=pp.after;
+  }
+  for(var bi=0;bi<blocks.length;bi++){
+    var blk=blocks[bi];
+    if(blk.type==='para'){await drawPara(blk,margin,contentW)}
+    else if(blk.type==='table'){
+      var cols=blk.cols.length?blk.cols:blk.rows.reduce(function(m,r){return Math.max(m,r.length)},1);
+      if(!Array.isArray(cols))cols=Array(cols).fill(contentW/cols);
+      var total=cols.reduce(function(a,b){return a+b},0)||contentW;
+      var colW=cols.map(function(c){return c/total*contentW});
+      for(var ri2=0;ri2<blk.rows.length;ri2++){
+        var row=blk.rows[ri2];
+        /* measure row height by rendering into a dry estimate */
+        var startY=y,cellX=margin,maxDrop=0;
+        var savedPage=page;
+        for(var ci2=0;ci2<row.length;ci2++){
+          var cell=row[ci2],cw=0;
+          for(var sp2=0;sp2<cell.span;sp2++)cw+=colW[ci2+sp2]||colW[colW.length-1];
+          y=startY-4;
+          for(var pi=0;pi<cell.paras.length;pi++){
+            var cp=cell.paras[pi];cp.pp.after=Math.min(cp.pp.after,2);cp.pp.before=0;
+            await drawPara(cp,cellX+5,cw-10);
+          }
+          if(page!==savedPage){/* page broke inside cell; accept */}
+          maxDrop=Math.max(maxDrop,startY-y);
+          cellX+=cw;
+        }
+        var rowH=Math.max(maxDrop+4,16);
+        /* borders */
+        var bx=margin;
+        for(var ci3=0;ci3<row.length;ci3++){
+          var cw2=0;for(var sp3=0;sp3<row[ci3].span;sp3++)cw2+=colW[ci3+sp3]||colW[colW.length-1];
+          page.drawRectangle({x:bx,y:startY-rowH,width:cw2,height:rowH,
+            borderColor:PDFLib.rgb(0.75,0.75,0.78),borderWidth:0.6});
+          bx+=cw2;
+        }
+        y=startY-rowH-2;
+        if(y<margin+20)newPage();
+      }
+      y-=6;
+    }
+  }
+  var outBytes=await doc.save();
+  var contentUnits=0;
+  blocks.forEach(function(b){
+    var paras=b.type==='table'?b.rows.reduce(function(a,row){return a.concat(row.reduce(function(a2,cell){return a2.concat(cell.paras)},[]))},[]):[b];
+    paras.forEach(function(par){(par.runs||[]).forEach(function(r){if(r.image)contentUnits++;else contentUnits+=(r.text||'').trim().length})});
+  });
+  return {bytes:outBytes,pages:doc.getPageCount(),replaced:replaced,blocks:blocks.length,contentUnits:contentUnits};
+}
+    var res;
+    try{
+      res=await mirorivaDocxToPdf(await f.arrayBuffer());
+    }catch(e){
+      if(e&&e.message==='nodecompress')U.fail('Your browser is too old to unpack .docx files here. Update your browser, or in Word use File → Save As → PDF.');
+      else U.fail('This file could not be read as a Word .docx document — it may be corrupt, password-protected, or renamed from another format. Open it in Word, save a fresh .docx copy, and try again. Nothing was uploaded.');
+      return;
+    }
+    if(!res.contentUnits){U.fail('This Word document appears to be empty — no readable text or images were found, so there is nothing to convert. Add your content, save the .docx, and try again.');return}
+    U.setProg(90);
+    var outName=f.name.replace(/\.docx$/i,'')+'.pdf';
+    U.done(new Blob([res.bytes],{type:'application/pdf'}),outName,
+      'Converted your Word document to a real '+res.pages+'-page PDF ('+U.fmt(res.bytes.length)+') with selectable text — headings, bold, lists, tables and alignment kept. Open it and check the layout before you submit.'+
+      (res.replaced>0?' Note: '+res.replaced+' character(s) in scripts this PDF font cannot draw were replaced with ? — check names and non-English text carefully.':''));
   }
 };
 window.__TFH_TOOL_FILE="word-to-pdf-for-job-application-online-free";

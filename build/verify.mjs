@@ -1068,7 +1068,7 @@ async function runToolPage(slug) {
   const PROOF_CATS = ['hardware-tests','ai-world','digital-money-crypto','internet-network','digital-authenticity-forensics'];
   const FILE_CATS = ['pdf-compress','pdf-convert','pdf-edit','image-compress','image-resize','image-convert','image-edit'];
   const TXT_REAL = ['extract-text-scanned-pdf','remove-duplicate-lines','image-to-text'];
-  const GUIDE_ONLY = ['word-to-pdf','protect-pdf']; // honest guide, no upload/process/download promised (23 Dec 2026: heic-to-jpg now really converts in-browser where HEIC decode exists)
+  const GUIDE_ONLY = []; // 23 Dec 2026: word-to-pdf + protect-pdf are now REAL converters; no guide-only tools may ship // honest guide, no upload/process/download promised (23 Dec 2026: heic-to-jpg now really converts in-browser where HEIC decode exists)
   for (const c of [...CALC_CATS, ...PROOF_CATS])
     check(appJs.includes("'" + c + "'"), 'download guard: core tfhReportProfileFor missing category ' + c);
   check(appJs.includes("tool.id==='character-counter'"), 'download guard: character-counter proof profile missing');
@@ -1112,23 +1112,22 @@ async function runToolPage(slug) {
 }
 
 
-// Guide-only guard (23 Dec 2026, Zain Protect PDF catch): guide-only
-// pages must never show fake Upload/Process or another tool's error
-// copy. HEIC-to-JPG is a real browser conversion attempt with an
-// honest decode-failure message, not a guide-only duplicate module.
+// No-guide-only guard (23 Dec 2026 evening, Zain Word-to-PDF catch):
+// guide-only tool pages give the visitor no benefit and are banned.
+// Word-to-PDF must really convert .docx in-browser; Protect PDF must
+// really AES-256 encrypt. HEIC keeps its honest decode-failure path.
 {
-  check(appJs.includes("id:'word-to-pdf',guideOnly:true"), 'guide-only: word-to-pdf flag missing');
-  check(appJs.includes("id:'protect-pdf',guideOnly:true"), 'guide-only: protect-pdf flag missing');
-  check(appJs.includes("$('drop').style.display=(t.noFile||t.guideOnly)?'none':''"), 'guide-only: upload box not hidden');
-  check(appJs.includes("$('runBtn').style.display=t.guideOnly?'none':''"), 'guide-only: Process button not hidden');
-  check(appJs.includes('if(!cur||cur.guideOnly)return;'), 'guide-only: run handler not defensive');
+  check(!appJs.includes('guideOnly:true'), 'no-guide-only: a guideOnly tool flag is present — build it for real or remove the page');
   const protect = toolCode['protect-pdf-with-password-online-free'] || '';
   const word = toolCode['word-to-pdf-for-job-application-online-free'] || '';
   const heic = toolCode['heic-to-jpg-converter-online-free-no-signup'] || '';
-  check(protect.includes('Guide only — do not upload your PDF here'), 'guide-only: protect-pdf honest guide missing');
-  check(!protect.includes('Please upload a .docx'), 'guide-only: protect-pdf still has Word .docx error copy');
-  check(!protect.includes('Why PDF for a job application'), 'guide-only: protect-pdf still has Word how-to copy');
-  check(word.includes('does not ask you to upload your .docx'), 'guide-only: word-to-pdf no-upload wording missing');
+  check(word.includes('mirorivaDocxToPdf'), 'word-to-pdf: real docx converter missing');
+  check(word.includes("type:'application/pdf'}),outName"), 'word-to-pdf: real PDF download path missing');
+  check(!word.includes('guide only'), 'word-to-pdf: stale guide-only copy present');
+  check(protect.includes('ensureEncryptLib') && protect.includes('doc.encrypt('), 'protect-pdf: real AES-256 encrypt path missing');
+  check(protect.includes('-protected.pdf'), 'protect-pdf: protected download path missing');
+  check(!protect.includes('Guide only'), 'protect-pdf: stale guide-only copy present');
+  check(!protect.includes('Please upload a .docx'), 'protect-pdf: still has Word .docx error copy');
   check(heic.includes('could not decode this HEIC photo'), 'heic-to-jpg: honest decode-failure message missing');
   check(heic.includes("image/jpeg") && heic.includes("'.jpg'"), 'heic-to-jpg: real JPG download path missing');
   check(!heic.includes('Please upload a .docx'), 'heic-to-jpg: still has Word .docx error copy');
