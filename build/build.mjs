@@ -2331,7 +2331,7 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap
 // Canonical copies live in domain-day/; copied into output root every build
 // so the GitHub repo root deploys as-is on Cloudflare (assets.directory ".").
 // GitHub Pages ignores _headers/_redirects/wrangler.jsonc/.assetsignore.
-for (const f of ['wrangler.jsonc', '_headers', '_redirects', '.assetsignore', 'fa3ffae13b8ca9416c49736fb104f140.txt']) { // + IndexNow key file (cutover 19 Dec)
+for (const f of ['wrangler.jsonc', '_headers', '_redirects', '.assetsignore', 'fa3ffae13b8ca9416c49736fb104f140.txt', 'yandex_304a8d1a3c25caab.html']) { // + IndexNow key file (cutover 19 Dec) + Yandex Webmaster verification (26 Dec, gated batch)
   fs.copyFileSync(path.join(__dirname, 'domain-day', f), path.join(OUT, f));
 }
 
