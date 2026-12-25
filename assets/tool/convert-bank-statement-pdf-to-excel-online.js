@@ -2,12 +2,12 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["pdf-to-excel"]={
-  controls:function(){return ''},
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest limit, before you upload:</strong> digital (bank-downloaded) statement PDFs with real text work today and become a CSV spreadsheet. Scanned statement images cannot be read here yet, and date/credit/debit columns are not detected automatically — check the columns in Excel before you trust the numbers. Your statement never leaves your device.</p>'},
   run:async function(files,U){
     var lines=await U.extractText(files[0]);var rows=lines.filter(function(l){return l.trim()});U.setProg(70);
-    if(rows.length<3){U.fail('This statement PDF appears to be scanned — almost no real text was found. Perfect statement extraction needs OCR + table detection on a server, which is not built yet. Nothing was faked. A digital (bank-downloaded) statement PDF works today.');return}
+    if(rows.length<3){U.fail('This statement PDF appears to be scanned — almost no real text was found. Scanned statement images cannot be read here yet. Nothing was faked. A digital (bank-downloaded) statement PDF works today.');return}
     var csv=rows.map(function(l){return '"'+l.split(/\s{2,}/).map(function(c){if(/^[=+\-@|%]/.test(c))c="'"+c;return c.replace(/"/g,'""')}).join('","')+'"'}).join('\n');
-    U.done(new Blob(['\ufeff'+csv],{type:'text/csv'}),'statement.csv','Extracted '+rows.length+' lines into a spreadsheet (CSV opens directly in Excel). Note: this is honest line-by-line extraction — automatic date/credit/debit column detection needs the future server step.');
+    U.done(new Blob(['\ufeff'+csv],{type:'text/csv'}),'statement.csv','Extracted '+rows.length+' lines into a spreadsheet (CSV opens directly in Excel). Note: this is honest line-by-line extraction — automatic date/credit/debit column detection is not available here — check the columns.');
   }
 };
 window.__TFH_TOOL_FILE="convert-bank-statement-pdf-to-excel-online";

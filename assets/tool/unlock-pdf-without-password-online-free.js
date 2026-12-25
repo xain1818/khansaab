@@ -2,7 +2,7 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["unlock-pdf"]={
-  controls:function(){return ''},
+  controls:function(){return '<p style="margin:0;color:var(--muted);font-size:14.5px"><strong>Honest limit, before you upload — your own files only:</strong> if your PDF opens without a password but has copy/print restrictions, this re-saves a clean copy. A PDF protected by an <strong>open password</strong> you do not know cannot be unlocked here — no legitimate tool can do that; ask the issuer for the password.</p>'},
   run:async function(files,U){
     try{
       var doc=await U.loadPDF(files[0]);var bytes=await doc.save();

@@ -2,12 +2,115 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["pdf-to-word"]={
-  controls:function(){return ''},
+  controls:function(){
+    return '<label>Language of the text in the scan<select id="ocrLang">'
+    +'<option value="eng" selected>English</option><option value="spa">Spanish</option><option value="deu">German</option><option value="fra">French</option><option value="por">Portuguese</option><option value="ita">Italian</option><option value="hin">Hindi</option><option value="ara">Arabic</option><option value="chi_sim">Chinese (Simplified)</option><option value="jpn">Japanese</option><option value="kor">Korean</option><option value="rus">Russian</option></select></label>'
+    +'<div id="ocrOut"></div>'
+    +'<p style="margin:0"><button type="button" class="sbtn" id="ocrCancel" style="display:none">Stop OCR</button></p>'
+    +'<div class="note" style="margin:0"><strong>How it works &amp; honest limits:</strong> pages that already contain real text are extracted exactly. Scanned (image-only) pages of <strong>printed or typed</strong> text are read with OCR in your browser — up to <strong>10 scanned pages per run</strong>. Handwriting is unreliable, layout and tables are not preserved, and OCR can confuse 0/O or 1/l, so proofread names and numbers. The first run downloads a few MB of OCR engine and language data (cached afterwards). Your PDF is never uploaded.</div>';
+  },
+  guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop one PDF in the box above, under 100 MB. A sharp, straight scan of printed or typed text works best; it stays on your device.</dd><dt>Language of the text in the scan</dt><dd>Pick the language the document is written in — English is the default. The wrong language gives garbled results.</dd></dl></div>',
+  howto:'<ol><li>Add your scanned PDF — drag &amp; drop it into the box above, or tap Upload file.</li><li>Pick the language of the text in the scan.</li><li>Press Process. Pages with real text are extracted exactly; scanned pages are read with OCR in your browser, page by page, with progress shown. The first run downloads the OCR engine (a few MB, cached afterwards).</li><li>Check the recognised text in the box, then download the editable Word document and proofread it in Word.</li></ol><p><strong>Honest limits:</strong> printed or typed text works best; handwriting is unreliable. Up to 10 scanned pages are OCR-read per run — split longer scans. Layout, tables and images are not preserved; you get clean editable paragraphs. Your PDF is never uploaded.</p>',
+  faqs:[['Can it convert a scanned PDF to Word?','Yes. Scanned pages of printed or typed text are read with OCR in your browser and rebuilt as editable paragraphs in a Word document you can download. PDFs that already contain real text are extracted exactly, without OCR.'],['Is my PDF uploaded?','No. The OCR engine (Tesseract, open source) runs on your device; only the engine and language data download, on first use.'],['Will the layout look the same?','No — you get clean editable text, not a pixel copy. Tables, columns, images and exact spacing are not preserved, so check the document before you submit it.'],['How many pages can it convert?','Up to 10 scanned pages are OCR-read per run. Pages with real text do not count toward that limit. Split longer scanned PDFs and convert each part.']],
+  related:['extract-text-scanned-pdf','image-to-text','word-to-pdf'],
   run:async function(files,U){
-    var lines=await U.extractText(files[0]);var text=lines.join('\n').trim();U.setProg(70);
-    if(text.length<40){U.fail('This PDF appears to be a scanned image — it contains almost no real text ('+text.length+' characters). Converting it needs OCR, which requires a server step that is not built yet. We have NOT faked a conversion. A typed/handwritten-text PDF will work here today.');return}
-    var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Converted</title></head><body>'+lines.filter(function(l){return l.trim()}).map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+'</body></html>';
-    U.done(new Blob(['\ufeff'+html],{type:'application/msword'}),'converted.doc','Extracted '+text.length.toLocaleString()+' characters of real text into an editable Word document. Layout and tables from the original are not preserved in this version.');
+    var f=files&&files[0];
+    if(!f){U.fail('Add a PDF first — drag & drop it or tap Upload file.');return}
+    var lang=U.optVal('ocrLang')||'eng';
+    var out=$('ocrOut');if(out)out.innerHTML='';
+    window.TFH_OCR_CANCEL=false;
+    var cancelBtn=$('ocrCancel');
+    if(cancelBtn){cancelBtn.style.display='';cancelBtn.onclick=function(){window.TFH_OCR_CANCEL=true;$('status').textContent='Stopping after this page…'};}
+    function cleanup(){if(cancelBtn)cancelBtn.style.display='none'}
+    try{
+      await ensurePdfJs();
+      var buf=await f.arrayBuffer();
+      var pdf;
+      try{pdf=await pdfjsLib.getDocument({data:buf}).promise}
+      catch(e){cleanup();U.fail('This file could not be opened as a PDF — it may be corrupt, password-protected, or not a PDF at all. Nothing was converted and no file was faked.');return}
+      var total=pdf.numPages;
+      if(total>200){cleanup();U.fail('This PDF has '+total+' pages — too many to process safely in the browser here (limit 200 pages). Split it into smaller parts and run each part.');return}
+      var pages=[],ocrDone=0,ocrSkipped=0,confSum=0,confN=0,usedOcr=false;
+      async function ensureTesseract(){
+        if(window.Tesseract)return;
+        $('status').textContent='Downloading the OCR engine (first use only, a few MB) — your PDF stays on your device…';
+        try{await loadScriptOnce('tesseract','https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js','sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F');}
+        catch(e){throw new Error('the OCR engine could not be downloaded — check your connection and try again. Your PDF was not uploaded anywhere.')}
+        if(!window.Tesseract)throw new Error('the OCR engine could not be started — check your connection and try again. Your PDF was not uploaded anywhere.');
+      }
+      function rotateCanvas(src,deg){
+        var c=document.createElement('canvas');
+        if(deg===90||deg===270){c.width=src.height;c.height=src.width}else{c.width=src.width;c.height=src.height}
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+        x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(src,-src.width/2,-src.height/2);
+        return c;
+      }
+      async function ocrCanvas(canvas,pageNo){
+        var labels={'loading tesseract core':'Loading OCR engine','initializing tesseract':'Starting OCR engine','loading language traineddata':'Downloading language data','initializing api':'Preparing OCR','recognizing text':'Reading page '+pageNo+' with OCR'};
+        var res=await Tesseract.recognize(canvas,lang,{logger:function(m){
+          if(!m||!m.status)return;
+          var pct=Math.round((m.progress||0)*100);
+          $('status').textContent=(labels[m.status]||m.status)+(m.progress!=null?' — '+pct+'%':'')+' (on your device, nothing uploaded)';
+        }});
+        return {text:((res&&res.data&&res.data.text)||'').trim(),conf:(res&&res.data&&typeof res.data.confidence==='number')?res.data.confidence:null};
+      }
+      for(var i=1;i<=total;i++){
+        if(window.TFH_OCR_CANCEL){cleanup();U.fail('OCR stopped by you after '+(i-1)+' of '+total+' pages. No partial file was made — press Process to run it again.');return}
+        U.setProg(Math.round(((i-1)/total)*90)+5);
+        var page=await pdf.getPage(i);
+        var tc=await page.getTextContent();
+        var line='',lastY=null,lines=[];
+        tc.items.forEach(function(it){if(lastY!==null&&Math.abs(it.transform[5]-lastY)>2){lines.push(line);line=''}line+=(line?' ':'')+it.str;lastY=it.transform[5]});
+        if(line)lines.push(line);
+        var realText=lines.join('\n').trim();
+        if(realText.length>=20){pages.push(realText);continue}
+        if(ocrDone>=10){ocrSkipped++;pages.push('[Page '+i+': scanned page not OCR-read — 10 scanned-page limit per run reached. Split the PDF and run the remaining pages.]');continue}
+        await ensureTesseract();
+        usedOcr=true;ocrDone++;
+        $('status').textContent='Reading scanned page '+i+' of '+total+' with OCR (on your device)…';
+        var vp0=page.getViewport({scale:1});
+        var scale=Math.min(3.5,Math.max(1.6,2200/Math.max(1,vp0.width)));
+        var vp=page.getViewport({scale:scale});
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.round(vp.width);canvas.height=Math.round(vp.height);
+        if(canvas.width*canvas.height>16000000){var k=Math.sqrt(16000000/(canvas.width*canvas.height));canvas.width=Math.round(canvas.width*k);canvas.height=Math.round(canvas.height*k);vp=page.getViewport({scale:scale*k});}
+        var ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        await page.render({canvasContext:ctx,viewport:vp}).promise;
+        var best=await ocrCanvas(canvas,i);
+        if(best.text.replace(/\s/g,'').length<20||(best.conf!==null&&best.conf<75)){
+          /* Sideways scans: retry rotated, keep the most confident reading.
+             A sideways page can produce plenty of garbage characters, so
+             length alone is not the test — confidence is. */
+          for(var r=0;r<2;r++){
+            if(window.TFH_OCR_CANCEL)break;
+            var alt=await ocrCanvas(rotateCanvas(canvas,r===0?90:270),i);
+            var altScore=(alt.conf||0)*1000+alt.text.replace(/\s/g,'').length;
+            var bestScore=(best.conf||0)*1000+best.text.replace(/\s/g,'').length;
+            if(altScore>bestScore)best=alt;
+            if(best.conf!==null&&best.conf>=85&&best.text.replace(/\s/g,'').length>=20)break;
+          }
+        }
+        if(best.conf!==null&&best.text){confSum+=best.conf;confN++}
+        pages.push(best.text||('[Page '+i+': no readable printed text found by OCR.]'));
+      }
+      cleanup();
+      var text=pages.join('\n\n').trim();
+      var meaningful=text.replace(/\[Page \d+:[^\]]*\]/g,'').trim();
+      if(meaningful.length<20){
+        if(out)out.innerHTML='<div class="note" style="margin:0">No readable printed text was found in this PDF. Check the scan is sharp, straight and dark on light, that the language above matches the document, and remember handwriting is unreliable. No file was faked.</div>';
+        U.fail('No readable printed text was found in this PDF — try a sharper, straighter scan and check the language matches. Handwriting is unreliable with OCR.');
+        return;
+      }
+      TFH_RESULT_TEXT['pdf-to-word']=text;
+      var words=meaningful.split(/\s+/).length;
+      if(out)out.innerHTML='<label>Recognised text — check it before you use it<textarea id="ocrText" rows="9" readonly>'+esc(text)+'</textarea></label>'
+        +'<p style="margin:0;color:var(--muted);font-size:14px">'+meaningful.length.toLocaleString()+' characters · '+words.toLocaleString()+' words'+(confN?' · average OCR confidence '+Math.round(confSum/confN)+'%':'')+'. Proofread names and numbers — OCR can misread similar characters (0/O, 1/l).</p>';
+      var note=(usedOcr?('OCR-read '+ocrDone+' scanned page'+(ocrDone===1?'':'s')+' on your device'+(confN?' (average confidence '+Math.round(confSum/confN)+'%)':'')+'. '):'This PDF already contained real text, extracted exactly — OCR was not needed. ')
+        +(ocrSkipped?(ocrSkipped+' scanned page'+(ocrSkipped===1?' was':'s were')+' beyond the 10-page OCR limit and marked in the result — split the PDF to read the rest. '):'')
+        +'Layout and tables are not preserved. Proofread before you submit.';
+      var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Converted</title></head><body>'+pages.map(function(pg){return pg.split(/\n+/).filter(function(l){return l.trim()}).map(function(l){return '<p>'+esc(l)+'</p>'}).join('')}).join('<br clear="all" style="page-break-before:always"/>')+'</body></html>'; U.done(new Blob(['\ufeff'+html],{type:'application/msword'}),'converted.doc','Converted '+meaningful.length.toLocaleString()+' characters into an editable Word document. '+note);
+      tfhFileResultActions('pdf-to-word','pdf-to-word');
+    }catch(e){cleanup();throw e}
   }
 };
 window.__TFH_TOOL_FILE="convert-scanned-pdf-to-word-online-free";
