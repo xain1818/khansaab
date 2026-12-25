@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-23';
+const TODAY = '2026-12-25';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -49,6 +49,10 @@ const UI_EN = evalDeclarator('UI_EN');
 
 if (REGISTRY.length !== 183) throw new Error('expected 183 registry entries, got ' + REGISTRY.length);
 const slugs = REGISTRY.map(t => t.slug);
+// CTR-01 (25 Dec 2026): hidden tools (handwritten until real handwriting OCR)
+// keep a direct-URL page with noindex, but are excluded from homepage grid,
+// hubs, related, llms.txt and sitemap. Registry still holds all 183.
+const VISIBLE = REGISTRY.filter(t => !t.hidden);
 if (new Set(slugs).size !== slugs.length) throw new Error('duplicate slugs in registry');
 // Honest dates (19 Dec 2026, trust core): registry updated/checked are
 // real ship/fix/check dates only. Fail loudly on malformed, future, or
@@ -1579,14 +1583,14 @@ function relatedTools(t) {
   const mod = MODULES[t.id] || {};
   const seo = SEO_CONTENT[t.id] || {};
   const ids = (mod.related || seo.related || null);
-  const list = ids ? ids.map(id => REGISTRY.find(x => x.id === id)).filter(Boolean) : [];
+  const list = ids ? ids.map(id => REGISTRY.find(x => x.id === id)).filter(x => x && !x.hidden) : [];
   // QA P0 (21 Dec 2026): fill from same category, then same hub families.
   if (list.length < 3) {
     const seen = new Set([t.id, ...list.map(x => x.id)]);
     const hub = CAT_HUBS_S.find(h => h.subs.includes(t.cat));
-    const pool = REGISTRY.filter(x => x.cat === t.cat)
-      .concat(hub ? REGISTRY.filter(x => hub.subs.includes(x.cat)) : [])
-      .concat(REGISTRY);
+    const pool = VISIBLE.filter(x => x.cat === t.cat)
+      .concat(hub ? VISIBLE.filter(x => hub.subs.includes(x.cat)) : [])
+      .concat(VISIBLE);
     for (const x of pool) { if (list.length >= 3) break; if (!seen.has(x.id)) { seen.add(x.id); list.push(x); } }
   }
   return list;
@@ -1636,16 +1640,16 @@ function homeCardStatic(t) {
 function homeGridStatic() {
   let html = '';
   CAT_ORDER_S.forEach(function (c) {
-    const items = REGISTRY.filter(function (x) { return x.cat === c; });
+    const items = VISIBLE.filter(function (x) { return x.cat === c; });
     if (!items.length) return;
     const hub = CAT_HUBS_S.find(h => h.subs.includes(c)); html += `<section class="catGroup"><h2 class="catH">${hub ? `<a href="${hub.slug}/">${esc(UI_EN[CAT_LABEL_S[c]])}</a>` : esc(UI_EN[CAT_LABEL_S[c]])} <span class="catN">${items.length}</span></h2><div class="grid">${items.map(homeCardStatic).join('')}</div></section>`;
   });
-  const rest = REGISTRY.filter(function (x) { return CAT_ORDER_S.indexOf(x.cat) < 0; });
+  const rest = VISIBLE.filter(function (x) { return CAT_ORDER_S.indexOf(x.cat) < 0; });
   if (rest.length) html += `<div class="grid">${rest.map(homeCardStatic).join('')}</div>`;
   return html;
 }
 function hubTileStatic(rel, hub) {
-  const n = REGISTRY.filter(t => hub.subs.includes(t.cat)).length;
+  const n = VISIBLE.filter(t => hub.subs.includes(t.cat)).length;
   const icon = IC_MAP[hub.icon] || '';
   const count = hub.slug === 'digital-and-ai-world-tools-online'
     ? `<span class="hubUmb">${esc(UI_EN.hubUmbrellaTpl.replace('{n}', n))}</span>`
@@ -1698,7 +1702,7 @@ const pages = []; // {path, file}
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const c of CAT_ORDER_S) {
     const label = UI_EN[CAT_LABEL_S[c]];
-    const n = REGISTRY.filter((t) => t.cat === c).length;
+    const n = VISIBLE.filter((t) => t.cat === c).length;
     const re = new RegExp(escRe(label) + ' \\(\\d+\\)', 'g');
     const hits = (html.match(re) || []).length;
     if (hits < 2) throw new Error('static category label should appear in inline filters AND More-filters popup for: ' + c + ' (found ' + hits + ')');
@@ -1768,12 +1772,13 @@ for (const t of REGISTRY) {
       `<div class="grid" id="tRelated">${rel.map(r => cardStatic('../', r)).join('')}</div>`);
     return out;
   };
-  const html = transformPage(src, {
+  let html = transformPage(src, {
     rel: '../', title, meta, canonicalPath: `/${t.slug}/`, jsonLd, pageSlug: t.slug, prefill,
   });
+  if (t.noindex) html = html.replace('</title>', '</title>\n<meta name="robots" content="noindex"/>');
   fs.mkdirSync(path.join(OUT, t.slug), { recursive: true });
   fs.writeFileSync(path.join(OUT, t.slug, 'index.html'), html);
-  pages.push({ path: `/${t.slug}/`, file: `${t.slug}/index.html`, lastmod: t.updated });
+  if (!t.hidden) pages.push({ path: `/${t.slug}/`, file: `${t.slug}/index.html`, lastmod: t.updated });
 }
 
 
@@ -1781,7 +1786,7 @@ for (const t of REGISTRY) {
 // Parent hubs are real indexable pages; homepage sub-category filters stay.
 // Static prefill = crawlable English content; app.js re-renders localized.
 for (const hub of CAT_HUBS_S) {
-  const tools = REGISTRY.filter(t => hub.subs.includes(t.cat));
+  const tools = VISIBLE.filter(t => hub.subs.includes(t.cat));
   const featured = [];
   for (const c of hub.subs) { const t = tools.find(x => x.cat === c); if (t && !featured.includes(t)) featured.push(t); }
   for (const t of tools) { if (featured.length >= 6) break; if (!featured.includes(t)) featured.push(t); }
@@ -1826,7 +1831,7 @@ for (const hub of CAT_HUBS_S) {
   const meta = 'Browse Miroriva categories: free PDF, image, finance, health, hardware, medical, text and math tools online — no signup, files stay on your device.';
   const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Browse categories', description: meta, inLanguage: 'en' });
   const prefill = (out) => out
-    .replace('<div class="hubIntro" id="catsIntro"></div>', `<div class="hubIntro" id="catsIntro"><p>${REGISTRY.length} free tools in ${CAT_HUBS_S.length - 1} categories, all running in your browser — no signup and no upload.</p></div>`)
+    .replace('<div class="hubIntro" id="catsIntro"></div>', `<div class="hubIntro" id="catsIntro"><p>${VISIBLE.length} free tools in ${CAT_HUBS_S.length - 1} categories, all running in your browser — no signup and no upload.</p></div>`)
     .replace('<div class="hubTiles" id="catsTiles"></div>', `<div class="hubTiles" id="catsTiles">${CAT_HUBS_S.map(h => hubTileStatic('../', h)).join('')}</div>`);
   const html = transformPage(src, {
     rel: '../', title: 'Browse Categories — Miroriva', meta,
@@ -2295,8 +2300,8 @@ document.getElementById('netTestBtn').addEventListener('click',function(){
 
 // ---------- llms.txt + security.txt + Dependabot (19 Dec 2026) ----------
 {
-  const toolLines = REGISTRY.map(t => `- [${t.title}](${BASE}/${t.slug}/)`).join('\n');
-  const llms = `# Miroriva\n\n> Free online tools, AI & verification. ${REGISTRY.length} tools that run in your browser — no signup, and your files and inputs never leave your device.\n\n## Key pages\n- [Homepage](${BASE}/)\n- [Categories](${BASE}/categories/)\n- [Guides](${BASE}/blog/)\n- [Miroriva Insights](${BASE}/insights/)\n- [Privacy proof](${BASE}/privacy-proof/)\n- [Privacy Policy](${BASE}/privacy/)\n- [About](${BASE}/about/)\n- [Sitemap](${BASE}/sitemap.xml)\n\n## Tools\n${toolLines}\n`;
+  const toolLines = VISIBLE.map(t => `- [${t.title}](${BASE}/${t.slug}/)`).join('\n');
+  const llms = `# Miroriva\n\n> Free online tools, AI & verification. ${VISIBLE.length} tools that run in your browser — no signup, and your files and inputs never leave your device.\n\n## Key pages\n- [Homepage](${BASE}/)\n- [Categories](${BASE}/categories/)\n- [Guides](${BASE}/blog/)\n- [Miroriva Insights](${BASE}/insights/)\n- [Privacy proof](${BASE}/privacy-proof/)\n- [Privacy Policy](${BASE}/privacy/)\n- [About](${BASE}/about/)\n- [Sitemap](${BASE}/sitemap.xml)\n\n## Tools\n${toolLines}\n`;
   fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
   const security = `Contact: mailto:security@miroriva.com\nExpires: 2027-12-19T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${BASE}/.well-known/security.txt\nPolicy: ${BASE}/privacy/\n`;
   fs.mkdirSync(path.join(OUT, '.well-known'), { recursive: true });

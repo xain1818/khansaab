@@ -183,7 +183,7 @@ check(appJs.includes("$('sec3H')"), 'applyLanguage must set sec3H (T8)');
     check(gridCounts[label] === n, 'static checkbox count for "' + label + '" (' + n + ') must match grid count (' + gridCounts[label] + ') (C1b)');
   }
   const total = Object.values(boxCounts).reduce((a, b) => a + b, 0);
-  check(total === 183, 'static checkbox counts must total 183 tools, got ' + total + ' (C1b)');
+  check(total === 182, 'static checkbox counts must total 182 visible tools (183 registry, handwritten hidden CTR-01), got ' + total + ' (C1b)');
   check(home.includes('id="sec2H"'), 'homepage static HTML missing sec2H heading id (T8)');
   check(home.includes('id="sec3H"'), 'homepage static HTML missing sec3H heading id (T8)');
 }
@@ -195,8 +195,22 @@ check(fs.existsSync(path.join(SITE, 'sitemap.xml')), 'sitemap missing');
 check(fs.existsSync(path.join(SITE, 'robots.txt')), 'robots missing');
 const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
-check((sitemap.match(/<loc>/g) || []).length === 226, 'sitemap should list 226 URLs (216 + 6 Insights + 4 Guides, 23 Dec Batch 17), got ' + (sitemap.match(/<loc>/g) || []).length);
+check((sitemap.match(/<loc>/g) || []).length === 225, 'sitemap should list 225 URLs (226 minus hidden handwritten, CTR-01 25 Dec), got ' + (sitemap.match(/<loc>/g) || []).length);
 check(sitemap.includes(BASE + '/blog/</loc>'), 'sitemap missing /blog/');
+// CTR-01 (25 Dec 2026): handwritten hidden/noindex, scanned OCR real, word badge stale-fix
+check(!sitemap.includes('convert-handwritten-pdf-to-word-online'), 'CTR-01: handwritten must be out of sitemap');
+{
+  const hw = fs.readFileSync(path.join(SITE, 'convert-handwritten-pdf-to-word-online', 'index.html'), 'utf8');
+  check(hw.includes('<meta name="robots" content="noindex"/>'), 'CTR-01: handwritten page must carry noindex');
+  const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  check(!home.includes('convert-handwritten-pdf-to-word-online'), 'CTR-01: handwritten card must be off homepage');
+  const word = fs.readFileSync(path.join(SITE, 'word-to-pdf-for-job-application-online-free', 'index.html'), 'utf8');
+  check(!word.includes('What does partial mean'), 'CTR-01: word-to-pdf stale partial FAQ must be gone');
+  const ocrTool = fs.readFileSync(path.join(SITE, 'assets', 'tool', 'extract-text-from-scanned-pdf-online-free.js'), 'utf8');
+  check(ocrTool.includes('Tesseract.recognize') && ocrTool.includes('page.render'), 'CTR-01: scanned OCR module must render + recognise');
+  const ocrWord = fs.readFileSync(path.join(SITE, 'assets', 'tool', 'convert-scanned-pdf-to-word-online-free.js'), 'utf8');
+  check(ocrWord.includes('Tesseract.recognize') && ocrWord.includes('page.render'), 'CTR-01: scanned-to-word OCR module must render + recognise');
+}
 check(sitemap.includes(BASE + '/blog/compress-pdf-for-job-application/</loc>'), 'sitemap missing first guide');
 check(sitemap.includes(BASE + '/insights/</loc>'), 'sitemap missing /insights/');
 check(sitemap.includes(BASE + '/insights/ai-tokens-explained/</loc>'), 'sitemap missing featured Insights article');
@@ -209,12 +223,12 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-23'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-25'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-11</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
   check(!sitemap.includes(BASE + '/bmr-calculator/</loc><lastmod>'), 'sitemap must omit lastmod where no real date is known (bmr)');
-  notes.push('sitemap honest lastmod: ' + lastmods.length  + '/226 URLs carry a real date');
+  notes.push('sitemap honest lastmod: ' + lastmods.length  + '/225 URLs carry a real date');
   for (const k of ['citeBtn','lastUpdated','checkedOn','staleWarn','privacyFile','privacyHealth','privacyHardware','privacyText','privacyCalc','hubUmbrellaTpl','citeNote','cropCap','extractCap'])
     check(appJs.includes(k), 'core missing trust string key ' + k);
   for (const fn of ['tfhOpenCite','tfhCiteFormats','tfhTrustRender','tfhPrivacyKey','tfhSafeDownloadName'])
@@ -327,7 +341,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
   const doc = dom.window.document;
   check(errors.length === 0, 'homepage JS errors: ' + errors.join(' | '));
   check(doc.querySelector('#view-home')?.classList.contains('on'), 'homepage view not active');
-  check(doc.querySelectorAll('#view-home .card').length === 183, 'homepage grid should have 183 cards, got ' + doc.querySelectorAll('#view-home .card').length);
+  check(doc.querySelectorAll('#view-home .card').length === 182, 'homepage grid should have 182 visible cards, got ' + doc.querySelectorAll('#view-home .card').length);
   check(!doc.querySelector('script[src*="assets/tool/"]'), 'Stage B: homepage must not fetch any tool module');
   check(Object.keys(dom.window.TOOL_MODULES || {}).length === 0, 'Stage B: homepage must load zero tool modules, got ' + Object.keys(dom.window.TOOL_MODULES || {}).length);
   check(doc.querySelectorAll('.catOpt').length === 21, 'homepage should have 21 category checkboxes');
@@ -348,16 +362,16 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(bmrCards >= 1, 'search "bmr" should find the BMR calculator, got ' + bmrCards);
     check(runSearch('100kb') >= 1, 'search "100kb" should find tools');
     check(runSearch('passport') >= 1, 'search "passport" should find tools');
-    check(runSearch('') === 183, 'clearing search should show all 183 tools');
+    check(runSearch('') === 182, 'clearing search should show all 182 visible tools');
   }
   // T9 (8 Dec 2026): More filters modal + one icon per category on cards
   {
     check(doc.querySelectorAll('.modalCheck').length === 21, 'filter modal should have 21 checkboxes, got ' + doc.querySelectorAll('.modalCheck').length);
     check(doc.querySelectorAll('.catOptExtra').length === 13, '13 extra categories should be hidden inline, got ' + doc.querySelectorAll('.catOptExtra').length);
     check(!!doc.querySelector('#moreFiltersBtn'), 'More filters button missing');
-    check(doc.querySelectorAll('#view-home .card .ic svg').length === 183, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
+    check(doc.querySelectorAll('#view-home .card .ic svg').length === 182, 'every homepage card should have an icon, got ' + doc.querySelectorAll('#view-home .card .ic svg').length);
     const icons = new Set([...doc.querySelectorAll('#view-home .card .ic svg')].map(s => s.innerHTML));
-    check(icons.size === 183, 'cards should use 183 distinct per-tool icons, got ' + icons.size);
+    check(icons.size === 182, 'cards should use 182 distinct per-tool icons, got ' + icons.size);
     const btn = doc.querySelector('#moreFiltersBtn');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(doc.querySelector('#filterModal')?.classList.contains('open'), 'More filters should open the modal');
@@ -371,12 +385,12 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.querySelector('.modalCheck[value="math"]')?.checked, 'modal should mirror the applied Math filter on reopen');
     doc.querySelector('#filterModalClear').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalApply').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
-    check(doc.querySelectorAll('#view-home .card').length === 183, 'modal Clear all + Apply should restore all 183 tools, got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 182, 'modal Clear all + Apply should restore all 182 visible tools, got ' + doc.querySelectorAll('#view-home .card').length);
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('.modalCheck[value="math"]').checked = true;
     doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'Escape should close the modal');
-    check(doc.querySelectorAll('#view-home .card').length === 183, 'Escape should not apply modal changes');
+    check(doc.querySelectorAll('#view-home .card').length === 182, 'Escape should not apply modal changes');
     btn.dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     doc.querySelector('#filterModalBackdrop').dispatchEvent(new dom.window.Event('click', { bubbles: true }));
     check(!doc.querySelector('#filterModal')?.classList.contains('open'), 'backdrop click should close the modal');
@@ -414,7 +428,7 @@ function text(doc, sel) { const el = doc.querySelector(sel); return el ? el.text
     check(doc.documentElement.lang === 'es', 'document lang should be es after switch');
     check(doc.documentElement.dir === 'ltr', 'Spanish should be ltr');
     check((text(doc, '.hero h1') || '').includes('herramientas'), 'hero H1 should be Spanish after switch, got ' + text(doc, '.hero h1'));
-    check(doc.querySelectorAll('#view-home .card').length === 183, 'grid should still show 183 cards in Spanish');
+    check(doc.querySelectorAll('#view-home .card').length === 182, 'grid should still show 182 visible cards in Spanish');
     sel.value = 'en';
     sel.dispatchEvent(new dom.window.Event('change', { bubbles: true }));
     check(doc.documentElement.lang === 'en', 'switching back to English should work');
@@ -480,7 +494,7 @@ for (const dir of toolDirs) {
   if (toolOn && h1 && desc && howto.length >= 50 && faqs >= 3) toolOk++;
   dom.window.close();
 }
-notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/183`);
+notes.push(`tool pages rendering correctly in jsdom: ${toolOk}/183 (182 visible + 1 hidden noindex)`);
 
 // info pages
 for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verify-report']) {
@@ -493,7 +507,7 @@ for (const info of ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'verif
 
 // Category hubs (17 Dec 2026): each hub page active, cards = category count,
 // FAQ present, categories index lists 13 hubs.
-for (const [slug, n] of [['free-pdf-tools-online',31],['free-image-tools-online',17],['finance-calculators-online-free',33],['health-calculators-online-free',13],['hardware-test-tools-online',35],['medical-test-checkers-online',30],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',8],['digital-money-and-crypto-tools-online',1],['internet-and-digital-network-tools-online',1],['digital-authenticity-and-forensics-tools-online',4],['digital-and-ai-world-tools-online',14]]) {
+for (const [slug, n] of [['free-pdf-tools-online',30],['free-image-tools-online',17],['finance-calculators-online-free',33],['health-calculators-online-free',13],['hardware-test-tools-online',35],['medical-test-checkers-online',30],['free-text-tools-online',4],['math-education-calculators-online',6],['ai-world-tools-online',8],['digital-money-and-crypto-tools-online',1],['internet-and-digital-network-tools-online',1],['digital-authenticity-and-forensics-tools-online',4],['digital-and-ai-world-tools-online',14]]) {
   const { dom, errors } = await render(slug + '/index.html', 'https://example.com/khansaab/' + slug + '/');
   const doc = dom.window.document;
   if (errors.length) fails.push(slug + ' JS errors: ' + errors.join(' | '));
@@ -852,7 +866,7 @@ async function runToolPage(slug) {
     check(doc.documentElement.dir === (RTL.has(l) ? 'rtl' : 'ltr'), 'Stage A: dir wrong for ' + l + ': ' + doc.documentElement.dir);
     check(sel.value === l, 'Stage A: selector should show ' + l);
     check((text(doc, '.hero h1') || '').length > 5, 'Stage A: hero H1 empty in ' + l);
-    check(doc.querySelectorAll('#view-home .card').length === 183, 'Stage A: grid should show 183 cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
+    check(doc.querySelectorAll('#view-home .card').length === 182, 'Stage A: grid should show 182 visible cards in ' + l + ', got ' + doc.querySelectorAll('#view-home .card').length);
     check((doc.querySelector('#search')?.getAttribute('aria-label') || '').length > 3, 'Stage A: search label empty in ' + l);
     check(dom.window.localStorage.getItem('tfh-lang') === l, 'Stage A: tfh-lang should persist ' + l);
   }
@@ -1009,7 +1023,7 @@ async function runToolPage(slug) {
   const proof = fs.readFileSync(path.join(SITE, 'privacy-proof/index.html'), 'utf8');
   check(proof.includes('netTestBtn') && proof.includes('never leave your device'), 'privacy proof page incomplete');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
-  check((llms.match(/miroriva\.com\//g) || []).length >= 183, 'llms.txt missing tools');
+  check((llms.match(/miroriva\.com\//g) || []).length >= 182, 'llms.txt missing visible tools');
   const sec = fs.readFileSync(path.join(SITE, '.well-known/security.txt'), 'utf8');
   check(sec.includes('Contact:') && sec.includes('Expires:'), 'security.txt incomplete');
   check(fs.existsSync(path.join(SITE, '.github/dependabot.yml')), 'dependabot.yml missing');
@@ -1158,9 +1172,9 @@ async function runToolPage(slug) {
   check(appJs.includes("return 'privacyCalc'"), 'QA: archetype privacy copy (no upload wording on calculators) missing');
   const catsHtml = fs.readFileSync(path.join(SITE, 'categories/index.html'), 'utf8');
   check(catsHtml.includes('Umbrella group'), 'QA: categories page umbrella label missing');
-  check(catsHtml.includes(toolSlugsB.length + ' free tools in 12 categories'), 'QA: categories intro must reconcile tool total / 12 categories (umbrella excluded)');
+  check(catsHtml.includes((toolSlugsB.length-1) + ' free tools in 12 categories'), 'QA: categories intro must reconcile tool total / 12 categories (umbrella excluded)');
   const tileCounts = [...catsHtml.matchAll(/<span>(\d+) free tools?<\/span>/g)].map(m => +m[1]);
-  check(tileCounts.reduce((a, b) => a + b, 0) === toolSlugsB.length, 'QA: category tile counts must sum to tool total, got ' + tileCounts.reduce((a, b) => a + b, 0) + ' from ' + tileCounts.join('+'));
+  check(tileCounts.reduce((a, b) => a + b, 0) === toolSlugsB.length-1, 'QA: category tile counts must sum to visible tool total (183 registry minus hidden handwritten), got ' + tileCounts.reduce((a, b) => a + b, 0) + ' from ' + tileCounts.join('+'));
   check(appCss.includes('QA design rollout ALL pages'), 'QA rollout: all-pages design layer missing');
   check(appCss.includes('body[data-arch="health"]{--arch:#0e7c86}'), 'QA rollout: health teal accent missing');
   check(appCss.includes('#tControls div[id$="Out"]:not(:empty)'), 'QA rollout: unified result output panel missing');
