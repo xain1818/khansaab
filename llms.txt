@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 183 tools that run in your browser — no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 182 tools that run in your browser — no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
@@ -32,7 +32,6 @@
 - [Extract Text From Scanned PDF Online Free](https://miroriva.com/extract-text-from-scanned-pdf-online-free/)
 - [Add Page Numbers to PDF Online Free](https://miroriva.com/add-page-numbers-to-pdf-online-free/)
 - [Protect PDF With Password Online Free](https://miroriva.com/protect-pdf-with-password-online-free/)
-- [Convert Handwritten PDF to Word Online](https://miroriva.com/convert-handwritten-pdf-to-word-online/)
 - [WebP to JPG Converter Online Free No Signup](https://miroriva.com/webp-to-jpg-converter-online-free-no-signup/)
 - [Delete Pages from PDF Online Free No Signup](https://miroriva.com/delete-pages-from-pdf-online-free-no-signup/)
 - [Sign PDF Online Free No Signup](https://miroriva.com/sign-pdf-online-free-no-signup/)
