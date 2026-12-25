@@ -243,3 +243,5 @@ only. Nothing is faked.
 23 Dec 2026: Miroriva 183 tools (Batch 16 microphone free/PSA/webcam free/calcium/stereo speaker + Batch 17 savings goal/Roth IRA/email header analyzer/AI metadata checker/EXIF viewer), sitemap 226, report-clarity fix all reports, Protect PDF/Word honest guide-only, HEIC real conversion attempt, 25 icons (dual-tone 125/183), 2 Guides, honest privacy wording. Hacker 15:00 CLEAR FOR PUSH, verify 183/183. Live https://miroriva.com
 
 24 Dec 2026: Miroriva 183 tools, sitemap 226, CTR-02 exact release 302af43c07939962: real Word-to-PDF (.docx selectable-text) + Protect PDF AES-256, Hacker 15:00 CLEAR FOR PUSH (3 fixes in cleared scope), verify 183/183, ledger 132+48+3+0. Live https://miroriva.com
+
+25 Dec 2026: Miroriva 182 visible tools + 1 hidden noindex, sitemap 225, CTR-01 exact release 706f001e3ab5c0ac86b29d9c660b27b1910d8c6986126098568e5449185acd32: scanned-PDF OCR real, handwritten hidden/noindex, stale partial copy fixed, Hacker 15:00 CLEAR FOR PUSH (copy fixes in cleared scope), verify 183/183, ledger 132+48+3+0. Live https://miroriva.com
