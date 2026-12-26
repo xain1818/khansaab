@@ -245,3 +245,5 @@ only. Nothing is faked.
 24 Dec 2026: Miroriva 183 tools, sitemap 226, CTR-02 exact release 302af43c07939962: real Word-to-PDF (.docx selectable-text) + Protect PDF AES-256, Hacker 15:00 CLEAR FOR PUSH (3 fixes in cleared scope), verify 183/183, ledger 132+48+3+0. Live https://miroriva.com
 
 25 Dec 2026: Miroriva 182 visible tools + 1 hidden noindex, sitemap 225, CTR-01 exact release 706f001e3ab5c0ac86b29d9c660b27b1910d8c6986126098568e5449185acd32: scanned-PDF OCR real, handwritten hidden/noindex, stale partial copy fixed, Hacker 15:00 CLEAR FOR PUSH (copy fixes in cleared scope), verify 183/183, ledger 132+48+3+0. Live https://miroriva.com
+
+26 Dec 2026: Miroriva 182 visible tools + 1 hidden noindex, sitemap 225, exact release c9e78902b6f89408c201d51b4d5e2e436effb104f2abbb5c519091fdc967dd73: medical wording/MR-06/touch overlay, CTR-11 privacy (tfh-noresult dropped, saved-stories wording), upload-another/wrong-type/second-file shell, Security F28/F30/F31, SEO variant titles/related, Hacker 15:00 CLEAR FOR PUSH (privacy/terms copy fixes in cleared scope), verify 183/183, ledger 132+48+3+0. Live https://miroriva.com
