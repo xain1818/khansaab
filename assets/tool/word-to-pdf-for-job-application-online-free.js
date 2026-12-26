@@ -30,9 +30,15 @@ async function mirorivaDocxToPdf(arrayBuffer){
   }
   if(eocd<0)throw new Error('notzip');
   var count=u16(eocd+10),cdOff=u32(eocd+16),entries={},p=cdOff;
+  /* Zip-bomb guard (Security F31, 26 Dec 2026): a crafted .docx under
+     the 100 MB upload cap must not expand without limit in memory. */
+  if(count>2000)throw new Error('ziptoolarge');
+  var totalUsize=0;
   for(var n=0;n<count;n++){
     if(u32(p)!==0x02014b50)break;
     var method=u16(p+10),csize=u32(p+20),nlen=u16(p+28),elen=u16(p+30),clen=u16(p+32),lho=u32(p+42);
+    totalUsize+=u32(p+24);
+    if(totalUsize>314572800)throw new Error('ziptoolarge');
     var name=new TextDecoder().decode(bytes.subarray(p+46,p+46+nlen));
     entries[name]={method:method,csize:csize,lho:lho};
     p+=46+nlen+elen+clen;
@@ -45,7 +51,9 @@ async function mirorivaDocxToPdf(arrayBuffer){
     if(e.method!==8)throw new Error('zipmethod');
     if(typeof DecompressionStream==='undefined')throw new Error('nodecompress');
     var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
+    var outBytes2=new Uint8Array(await new Response(stream).arrayBuffer());
+    if(outBytes2.length>209715200)throw new Error('ziptoolarge');
+    return outBytes2;
   }
   var docXmlBytes=await readEntry('word/document.xml');
   if(!docXmlBytes)throw new Error('notdocx');
@@ -397,7 +405,8 @@ async function mirorivaDocxToPdf(arrayBuffer){
     try{
       res=await mirorivaDocxToPdf(await f.arrayBuffer());
     }catch(e){
-      if(e&&e.message==='nodecompress')U.fail('Your browser is too old to unpack .docx files here. Update your browser, or in Word use File → Save As → PDF.');
+      if(e&&e.message==='ziptoolarge')U.fail('This Word file expands to an unusually large size when unpacked, so it was not opened here — it may be damaged or crafted. Open it in Word, save a fresh .docx copy, and try again. Nothing was uploaded.');
+      else if(e&&e.message==='nodecompress')U.fail('Your browser is too old to unpack .docx files here. Update your browser, or in Word use File → Save As → PDF.');
       else U.fail('This file could not be read as a Word .docx document — it may be corrupt, password-protected, or renamed from another format. Open it in Word, save a fresh .docx copy, and try again. Nothing was uploaded.');
       return;
     }

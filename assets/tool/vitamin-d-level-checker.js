@@ -71,7 +71,7 @@ run:function(files,U){
     if(urgent)html+='<div class="note" role="alert" style="border:2px solid #b3261e">'+esc(urgent)+'</div>';
     if(childNote)html+='<div class="note">'+esc(childNote)+'</div>';
     var _cap=120,_pos=Math.max(0,Math.min(100,ng/_cap*100));
-    var _bands=[[12,'#b3261e',L[2]],[8,'#d97706',L[3]],[10,'#eab308',L[4]],[70,'#0e7c86',L[5]],[20,'#7c3aed',L[6]]];
+    var _bands=[[12,'#b3261e',L[2]],[8,'#c2410c',L[3]],[10,'#d97706',L[4]],[70,'#15803d',L[5]],[20,'#b3261e',L[6]]];
     html+='<div class="vitGauge" role="img" aria-label="'+esc(band)+' '+esc(ngTxt)+' ng/mL"><div class="vitGaugeTrack">'
       +_bands.map(function(b){return '<span class="vitBand" style="width:'+(b[0]/_cap*100)+'%;background:'+b[1]+'" title="'+esc(b[2])+'"></span>'}).join('')
       +'<span class="vitPin" style="inset-inline-start:'+_pos+'%"></span></div>'

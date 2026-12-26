@@ -14,7 +14,7 @@ TOOL_MODULES["protect-pdf"]={
     var pwEl=document.getElementById('opt-pw'),pw2El=document.getElementById('opt-pw2');
     var pw=pwEl?pwEl.value:'',pw2=pw2El?pw2El.value:'';
     if(!pw){U.fail('Type a password first — that is the password the reader must enter to open the PDF.');if(pwEl)pwEl.focus();return}
-    if(pw.length<4){U.fail('That password is too short to protect anything. Use at least 8 characters — a short phrase is best.');if(pwEl)pwEl.focus();return}
+    if(pw.length<8){U.fail('That password is too short to protect anything. Use at least 8 characters — a short phrase is best.');if(pwEl)pwEl.focus();return}
     if(pw!==pw2){U.fail('The two passwords do not match. Type the same password in both boxes so you do not lock yourself out with a typo.');if(pw2El)pw2El.focus();return}
     try{await ensureEncryptLib()}catch(e){U.fail(e.message||'The encryption library did not load (check your connection and try again).');return}
     U.setProg(40);
@@ -29,7 +29,8 @@ TOOL_MODULES["protect-pdf"]={
     var pages,bytes;
     try{
       pages=doc.getPageCount();
-      var ownerPw=pw+'-'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,10);
+      var _ow=new Uint8Array(18);crypto.getRandomValues(_ow);
+      var ownerPw=pw+'-'+Array.prototype.map.call(_ow,function(x){return ('0'+x.toString(16)).slice(-2)}).join('');
       doc.encrypt({userPassword:pw,ownerPassword:ownerPw,permissions:{printing:'highResolution',modifying:false,copying:false,annotating:false,fillingForms:false,contentAccessibility:true,documentAssembly:false}});
       bytes=await doc.save();
     }catch(e){
