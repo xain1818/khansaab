@@ -223,9 +223,9 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-25'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-26'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
-  check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-11</lastmod>'), 'sitemap privacy lastmod must match the page date');
+  check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-26</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
   check(!sitemap.includes(BASE + '/bmr-calculator/</loc><lastmod>'), 'sitemap must omit lastmod where no real date is known (bmr)');
   notes.push('sitemap honest lastmod: ' + lastmods.length  + '/225 URLs carry a real date');

@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-25';
+const TODAY = '2026-12-26';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -222,7 +222,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Cifras comprobadas por última vez el {date}: pueden haber cambiado.",
   "privacyFile": "Privado por diseño: tu archivo no se sube. Se procesa en tu navegador, en este dispositivo; cierra la pestaña y desaparece.",
   "privacyFileShort": "Sin subida: se procesa en tu dispositivo.",
-  "privacyHealth": "Tus valores se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda. Esta herramienta no diagnostica.",
+  "privacyHealth": "Tus valores se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda. Esta herramienta no diagnostica. Solo información: consulta a un médico sobre tu propio resultado.",
   "privacyHardware": "Tu cámara/micrófono se queda en este dispositivo. Nunca se graba, sube ni guarda.",
   "privacyText": "Tu texto se queda en tu navegador. Nada de lo que pegas o escribes se envía a ningún sitio.",
   "privacyCalc": "Tus números se quedan en tu navegador. Nada de lo que escribes se envía ni se guarda.",
@@ -241,7 +241,7 @@ const TRUST_STRINGS = {
   "staleWarn": "आँकड़े अंतिम बार {date} को जाँचे गए — वे बदल सकते हैं।",
   "privacyFile": "गोपनीयता डिज़ाइन से: आपकी फ़ाइल अपलोड नहीं होती। यह आपके ब्राउज़र में, इसी डिवाइस पर प्रोसेस होती है — टैब बंद करें और वह समाप्त।",
   "privacyFileShort": "अपलोड नहीं — आपके डिवाइस पर प्रोसेस होता है।",
-  "privacyHealth": "आपके मान आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या सहेजा जाता। यह टूल निदान नहीं करता।",
+  "privacyHealth": "आपके मान आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या सहेजा जाता। यह टूल निदान नहीं करता। केवल जानकारी के लिए — अपने परिणाम के बारे में डॉक्टर से मिलें।",
   "privacyHardware": "आपका कैमरा/माइक्रोफ़ोन इसी डिवाइस पर रहता है। यह कभी रिकॉर्ड, अपलोड या सहेजा नहीं जाता।",
   "privacyText": "आपका टेक्स्ट आपके ब्राउज़र में रहता है। आप जो पेस्ट या लिखते हैं वह कहीं नहीं भेजा जाता।",
   "privacyCalc": "आपके नंबर आपके ब्राउज़र में रहते हैं। आप जो लिखते हैं वह कहीं नहीं भेजा या रखा जाता।",
@@ -260,7 +260,7 @@ const TRUST_STRINGS = {
   "staleWarn": "数据最后核查于 {date}，可能已变化。",
   "privacyFile": "隐私设计：您的文件不会上传。它在您的浏览器中、在此设备上处理——关闭标签页即消失。",
   "privacyFileShort": "不上传——在您的设备上处理。",
-  "privacyHealth": "您的数值只留在浏览器中。您输入的内容不会发送或存储。此工具不作诊断。",
+  "privacyHealth": "您的数值只留在浏览器中。您输入的内容不会发送或存储。此工具不作诊断。仅供参考——请就您自己的结果咨询医生。",
   "privacyHardware": "您的摄像头/麦克风只在此设备上使用，绝不录制、上传或存储。",
   "privacyText": "您的文本只留在浏览器中。您粘贴或输入的内容不会发送到任何地方。",
   "privacyCalc": "您的数字只留在浏览器中。您输入的内容不会被发送或存储。",
@@ -279,7 +279,7 @@ const TRUST_STRINGS = {
   "staleWarn": "تم التحقق من الأرقام آخر مرة في {date} — قد تكون تغيّرت.",
   "privacyFile": "خصوصية بالتصميم: لا يتم رفع ملفك. تتم معالجته في متصفحك على هذا الجهاز — أغلق علامة التبويب فيختفي.",
   "privacyFileShort": "لا رفع — تتم المعالجة على جهازك.",
-  "privacyHealth": "تبقى قيمك في متصفحك. لا يُرسل ولا يُحفظ أي شيء تكتبه. هذه الأداة لا تُشخّص.",
+  "privacyHealth": "تبقى قيمك في متصفحك. لا يُرسل ولا يُحفظ أي شيء تكتبه. هذه الأداة لا تُشخّص. للمعلومات فقط — راجع طبيبًا بشأن نتيجتك الخاصة.",
   "privacyHardware": "تبقى الكاميرا/الميكروفون على هذا الجهاز. لا تُسجَّل ولا تُرفع ولا تُحفظ أبدًا.",
   "privacyText": "يبقى نصك في متصفحك. لا يُرسل أي شيء تلصقه أو تكتبه إلى أي مكان.",
   "privacyCalc": "تبقى أرقامك في متصفحك. لا يُرسل أو يُحفظ أي شيء تكتبه.",
@@ -298,7 +298,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Valores verificados pela última vez em {date} — podem ter mudado.",
   "privacyFile": "Privado por design: o seu ficheiro não é enviado. É processado no seu navegador, neste dispositivo — feche o separador e desaparece.",
   "privacyFileShort": "Sem envio — processado no seu dispositivo.",
-  "privacyHealth": "Os seus valores ficam no seu navegador. Nada do que escreve é enviado ou guardado. Esta ferramenta não faz diagnósticos.",
+  "privacyHealth": "Os seus valores ficam no seu navegador. Nada do que escreve é enviado ou guardado. Esta ferramenta não faz diagnósticos. Apenas informação — consulte um médico sobre o seu próprio resultado.",
   "privacyHardware": "A sua câmara/microfone fica neste dispositivo. Nunca é gravada, enviada ou guardada.",
   "privacyText": "O seu texto fica no seu navegador. Nada do que cola ou escreve é enviado para lado nenhum.",
   "privacyCalc": "Os seus números ficam no navegador. Nada do que escreve é enviado ou guardado.",
@@ -317,7 +317,7 @@ const TRUST_STRINGS = {
   "staleWarn": "পরিসংখ্যান সর্বশেষ {date} তারিখে যাচাই করা — বদলে যেতে পারে।",
   "privacyFile": "নকশাগত গোপনীয়তা: আপনার ফাইল আপলোড হয় না। এটি আপনার ব্রাউজারে, এই ডিভাইসেই প্রসেস হয় — ট্যাব বন্ধ করলেই শেষ।",
   "privacyFileShort": "আপলোড নয় — আপনার ডিভাইসে প্রসেস হয়।",
-  "privacyHealth": "আপনার মান আপনার ব্রাউজারেই থাকে। আপনি যা লেখেন তা পাঠানো বা সংরক্ষণ করা হয় না। এই টুল রোগ নির্ণয় করে না।",
+  "privacyHealth": "আপনার মান আপনার ব্রাউজারেই থাকে। আপনি যা লেখেন তা পাঠানো বা সংরক্ষণ করা হয় না। এই টুল রোগ নির্ণয় করে না। শুধু তথ্যের জন্য — নিজের ফলাফল নিয়ে ডাক্তারের পরামর্শ নিন।",
   "privacyHardware": "আপনার ক্যামেরা/মাইক্রোফোন এই ডিভাইসেই থাকে। কখনো রেকর্ড, আপলোড বা সংরক্ষণ করা হয় না।",
   "privacyText": "আপনার লেখা আপনার ব্রাউজারেই থাকে। আপনি যা পেস্ট বা লেখেন তা কোথাও পাঠানো হয় না।",
   "privacyCalc": "আপনার সংখ্যা ব্রাউজারেই থাকে। যা লেখেন তা কোথাও পাঠানো বা রাখা হয় না।",
@@ -336,7 +336,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Данные последний раз проверялись {date} — они могли измениться.",
   "privacyFile": "Приватность по дизайну: ваш файл не загружается. Он обрабатывается в вашем браузере на этом устройстве — закройте вкладку, и его нет.",
   "privacyFileShort": "Без загрузки — обрабатывается на вашем устройстве.",
-  "privacyHealth": "Ваши значения остаются в браузере. Ничего из введённого не отправляется и не хранится. Инструмент не ставит диагноз.",
+  "privacyHealth": "Ваши значения остаются в браузере. Ничего из введённого не отправляется и не хранится. Инструмент не ставит диагноз. Только информация — обсудите свой результат с врачом.",
   "privacyHardware": "Камера/микрофон остаются на этом устройстве. Никогда не записываются, не загружаются и не хранятся.",
   "privacyText": "Ваш текст остаётся в браузере. Ничего из вставленного или введённого никуда не отправляется.",
   "privacyCalc": "Ваши числа остаются в браузере. Ничего из введённого не отправляется и не хранится.",
@@ -355,7 +355,7 @@ const TRUST_STRINGS = {
   "staleWarn": "数値は {date} に最終確認されました。変更されている場合があります。",
   "privacyFile": "プライバシー設計：ファイルはアップロードされません。ブラウザ内でこのデバイス上でのみ処理され、タブを閉じれば消えます。",
   "privacyFileShort": "アップロードなし — デバイス上で処理されます。",
-  "privacyHealth": "入力値はブラウザ内に留まります。送信も保存もされません。このツールは診断を行いません。",
+  "privacyHealth": "入力値はブラウザ内に留まります。送信も保存もされません。このツールは診断を行いません。情報提供のみです。ご自身の結果については医師に相談してください。",
   "privacyHardware": "カメラ/マイクはこのデバイス内でのみ使われます。録画・アップロード・保存はされません。",
   "privacyText": "テキストはブラウザ内に留まります。貼り付け・入力した内容はどこにも送信されません。",
   "privacyCalc": "数字はブラウザ内に留まります。入力内容が送信・保存されることはありません。",
@@ -374,7 +374,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Angaben zuletzt geprüft am {date} — sie können sich geändert haben.",
   "privacyFile": "Privat per Design: Ihre Datei wird nicht hochgeladen. Sie wird in Ihrem Browser auf diesem Gerät verarbeitet — Tab schließen, und sie ist weg.",
   "privacyFileShort": "Kein Upload — Verarbeitung auf Ihrem Gerät.",
-  "privacyHealth": "Ihre Werte bleiben in Ihrem Browser. Nichts wird gesendet oder gespeichert. Dieses Tool stellt keine Diagnose.",
+  "privacyHealth": "Ihre Werte bleiben in Ihrem Browser. Nichts wird gesendet oder gespeichert. Dieses Tool stellt keine Diagnose. Nur zur Information — besprechen Sie Ihr eigenes Ergebnis mit einem Arzt.",
   "privacyHardware": "Kamera/Mikrofon bleiben auf diesem Gerät. Sie werden nie aufgezeichnet, hochgeladen oder gespeichert.",
   "privacyText": "Ihr Text bleibt in Ihrem Browser. Nichts wird irgendwohin gesendet.",
   "privacyCalc": "Ihre Zahlen bleiben im Browser. Nichts wird gesendet oder gespeichert.",
@@ -393,7 +393,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Chiffres vérifiés pour la dernière fois le {date} — ils ont pu changer.",
   "privacyFile": "Privé par conception : votre fichier n'est pas envoyé. Il est traité dans votre navigateur, sur cet appareil — fermez l'onglet et il disparaît.",
   "privacyFileShort": "Aucun envoi — traité sur votre appareil.",
-  "privacyHealth": "Vos valeurs restent dans votre navigateur. Rien n'est envoyé ni enregistré. Cet outil ne pose pas de diagnostic.",
+  "privacyHealth": "Vos valeurs restent dans votre navigateur. Rien n'est envoyé ni enregistré. Cet outil ne pose pas de diagnostic. À titre d'information — consultez un médecin au sujet de votre propre résultat.",
   "privacyHardware": "Votre caméra/micro reste sur cet appareil. Jamais enregistré, envoyé ni stocké.",
   "privacyText": "Votre texte reste dans votre navigateur. Rien n'est envoyé nulle part.",
   "privacyCalc": "Vos chiffres restent dans votre navigateur. Rien n'est envoyé ni conservé.",
@@ -412,7 +412,7 @@ const TRUST_STRINGS = {
   "staleWarn": "اعداد آخری بار {date} کو جانچے گئے — بدل سکتے ہیں۔",
   "privacyFile": "رازداری ڈیزائن سے: آپ کی فائل اپ لوڈ نہیں ہوتی۔ یہ آپ کے براؤزر میں اسی ڈیوائس پر پروسیس ہوتی ہے — ٹیب بند کریں تو ختم۔",
   "privacyFileShort": "اپ لوڈ نہیں — آپ کی ڈیوائس پر پروسیس ہوتا ہے۔",
-  "privacyHealth": "آپ کی اقدار آپ کے براؤزر میں رہتی ہیں۔ جو لکھتے ہیں وہ نہ بھیجا جاتا ہے نہ محفوظ۔ یہ ٹول تشخیص نہیں کرتا۔",
+  "privacyHealth": "آپ کی اقدار آپ کے براؤزر میں رہتی ہیں۔ جو لکھتے ہیں وہ نہ بھیجا جاتا ہے نہ محفوظ۔ یہ ٹول تشخیص نہیں کرتا۔ صرف معلومات کے لیے — اپنے نتیجے کے بارے میں ڈاکٹر سے مشورہ کریں۔",
   "privacyHardware": "آپ کا کیمرہ/مائیکروفون اسی ڈیوائس پر رہتا ہے۔ کبھی ریکارڈ، اپ لوڈ یا محفوظ نہیں ہوتا۔",
   "privacyText": "آپ کا متن آپ کے براؤزر میں رہتا ہے۔ جو پیسٹ یا لکھتے ہیں وہ کہیں نہیں بھیجا جاتا۔",
   "privacyCalc": "آپ کے اعداد آپ کے براؤزر میں رہتے ہیں۔ جو لکھتے ہیں وہ کہیں بھیجا یا محفوظ نہیں ہوتا۔",
@@ -431,7 +431,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Angka terakhir diperiksa pada {date} — mungkin telah berubah.",
   "privacyFile": "Privasi sejak desain: berkas Anda tidak diunggah. Diproses di browser Anda, di perangkat ini — tutup tab dan selesai.",
   "privacyFileShort": "Tanpa unggah — diproses di perangkat Anda.",
-  "privacyHealth": "Nilai Anda tetap di browser. Tidak ada yang dikirim atau disimpan. Alat ini tidak mendiagnosis.",
+  "privacyHealth": "Nilai Anda tetap di browser. Tidak ada yang dikirim atau disimpan. Alat ini tidak mendiagnosis. Hanya informasi — konsultasikan hasil Anda sendiri ke dokter.",
   "privacyHardware": "Kamera/mikrofon Anda tetap di perangkat ini. Tidak pernah direkam, diunggah, atau disimpan.",
   "privacyText": "Teks Anda tetap di browser. Tidak ada yang dikirim ke mana pun.",
   "privacyCalc": "Angka Anda tetap di browser. Tidak ada yang dikirim atau disimpan.",
@@ -450,7 +450,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Rakamlar son olarak {date} tarihinde kontrol edildi — değişmiş olabilir.",
   "privacyFile": "Tasarım gereği gizli: dosyanız yüklenmez. Tarayıcınızda, bu cihazda işlenir — sekmeyi kapatın, biter.",
   "privacyFileShort": "Yükleme yok — cihazınızda işlenir.",
-  "privacyHealth": "Değerleriniz tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz. Bu araç tanı koymaz.",
+  "privacyHealth": "Değerleriniz tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz. Bu araç tanı koymaz. Yalnızca bilgilendirme amaçlıdır — kendi sonucunuz için bir doktora danışın.",
   "privacyHardware": "Kamera/mikrofonunuz bu cihazda kalır. Asla kaydedilmez, yüklenmez veya saklanmaz.",
   "privacyText": "Metniniz tarayıcınızda kalır. Yapıştırdığınız veya yazdığınız hiçbir şey gönderilmez.",
   "privacyCalc": "Sayılarınız tarayıcınızda kalır. Yazdığınız hiçbir şey gönderilmez veya saklanmaz.",
@@ -469,7 +469,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Dati verificati l'ultima volta il {date} — potrebbero essere cambiati.",
   "privacyFile": "Privato per progettazione: il tuo file non viene caricato. Viene elaborato nel browser, su questo dispositivo — chiudi la scheda e sparisce.",
   "privacyFileShort": "Nessun caricamento — elaborato sul tuo dispositivo.",
-  "privacyHealth": "I tuoi valori restano nel browser. Nulla viene inviato o salvato. Questo strumento non fa diagnosi.",
+  "privacyHealth": "I tuoi valori restano nel browser. Nulla viene inviato o salvato. Questo strumento non fa diagnosi. Solo a scopo informativo — consulta un medico per il tuo risultato.",
   "privacyHardware": "Fotocamera/microfono restano su questo dispositivo. Mai registrati, caricati o salvati.",
   "privacyText": "Il tuo testo resta nel browser. Nulla viene inviato da nessuna parte.",
   "privacyCalc": "I tuoi numeri restano nel browser. Nulla viene inviato o salvato.",
@@ -488,7 +488,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Cijfers voor het laatst gecontroleerd op {date} — ze kunnen zijn veranderd.",
   "privacyFile": "Privé door ontwerp: je bestand wordt niet geüpload. Het wordt in je browser op dit apparaat verwerkt — sluit het tabblad en het is weg.",
   "privacyFileShort": "Geen upload — verwerkt op je apparaat.",
-  "privacyHealth": "Je waarden blijven in je browser. Niets wordt verzonden of opgeslagen. Deze tool stelt geen diagnose.",
+  "privacyHealth": "Je waarden blijven in je browser. Niets wordt verzonden of opgeslagen. Deze tool stelt geen diagnose. Alleen ter informatie — bespreek je eigen resultaat met een arts.",
   "privacyHardware": "Camera/microfoon blijven op dit apparaat. Nooit opgenomen, geüpload of opgeslagen.",
   "privacyText": "Je tekst blijft in je browser. Niets wordt ergens heen gestuurd.",
   "privacyCalc": "Je cijfers blijven in je browser. Niets wordt verzonden of opgeslagen.",
@@ -507,7 +507,7 @@ const TRUST_STRINGS = {
   "staleWarn": "수치는 {date}에 마지막으로 확인했습니다 — 변경되었을 수 있습니다.",
   "privacyFile": "프라이버시 설계: 파일은 업로드되지 않습니다. 브라우저에서 이 기기에서만 처리되며, 탭을 닫으면 사라집니다.",
   "privacyFileShort": "업로드 없음 — 기기에서 처리됩니다.",
-  "privacyHealth": "입력값은 브라우저에만 남습니다. 전송되거나 저장되지 않습니다. 이 도구는 진단하지 않습니다.",
+  "privacyHealth": "입력값은 브라우저에만 남습니다. 전송되거나 저장되지 않습니다. 이 도구는 진단하지 않습니다. 정보 제공용입니다. 본인의 결과는 의사와 상담하세요.",
   "privacyHardware": "카메라/마이크는 이 기기에서만 사용됩니다. 녹화·업로드·저장되지 않습니다.",
   "privacyText": "텍스트는 브라우저에만 남습니다. 붙여넣거나 입력한 내용은 어디로도 전송되지 않습니다.",
   "privacyCalc": "숫자는 브라우저에만 남습니다. 입력한 내용은 전송·저장되지 않습니다.",
@@ -526,7 +526,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Số liệu kiểm tra lần cuối ngày {date} — có thể đã thay đổi.",
   "privacyFile": "Riêng tư theo thiết kế: tệp của bạn không được tải lên. Nó được xử lý trong trình duyệt, trên thiết bị này — đóng thẻ là xong.",
   "privacyFileShort": "Không tải lên — xử lý trên thiết bị của bạn.",
-  "privacyHealth": "Giá trị của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu. Công cụ này không chẩn đoán.",
+  "privacyHealth": "Giá trị của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu. Công cụ này không chẩn đoán. Chỉ để tham khảo — hãy hỏi bác sĩ về kết quả của chính bạn.",
   "privacyHardware": "Camera/micrô ở lại trên thiết bị này. Không bao giờ bị ghi, tải lên hay lưu trữ.",
   "privacyText": "Văn bản của bạn ở lại trong trình duyệt. Không có gì được gửi đi đâu.",
   "privacyCalc": "Số của bạn ở lại trong trình duyệt. Không có gì được gửi hay lưu.",
@@ -545,7 +545,7 @@ const TRUST_STRINGS = {
   "staleWarn": "ตัวเลขตรวจสอบล่าสุดเมื่อ {date} — อาจเปลี่ยนแปลงแล้ว",
   "privacyFile": "ความเป็นส่วนตัวโดยการออกแบบ: ไฟล์ของคุณไม่ถูกอัปโหลด ประมวลผลในเบราว์เซอร์บนอุปกรณ์นี้ — ปิดแท็บแล้วจบ",
   "privacyFileShort": "ไม่อัปโหลด — ประมวลผลบนอุปกรณ์ของคุณ",
-  "privacyHealth": "ค่าของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือจัดเก็บ เครื่องมือนี้ไม่วินิจฉัยโรค",
+  "privacyHealth": "ค่าของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือจัดเก็บ เครื่องมือนี้ไม่วินิจฉัยโรค เพื่อข้อมูลเท่านั้น — โปรดปรึกษาแพทย์เกี่ยวกับผลของคุณเอง",
   "privacyHardware": "กล้อง/ไมโครโฟนอยู่บนอุปกรณ์นี้ ไม่เคยบันทึก อัปโหลด หรือจัดเก็บ",
   "privacyText": "ข้อความของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งไปที่ใด",
   "privacyCalc": "ตัวเลขของคุณอยู่ในเบราว์เซอร์ ไม่มีการส่งหรือเก็บข้อมูล",
@@ -564,7 +564,7 @@ const TRUST_STRINGS = {
   "staleWarn": "Dane ostatnio sprawdzono {date} — mogły się zmienić.",
   "privacyFile": "Prywatność z założenia: Twój plik nie jest wysyłany. Jest przetwarzany w przeglądarce na tym urządzeniu — zamknij kartę i znika.",
   "privacyFileShort": "Bez wysyłania — przetwarzane na Twoim urządzeniu.",
-  "privacyHealth": "Twoje wartości zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane. To narzędzie nie diagnozuje.",
+  "privacyHealth": "Twoje wartości zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane. To narzędzie nie diagnozuje. Tylko informacja — omów własny wynik z lekarzem.",
   "privacyHardware": "Kamera/mikrofon zostają na tym urządzeniu. Nigdy nie są nagrywane, wysyłane ani zapisywane.",
   "privacyText": "Twój tekst zostaje w przeglądarce. Nic nie jest nigdzie wysyłane.",
   "privacyCalc": "Twoje liczby zostają w przeglądarce. Nic nie jest wysyłane ani zapisywane.",
@@ -583,7 +583,7 @@ const TRUST_STRINGS = {
   "staleWarn": "ارقام آخرین بار در {date} بررسی شدند — ممکن است تغییر کرده باشند.",
   "privacyFile": "حریم خصوصی در طراحی: فایل شما بارگذاری نمی‌شود. در مرورگر شما روی همین دستگاه پردازش می‌شود — زبانه را ببندید تا تمام شود.",
   "privacyFileShort": "بدون بارگذاری — روی دستگاه شما پردازش می‌شود.",
-  "privacyHealth": "مقادیر شما در مرورگرتان می‌ماند. چیزی ارسال یا ذخیره نمی‌شود. این ابزار تشخیص نمی‌دهد.",
+  "privacyHealth": "مقادیر شما در مرورگرتان می‌ماند. چیزی ارسال یا ذخیره نمی‌شود. این ابزار تشخیص نمی‌دهد. فقط برای اطلاع‌رسانی — درباره نتیجه خودتان با پزشک مشورت کنید.",
   "privacyHardware": "دوربین/میکروفون روی همین دستگاه می‌ماند. هرگز ضبط، بارگذاری یا ذخیره نمی‌شود.",
   "privacyText": "متن شما در مرورگرتان می‌ماند. چیزی به جایی ارسال نمی‌شود.",
   "privacyCalc": "عددهای شما در مرورگر می‌مانند. چیزی ارسال یا ذخیره نمی‌شود.",
@@ -602,7 +602,7 @@ const TRUST_STRINGS = {
   "staleWarn": "எண்கள் கடைசியாக {date} அன்று சரிபார்க்கப்பட்டன — மாறியிருக்கலாம்.",
   "privacyFile": "வடிவமைப்பிலேயே தனியுரிமை: உங்கள் கோப்பு பதிவேற்றப்படாது. உங்கள் உலாவியில், இந்தச் சாதனத்திலேயே செயலாக்கப்படும் — தாவலை மூடினால் முடிந்தது.",
   "privacyFileShort": "பதிவேற்றம் இல்லை — உங்கள் சாதனத்தில் செயலாக்கப்படும்.",
-  "privacyHealth": "உங்கள் மதிப்புகள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை. இந்தக் கருவி நோயைக் கண்டறியாது.",
+  "privacyHealth": "உங்கள் மதிப்புகள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை. இந்தக் கருவி நோயைக் கண்டறியாது. தகவலுக்காக மட்டுமே — உங்கள் சொந்த முடிவைப் பற்றி மருத்துவரை அணுகவும்.",
   "privacyHardware": "கேமரா/மைக்ரோஃபோன் இந்தச் சாதனத்திலேயே இருக்கும். ஒருபோதும் பதிவு, பதிவேற்றம் அல்லது சேமிப்பு இல்லை.",
   "privacyText": "உங்கள் உரை உலாவியிலேயே இருக்கும். எதுவும் எங்கும் அனுப்பப்படாது.",
   "privacyCalc": "உங்கள் எண்கள் உலாவியிலேயே இருக்கும். எதுவும் அனுப்பப்படவோ சேமிக்கப்படவோ இல்லை.",
@@ -621,7 +621,7 @@ const TRUST_STRINGS = {
   "staleWarn": "సంఖ్యలు చివరిగా {date} న తనిఖీ చేయబడ్డాయి — మారి ఉండవచ్చు.",
   "privacyFile": "రూపకల్పనలోనే గోప్యత: మీ ఫైల్ అప్‌లోడ్ కాదు. మీ బ్రౌజర్‌లో, ఈ పరికరంలోనే ప్రాసెస్ అవుతుంది — ట్యాబ్ మూస్తే ముగిసింది.",
   "privacyFileShort": "అప్‌లోడ్ లేదు — మీ పరికరంలో ప్రాసెస్ అవుతుంది.",
-  "privacyHealth": "మీ విలువలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ కాదు. ఈ సాధనం నిర్ధారణ చేయదు.",
+  "privacyHealth": "మీ విలువలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ కాదు. ఈ సాధనం నిర్ధారణ చేయదు. సమాచారం కోసం మాత్రమే — మీ సొంత ఫలితం గురించి వైద్యుడిని సంప్రదించండి.",
   "privacyHardware": "కెమెరా/మైక్రోఫోన్ ఈ పరికరంలోనే ఉంటుంది. ఎప్పుడూ రికార్డ్, అప్‌లోడ్ లేదా నిల్వ కాదు.",
   "privacyText": "మీ వచనం బ్రౌజర్‌లోనే ఉంటుంది. ఏదీ ఎక్కడికీ పంపబడదు.",
   "privacyCalc": "మీ సంఖ్యలు బ్రౌజర్‌లోనే ఉంటాయి. ఏదీ పంపబడదు, నిల్వ చేయబడదు.",
@@ -640,7 +640,7 @@ const TRUST_STRINGS = {
   "staleWarn": "आकडे शेवटचे {date} रोजी तपासले — बदलले असू शकतात.",
   "privacyFile": "रचनेतच गोपनीयता: तुमची फाइल अपलोड होत नाही. ती तुमच्या ब्राउझरमध्ये, याच डिव्हाइसवर प्रक्रिया होते — टॅब बंद करा, संपले.",
   "privacyFileShort": "अपलोड नाही — तुमच्या डिव्हाइसवर प्रक्रिया होते.",
-  "privacyHealth": "तुमची मूल्ये ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही. हे साधन निदान करत नाही.",
+  "privacyHealth": "तुमची मूल्ये ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही. हे साधन निदान करत नाही. फक्त माहितीसाठी — तुमच्या स्वतःच्या निकालाबद्दल डॉक्टरांचा सल्ला घ्या.",
   "privacyHardware": "कॅमेरा/मायक्रोफोन याच डिव्हाइसवर राहतो. कधीही रेकॉर्ड, अपलोड किंवा साठवला जात नाही.",
   "privacyText": "तुमचा मजकूर ब्राउझरमध्येच राहतो. काहीही कुठेही पाठवले जात नाही.",
   "privacyCalc": "तुमचे आकडे ब्राउझरमध्येच राहतात. काहीही पाठवले किंवा साठवले जात नाही.",
@@ -659,7 +659,7 @@ const TRUST_STRINGS = {
   "staleWarn": "આંકડા છેલ્લે {date} ના રોજ ચકાસ્યા — બદલાઈ શકે છે.",
   "privacyFile": "રચનામાં જ ગોપનીયતા: તમારી ફાઇલ અપલોડ થતી નથી. તે તમારા બ્રાઉઝરમાં, આ જ ઉપકરણ પર પ્રોસેસ થાય છે — ટેબ બંધ કરો એટલે પૂરું.",
   "privacyFileShort": "અપલોડ નહીં — તમારા ઉપકરણ પર પ્રોસેસ થાય છે.",
-  "privacyHealth": "તમારા મૂલ્યો બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી. આ સાધન નિદાન કરતું નથી.",
+  "privacyHealth": "તમારા મૂલ્યો બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી. આ સાધન નિદાન કરતું નથી. ફક્ત માહિતી માટે — તમારા પોતાના પરિણામ વિશે ડૉક્ટરની સલાહ લો.",
   "privacyHardware": "કેમેરા/માઇક્રોફોન આ જ ઉપકરણ પર રહે છે. ક્યારેય રેકોર્ડ, અપલોડ કે સંગ્રહ થતો નથી.",
   "privacyText": "તમારું લખાણ બ્રાઉઝરમાં જ રહે છે. કંઈ ક્યાંય મોકલાતું નથી.",
   "privacyCalc": "તમારા આંકડા બ્રાઉઝરમાં જ રહે છે. કંઈ મોકલાતું કે સંગ્રહાતું નથી.",
@@ -1288,8 +1288,11 @@ const featurePatch = `
     }
   });
   try{if(new URLSearchParams(location.search).get('focus')==='search'){var i2=document.getElementById('search');if(i2)setTimeout(function(){i2.focus()},80);}}catch(e){}
-  /* No-result search log: stored ONLY on this device (localStorage), never
-     sent anywhere. The visitor can email it as a tool request themselves. */
+  /* Failed searches are NOT stored (CTR-11, Zain approved 25 Dec 2026:
+     write-only storage with zero visitor benefit). Any key left by an
+     older version is removed. The visitor can still choose to email
+     the search as a tool request themselves. */
+  try{localStorage.removeItem('tfh-noresult')}catch(err){}
   var nrTimer=null;
   document.addEventListener('input',function(e){
     if(!e.target||e.target.id!=='search')return;
@@ -1297,13 +1300,6 @@ const featurePatch = `
     nrTimer=setTimeout(function(){
       var q=(e.target.value||'').trim(),nr=document.getElementById('noResults');
       if(!nr||q.length<2||nr.style.display==='none')return;
-      try{
-        var log=JSON.parse(localStorage.getItem('tfh-noresult')||'[]');
-        if(!log.some(function(x){return x.q.toLowerCase()===q.toLowerCase()})){
-          log.push({q:q.slice(0,80),d:new Date().toISOString().slice(0,10)});
-          localStorage.setItem('tfh-noresult',JSON.stringify(log.slice(-20)));
-        }
-      }catch(err){}
       if(!document.getElementById('nrRequest')){
         var a=document.createElement('a');a.id='nrRequest';
         a.textContent=' Request this tool by email';
@@ -2080,7 +2076,7 @@ for (const p of INSIGHTS_POSTS_S) {
 const INFO = [
   { slug: 'about', lastmod: '2026-12-19', title: 'About — Miroriva', meta: 'About Miroriva — free online tools, AI & verification that run in your browser. No signup, no upload, files stay on your device.' },
   { slug: 'contact', title: 'Contact — Miroriva', meta: 'Contact Miroriva — a question, a tool that failed, or a tool you wish existed? Email us; your files stay on your device.' },
-  { slug: 'privacy', lastmod: '2026-12-11', title: 'Privacy Policy — Miroriva', meta: 'Miroriva Privacy Policy — your files are processed in your browser and never uploaded. No accounts, no signup, no tracking.' },
+  { slug: 'privacy', lastmod: '2026-12-26', title: 'Privacy Policy — Miroriva', meta: 'Miroriva Privacy Policy — your files are processed in your browser and never uploaded. No accounts, no signup, no tracking.' },
   { slug: 'terms', lastmod: '2026-11-29', title: 'Terms of Service — Miroriva', meta: 'Miroriva Terms of Service — free tools provided as-is, files processed on your device, use only files you have the right to use.' },
   { slug: 'verify-report', title: 'Verify this report — Miroriva', meta: 'Verify a Miroriva report: scan the QR code, paste the report text, and check the checksum on your device. Nothing is uploaded.' },
   { slug: 'disclaimer', title: 'Disclaimer — Miroriva', meta: 'Miroriva Disclaimer — results are provided as-is, calculator results are estimates, not financial, legal or medical advice.' },
