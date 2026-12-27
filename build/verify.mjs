@@ -223,7 +223,7 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-26'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-27'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-26</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
@@ -1024,6 +1024,15 @@ async function runToolPage(slug) {
   check(proof.includes('netTestBtn') && proof.includes('never leave your device'), 'privacy proof page incomplete');
   const llms = fs.readFileSync(path.join(SITE, 'llms.txt'), 'utf8');
   check((llms.match(/miroriva\.com\//g) || []).length >= 182, 'llms.txt missing visible tools');
+  check(!/[^\x00-\x7F]/.test(llms), 'llms.txt must stay ASCII-only (charset mojibake, SEO 27 Dec)');
+  // Building 27 Dec 2026: FAQ schema + privacy-line class guards.
+  const ehPage = fs.readFileSync(path.join(SITE, 'email-header-analyzer/index.html'), 'utf8');
+  check(ehPage.includes('"@type":"FAQPage"'), 'email-header: FAQPage schema missing');
+  check(ehPage.includes('Your text stays in your browser'), 'email-header: privacy line must be text, not numbers');
+  check(ehPage.includes('does not prove a message is safe'), 'email-header: honest authentication limit missing');
+  const kbPage = fs.readFileSync(path.join(SITE, 'keyboard-test-online/index.html'), 'utf8');
+  check(kbPage.includes('Your inputs stay in your browser') && !kbPage.includes('Your numbers stay'),
+    'hardware static privacy line must be inputs, not numbers');
   const sec = fs.readFileSync(path.join(SITE, '.well-known/security.txt'), 'utf8');
   check(sec.includes('Contact:') && sec.includes('Expires:'), 'security.txt incomplete');
   check(fs.existsSync(path.join(SITE, '.github/dependabot.yml')), 'dependabot.yml missing');

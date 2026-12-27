@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-26';
+const TODAY = '2026-12-27';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -1721,19 +1721,20 @@ for (const t of REGISTRY) {
   const rel = relatedTools(t);
   const title = `${t.title} — Miroriva`;
   const meta = t.meta || t.desc.slice(0, 155);
-  const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'WebPage', name: t.title,
-    description: meta, inLanguage: 'en',
-    ...(t.updated ? { dateModified: t.updated } : {}),
-    mainEntity: faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })),
-  });
+  const jsonLd = JSON.stringify([
+    { '@context': 'https://schema.org', '@type': 'WebPage', name: t.title,
+      description: meta, inLanguage: 'en',
+      ...(t.updated ? { dateModified: t.updated } : {}) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) },
+  ]);
   const prefill = (out) => {
     // Trust core static prefill (19 Dec 2026): privacy line + honest
     // dates visible before/without JS; app.js re-renders localised.
     const privKey = !t.noFile ? 'privacyFile'
       : (t.cat === 'medical-tests' || t.cat === 'health-fitness') ? 'privacyHealth'
-      : t.cat === 'hardware-tests' ? (/(webcam|camera|microphone)/.test(t.id) ? 'privacyHardware' : 'privacyCalc')
-      : (t.cat === 'text-tools' || t.cat === 'ai-world' || t.cat === 'digital-money-crypto' || t.cat === 'internet-network') ? 'privacyText' : 'privacyCalc';
+      : t.cat === 'hardware-tests' ? (/(webcam|camera|microphone)/.test(t.id) ? 'privacyHardware' : 'privacyInputs')
+      : (t.cat === 'text-tools' || t.cat === 'ai-world' || t.cat === 'digital-money-crypto' || t.cat === 'internet-network' || t.cat === 'digital-authenticity-forensics') ? 'privacyText' : 'privacyCalc';
     out = out.replace('<p class="privacyLine" id="privacyLine"></p>',
       `<p class="privacyLine" id="privacyLine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>${esc(UI_EN[privKey])} <a href="../privacy/">${esc(UI_EN.navPrivacy)}</a></span></p>`);
     const dateEn = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -2297,7 +2298,7 @@ document.getElementById('netTestBtn').addEventListener('click',function(){
 // ---------- llms.txt + security.txt + Dependabot (19 Dec 2026) ----------
 {
   const toolLines = VISIBLE.map(t => `- [${t.title}](${BASE}/${t.slug}/)`).join('\n');
-  const llms = `# Miroriva\n\n> Free online tools, AI & verification. ${VISIBLE.length} tools that run in your browser — no signup, and your files and inputs never leave your device.\n\n## Key pages\n- [Homepage](${BASE}/)\n- [Categories](${BASE}/categories/)\n- [Guides](${BASE}/blog/)\n- [Miroriva Insights](${BASE}/insights/)\n- [Privacy proof](${BASE}/privacy-proof/)\n- [Privacy Policy](${BASE}/privacy/)\n- [About](${BASE}/about/)\n- [Sitemap](${BASE}/sitemap.xml)\n\n## Tools\n${toolLines}\n`;
+  const llms = `# Miroriva\n\n> Free online tools, AI & verification. ${VISIBLE.length} tools that run in your browser - no signup, and your files and inputs never leave your device.\n\n## Key pages\n- [Homepage](${BASE}/)\n- [Categories](${BASE}/categories/)\n- [Guides](${BASE}/blog/)\n- [Miroriva Insights](${BASE}/insights/)\n- [Privacy proof](${BASE}/privacy-proof/)\n- [Privacy Policy](${BASE}/privacy/)\n- [About](${BASE}/about/)\n- [Sitemap](${BASE}/sitemap.xml)\n\n## Tools\n${toolLines}\n`;
   fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
   const security = `Contact: mailto:security@miroriva.com\nExpires: 2027-12-19T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${BASE}/.well-known/security.txt\nPolicy: ${BASE}/privacy/\n`;
   fs.mkdirSync(path.join(OUT, '.well-known'), { recursive: true });
