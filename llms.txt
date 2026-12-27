@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 182 tools that run in your browser — no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 182 tools that run in your browser - no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
