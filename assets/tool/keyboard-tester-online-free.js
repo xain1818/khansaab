@@ -6,7 +6,7 @@ TOOL_MODULES["keyboard-tester-online-free"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['keyboard-tester-online-free']:null;return (h&&h.strings)||this.i18n.en},
   resetState:function(){
     this._kb=null;
-    var out=$('kbFreeOut');if(out)out.innerHTML='';
+    var out=$('kbFreeOut');if(out)out.innerHTML='';var lk=$('kbFreeLast');if(lk)lk.textContent=this.L()[2];var lm=$('kbFreeMeta');if(lm)lm.textContent='';
     if(typeof tfhHwClear==='function')tfhHwClear('kbFreeAlert');
     this.paint();
   },

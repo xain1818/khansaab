@@ -40,25 +40,38 @@ TOOL_MODULES["bmr-calculator"]={
     var wv=tfhParseNum(v(p+'Wt')),wu=v(p+'WtU');
     var kg=wu==='lb'?wv*0.45359237:wv;
     var hu=v(p+'HtU'),cm;
-    if(hu==='ftin'){var ft=tfhParseNum(v(p+'Ft'))||0,inch=tfhParseNum(v(p+'In'))||0;cm=(ft*12+inch)*2.54}
+    if(hu==='ftin'){var ftRaw=v(p+'Ft'),inRaw=v(p+'In');var ft=tfhParseNum(ftRaw),inch=tfhParseNum(inRaw);
+      if((ftRaw!==''&&!isFinite(ft))||(inRaw!==''&&!isFinite(inch)))return null;
+      ft=ft||0;inch=inch||0;
+      if(ft<0||inch<0||inch>=12)return null;
+      cm=(ft*12+inch)*2.54}
     else cm=tfhParseNum(v(p+'Cm'));
     var bfRaw=v(p+'Bf'),bf=bfRaw===''?null:tfhParseNum(bfRaw);
-    if(!(age>0)||age>120||!(kg>0)||!(cm>0)||!isFinite(age)||!isFinite(kg)||!isFinite(cm))return null;
-    if(bf!==null&&(!(bf>0)||bf>=70))return null;
+    if(!(age>0)||age>120||!(kg>=10)||kg>1000||!(cm>=50)||cm>300||!isFinite(age)||!isFinite(kg)||!isFinite(cm))return null;
+    if(bf!==null&&(!(bf>=1)||bf>70))return null;
     return {sex:sex,age:age,kg:kg,cm:cm,bf:bf};
   },
   controlsHTML:function(p,lab){
     var L=lab||this.L();
     return '<label>'+esc(L.sex)+'<select id="'+p+'Sex"><option value="m">'+esc(L.sO[0])+'</option><option value="f">'+esc(L.sO[1])+'</option></select></label>'
-    +'<label>'+esc(L.age)+'<input id="'+p+'Age" type="number" value="30" min="1" max="120"/></label>'
-    +'<label>'+esc(L.wt)+'<span style="display:flex;gap:8px"><input id="'+p+'Wt" type="number" value="80" min="0" style="flex:1;min-width:0"/><select id="'+p+'WtU" style="min-height:38px;width:auto;flex:none"><option value="kg">kg</option><option value="lb">lb</option></select></span></label>'
+    +'<label>'+esc(L.age)+'<input id="'+p+'Age" type="text" inputmode="numeric" autocomplete="off" value="30"/></label>'
+    +'<label>'+esc(L.wt)+'<span style="display:flex;gap:8px"><input id="'+p+'Wt" type="text" inputmode="decimal" autocomplete="off" value="80" style="flex:1;min-width:0"/><select id="'+p+'WtU" style="min-height:38px;width:auto;flex:none"><option value="kg">kg</option><option value="lb">lb</option></select></span></label>'
     +'<label>'+esc(L.ht)+'<span style="display:flex;gap:8px"><select id="'+p+'HtU" style="min-height:38px" onchange="TOOL_MODULES[\'bmr-calculator\'].toggleH(\''+p+'\')"><option value="cm">cm</option><option value="ftin">ft / in</option></select></span>'
-    +'<span id="'+p+'CmWrap"><input id="'+p+'Cm" type="number" value="180" min="0"/></span>'
-    +'<span id="'+p+'FtWrap" style="display:none"><span style="display:flex;gap:8px"><input id="'+p+'Ft" type="number" placeholder="ft" min="0" style="flex:1;min-width:0"/><input id="'+p+'In" type="number" placeholder="in" min="0" style="flex:1;min-width:0"/></span></span></label>'
-    +'<label>'+esc(L.bf)+'<input id="'+p+'Bf" type="number" placeholder="e.g. 15" min="0" max="70" step="0.1"/></label>';
+    +'<span id="'+p+'CmWrap"><input id="'+p+'Cm" type="text" inputmode="decimal" autocomplete="off" value="180"/></span>'
+    +'<span id="'+p+'FtWrap" style="display:none"><span style="display:flex;gap:8px"><input id="'+p+'Ft" type="text" inputmode="numeric" autocomplete="off" placeholder="ft" style="flex:1;min-width:0"/><input id="'+p+'In" type="text" inputmode="decimal" autocomplete="off" placeholder="in" style="flex:1;min-width:0"/></span></span></label>'
+    +'<label>'+esc(L.bf)+'<input id="'+p+'Bf" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15"/></label>';
   },
   toggleH:function(p){
     var hu=$(p+'HtU').value;
+    if(hu==='ftin'){
+      var cm=tfhParseNum($(p+'Cm').value);
+      if(isFinite(cm)&&cm>0){var totalIn=cm/2.54,ft=Math.floor(totalIn/12),inch=totalIn-ft*12;
+        $(p+'Ft').value=String(ft);$(p+'In').value=String(Math.round(inch*10)/10);}
+    }else{
+      var ft2=tfhParseNum($(p+'Ft').value),in2=tfhParseNum($(p+'In').value);
+      if((isFinite(ft2)&&ft2>0)||(isFinite(in2)&&in2>0))
+        $(p+'Cm').value=String(Math.round(((isFinite(ft2)?ft2:0)*12+(isFinite(in2)?in2:0))*2.54*10)/10);
+    }
     $(p+'CmWrap').style.display=hu==='ftin'?'none':'';
     $(p+'FtWrap').style.display=hu==='ftin'?'':'none';
   },

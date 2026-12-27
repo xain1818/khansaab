@@ -47,7 +47,7 @@ controls:function(){
     var L=this.L(),self=this;
     setTimeout(function(){self.init()},0);
     var board=this.rows.map(function(r){
-      return '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 4px">'
+      return '<div style="display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 4px">'
         +r.map(function(k){
           var wide=(k[0]==='Space')?'flex:3 1 90px':((k[1].length>3)?'flex:1.6 1 52px':'flex:1 1 34px');
           return '<span id="ck-'+k[0]+'" data-code="'+k[0]+'" title="'+esc(k[1]+' ('+k[0]+')')+'" onclick="TOOL_MODULES[\'check-keyboard-keys-online\'].tapKey(\''+k[0]+'\')" style="'+wide+';position:relative;cursor:pointer;min-height:42px;display:flex;align-items:center;justify-content:center;padding:4px 2px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface2,var(--surface));color:var(--ink);font-size:14px;font-weight:800;text-align:center;overflow-wrap:anywhere"><span>'+esc(k[1])+'</span><i id="ckm-'+k[0]+'" style="position:absolute;top:0;inset-inline-end:3px;font-size:11px;font-style:normal;font-weight:900"></i></span>';
@@ -61,7 +61,7 @@ controls:function(){
     +'<div class="kbLegend"><span><i class="kbSw kbSwIdle"></i>'+esc(this.X(5))+'</span><span><i class="kbSw kbSwPressed"></i>✓ '+esc(this.X(4))+'</span><span><i class="kbSw kbSwFailed"></i>✗ '+esc(this.X(0))+'</span></div>'
     +'<div class="kbModeBtns"><button type="button" class="sbtn" id="ckModeFail" aria-pressed="false" onclick="TOOL_MODULES[\'check-keyboard-keys-online\'].toggleTapFail()">'+esc(this.X(1))+'</button></div>'
     +'<p class="hwMsg" id="ckMsg" role="status" aria-live="polite"></p>'
-    +'<div id="ckBoard" aria-label="'+esc(L[3])+'">'+board+'</div>'
+    +'<div class="kbScroll"><div id="ckBoard" style="min-width:1180px" aria-label="'+esc(L[3])+'">'+board+'</div></div>'
     +'<div class="statGrid">'
     +'<div class="stat"><b id="ckCount">0</b><span>'+esc(L[3])+'</span></div>'
     +'<div class="stat"><b id="ckPct">0%</b><span>'+esc(L[4].replace('{n}','0').replace('{total}',String(this.allKeys().length)).replace('{pct}','0'))+'</span></div>'
