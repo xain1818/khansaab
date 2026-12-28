@@ -13,8 +13,8 @@ TOOL_MODULES["period-calculator"]={
   fmtD:function(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})},
   controls:function(){
     return '<label>First day of your last period<input id="pd2Lmp" type="date"/></label>'
-    +'<label>Your usual cycle length (days)<input id="pd2Cycle" type="number" value="28" min="20" max="45"/></label>'
-    +'<label>Period length (days)<input id="pd2Len" type="number" value="5" min="2" max="10"/></label>'
+    +'<label>Your usual cycle length (days)<input id="pd2Cycle" type="text" inputmode="decimal" autocomplete="off" value="28"/></label>'
+    +'<label>Period length (days)<input id="pd2Len" type="text" inputmode="decimal" autocomplete="off" value="5"/></label>'
     +'<div id="pd2Out"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not medical advice.</strong> Period dates are predicted from your average cycle; a few days of variation is normal. If your period is more than a week late and you are sexually active, take a pregnancy test. See a clinician if your cycles are regularly shorter than 21 days or longer than 35 days, or your periods are very painful or very heavy.</div>';
   },
@@ -28,10 +28,10 @@ TOOL_MODULES["period-calculator"]={
     if(!lmp){U.fail('Pick the first day of your last period.');return}
     var today=new Date();today.setHours(0,0,0,0);
     if(lmp>today){U.fail('The last period cannot be in the future — pick a date up to today.');return}
-    var cyc=tfhParseNum(U.optVal('pd2Cycle'));if(!isFinite(cyc))cyc=28;
-    if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
-    var len=tfhParseNum(U.optVal('pd2Len'));if(!isFinite(len))len=5;
-    if(len<2||len>10){U.fail('Enter a period length between 2 and 10 days.');return}
+    var cyc=tfhParseNum(U.optVal('pd2Cycle'));
+    if(!isFinite(cyc)||cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
+    var len=tfhParseNum(U.optVal('pd2Len'));
+    if(!isFinite(len)||len<2||len>10){U.fail('Enter a period length between 2 and 10 days.');return}
     var ov=this.addD(lmp,Math.round(cyc-14));
     var ferS=this.addD(ov,-5);
     var next1=this.addD(lmp,Math.round(cyc));
@@ -56,7 +56,7 @@ TOOL_MODULES["period-calculator"]={
     html+='<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:14px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">6-period calendar</th><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Starts</th><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Ends</th></tr></thead><tbody>'+calRows+'</tbody></table>';
     var rep=['PERIOD CALCULATOR','Last period: '+this.fmtD(lmp)+' · Cycle: '+Math.round(cyc)+' days · Period length: '+Math.round(len)+' days','NEXT PERIOD: '+this.fmtD(next1)+' – '+this.fmtD(this.addD(next1,Math.round(len)-1))+' ('+(daysUntil>0?('in '+daysUntil+' days'):(daysUntil===0?'today':((-daysUntil)+' days ago')))+')','Ovulation day: '+this.fmtD(ov),'Fertile window: '+this.fmtD(ferS)+' – '+this.fmtD(ov),'Following period: '+this.fmtD(this.addD(lmp,Math.round(2*cyc))),'','Estimate only — not medical advice.'];
     TFH_RESULT_TEXT['period-calculator']=rep.join('\n');
-    $('pd2Out').innerHTML=html+resultActions('period-calculator','period-calculator');
+    $('pd2Out').innerHTML=html+resultActions('period-calculator','period-calculator',true);
     U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'period.txt','Your next period is '+this.fmtD(next1)+' – '+this.fmtD(this.addD(next1,Math.round(len)-1))+', ovulation '+this.fmtD(ov)+'.');
   }
 };

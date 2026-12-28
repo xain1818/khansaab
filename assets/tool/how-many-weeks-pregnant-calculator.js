@@ -21,7 +21,7 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
   controls:function(){
     return '<label>I know my<select id="wpMethod" onchange="TOOL_MODULES[\'weeks-pregnant-calculator\'].showMode()"><option value="lmp">First day of my last period (LMP)</option><option value="due">Due date</option><option value="con">Conception date</option><option value="us">Ultrasound measurement</option></select></label>'
     +'<div id="wpLmpBox" style="display:grid;gap:18px"><label>First day of your last period<input id="wpLmp" type="date"/></label>'
-    +'<label>Your usual cycle length (days)<input id="wpCycle" type="number" value="28" min="20" max="45"/></label></div>'
+    +'<label>Your usual cycle length (days)<input id="wpCycle" type="text" inputmode="decimal" autocomplete="off" value="28"/></label></div>'
     +'<div id="wpDueBox" style="display:none;gap:18px"><label>Your due date<input id="wpDue" type="date"/></label></div>'
     +'<div id="wpConBox" style="display:none;gap:18px"><label>Date of conception<input id="wpCon" type="date"/></label></div>'
     +'<div id="wpUsBox" style="display:none;gap:18px"><label>Date of the ultrasound scan<input id="wpUsDate" type="date"/></label>'
@@ -43,8 +43,7 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
       var d=this.parseD(U.optVal('wpLmp'));
       if(!d){U.fail('Pick the first day of your last period.');return}
       var cyc=tfhParseNum(U.optVal('wpCycle'));
-      if(!isFinite(cyc))cyc=28;
-      if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
+      if(!isFinite(cyc)||cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
       lmp=this.addD(d,Math.round(cyc-28));
     }else if(method==='due'){
       var dd=this.parseD(U.optVal('wpDue'));

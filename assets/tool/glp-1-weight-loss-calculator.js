@@ -4,7 +4,7 @@
 TOOL_MODULES["glp-1-weight-loss-calculator"]={
   i18n:{"en": ["Information only, not medical advice and not a prediction. Shows published trial averages applied to your weight. Only a doctor can say if GLP-1 medicine is right for you. Nothing is sent or stored.", "Starting weight", "Unit", "Medicine studied", "Semaglutide (STEP 1 trial average)", "Tirzepatide (SURMOUNT-1 trial average)", "Please enter your starting weight first.", "Please check the weight: it must be a realistic adult weight.", "Your GLP-1 estimate is ready below.", "Average loss in the trial", "Weight after average loss", "Trial length", "Loss range shown (half to full average)", "GLP-1 weight loss calculator — Miroriva", "At the {drug} trial average of {pct}% over {weeks} weeks, {start} would become about {end} (loss about {loss}).", "Real results vary widely: some people lose much more, some little or nothing, and weight often returns if treatment stops. Side effects, cost and suitability need a doctor.", "Semaglutide", "Tirzepatide"]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['glp-1-weight-loss-calculator']:null;return (h&&h.strings)||this.i18n.en},
-  num:function(id){var v=($(id)||{}).value;if(v===undefined)return null;v=String(v).trim().replace(/,/g,'');if(v==='')return null;if(!/^-?\d+(\.\d+)?$/.test(v))return NaN;return parseFloat(v)},
+  num:function(id){var v=($(id)||{}).value;if(v===undefined||String(v).trim()==='')return null;return tfhParseNum(v)},
 controls:function(){
     var L=this.L();
     return '<input type="hidden" id="glpResetHook" oninput="TOOL_MODULES[\'glp-1-weight-loss-calculator\'].resetState()"/>'

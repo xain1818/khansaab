@@ -25,7 +25,7 @@ TOOL_MODULES["pregnancy-due-date"]={
   controls:function(){
     return '<label>Work out my due date from<select id="pdMethod" onchange="TOOL_MODULES[\'pregnancy-due-date\'].showMode()"><option value="lmp">Last period</option><option value="con">Conception date</option><option value="ivf">IVF transfer</option><option value="us">Ultrasound measurement</option></select></label>'
     +'<div id="pdLmpBox" style="display:grid;gap:18px"><label>First day of your last period<input id="pdLmp" type="date"/></label>'
-    +'<label>Your usual cycle length (days)<input id="pdCycle" type="number" value="28" min="20" max="45"/></label></div>'
+    +'<label>Your usual cycle length (days)<input id="pdCycle" type="text" inputmode="decimal" autocomplete="off" value="28"/></label></div>'
     +'<div id="pdConBox" style="display:none;gap:18px"><label>Date of conception<input id="pdCon" type="date"/></label></div>'
     +'<div id="pdIvfBox" style="display:none;gap:18px"><label>IVF transfer date<input id="pdIvfDate" type="date"/></label>'
     +'<label>Embryo age at transfer<select id="pdEmbryo"><option value="5" selected>Day 5 (blastocyst)</option><option value="3">Day 3</option></select></label></div>'
@@ -48,8 +48,7 @@ TOOL_MODULES["pregnancy-due-date"]={
       var d=this.parseD(U.optVal('pdLmp'));
       if(!d){U.fail('Pick the first day of your last period.');return}
       var cyc=tfhParseNum(U.optVal('pdCycle'));
-      if(!isFinite(cyc))cyc=28;
-      if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
+      if(!isFinite(cyc)||cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
       entered=d;due=this.addD(d,280+Math.round(cyc-28));
     }else if(method==='con'){
       var cd=this.parseD(U.optVal('pdCon'));

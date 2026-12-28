@@ -223,7 +223,7 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-27'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-28'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-26</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
@@ -1030,6 +1030,9 @@ async function runToolPage(slug) {
   check(ehPage.includes('"@type":"FAQPage"'), 'email-header: FAQPage schema missing');
   check(ehPage.includes('Your text stays in your browser'), 'email-header: privacy line must be text, not numbers');
   check(ehPage.includes('does not prove a message is safe'), 'email-header: honest authentication limit missing');
+  const fgPage = fs.readFileSync(path.join(SITE, 'final-grade-calculator-what-do-i-need-on-final-exam/index.html'), 'utf8');
+  check(fgPage.includes('To find the final-exam score you need'), 'final-grade: answer-first GEO desc missing');
+  check(fgPage.includes('check your syllabus for rounding'), 'final-grade: honest estimate limit missing');
   const kbPage = fs.readFileSync(path.join(SITE, 'keyboard-test-online/index.html'), 'utf8');
   check(kbPage.includes('Your inputs stay in your browser') && !kbPage.includes('Your numbers stay'),
     'hardware static privacy line must be inputs, not numbers');

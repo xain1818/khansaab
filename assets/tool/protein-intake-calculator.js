@@ -4,7 +4,7 @@
 TOOL_MODULES["protein-intake-calculator"]={
   i18n:{"en": ["A general guide for healthy adults, not medical advice. Kidney disease or pregnancy needs personal medical guidance. Nothing is sent or stored.", "Your weight", "Unit", "Goal", "General health (minimum)", "Active / endurance training", "Building muscle", "Losing fat while keeping muscle", "Meals per day", "Please enter your weight first.", "Please check the numbers: weight must be a realistic adult weight.", "Your protein estimate is ready below.", "Protein per day", "Per meal", "Range for your goal", "Protein intake calculator — Miroriva", "Aim for about {grams} g of protein a day ({perkg} g per kg), about {meal} g per meal.", "The evidence range for your goal is {low}–{high} g a day. Spread it across meals and include a protein source at breakfast.", "Food guide: chicken breast ~31 g/100 g, Greek yoghurt ~10 g/100 g, eggs ~6 g each, lentils ~9 g/100 g cooked, tofu ~8–15 g/100 g, milk ~8 g a glass."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['protein-intake-calculator']:null;return (h&&h.strings)||this.i18n.en},
-  num:function(id){var v=($(id)||{}).value;if(v===undefined)return null;v=String(v).trim().replace(/,/g,'');if(v==='')return null;if(!/^-?\d+(\.\d+)?$/.test(v))return NaN;return parseFloat(v)},
+  num:function(id){var v=($(id)||{}).value;if(v===undefined||String(v).trim()==='')return null;return tfhParseNum(v)},
 controls:function(){
     var L=this.L();
     return '<input type="hidden" id="prxResetHook" oninput="TOOL_MODULES[\'protein-intake-calculator\'].resetState()"/>'

@@ -6,8 +6,8 @@ TOOL_MODULES["heart-rate-zone-calculator"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['heart-rate-zone-calculator']:null;return (h&&h.strings)||this.i18n.en},
   controls:function(){
     var L=this.L();
-    return '<label>'+esc(L[0])+'<input id="hrAge" type="number" min="10" max="100" step="1" inputmode="numeric" placeholder="e.g. 30"/></label>'
-    +'<label>'+esc(L[1])+'<input id="hrRest" type="number" min="30" max="120" step="1" inputmode="numeric" placeholder="e.g. 60"/></label>'
+    return '<label>'+esc(L[0])+'<input id="hrAge" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 30"/></label>'
+    +'<label>'+esc(L[1])+'<input id="hrRest" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 60"/></label>'
     +'<label>'+esc(L[2])+'<select id="hrMethod"><option value="simple">'+esc(L[3])+'</option><option value="karvonen">'+esc(L[4])+'</option></select></label>'
     +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[5])+'</p>'
     +'<div id="hrOut"></div>';

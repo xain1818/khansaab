@@ -102,6 +102,7 @@ TOOL_MODULES["bmr-calculator"]={
       +'<div class="stat"><b>'+fmt(hbv)+'</b><span>Harris-Benedict (1984) — kcal/day</span></div>'
       +'<div class="stat"><b>'+(km===null?'—':fmt(km))+'</b><span>Katch-McArdle'+(km===null?' — add body fat %':' — kcal/day')+'</span></div></div>'
       +'<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">If you then move this much, your TDEE is…</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Factor</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per day</th></tr></thead><tbody>'+actRows+'</tbody></table>'
+      +resultActions('bmr-calculator','bmr-calculator',true)
       +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px"><strong>BMR vs TDEE:</strong> BMR is rest-only energy. TDEE multiplies it by your activity factor to cover everything you actually do in a day — so maintenance calories are a TDEE figure, never the BMR itself. Estimate for healthy adults, not medical advice; BMR is a screening estimate, not a diagnosis.</p>';
     var rep=['BMR REPORT — ESTIMATE ONLY','',
       'Inputs: '+(inp.sex==='m'?'Male':'Female')+', age '+inp.age+', '+inp.kg.toFixed(1)+' kg, '+inp.cm.toFixed(1)+' cm'+(inp.bf===null?'':', body fat '+inp.bf+'% (lean mass '+(inp.kg*(1-inp.bf/100)).toFixed(1)+' kg)'),
@@ -109,6 +110,7 @@ TOOL_MODULES["bmr-calculator"]={
       'Harris-Benedict (revised 1984) BMR: '+fmt(hbv)+' kcal/day',
       km===null?'Katch-McArdle: not calculated (no body fat % given)':'Katch-McArdle BMR: '+fmt(km)+' kcal/day','',
       'TDEE from the Mifflin-St Jeor BMR:'].concat(this.ACT.map(function(a){return '- '+a[1]+' (× '+a[0]+'): '+fmt(msj*a[0])+' kcal/day'})).concat(['','Estimate for healthy adults, not medical advice; BMR is a screening estimate, not a diagnosis.']);
+    TFH_RESULT_TEXT['bmr-calculator']=rep.join('\n');
     U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'bmr-report.txt','Your BMR: '+fmt(msj)+' kcal/day (Mifflin-St Jeor) · '+fmt(hbv)+' (Harris-Benedict)'+(km===null?'':' · '+fmt(km)+' (Katch-McArdle)')+'. The download holds the full report with your TDEE at every activity level.');
   }
 };

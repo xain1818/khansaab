@@ -4,7 +4,7 @@
 TOOL_MODULES["50-30-20-budget-calculator"]={
   i18n:{"en": ["A simple starting rule, not financial advice. High-rent cities may need 60/20/20 instead — the split is adjustable below. Nothing is sent or stored.", "Monthly take-home pay", "Currency symbol", "Needs % (rent, bills, food)", "Wants % (fun, eating out)", "Savings % (save + extra debt payment)", "Your actual needs spending (optional)", "Your actual wants spending (optional)", "Your actual savings (optional)", "Please enter your monthly take-home pay first.", "Please check the numbers: pay above 0, percentages 0 to 100 adding up to 100, actuals 0 or more.", "Your budget split is ready below.", "Needs target", "Wants target", "Savings target", "Per biweekly paycheck — needs / wants / savings", "Per year saved at this rate", "50/30/20 budget calculator — Miroriva", "On {pay} take-home: needs {needs}, wants {wants}, savings {savings} a month.", "That saves {yearly} a year. {verdict}", "You are inside all three targets — strong work. Keep the savings automatic on payday.", "Over target: {areas}. Trim the biggest gap first, or adjust the split honestly for your city and season of life."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['50-30-20-budget-calculator']:null;return (h&&h.strings)||this.i18n.en},
-  num:function(id){var v=($(id)||{}).value;if(v===undefined)return null;v=String(v).trim().replace(/,/g,'');if(v==='')return null;if(!/^-?\d+(\.\d+)?$/.test(v))return NaN;return parseFloat(v)},
+  num:function(id){var v=($(id)||{}).value;if(v===undefined||String(v).trim()==='')return null;return tfhParseNum(v)},
   fmt:function(n,cur){return cur+Math.round(n).toLocaleString('en-US')},
 controls:function(){
     var L=this.L();

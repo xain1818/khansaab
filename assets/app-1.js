@@ -2975,8 +2975,8 @@ function tfhScrControls(id,L,defIdx){
   +'<label>'+esc(L[2])+'<textarea id="'+p+'Html" rows="5" spellcheck="false" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;"></textarea></label>'
   +'<label>'+esc(L[3])+'<select id="'+p+'Preset" onchange="tfhScrPreset(\''+id+'\')">'+tfhScrOptions(id,defIdx)+'<option value="-1">'+esc(L[4])+'</option></select></label>'
   +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">'
-  +'<label>'+esc(L[5])+'<input id="'+p+'W" type="number" min="200" max="5000" step="1" inputmode="numeric" value="'+d[1]+'" oninput="tfhScrCustom(\''+id+'\')"/></label>'
-  +'<label>'+esc(L[6])+'<input id="'+p+'H" type="number" min="200" max="5000" step="1" inputmode="numeric" value="'+d[2]+'" oninput="tfhScrCustom(\''+id+'\')"/></label></div>'
+  +'<label>'+esc(L[5])+'<input id="'+p+'W" type="text" inputmode="numeric" autocomplete="off" value="'+d[1]+'" oninput="tfhScrCustom(\''+id+'\')"/></label>'
+  +'<label>'+esc(L[6])+'<input id="'+p+'H" type="text" inputmode="numeric" autocomplete="off" value="'+d[2]+'" oninput="tfhScrCustom(\''+id+'\')"/></label></div>'
   +'<label>'+esc(L[7])+'<select id="'+p+'Compare"><option value="-1" selected>'+esc(L[8])+'</option>'+tfhScrOptions(id,-2)+'</select></label>'
   +'<div class="btnRow"><button type="button" class="sbtn" onclick="tfhScrRotate(\''+id+'\')">'+esc(L[9])+'</button>'
   +'<button type="button" class="sbtn" onclick="tfhScrPopup(\''+id+'\')">'+esc(L[10])+'</button></div>'
@@ -3201,11 +3201,11 @@ function tfhTvControls(L){
   return '<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[0])+'</p>'
   +'<label>'+esc(L[1])+'<select id="tvMode" onchange="tfhTvMode()"><option value="diagonal" selected>'+esc(L[2])+'</option><option value="width">'+esc(L[3])+'</option><option value="height">'+esc(L[4])+'</option><option value="distance">'+esc(L[5])+'</option></select></label>'
   +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">'
-  +'<label>'+esc(L[6])+'<input id="tvSize" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 65"/></label>'
+  +'<label>'+esc(L[6])+'<input id="tvSize" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 65"/></label>'
   +'<label>'+esc(L[7])+'<select id="tvUnit"><option value="in" selected>'+esc(L[8])+'</option><option value="cm">'+esc(L[9])+'</option></select></label></div>'
   +'<label>'+esc(L[10])+'<select id="tvAspect"><option value="16:9" selected>16:9</option><option value="21:9">21:9</option><option value="4:3">4:3</option><option value="32:9">32:9</option></select></label>'
   +'<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">'
-  +'<label>'+esc(L[11])+'<input id="tvDist" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 9"/></label>'
+  +'<label>'+esc(L[11])+'<input id="tvDist" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 9"/></label>'
   +'<label>'+esc(L[12])+'<select id="tvDistUnit"><option value="ft" selected>'+esc(L[13])+'</option><option value="m">'+esc(L[14])+'</option></select></label></div>'
   +'<label>'+esc(L[15])+'<select id="tvRes"><option value="" selected>'+esc(L[16])+'</option><option value="1280x720">1280 × 720 (720p)</option><option value="1920x1080">1920 × 1080 (1080p)</option><option value="2560x1440">2560 × 1440 (1440p)</option><option value="3840x2160">3840 × 2160 (4K)</option><option value="7680x4320">7680 × 4320 (8K)</option></select></label>'
   +'<div id="tvOut"></div>';
@@ -3371,7 +3371,7 @@ var TOOL_REGISTRY=[
      module was edited. Keywords: final grade (Rank 2 keep, one-day
      swap approved by Zain), mortgage affordability (Master Rank 13),
      retirement (Master Rank 14). — */
-{added:'2026-12-04',id:'final-grade-calculator',slug:'final-grade-calculator-what-do-i-need-on-final-exam',keyword:'final grade calculator what do i need on final exam',cat:'student-education',partial:false,noFile:true,cta:'Calculate grade needed',title:'Final Grade Calculator What Do I Need on Final Exam',desc:'Final grade calculator: what do I need on final exam — work out the score you need on your final for an A, B, C or D, in percent or points, with a grade table, a “what will my grade be” mode and a reverse calculator for the final’s weight. Free, no signup.',meta:'Final grade calculator: what score do you need on your final exam for an A, B, C or D? Percent and points modes, grade table, instant answer.',accept:'',hint:''},
+{added:'2026-12-04',id:'final-grade-calculator',slug:'final-grade-calculator-what-do-i-need-on-final-exam',keyword:'final grade calculator what do i need on final exam',cat:'student-education',partial:false,noFile:true,cta:'Calculate grade needed',title:'Final Grade Calculator What Do I Need on Final Exam',desc:'To find the final-exam score you need: needed = (target grade - current grade x (1 - final weight)) / final weight. Enter your current grade, the final\'s weight and your target grade to get the exact score for an A, B, C or D, in percent or points, free with no sign-up, calculated in your browser. It is an estimate — check your syllabus for rounding, dropped scores and extra credit.',meta:'Final grade calculator: needed = (target - current x (1 - weight)) / weight. Enter current grade, final weight and target — free, no sign-up.',accept:'',hint:''},
 {added:'2026-12-04',id:'mortgage-affordability',slug:'mortgage-affordability-calculator',keyword:'mortgage affordability calculator',cat:'loan-finance',partial:false,noFile:true,cta:'Calculate affordability',title:'Mortgage Affordability Calculator',desc:'Mortgage affordability calculator — how much house can you afford? Work it out with the 28/36 rule and the stricter 25%-of-take-home rule, with property tax, insurance, PMI and HOA included, a monthly breakdown and an income table. Free, no signup.',meta:'Mortgage affordability calculator: how much house can you afford? 28/36 rule and 25% rule, with tax, insurance, PMI and HOA included.',accept:'',hint:''},
 {added:'2026-12-04',id:'retirement-calculator',slug:'retirement-calculator',keyword:'retirement calculator',cat:'saving-investing',partial:false,noFile:true,cta:'Calculate retirement',title:'Retirement Calculator',desc:'Retirement calculator — how much do you need to retire, and how much should you save each month? The 4% rule and inflation-adjusted projections in today’s dollars, with a FIRE mode for retiring early. Currency-neutral, free, no signup.',meta:'Retirement calculator: how much do you need to retire, and how much to save each month? 4% rule, inflation-adjusted, with FIRE mode.',accept:'',hint:''},
 /* — Tools #47–#49: added 5 Dec 2026 by the modular process ONLY (one

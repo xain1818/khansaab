@@ -65,6 +65,7 @@ TOOL_MODULES["tdee-calculator"]={
       +'<div class="stat"><b>'+fmt(bulk)+'</b><span>Bulk — kcal/day</span></div></div>'
       +'<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Goal</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per day</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per week</th></tr></thead><tbody>'+goalRows+'</tbody></table>'
       +'<table style="width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px"><thead><tr><th style="text-align:left;padding:7px 8px;border-bottom:2px solid var(--line)">Your TDEE at every activity level</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Factor</th><th style="text-align:right;padding:7px 8px;border-bottom:2px solid var(--line)">Per day</th></tr></thead><tbody>'+actRows+'</tbody></table>'
+      +resultActions('tdee-calculator','tdee-calculator',true)
       +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px">BMR used: '+fmt(bmr)+' kcal/day (Mifflin-St Jeor) × activity factor '+f+' = '+fmt(tdee)+' kcal/day. Estimate, not medical advice.</p>';
     var rep=['TDEE REPORT — ESTIMATE ONLY','',
       'Inputs: '+(inp.sex==='m'?'Male':'Female')+', age '+inp.age+', '+inp.kg.toFixed(1)+' kg, '+inp.cm.toFixed(1)+' cm',
@@ -74,6 +75,7 @@ TOOL_MODULES["tdee-calculator"]={
       'CUT (−500): '+fmt(cut)+' kcal/day · '+fmt(cut*7)+' kcal/week',
       'BULK (+300): '+fmt(bulk)+' kcal/day · '+fmt(bulk*7)+' kcal/week','',
       'TDEE at every activity level:'].concat(B.ACT.map(function(a){return '- '+a[1]+' (× '+a[0]+'): '+fmt(bmr*a[0])+' kcal/day'})).concat(['','Estimate, not medical advice.']);
+    TFH_RESULT_TEXT['tdee-calculator']=rep.join('\n');
     U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'tdee-report.txt','Your TDEE: '+fmt(tdee)+' kcal/day maintenance — cut '+fmt(cut)+', bulk '+fmt(bulk)+', weekly maintenance '+fmt(tdee*7)+' kcal. Full report in the download. Estimate, not medical advice.');
   }
 };

@@ -13,11 +13,11 @@ TOOL_MODULES["ovulation-calculator"]={
   fmtD:function(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})},
   controls:function(){
     return '<label>First day of your last period<input id="ovLmp" type="date"/></label>'
-    +'<label>Your usual cycle length (days)<input id="ovCycle" type="number" value="28" min="20" max="45"/></label>'
-    +'<label>Shortest cycle in the last 6 months (days, optional)<input id="ovMin" type="number" placeholder="e.g. 26 — blank means same as usual" min="20" max="45"/></label>'
-    +'<label>Longest cycle in the last 6 months (days, optional)<input id="ovMax" type="number" placeholder="e.g. 31 — blank means same as usual" min="20" max="45"/></label>'
-    +'<label>Period length (days)<input id="ovPeriod" type="number" value="5" min="2" max="10"/></label>'
-    +'<label>Luteal phase — days from ovulation to your next period<input id="ovLuteal" type="number" value="14" min="10" max="18"/></label>'
+    +'<label>Your usual cycle length (days)<input id="ovCycle" type="text" inputmode="decimal" autocomplete="off" value="28"/></label>'
+    +'<label>Shortest cycle in the last 6 months (days, optional)<input id="ovMin" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 26 — blank means same as usual"/></label>'
+    +'<label>Longest cycle in the last 6 months (days, optional)<input id="ovMax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 31 — blank means same as usual"/></label>'
+    +'<label>Period length (days)<input id="ovPeriod" type="text" inputmode="decimal" autocomplete="off" value="5"/></label>'
+    +'<label>Luteal phase — days from ovulation to your next period<input id="ovLuteal" type="text" inputmode="decimal" autocomplete="off" value="14"/></label>'
     +'<div id="ovOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not medical advice, and not contraception.</strong> Ovulation timing is an estimate from your cycle dates; stress, illness and irregular cycles shift it. Calendar timing alone cannot prevent pregnancy — use real contraception. If your cycles are regularly shorter than 21 days or longer than 35 days, or you have been trying to conceive for a year (6 months if over 35), talk to a clinician.</div>';
   },
@@ -31,8 +31,8 @@ TOOL_MODULES["ovulation-calculator"]={
     if(!lmp){U.fail('Pick the first day of your last period.');return}
     var today=new Date();today.setHours(0,0,0,0);
     if(lmp>today){U.fail('The last period cannot be in the future — pick a date up to today.');return}
-    var cyc=tfhParseNum(U.optVal('ovCycle'));if(!isFinite(cyc))cyc=28;
-    if(cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
+    var cyc=tfhParseNum(U.optVal('ovCycle'));
+    if(!isFinite(cyc)||cyc<20||cyc>45){U.fail('Enter a cycle length between 20 and 45 days — 28 is the average.');return}
     var minC=tfhParseNum(U.optVal('ovMin')),maxC=tfhParseNum(U.optVal('ovMax'));
     var irregular=isFinite(minC)||isFinite(maxC);
     if(isFinite(minC)&&!isFinite(maxC))maxC=cyc;
@@ -41,10 +41,10 @@ TOOL_MODULES["ovulation-calculator"]={
       if(minC<20||minC>45||maxC<20||maxC>45){U.fail('Shortest and longest cycles must each be between 20 and 45 days.');return}
       if(minC>maxC){U.fail('The shortest cycle cannot be longer than the longest cycle — check the two values.');return}
     }
-    var per=tfhParseNum(U.optVal('ovPeriod'));if(!isFinite(per))per=5;
-    if(per<2||per>10){U.fail('Enter a period length between 2 and 10 days.');return}
-    var lut=tfhParseNum(U.optVal('ovLuteal'));if(!isFinite(lut))lut=14;
-    if(lut<10||lut>18){U.fail('Enter a luteal phase between 10 and 18 days — 14 is the usual value.');return}
+    var per=tfhParseNum(U.optVal('ovPeriod'));
+    if(!isFinite(per)||per<2||per>10){U.fail('Enter a period length between 2 and 10 days.');return}
+    var lut=tfhParseNum(U.optVal('ovLuteal'));
+    if(!isFinite(lut)||lut<10||lut>18){U.fail('Enter a luteal phase between 10 and 18 days — 14 is the usual value.');return}
     var ov=this.addD(lmp,Math.round(cyc-lut));
     var ferS=this.addD(ov,-5);
     var nextP=this.addD(lmp,Math.round(cyc));
@@ -84,7 +84,7 @@ TOOL_MODULES["ovulation-calculator"]={
     +'<p style="margin:10px 0 0;color:var(--muted);font-size:14px"><strong>Confirming ovulation:</strong> an LH test strip turns positive 12–36 hours before ovulation. A basal body temperature rise of about 0.3°C that stays up confirms ovulation already happened — temperature cannot predict it in advance. Cervical mucus turning clear and stretchy is another sign the fertile window has opened.</p>';
     var rep=['OVULATION CALCULATOR','Last period: '+this.fmtD(lmp)+' · Cycle: '+Math.round(cyc)+' days · Luteal phase: '+Math.round(lut)+' days'+(irregular?(' · Cycle range: '+Math.round(minC)+'–'+Math.round(maxC)+' days'):'') ,'MOST LIKELY OVULATION DAY: '+ovTxt,'Fertile window: '+ferTxt,'Next period: '+nextTxt,'Earliest pregnancy test: '+testTxt,'','Estimate only — not medical advice, and not contraception.'];
     TFH_RESULT_TEXT['ovulation-calculator']=rep.join('\n');
-    $('ovOut').innerHTML=html+resultActions('ovulation-calculator','ovulation-calculator');
+    $('ovOut').innerHTML=html+resultActions('ovulation-calculator','ovulation-calculator',true);
     U.done(new Blob([rep.join('\n')],{type:'text/plain'}),'ovulation.txt','Your most likely ovulation day is '+ovTxt+' — fertile window '+ferTxt+', next period '+nextTxt+'.');
   }
 };
