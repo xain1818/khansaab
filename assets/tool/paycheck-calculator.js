@@ -121,14 +121,14 @@ TOOL_MODULES["paycheck-calculator"]={
       var el=$('pcExLine');
       if(el)el.textContent='Worked example, calculated by this tool just now: a $75,000 salary in 2026, single and paid biweekly, has taxable income of '+m.fmt(r.fedTaxable)+', federal tax of '+m.fmt(r.fed)+' a year ('+m.fmt(r.fed/26)+' per paycheck) and FICA of '+m.fmt(r.fica)+' a year — take-home pay of '+m.fmt(r.net/26)+' per paycheck before any state tax.';
     },0);
-    return '<label>'+esc(L.amt)+'<input id="pcAmt" type="number" value="75000" min="0"/></label>'
+    return '<label>'+esc(L.amt)+'<input id="pcAmt" type="text" inputmode="decimal" autocomplete="off" value="75000"/></label>'
     +'<label>'+esc(L.bA)+' / '+esc(L.bP)+'<select id="pcBasis"><option value="annual">'+esc(L.bA)+'</option><option value="per">'+esc(L.bP)+'</option></select></label>'
     +'<label>'+esc(L.freq)+'<select id="pcFreq"><option value="52">'+esc(L.fO[0])+'</option><option value="26" selected>'+esc(L.fO[1])+'</option><option value="24">'+esc(L.fO[2])+'</option><option value="12">'+esc(L.fO[3])+'</option></select></label>'
     +'<label>'+esc(L.fil)+'<select id="pcStatus"><option value="single">'+esc(L.sO[0])+'</option><option value="mfj">'+esc(L.sO[1])+'</option><option value="mfs">'+esc(L.sO[2])+'</option><option value="hoh">'+esc(L.sO[3])+'</option></select></label>'
     +'<label>'+esc(L.yr)+'<select id="pcYear"><option value="2026" selected>2026</option><option value="2027">2027</option></select></label>'
     +'<label>'+esc(L.st)+'<select id="pcState">'+stOpts+'</select></label>'
-    +'<label>'+esc(L.k)+'<input id="pc401" type="number" placeholder="e.g. 6" min="0" max="100" step="0.5"/></label>'
-    +'<label>'+esc(L.hp)+'<input id="pcHealth" type="number" placeholder="e.g. 120" min="0"/></label>'
+    +'<label>'+esc(L.k)+'<input id="pc401" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"/></label>'
+    +'<label>'+esc(L.hp)+'<input id="pcHealth" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 120"/></label>'
     +'<div id="pcOut"></div>'
     +'<div class="note" style="margin:0"><strong>401(k) and FICA:</strong> '+esc(L.note)+'</div>'
     +'<div class="note" style="margin:0">'+esc(L.dis)+'</div>';
@@ -142,7 +142,9 @@ TOOL_MODULES["paycheck-calculator"]={
     var amount=tfhParseNum(U.optVal('pcAmt')),basis=U.optVal('pcBasis')||'annual';
     var periods=parseInt(U.optVal('pcFreq'),10)||26,status=U.optVal('pcStatus')||'single';
     var year=parseInt(U.optVal('pcYear'),10)||2026,code=U.optVal('pcState')||'';
-    var k401pct=Math.max(0,tfhParseNum(U.optVal('pc401'))||0),healthPer=Math.max(0,tfhParseNum(U.optVal('pcHealth'))||0);
+    var k401Raw=String(U.optVal('pc401')||'').trim(),healthRaw=String(U.optVal('pcHealth')||'').trim();
+    var k401pct=k401Raw===''?0:tfhParseNum(k401Raw),healthPer=healthRaw===''?0:tfhParseNum(healthRaw);
+    if(!isFinite(k401pct)||k401pct<0||!isFinite(healthPer)||healthPer<0){U.fail('401(k) and health insurance entries must be numbers of 0 or more — or leave them blank for 0.');return}
     if(!(amount>0)||!isFinite(amount)){U.fail('Enter your gross pay — an amount above zero.');return}
     if(k401pct>100){U.fail('The 401(k) percentage cannot be more than 100% of your pay.');return}
     if(!isFinite(healthPer)){U.fail('The health insurance amount is too large — enter a realistic amount per paycheck.');return}

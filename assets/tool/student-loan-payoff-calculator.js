@@ -16,10 +16,10 @@ TOOL_MODULES["student-loan-payoff"]={
   showMode:function(){var date=$('slMode').value==='date';$('slFixedBox').style.display=date?'none':'grid';$('slDateBox').style.display=date?'':'none'},
   controls:function(){
     return '<label>How do you want to plan?<select id="slMode" onchange="TOOL_MODULES[\'student-loan-payoff\'].showMode()"><option value="fixed">Pay a fixed amount each month</option><option value="date">Debt-free by a date</option></select></label>'
-    +'<label>Loan balance ($)<input id="slBal" type="number" placeholder="e.g. 30000" min="0"/></label>'
-    +'<label>APR (%)<input id="slApr" type="number" placeholder="e.g. 5.5" min="0" step="0.01"/></label>'
-    +'<div id="slFixedBox" style="display:grid;gap:18px"><label>Fixed monthly payment ($)<input id="slPay" type="number" placeholder="e.g. 350" min="0"/></label>'
-    +'<label>Extra monthly payment ($, optional)<input id="slExtra" type="number" placeholder="e.g. 50 — blank means 0" min="0"/></label></div>'
+    +'<label>Loan balance ($)<input id="slBal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30000"/></label>'
+    +'<label>APR (%)<input id="slApr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5.5"/></label>'
+    +'<div id="slFixedBox" style="display:grid;gap:18px"><label>Fixed monthly payment ($)<input id="slPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 350"/></label>'
+    +'<label>Extra monthly payment ($, optional)<input id="slExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50 — blank means 0"/></label></div>'
     +'<div id="slDateBox" style="display:none"><label>Debt-free by this month<input id="slDate" type="month"/></label></div>'
     +'<div id="slOut"></div>'
     +'<div class="note" style="margin:0"><strong>Honest note:</strong> estimates assume a fixed APR and no new borrowing; if your rate changes, re-run the numbers with the new rate.</div>';

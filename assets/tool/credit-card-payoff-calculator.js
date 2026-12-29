@@ -14,10 +14,10 @@ TOOL_MODULES["credit-card-payoff"]={
   },
   payoffDate:function(months){var d=new Date();d.setMonth(d.getMonth()+months);return d.toLocaleString('en-US',{month:'long',year:'numeric'})},
   controls:function(){
-    return '<label>Card balance ($)<input id="ccBal" type="number" placeholder="e.g. 5000" min="0"/></label>'
-    +'<label>APR (%)<input id="ccApr" type="number" placeholder="e.g. 22" min="0" step="0.01"/></label>'
-    +'<label>Fixed monthly payment ($)<input id="ccPay" type="number" placeholder="e.g. 150" min="0"/></label>'
-    +'<label>Extra monthly payment ($, optional)<input id="ccExtra" type="number" placeholder="e.g. 50 — blank means 0" min="0"/></label>'
+    return '<label>Card balance ($)<input id="ccBal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5000"/></label>'
+    +'<label>APR (%)<input id="ccApr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22"/></label>'
+    +'<label>Fixed monthly payment ($)<input id="ccPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 150"/></label>'
+    +'<label>Extra monthly payment ($, optional)<input id="ccExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50 — blank means 0"/></label>'
     +'<div id="ccOut"></div>'
     +'<div class="note" style="margin:0"><strong>Honest note:</strong> estimates assume no new charges and a fixed APR; real cards vary — many charge interest daily, and APRs change. The minimum-payment figures use interest + 1% of the balance (minimum $25), an estimate of a typical US minimum formula; your issuer’s formula may differ.</div>';
   },
@@ -27,7 +27,7 @@ TOOL_MODULES["credit-card-payoff"]={
   related:['loan-emi','paycheck-calculator','percentage-decrease'],
   run:async function(files,U){
     var self=this;
-    var bal=tfhParseNum(U.optVal('ccBal')),apr=tfhParseNum(U.optVal('ccApr')),pay=tfhParseNum(U.optVal('ccPay')),extra=tfhParseNum(U.optVal('ccExtra'))||0;
+    var bal=tfhParseNum(U.optVal('ccBal')),apr=tfhParseNum(U.optVal('ccApr')),pay=tfhParseNum(U.optVal('ccPay')),extra=(String(U.optVal('ccExtra')||'').trim()===''?0:tfhParseNum(U.optVal('ccExtra')));
     var r2=function(n){return Math.round(n*100)/100},r4=function(n){return Math.round(n*10000)/10000};
     bal=r2(bal);apr=r4(apr);pay=r2(pay);extra=r2(extra); /* money to cents, APR to 4dp — no float dust may reach the simulation */
     if((!isNaN(pay)&&!isFinite(pay))||!isFinite(extra)){U.fail('The payment is too large to calculate with — enter a smaller value.');return}

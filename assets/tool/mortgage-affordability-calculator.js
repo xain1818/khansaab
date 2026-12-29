@@ -28,18 +28,18 @@ TOOL_MODULES["mortgage-affordability"]={
     return res;
   },
   controls:function(){
-    return '<label>Gross income<input id="maIncome" type="number" placeholder="e.g. 8000" min="0"/></label>'
+    return '<label>Gross income<input id="maIncome" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8000"/></label>'
     +'<label>Income is<select id="maFreq"><option value="m">Monthly</option><option value="a">Annual</option></select></label>'
-    +'<label>Monthly debts ($ — car, student loan, card minimums)<input id="maDebts" type="number" placeholder="e.g. 400 — blank means 0" min="0"/></label>'
-    +'<label>Monthly take-home pay ($, for the 25% rule)<input id="maTakeHome" type="number" placeholder="e.g. 6000 — blank skips the 25% check" min="0"/></label>'
+    +'<label>Monthly debts ($ — car, student loan, card minimums)<input id="maDebts" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400 — blank means 0"/></label>'
+    +'<label>Monthly take-home pay ($, for the 25% rule)<input id="maTakeHome" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6000 — blank skips the 25% check"/></label>'
     +'<label>Down payment is<select id="maDownMode"><option value="pct">% of the price</option><option value="amt">$ amount</option></select></label>'
-    +'<label>Down payment<input id="maDown" type="number" placeholder="e.g. 20 (for %) or 70000 (for $)" min="0"/></label>'
-    +'<label>Interest rate (%)<input id="maRate" type="number" placeholder="e.g. 6.5" min="0" step="0.01"/></label>'
+    +'<label>Down payment<input id="maDown" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20 (for %) or 70000 (for $)"/></label>'
+    +'<label>Interest rate (%)<input id="maRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.5"/></label>'
     +'<label>Loan term (years)<select id="maTerm"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>'
-    +'<label>Annual property tax ($)<input id="maTax" type="number" placeholder="e.g. 3600 — blank means 0" min="0"/></label>'
-    +'<label>Annual homeowners insurance ($)<input id="maIns" type="number" placeholder="e.g. 1800 — blank means 0" min="0"/></label>'
-    +'<label>HOA per month ($)<input id="maHoa" type="number" placeholder="e.g. 0 — blank means 0" min="0"/></label>'
-    +'<label>PMI rate (% of loan per year, optional)<input id="maPmi" type="number" placeholder="e.g. 0.5 — blank estimates 0.5% when down is under 20%" min="0" step="0.01"/></label>'
+    +'<label>Annual property tax ($)<input id="maTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3600 — blank means 0"/></label>'
+    +'<label>Annual homeowners insurance ($)<input id="maIns" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1800 — blank means 0"/></label>'
+    +'<label>HOA per month ($)<input id="maHoa" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0 — blank means 0"/></label>'
+    +'<label>PMI rate (% of loan per year, optional)<input id="maPmi" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0.5 — blank estimates 0.5% when down is under 20%"/></label>'
     +'<div id="maOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only:</strong> the 28/36 and 25% rules are lender and budgeting rules of thumb, not a mortgage offer or approval. Your lender will verify income, debts and credit.</div>';
   },
@@ -49,7 +49,7 @@ TOOL_MODULES["mortgage-affordability"]={
   related:['car-loan','loan-emi','credit-card-payoff','paycheck-calculator','simple-interest'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var inc=num('maIncome');
     if(!(inc>0)){U.fail('Enter your gross income — an amount above zero.');return}
     var monthlyInc=U.optVal('maFreq')==='a'?inc/12:inc;
@@ -58,7 +58,9 @@ TOOL_MODULES["mortgage-affordability"]={
     var taxM=num('maTax')/12,insM=num('maIns')/12,hoaM=num('maHoa');
     var downMode=U.optVal('maDownMode');
     var downVal=num('maDown');
-    var pmiIn=U.optVal('maPmi');var pmiRate=pmiIn===''?0.5:(isFinite(tfhParseNum(pmiIn))?tfhParseNum(pmiIn):0);
+    var pmiIn=String(U.optVal('maPmi')||'').trim();var pmiRate=pmiIn===''?0.5:tfhParseNum(pmiIn);
+    if(!isFinite(pmiRate)||pmiRate<0){U.fail('PMI rate must be a number of 0 or more — or leave it blank for the typical 0.5%.');return}
+    if(![inc,debts,takeHome,rate,downVal,taxM,insM,hoaM].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 60000 or 6,5 for a rate.');return}
     if(debts<0||takeHome<0||rate<0||downVal<0||num('maTax')<0||num('maIns')<0||hoaM<0){U.fail('Amounts cannot be negative — check the figures and try again.');return}
     var downPct=downMode==='pct'?downVal/100:null;
     if(downPct!==null&&(downPct<0||downPct>=1)){U.fail('Enter the down payment as a % under 100 — e.g. 20 for 20% down.');return}

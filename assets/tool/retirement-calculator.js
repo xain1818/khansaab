@@ -16,14 +16,14 @@ TOOL_MODULES["retirement-calculator"]={
     return (corpus-P*g)/((g-1)/rm);
   },
   controls:function(){
-    return '<label>Current age<input id="rtAge" type="number" placeholder="e.g. 30" min="0" max="110"/></label>'
-    +'<label>Retirement age<input id="rtRetire" type="number" placeholder="e.g. 65" min="0" max="110"/></label>'
-    +'<label>Current savings<input id="rtSavings" type="number" placeholder="e.g. 20000 — blank means 0" min="0"/></label>'
-    +'<label>Monthly contribution<input id="rtMonthly" type="number" placeholder="e.g. 500 — blank means 0" min="0"/></label>'
-    +'<label>Expected annual investment return (%)<input id="rtReturn" type="number" value="7" min="0" step="0.1"/></label>'
-    +'<label>Expected inflation (%)<input id="rtInflation" type="number" value="3" min="0" step="0.1"/></label>'
-    +'<label>Desired annual retirement spending (in today’s money)<input id="rtSpending" type="number" placeholder="e.g. 60000" min="0"/></label>'
-    +'<label>FIRE mode — also check retiring at this earlier age (optional)<input id="rtFireAge" type="number" placeholder="e.g. 50 — blank skips the FIRE check" min="0" max="110"/></label>'
+    return '<label>Current age<input id="rtAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30"/></label>'
+    +'<label>Retirement age<input id="rtRetire" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 65"/></label>'
+    +'<label>Current savings<input id="rtSavings" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20000 — blank means 0"/></label>'
+    +'<label>Monthly contribution<input id="rtMonthly" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 500 — blank means 0"/></label>'
+    +'<label>Expected annual investment return (%)<input id="rtReturn" type="text" inputmode="decimal" autocomplete="off" value="7"/></label>'
+    +'<label>Expected inflation (%)<input id="rtInflation" type="text" inputmode="decimal" autocomplete="off" value="3"/></label>'
+    +'<label>Desired annual retirement spending (in today’s money)<input id="rtSpending" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60000"/></label>'
+    +'<label>FIRE mode — also check retiring at this earlier age (optional)<input id="rtFireAge" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50 — blank skips the FIRE check"/></label>'
     +'<div id="rtOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not financial advice.</strong> Returns and inflation are assumptions you choose, not guarantees; real markets vary year by year. All results are in today’s dollars.</div>';
   },
@@ -33,9 +33,10 @@ TOOL_MODULES["retirement-calculator"]={
   related:['paycheck-calculator','simple-interest','loan-emi','credit-card-payoff'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var age=num('rtAge'),retAge=num('rtRetire'),P=num('rtSavings'),C=num('rtMonthly');
     var ret=num('rtReturn'),inf=num('rtInflation'),spend=num('rtSpending'),fireAge=num('rtFireAge');
+    if(![age,retAge,P,C,ret,inf,spend,fireAge].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 50000 or 7,5 for a rate.');return}
     if(age>120||retAge>120||fireAge>120){U.fail('Enter ages up to 120.');return}
     if(!(age>0)||!(retAge>age)){U.fail('Enter your current age and a retirement age that is later than it.');return}
     if(!(spend>0)){U.fail('Enter the annual spending you want in retirement — an amount above zero.');return}

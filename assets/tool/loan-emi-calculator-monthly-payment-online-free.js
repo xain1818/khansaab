@@ -2,13 +2,13 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["loan-emi"]={
-  controls:function(){return '<label>Loan amount<input id="emiAmt" type="number" value="20000" min="0"/></label>'
-  +'<label>Annual interest rate (%)<input id="emiRate" type="number" value="9" step="0.1" min="0"/></label>'
-  +'<label>Term length<input id="emiTerm" type="number" value="5" min="1"/></label>'
+  controls:function(){return '<label>Loan amount<input id="emiAmt" type="text" inputmode="decimal" autocomplete="off" value="20000"/></label>'
+  +'<label>Annual interest rate (%)<input id="emiRate" type="text" inputmode="decimal" autocomplete="off" value="9"/></label>'
+  +'<label>Term length<input id="emiTerm" type="text" inputmode="decimal" autocomplete="off" value="5"/></label>'
   +'<label>Term unit<select id="emiUnit"><option value="years">Years</option><option value="months">Months</option></select></label>'
   +'<label>Interest method<select id="emiMethod"><option value="reducing">Reducing balance — what most banks and lenders use</option><option value="flat">Flat rate — interest charged on the full amount for the whole term</option></select></label>'
-  +'<label>Extra monthly payment (optional)<input id="emiExtra" type="number" value="0" min="0"/></label>'
-  +'<label>Processing fee — one-off (optional)<input id="emiFee" type="number" value="0" min="0"/></label>'
+  +'<label>Extra monthly payment (optional)<input id="emiExtra" type="text" inputmode="decimal" autocomplete="off" value="0"/></label>'
+  +'<label>Processing fee — one-off (optional)<input id="emiFee" type="text" inputmode="decimal" autocomplete="off" value="0"/></label>'
   +'<label>Currency<select id="emiCur"><option value="$">USD — US dollar ($)</option><option value="£">GBP — British pound (£)</option><option value="€">EUR — Euro (€)</option><option value="₹">INR — Indian rupee (₹)</option><option value="Rs ">PKR — Pakistani rupee (Rs)</option><option value="A$">AUD — Australian dollar (A$)</option></select></label>'
   +'<div id="emiOut"></div>'
   +'<div class="note" style="margin:0"><strong>Disclaimer:</strong> this calculator gives an estimate only. It is not financial advice and not a loan offer — your lender’s own figures, fees and approval decide the real cost of any loan.</div>'},
@@ -26,7 +26,9 @@ TOOL_MODULES["loan-emi"]={
     var self=this;
     var P=tfhParseNum(U.optVal('emiAmt')),rate=tfhParseNum(U.optVal('emiRate')),term=tfhParseNum(U.optVal('emiTerm'));
     var unit=U.optVal('emiUnit')||'years',method=U.optVal('emiMethod')||'reducing';
-    var extra=Math.max(0,tfhParseNum(U.optVal('emiExtra'))||0),fee=Math.max(0,tfhParseNum(U.optVal('emiFee'))||0),sym=U.optVal('emiCur')||'$';
+    var extraRaw=String(U.optVal('emiExtra')||'').trim(),feeRaw=String(U.optVal('emiFee')||'').trim();
+    var extra=extraRaw===''?0:tfhParseNum(extraRaw),fee=feeRaw===''?0:tfhParseNum(feeRaw),sym=U.optVal('emiCur')||'$';
+    if(!isFinite(extra)||extra<0||!isFinite(fee)||fee<0){U.fail('Extra monthly payment and fees must be numbers of 0 or more — or leave them blank for 0.');return}
     if(!(P>0)||!isFinite(P)||!(term>0)||!isFinite(term)||isNaN(rate)||!isFinite(rate)||rate<0){U.fail('Enter a loan amount above zero, a term above zero, and an interest rate of 0% or more.');return}
     var n=unit==='years'?Math.round(term*12):Math.round(term);
     if(n>600){U.fail('The term is too long — this calculator supports up to 50 years (600 months).');return}

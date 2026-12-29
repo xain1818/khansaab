@@ -25,8 +25,8 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
     +'<div id="wpDueBox" style="display:none;gap:18px"><label>Your due date<input id="wpDue" type="date"/></label></div>'
     +'<div id="wpConBox" style="display:none;gap:18px"><label>Date of conception<input id="wpCon" type="date"/></label></div>'
     +'<div id="wpUsBox" style="display:none;gap:18px"><label>Date of the ultrasound scan<input id="wpUsDate" type="date"/></label>'
-    +'<label>Weeks measured at that scan<input id="wpUsWeeks" type="number" placeholder="e.g. 8" min="0" max="42"/></label>'
-    +'<label>Plus days measured at that scan<input id="wpUsDays" type="number" placeholder="e.g. 3 — blank means 0" min="0" max="6"/></label></div>'
+    +'<label>Weeks measured at that scan<input id="wpUsWeeks" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 8"/></label>'
+    +'<label>Plus days measured at that scan<input id="wpUsDays" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3 — blank means 0"/></label></div>'
     +'<div id="wpOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not medical advice.</strong> Dates worked out from your last period are an estimate; ultrasound dating is the accurate method. See your clinician or midwife for your own care and dates.</div>';
   },
@@ -55,10 +55,11 @@ TOOL_MODULES["weeks-pregnant-calculator"]={
       lmp=this.addD(cd,-14);
     }else{
       var ud=this.parseD(U.optVal('wpUsDate'));
-      var uw=tfhParseNum(U.optVal('wpUsWeeks')),uday=tfhParseNum(U.optVal('wpUsDays'));
+      var uwRaw=String(U.optVal('wpUsWeeks')||'').trim(),udRaw=String(U.optVal('wpUsDays')||'').trim();
+      var uw=tfhParseNum(uwRaw),uday=udRaw===''?0:tfhParseNum(udRaw);
       if(!ud||!isFinite(uw)){U.fail('Enter the scan date and the weeks measured at that scan.');return}
-      var gaScan=Math.round(uw)*7+(isFinite(uday)?Math.round(uday):0);
-      if(gaScan<0||gaScan>300){U.fail('Check the scan measurement — weeks 0 to 42, plus 0 to 6 days.');return}
+      if(uw%1!==0||uw<0||uw>42||!isFinite(uday)||uday%1!==0||uday<0||uday>6){U.fail('Check the scan measurement — whole weeks 0 to 42, plus whole days 0 to 6 (leave days blank for 0).');return}
+      var gaScan=uw*7+uday;
       lmp=this.addD(ud,-gaScan);
     }
     var gaDays=Math.round((today-lmp)/86400000);

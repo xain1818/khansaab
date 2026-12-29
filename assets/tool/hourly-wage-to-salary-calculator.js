@@ -6,7 +6,7 @@ TOOL_MODULES["hourly-wage-to-salary-calculator"]={
     return '<label>Hourly rate<input id="hwRate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"/></label>'
     +'<label>Hours worked per week<input id="hwHours" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 40"/></label>'
     +'<label>Weeks worked per year<input id="hwWeeks" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 52" value="52"/></label>'
-    +'<label>Overtime hours per week (optional)<input id="hwOtHours" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 5 — blank means none"/></label>'
+    +'<label>Overtime hours per week (optional)<input id="hwOtHours" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5 — blank means none"/></label>'
     +'<label>Overtime multiplier<input id="hwOtMult" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1.5 for time-and-a-half" value="1.5"/></label>'
     +'<label>Currency<select id="hwCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="hwOut"></div>'

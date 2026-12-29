@@ -15,16 +15,16 @@ TOOL_MODULES["401k-calculator"]={
     return B*g+annualIn*((g-1)/r);
   },
   controls:function(){
-    return '<label>Current age<input id="k4Age" type="number" placeholder="e.g. 35" min="0" max="110"/></label>'
-    +'<label>Retirement age<input id="k4Retire" type="number" placeholder="e.g. 65" min="0" max="110"/></label>'
-    +'<label>Current 401(k) balance ($)<input id="k4Balance" type="number" placeholder="e.g. 25000 — blank means 0" min="0"/></label>'
-    +'<label>Annual salary ($)<input id="k4Salary" type="number" placeholder="e.g. 80000" min="0"/></label>'
-    +'<label>Your contribution (% of salary)<input id="k4Pct" type="number" placeholder="e.g. 10" min="0" max="100" step="0.1"/></label>'
-    +'<label>Employer match (% of your contribution)<input id="k4MatchPct" type="number" placeholder="e.g. 50 — blank means no match" min="0" max="100" step="0.1"/></label>'
-    +'<label>Match applies to the first (% of salary)<input id="k4MatchCap" type="number" placeholder="e.g. 6" min="0" max="100" step="0.1"/></label>'
-    +'<label>Expected annual return (%)<input id="k4Return" type="number" value="7" min="0" step="0.1"/></label>'
+    return '<label>Current age<input id="k4Age" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 35"/></label>'
+    +'<label>Retirement age<input id="k4Retire" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 65"/></label>'
+    +'<label>Current 401(k) balance ($)<input id="k4Balance" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25000 — blank means 0"/></label>'
+    +'<label>Annual salary ($)<input id="k4Salary" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80000"/></label>'
+    +'<label>Your contribution (% of salary)<input id="k4Pct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"/></label>'
+    +'<label>Employer match (% of your contribution)<input id="k4MatchPct" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50 — blank means no match"/></label>'
+    +'<label>Match applies to the first (% of salary)<input id="k4MatchCap" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"/></label>'
+    +'<label>Expected annual return (%)<input id="k4Return" type="text" inputmode="decimal" autocomplete="off" value="7"/></label>'
     +'<label>Account type<select id="k4Type"><option value="trad">Traditional 401(k) — tax break now</option><option value="roth">Roth 401(k) — tax-free withdrawals</option></select></label>'
-    +'<label>Your current marginal tax rate (%) — for the Roth vs Traditional comparison<input id="k4Tax" type="number" placeholder="e.g. 22 — blank means 0" min="0" max="100" step="0.1"/></label>'
+    +'<label>Your current marginal tax rate (%) — for the Roth vs Traditional comparison<input id="k4Tax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22 — blank means 0"/></label>'
     +'<div id="k4Out"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not financial advice.</strong> 2026 IRS limits (Notice 2025-67): employee contributions up to $24,500, plus an $8,000 catch-up from age 50 ($11,250 at ages 60–63). Check your own plan rules and a financial adviser before making decisions about your money.</div>';
   },
@@ -34,10 +34,11 @@ TOOL_MODULES["401k-calculator"]={
   related:['retirement-calculator','paycheck-calculator','simple-interest','mortgage-affordability'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var age=num('k4Age'),retAge=num('k4Retire'),bal=num('k4Balance'),salary=num('k4Salary');
     var pct=num('k4Pct'),mPct=num('k4MatchPct'),mCap=num('k4MatchCap'),ret=num('k4Return'),taxRate=num('k4Tax');
     var type=U.optVal('k4Type')||'trad';
+    if(![age,retAge,bal,salary,pct,mPct,mCap,ret,taxRate].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 60000 or 7,5 for a rate.');return}
     if(!(age>0)||!(retAge>age)){U.fail('Enter your current age and a retirement age that is later than it.');return}
     if(age>120||retAge>120){U.fail('Enter ages up to 120 — check your current age and retirement age.');return}
     if(!(salary>0)){U.fail('Enter your annual salary — an amount above zero.');return}

@@ -5,11 +5,11 @@ TOOL_MODULES["simple-interest"]={
   fmt:function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})},
   controls:function(){
     return '<p style="margin:0;color:var(--muted);font-size:14.5px">Fill in any <strong>three</strong> of the four boxes and leave the one you want to find blank — the tool solves it with I = P × r × t and always shows the total amount (principal + interest).</p>'
-    +'<label>Principal ($)<input id="siP" type="number" placeholder="e.g. 10000" min="0"/></label>'
-    +'<label>Annual interest rate (%)<input id="siR" type="number" placeholder="e.g. 5" min="0" step="0.01"/></label>'
-    +'<label>Time<input id="siT" type="number" placeholder="e.g. 3" min="0" step="0.01"/></label>'
+    +'<label>Principal ($)<input id="siP" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10000"/></label>'
+    +'<label>Annual interest rate (%)<input id="siR" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5"/></label>'
+    +'<label>Time<input id="siT" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3"/></label>'
     +'<label>Time is measured in<select id="siUnit"><option value="years">Years</option><option value="months">Months</option><option value="days">Days</option></select></label>'
-    +'<label>Interest ($)<input id="siI" type="number" placeholder="e.g. 1500 — or leave blank to solve for it" min="0"/></label>'
+    +'<label>Interest ($)<input id="siI" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1500 — or leave blank to solve for it"/></label>'
     +'<label>Day-count year (applies to day periods)<select id="siBasis"><option value="365">365-day year</option><option value="360">360-day year (banker’s year)</option></select></label>'
     +'<div id="siOut"></div>';
   },

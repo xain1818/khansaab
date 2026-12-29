@@ -33,10 +33,10 @@ TOOL_MODULES["salary-take-home-uk"]={
     return{gross:gross,pension:pension,tax:tax,ni:ni,loan:loan,loanLabel:loanLabel,net:gross-pension-tax-ni-loan,allow:allow};
   },
   controls:function(){
-    return '<label>Gross salary (£)<input id="ukSal" type="number" placeholder="e.g. 40000" min="0"/></label>'
+    return '<label>Gross salary (£)<input id="ukSal" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40000"/></label>'
     +'<label>That salary is paid<select id="ukFreq"><option value="1">Per year</option><option value="12">Per month</option><option value="52">Per week</option></select></label>'
     +'<label>Tax code<input id="ukCode" type="text" value="1257L"/></label>'
-    +'<label>Pension contribution (% of salary)<input id="ukPen" type="number" placeholder="e.g. 5 — blank means 0" min="0" max="100" step="0.5"/></label>'
+    +'<label>Pension contribution (% of salary)<input id="ukPen" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5 — blank means 0"/></label>'
     +'<label>Student loan plan<select id="ukLoan"><option value="">None</option><option value="plan1">Plan 1</option><option value="plan2">Plan 2</option><option value="plan4">Plan 4</option><option value="plan5">Plan 5 (courses from Aug 2023, England)</option><option value="pg">Postgraduate</option></select></label>'
     +'<label>Tax region<select id="ukRegion"><option value="ruk">England, Wales or Northern Ireland</option><option value="scot">Scotland</option></select></label>'
     +'<div id="ukOut"></div>'
@@ -50,10 +50,10 @@ TOOL_MODULES["salary-take-home-uk"]={
     var self=this;
     var amt=tfhParseNum(U.optVal('ukSal')),mult=parseFloat(U.optVal('ukFreq'))||1;
     var code=U.optVal('ukCode')||'1257L';
-    var penPct=tfhParseNum(U.optVal('ukPen'))||0;
+    var penRaw=String(U.optVal('ukPen')||'').trim();var penPct=penRaw===''?0:tfhParseNum(penRaw);
     var loan=U.optVal('ukLoan')||'',scot=U.optVal('ukRegion')==='scot';
     if(!(amt>0)||!isFinite(amt)){U.fail('Enter your gross salary — an amount above zero.');return}
-    if(penPct<0||penPct>100){U.fail('The pension percentage must be between 0 and 100.');return}
+    if(!isFinite(penPct)||penPct<0||penPct>100){U.fail('The pension percentage must be a number between 0 and 100 — or leave it blank for 0.');return}
     if(!this.parseCode(code,scot)){U.fail('That tax code was not recognised — use the code on your payslip, e.g. 1257L, BR, D0, D1, NT or K100.');return}
     var r=this.calc({gross:amt*mult,penPct:penPct,code:code,loan:loan,scot:scot});
     var rows=[['Gross pay',r.gross],['Pension contribution',-r.pension],['Income tax',-r.tax],['National Insurance',-r.ni],['Student loan'+(r.loanLabel?' ('+r.loanLabel+')':''),-r.loan],['Take-home pay',r.net]];

@@ -1033,6 +1033,19 @@ async function runToolPage(slug) {
   const fgPage = fs.readFileSync(path.join(SITE, 'final-grade-calculator-what-do-i-need-on-final-exam/index.html'), 'utf8');
   check(fgPage.includes('To find the final-exam score you need'), 'final-grade: answer-first GEO desc missing');
   check(fgPage.includes('check your syllabus for rounding'), 'final-grade: honest estimate limit missing');
+  // 29 Dec 2026 extra: ultrasound weeks/days must not be type=number
+  // (comma-strip) and junk/non-whole days must plain-reject, never
+  // silently default to 0 or round.
+  const usJs = ['how-many-weeks-pregnant-calculator', 'pregnancy-due-date-calculator']
+    .map(slug => fs.readFileSync(path.join(SITE, 'assets/tool', slug + '.js'), 'utf8')).join('');
+  check(!/id=\\?"(wp|pd)Us(Weeks|Days)\\?" type=\\?"number/.test(usJs), 'ultrasound weeks/days still type=number');
+  check(usJs.includes('whole weeks 0 to 42, plus whole days 0 to 6'), 'ultrasound whole-number guard missing');
+  // 29 Dec 2026 Building: wider decimal-comma finance/education batch
+  // (112 inputs) must not regress to type=number; junk guards present.
+  const finJs = ['loan-emi-calculator-monthly-payment-online-free','final-grade-calculator-what-do-i-need-on-final-exam','car-loan-calculator']
+    .map(slug => { try { return fs.readFileSync(path.join(SITE, 'assets/tool', slug + '.js'), 'utf8'); } catch { return ''; } }).join('');
+  check(!/id=\\?"(emiAmt|emiRate|fgCur|clPrice)\\?" type=\\?"number/.test(finJs), 'finance decimal-comma inputs still type=number');
+  check(finJs.includes('one entry is not a number'), 'finance junk guard missing');
   const kbPage = fs.readFileSync(path.join(SITE, 'keyboard-test-online/index.html'), 'utf8');
   check(kbPage.includes('Your inputs stay in your browser') && !kbPage.includes('Your numbers stay'),
     'hardware static privacy line must be inputs, not numbers');

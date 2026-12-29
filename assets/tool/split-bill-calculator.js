@@ -8,11 +8,11 @@ TOOL_MODULES["split-bill-calculator"]={
   controls:function(){
     var L=this.L();
     var quick=[0,10,15,18,20,25].map(function(v){return '<button type="button" class="sbtn" onclick="TOOL_MODULES[\'split-bill-calculator\'].setTip('+v+')">'+v+'%</button>'}).join('');
-    return '<label>'+esc(L[0])+'<input id="sbBill" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 120"/></label>'
-    +'<label>'+esc(L[1])+'<input id="sbPeople" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 4"/></label>'
-    +'<label>'+esc(L[2])+'<input id="sbTip" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 15"/></label>'
+    return '<label>'+esc(L[0])+'<input id="sbBill" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 120"/></label>'
+    +'<label>'+esc(L[1])+'<input id="sbPeople" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4"/></label>'
+    +'<label>'+esc(L[2])+'<input id="sbTip" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 15"/></label>'
     +'<div class="btnRow" style="margin:0">'+quick+'</div>'
-    +'<label>'+esc(L[3])+'<input id="sbTax" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 8.875"/></label>'
+    +'<label>'+esc(L[3])+'<input id="sbTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8.875"/></label>'
     +'<label>'+esc(L[4])+'<select id="sbCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[5])+'</p>'
     +'<div id="sbOut"></div>';

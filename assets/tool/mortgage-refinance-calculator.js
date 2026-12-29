@@ -7,14 +7,14 @@ TOOL_MODULES["mortgage-refinance"]={
   pmt:function(P,ratePct,n){var r=ratePct/100/12;return r>0?P*r/(1-Math.pow(1+r,-n)):P/n},
   bal:function(P,ratePct,pay,k){var r=ratePct/100/12;return r>0?P*Math.pow(1+r,k)-pay*((Math.pow(1+r,k)-1)/r):P-pay*k},
   controls:function(){
-    return '<label>Current loan balance ($)<input id="mrfBalance" type="number" placeholder="e.g. 320000" min="0"/></label>'
-    +'<label>Current interest rate (%)<input id="mrfOldRate" type="number" placeholder="e.g. 7.5" min="0" step="0.01"/></label>'
-    +'<label>Years left on current loan<input id="mrfYearsLeft" type="number" placeholder="e.g. 22" min="0" step="0.5"/></label>'
-    +'<label>New interest rate (%)<input id="mrfNewRate" type="number" placeholder="e.g. 6.0" min="0" step="0.01"/></label>'
+    return '<label>Current loan balance ($)<input id="mrfBalance" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 320000"/></label>'
+    +'<label>Current interest rate (%)<input id="mrfOldRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7.5"/></label>'
+    +'<label>Years left on current loan<input id="mrfYearsLeft" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22"/></label>'
+    +'<label>New interest rate (%)<input id="mrfNewRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.0"/></label>'
     +'<label>New loan term (years)<select id="mrfTerm"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>'
-    +'<label>Closing costs ($)<input id="mrfClosing" type="number" placeholder="e.g. 6000 — blank means 0" min="0"/></label>'
-    +'<label>Years you plan to stay<input id="mrfStay" type="number" placeholder="e.g. 10" min="0" step="0.5"/></label>'
-    +'<label>Cash-out amount ($, optional)<input id="mrfCashOut" type="number" placeholder="e.g. 0 — blank means 0" min="0"/></label>'
+    +'<label>Closing costs ($)<input id="mrfClosing" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6000 — blank means 0"/></label>'
+    +'<label>Years you plan to stay<input id="mrfStay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"/></label>'
+    +'<label>Cash-out amount ($, optional)<input id="mrfCashOut" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0 — blank means 0"/></label>'
     +'<div id="mrfOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only:</strong> principal &amp; interest only — tax, insurance and PMI are not included, and the rate you are actually offered depends on your credit and home value.</div>';
   },
@@ -24,11 +24,12 @@ TOOL_MODULES["mortgage-refinance"]={
   related:['mortgage-affordability','rent-vs-buy','loan-emi','credit-card-payoff','car-loan'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var balance=num('mrfBalance'),oldRate=num('mrfOldRate'),newRate=num('mrfNewRate');
     var yearsLeft=num('mrfYearsLeft'),stayY=num('mrfStay');
     var termY=parseInt(U.optVal('mrfTerm'),10)||30;
     var closing=num('mrfClosing'),cashOut=num('mrfCashOut');
+    if(![balance,oldRate,newRate,yearsLeft,stayY,closing,cashOut].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 320000 or 6,5 for a rate.');return}
     if(!(balance>0)){U.fail('Enter your current loan balance — an amount above zero, e.g. 320000.');return}
     if(!(yearsLeft>0)){U.fail('Enter how many years are left on your current loan — e.g. 22.');return}
     if(!(stayY>0)){U.fail('Enter how many years you plan to stay — e.g. 10.');return}

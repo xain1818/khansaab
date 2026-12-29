@@ -22,11 +22,11 @@ TOOL_MODULES["income-tax-calculator"]={
   showMode:function(){$('itDedAmtBox').style.display=$('itDedType').value==='item'?'grid':'none'},
   controls:function(){
     return '<label>Filing status<select id="itStatus"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select></label>'
-    +'<label>Gross annual income ($)<input id="itIncome" type="number" placeholder="e.g. 60000" min="0"/></label>'
+    +'<label>Gross annual income ($)<input id="itIncome" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 60000"/></label>'
     +'<label>Deduction<select id="itDedType" onchange="TOOL_MODULES[\'income-tax-calculator\'].showMode()"><option value="std">Standard deduction (2026)</option><option value="item">Itemized deduction — enter the amount</option></select></label>'
-    +'<div id="itDedAmtBox" style="display:none;gap:18px"><label>Itemized deduction amount ($)<input id="itDedAmt" type="number" placeholder="e.g. 18000" min="0"/></label></div>'
-    +'<label>Pre-tax deductions ($ — 401(k), HSA, optional)<input id="itPre" type="number" placeholder="e.g. 5000 — blank means 0" min="0"/></label>'
-    +'<label>Tax credits ($, optional)<input id="itCredits" type="number" placeholder="e.g. 2000 — blank means 0" min="0"/></label>'
+    +'<div id="itDedAmtBox" style="display:none;gap:18px"><label>Itemized deduction amount ($)<input id="itDedAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 18000"/></label></div>'
+    +'<label>Pre-tax deductions ($ — 401(k), HSA, optional)<input id="itPre" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5000 — blank means 0"/></label>'
+    +'<label>Tax credits ($, optional)<input id="itCredits" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2000 — blank means 0"/></label>'
     +'<div id="itOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not tax advice.</strong> Federal income tax only, on the 2026 IRS brackets (Revenue Procedure 2025-32) — no state tax and no credits beyond the amount you enter. Check the IRS or a tax professional for your real return.</div>';
   },
@@ -36,7 +36,7 @@ TOOL_MODULES["income-tax-calculator"]={
   related:['paycheck-calculator','salary-take-home-uk','simple-interest','mortgage-affordability'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var status=U.optVal('itStatus')||'single';
     var gross=num('itIncome');
     if(!(gross>0)){U.fail('Enter your gross annual income — an amount above zero.');return}
@@ -44,6 +44,7 @@ TOOL_MODULES["income-tax-calculator"]={
     if(pre<0||credits<0){U.fail('Deductions and credits cannot be negative — check the figures and try again.');return}
     var dedType=U.optVal('itDedType')||'std';
     var ded=dedType==='item'?num('itDedAmt'):this.STD[status];
+    if(![gross,pre,credits,ded].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 60000.');return}
     var taxable=Math.max(0,gross-pre-ded);
     var res=this.calc(taxable,status);
     var taxBefore=res.tax;

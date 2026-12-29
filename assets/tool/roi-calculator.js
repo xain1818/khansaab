@@ -5,7 +5,7 @@ TOOL_MODULES["roi-calculator"]={
   controls:function(){
     return '<label>Amount invested<input id="roiIn" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"/></label>'
     +'<label>Amount returned (final value)<input id="roiOutAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1500"/></label>'
-    +'<label>Investment period in years (optional)<input id="roiYears" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 2 — blank shows total ROI only"/></label>'
+    +'<label>Investment period in years (optional)<input id="roiYears" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2 — blank shows total ROI only"/></label>'
     +'<label>Currency<select id="roiCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="roiOut"></div>'
     +'<div class="note" style="margin:0"><strong>ROI in plain words:</strong> return on investment compares what you got back with what you put in. A 50% ROI means you made half as much again as you invested — put in $1,000, get back $1,500, keep $500 profit. A negative ROI means you got back less than you put in.</div>';

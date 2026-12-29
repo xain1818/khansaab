@@ -7,23 +7,23 @@ TOOL_MODULES["rent-vs-buy"]={
   pmt:function(P,ratePct,n){var r=ratePct/100/12;return r>0?P*r/(1-Math.pow(1+r,-n)):P/n},
   bal:function(P,ratePct,pay,k){var r=ratePct/100/12;return r>0?P*Math.pow(1+r,k)-pay*((Math.pow(1+r,k)-1)/r):P-pay*k},
   controls:function(){
-    return '<label>Home price ($)<input id="rvbPrice" type="number" placeholder="e.g. 400000" min="0"/></label>'
+    return '<label>Home price ($)<input id="rvbPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400000"/></label>'
     +'<label>Down payment is<select id="rvbDownMode"><option value="pct">% of the price</option><option value="amt">$ amount</option></select></label>'
-    +'<label>Down payment<input id="rvbDown" type="number" placeholder="e.g. 20 (for %) or 80000 (for $)" min="0"/></label>'
-    +'<label>Mortgage rate (%)<input id="rvbRate" type="number" placeholder="e.g. 6.5" min="0" step="0.01"/></label>'
+    +'<label>Down payment<input id="rvbDown" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20 (for %) or 80000 (for $)"/></label>'
+    +'<label>Mortgage rate (%)<input id="rvbRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6.5"/></label>'
     +'<label>Loan term (years)<select id="rvbTerm"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>'
-    +'<label>Years you plan to stay<input id="rvbStay" type="number" placeholder="e.g. 7" min="1" max="50"/></label>'
-    +'<label>Monthly rent ($)<input id="rvbRent" type="number" placeholder="e.g. 2200" min="0"/></label>'
-    +'<label>Annual rent increase (%)<input id="rvbRentInc" type="number" value="3" min="0" step="0.1"/></label>'
-    +'<label>Home price growth per year (%)<input id="rvbGrowth" type="number" value="3" step="0.1"/></label>'
-    +'<label>Annual property tax ($)<input id="rvbTax" type="number" placeholder="e.g. 4800 — blank means 0" min="0"/></label>'
-    +'<label>Annual homeowners insurance ($)<input id="rvbIns" type="number" placeholder="e.g. 1800 — blank means 0" min="0"/></label>'
-    +'<label>HOA per month ($)<input id="rvbHoa" type="number" placeholder="e.g. 0 — blank means 0" min="0"/></label>'
-    +'<label>Maintenance (% of price per year)<input id="rvbMaint" type="number" value="1" min="0" step="0.1"/></label>'
-    +'<label>Buying closing costs (% of price)<input id="rvbClosing" type="number" value="2" min="0" step="0.1"/></label>'
-    +'<label>Selling costs (% of price)<input id="rvbSelling" type="number" value="6" min="0" step="0.1"/></label>'
-    +'<label>Your marginal tax rate (%)<input id="rvbTaxRate" type="number" value="22" min="0" step="0.1"/></label>'
-    +'<label>Investment return (% — what the down payment would earn)<input id="rvbReturn" type="number" value="7" step="0.1"/></label>'
+    +'<label>Years you plan to stay<input id="rvbStay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7"/></label>'
+    +'<label>Monthly rent ($)<input id="rvbRent" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2200"/></label>'
+    +'<label>Annual rent increase (%)<input id="rvbRentInc" type="text" inputmode="decimal" autocomplete="off" value="3"/></label>'
+    +'<label>Home price growth per year (%)<input id="rvbGrowth" type="text" inputmode="decimal" autocomplete="off" value="3"/></label>'
+    +'<label>Annual property tax ($)<input id="rvbTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4800 — blank means 0"/></label>'
+    +'<label>Annual homeowners insurance ($)<input id="rvbIns" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1800 — blank means 0"/></label>'
+    +'<label>HOA per month ($)<input id="rvbHoa" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 0 — blank means 0"/></label>'
+    +'<label>Maintenance (% of price per year)<input id="rvbMaint" type="text" inputmode="decimal" autocomplete="off" value="1"/></label>'
+    +'<label>Buying closing costs (% of price)<input id="rvbClosing" type="text" inputmode="decimal" autocomplete="off" value="2"/></label>'
+    +'<label>Selling costs (% of price)<input id="rvbSelling" type="text" inputmode="decimal" autocomplete="off" value="6"/></label>'
+    +'<label>Your marginal tax rate (%)<input id="rvbTaxRate" type="text" inputmode="decimal" autocomplete="off" value="22"/></label>'
+    +'<label>Investment return (% — what the down payment would earn)<input id="rvbReturn" type="text" inputmode="decimal" autocomplete="off" value="7"/></label>'
     +'<div id="rvbOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only:</strong> home growth, rent rises and investment returns are assumptions, not promises. The tax saving assumes you itemise; set your tax rate to 0 if you take the standard deduction.</div>';
   },
@@ -33,8 +33,8 @@ TOOL_MODULES["rent-vs-buy"]={
   related:['mortgage-affordability','mortgage-refinance','car-loan','loan-emi','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
-    function numD(id,dflt){var s=U.optVal(id);if(s===''||s===null||s===undefined)return dflt;var v=tfhParseNum(s);return isFinite(v)?v:dflt}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
+    function numD(id,dflt){var s=String(U.optVal(id)||'').trim();if(s==='')return dflt;var v=tfhParseNum(s);return isFinite(v)?v:NaN}
     var price=num('rvbPrice'),rent=num('rvbRent'),rate=num('rvbRate');
     var stay=Math.round(num('rvbStay'));
     var termY=parseInt(U.optVal('rvbTerm'),10)||30;
@@ -43,6 +43,7 @@ TOOL_MODULES["rent-vs-buy"]={
     var taxYr=num('rvbTax'),insYr=num('rvbIns'),hoaM=num('rvbHoa');
     var maintPct=numD('rvbMaint',1),closingPct=numD('rvbClosing',2),sellingPct=numD('rvbSelling',6);
     var taxRate=numD('rvbTaxRate',0),invReturn=numD('rvbReturn',7);
+    if(![price,rent,rate,stay,downVal,rentInc,growth,taxYr,insYr,hoaM,maintPct,closingPct,sellingPct,taxRate,invReturn].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 400000 or 6,5 for a rate.');return}
     if(!(price>0)){U.fail('Enter the home price — an amount above zero, e.g. 400000.');return}
     if(!(rent>0)){U.fail('Enter your monthly rent — an amount above zero, e.g. 2200.');return}
     if(!(stay>=1&&stay<=50)){U.fail('Enter how many years you plan to stay — between 1 and 50.');return}

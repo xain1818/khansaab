@@ -14,17 +14,17 @@ TOOL_MODULES["car-loan"]={
     return{months:months,interest:totI,done:b<=0.004};
   },
   controls:function(){
-    return '<label>Vehicle price ($)<input id="clPrice" type="number" placeholder="e.g. 30000" min="0"/></label>'
-    +'<label>Down payment ($)<input id="clDown" type="number" placeholder="e.g. 3000 — blank means 0" min="0"/></label>'
-    +'<label>Trade-in value ($)<input id="clTrade" type="number" placeholder="e.g. 5000 — blank means 0" min="0"/></label>'
-    +'<label>Amount still owed on trade-in ($, optional)<input id="clOwed" type="number" placeholder="e.g. 6500 — blank means 0" min="0"/></label>'
-    +'<label>Sales tax (%)<input id="clTax" type="number" placeholder="e.g. 6 — blank means 0" min="0" step="0.01"/></label>'
-    +'<label>Fees ($)<input id="clFees" type="number" placeholder="e.g. 400 — blank means 0" min="0"/></label>'
-    +'<label>Rebate ($, optional)<input id="clRebate" type="number" placeholder="e.g. 1000 — blank means 0" min="0"/></label>'
-    +'<label>APR (%)<input id="clApr" type="number" placeholder="e.g. 7.2 — blank means 0" min="0" step="0.01"/></label>'
+    return '<label>Vehicle price ($)<input id="clPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 30000"/></label>'
+    +'<label>Down payment ($)<input id="clDown" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3000 — blank means 0"/></label>'
+    +'<label>Trade-in value ($)<input id="clTrade" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5000 — blank means 0"/></label>'
+    +'<label>Amount still owed on trade-in ($, optional)<input id="clOwed" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6500 — blank means 0"/></label>'
+    +'<label>Sales tax (%)<input id="clTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6 — blank means 0"/></label>'
+    +'<label>Fees ($)<input id="clFees" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 400 — blank means 0"/></label>'
+    +'<label>Rebate ($, optional)<input id="clRebate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000 — blank means 0"/></label>'
+    +'<label>APR (%)<input id="clApr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7.2 — blank means 0"/></label>'
     +'<label>Term (months)<select id="clTerm"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option></select></label>'
-    +'<label>Extra monthly payment ($, optional)<input id="clExtra" type="number" placeholder="e.g. 100 — blank means 0" min="0"/></label>'
-    +'<label>Monthly take-home pay ($, optional)<input id="clPay" type="number" placeholder="e.g. 4000 — for the 15% affordability check" min="0"/></label>'
+    +'<label>Extra monthly payment ($, optional)<input id="clExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100 — blank means 0"/></label>'
+    +'<label>Monthly take-home pay ($, optional)<input id="clPay" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 4000 — for the 15% affordability check"/></label>'
     +'<div id="clOut"></div>'
     +'<div class="note" style="margin:0"><strong>How the tax works:</strong> sales tax is charged on the price minus the trade-in value, which is how most US states tax a car purchase; some states tax the full price instead. Estimates only — not a loan offer.</div>';
   },
@@ -34,9 +34,10 @@ TOOL_MODULES["car-loan"]={
   related:['loan-emi','credit-card-payoff','paycheck-calculator'],
   run:async function(files,U){
     var self=this;
-    function num(id){var v=tfhParseNum(U.optVal(id));return isFinite(v)?v:0}
+    function num(id){var r=String(U.optVal(id)||'').trim();if(r==='')return 0;var v=tfhParseNum(r);return isFinite(v)?v:NaN}
     var price=num('clPrice'),down=num('clDown'),trade=num('clTrade'),owed=num('clOwed'),taxPct=num('clTax'),fees=num('clFees'),rebate=num('clRebate'),apr=num('clApr'),extra=num('clExtra'),takeHome=num('clPay');
     var term=parseInt(U.optVal('clTerm'),10)||60;
+    if(![price,down,trade,owed,taxPct,fees,rebate,apr,extra,takeHome].every(isFinite)){U.fail('Check the figures — one entry is not a number. Use digits only, e.g. 25000 or 7,5 for a rate.');return}
     if(!(price>0)){U.fail('Enter the vehicle price — an amount above zero.');return}
     if(down<0||trade<0||owed<0||taxPct<0||fees<0||rebate<0||apr<0||extra<0||takeHome<0){U.fail('Amounts cannot be negative — check the figures and try again.');return}
     var r2=function(n){return Math.round(n*100)/100};

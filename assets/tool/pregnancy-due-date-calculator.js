@@ -30,8 +30,8 @@ TOOL_MODULES["pregnancy-due-date"]={
     +'<div id="pdIvfBox" style="display:none;gap:18px"><label>IVF transfer date<input id="pdIvfDate" type="date"/></label>'
     +'<label>Embryo age at transfer<select id="pdEmbryo"><option value="5" selected>Day 5 (blastocyst)</option><option value="3">Day 3</option></select></label></div>'
     +'<div id="pdUsBox" style="display:none;gap:18px"><label>Date of the ultrasound scan<input id="pdUsDate" type="date"/></label>'
-    +'<label>Weeks measured at that scan<input id="pdUsWeeks" type="number" placeholder="e.g. 8" min="0" max="42"/></label>'
-    +'<label>Plus days measured at that scan<input id="pdUsDays" type="number" placeholder="e.g. 3 — blank means 0" min="0" max="6"/></label></div>'
+    +'<label>Weeks measured at that scan<input id="pdUsWeeks" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 8"/></label>'
+    +'<label>Plus days measured at that scan<input id="pdUsDays" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3 — blank means 0"/></label></div>'
     +'<div id="pdOut"></div>'
     +'<div class="note" style="margin:0"><strong>Estimate only — not medical advice.</strong> A due date is an estimate; ultrasound dating in early pregnancy is the most accurate method. See your clinician or midwife for your own care and dates.</div>';
   },
@@ -61,10 +61,11 @@ TOOL_MODULES["pregnancy-due-date"]={
       entered=td;due=this.addD(td,embryo===3?263:261);
     }else{
       var ud=this.parseD(U.optVal('pdUsDate'));
-      var uw=tfhParseNum(U.optVal('pdUsWeeks')),uday=tfhParseNum(U.optVal('pdUsDays'));
+      var uwRaw=String(U.optVal('pdUsWeeks')||'').trim(),udRaw=String(U.optVal('pdUsDays')||'').trim();
+      var uw=tfhParseNum(uwRaw),uday=udRaw===''?0:tfhParseNum(udRaw);
       if(!ud||!isFinite(uw)){U.fail('Enter the scan date and the weeks measured at that scan.');return}
-      var gaScan=Math.round(uw)*7+(isFinite(uday)?Math.round(uday):0);
-      if(gaScan<0||gaScan>300){U.fail('Check the scan measurement — weeks 0 to 42, plus 0 to 6 days.');return}
+      if(uw%1!==0||uw<0||uw>42||!isFinite(uday)||uday%1!==0||uday<0||uday>6){U.fail('Check the scan measurement — whole weeks 0 to 42, plus whole days 0 to 6 (leave days blank for 0).');return}
+      var gaScan=uw*7+uday;
       entered=ud;due=this.addD(ud,280-gaScan);
     }
     var start=this.addD(due,-280),con=this.addD(due,-266);
