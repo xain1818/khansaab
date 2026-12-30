@@ -6,7 +6,7 @@ TOOL_MODULES["ev-charging-cost-calculator"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['ev-charging-cost-calculator']:null;return (h&&h.strings)||this.i18n.en},
   controls:function(){
     var L=this.L();
-    function num(id,label,ph){return '<label>'+esc(label)+'<input id="'+id+'" type="number" min="0" step="any" inputmode="decimal" placeholder="'+ph+'"/></label>'}
+    function num(id,label,ph){return '<label>'+esc(label)+'<input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+ph+'"/></label>'}
     return num('evBatt',L[0],'e.g. 75')
     +num('evFrom',L[1],'e.g. 20')
     +num('evTo',L[2],'e.g. 80')

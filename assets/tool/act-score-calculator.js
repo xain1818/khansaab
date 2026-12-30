@@ -6,7 +6,7 @@ TOOL_MODULES["act-score-calculator"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['act-score-calculator']:null;return (h&&h.strings)||this.i18n.en},
   controls:function(){
     var L=this.L();
-    function f(id,i){return '<label>'+esc(L[i])+'<input id="'+id+'" type="number" min="1" max="36" step="1" inputmode="numeric" placeholder="e.g. 28"/></label>'}
+    function f(id,i){return '<label>'+esc(L[i])+'<input id="'+id+'" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 28"/></label>'}
     return f('actE',0)+f('actM',1)+f('actR',2)+f('actS',3)
     +'<label>'+esc(L[4])+'<select id="actVer"><option value="enhanced">'+esc(L[5])+'</option><option value="legacy">'+esc(L[6])+'</option></select></label>'
     +f('actT',7)

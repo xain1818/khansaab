@@ -4,9 +4,9 @@
 TOOL_MODULES["sales-tax-calculator"]={
   controls:function(){
     return '<label>What do you want to work out?<select id="stMode"><option value="add">Add tax — I know the price before tax</option><option value="remove">Remove tax — my price already includes tax</option></select></label>'
-    +'<label>Price<input id="stPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100"/></label>'
+    +'<label>Price<input id="stPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 100"/></label>'
     +'<label>Currency<select id="stCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
-    +'<label>Tax rate (%)<input id="stRate" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="e.g. 8.875"/></label>'
+    +'<label>Tax rate (%)<input id="stRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 8.875"/></label>'
     +'<div class="btnRow"><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(0)">0%</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(5)">5%</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(7.25)">7.25%</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(8.875)">8.875%</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(20)">20% UK VAT</button><button type="button" class="sbtn" onclick="TOOL_MODULES[\'sales-tax-calculator\'].preset(19)">19% German VAT</button></div>'
     +'<div id="stOut"></div>'
     +'<div class="note" style="margin:0">Rates are examples only — sales tax and VAT rates, and what they apply to, differ by country, state and product. Check your local rate before you rely on the result. This is a calculator, not tax advice.</div>';
@@ -24,7 +24,12 @@ TOOL_MODULES["sales-tax-calculator"]={
     var mode=U.optVal('stMode')||'add';
     var price=tfhParseNum(U.optVal('stPrice'));
     if(!isFinite(price)||price<0){U.fail('Enter a price of 0 or more, e.g. 100.');return}
-    var rate=tfhParseNum(U.optVal('stRate'));
+    var rateRaw=String(U.optVal('stRate')||'').trim();
+    var rate=tfhParseNum(rateRaw);
+    /* Hacker 30 Dec: a decimal-comma rate with 3 decimals (8,875) was
+       read as thousands (8875) and rejected. A rate cannot exceed 100,
+       so in this field only, N,NNN means N.NNN. */
+    if(isFinite(rate)&&rate>100&&/^\d{1,3},\d{3}%?$/.test(rateRaw))rate=parseFloat(rateRaw.replace('%','').replace(',','.'));
     if(!isFinite(rate)||rate<0||rate>100){U.fail('Enter a tax rate between 0 and 100 — or tap a preset rate.');return}
     var cur=U.optVal('stCur')||'$';
     var before,tax,total;

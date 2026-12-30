@@ -5,7 +5,7 @@ TOOL_MODULES["remove-background"]={
   controls:function(){return '<div><span style="font-weight:700;font-size:14.5px;display:block;margin-bottom:6px">How to find the background</span>'
   +'<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;margin-bottom:6px"><input type="radio" name="bgmode" value="click" checked style="width:auto;min-height:20px"/> Click a colour — click the background in the preview below</label>'
   +'<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px;margin-bottom:6px"><input type="radio" name="bgmode" value="auto" style="width:auto;min-height:20px"/> Auto from edges — find the background from the image borders</label></div>'
-  +'<label>Tolerance — how close a colour must be to count as background (default 32; higher removes more, lower keeps more)<input id="opt-bgtol" type="number" value="32" min="8" max="120" placeholder="32"/></label>'
+  +'<label>Tolerance — how close a colour must be to count as background (default 32; higher removes more, lower keeps more)<input id="opt-bgtol" type="text" inputmode="decimal" autocomplete="off" value="32" placeholder="32"/></label>'
   +'<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px"><input id="opt-bgsmooth" type="checkbox" checked style="width:auto;min-height:20px"/> Smooth edges — soften the cut-out edge</label>'
   +'<label style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:14.5px"><input id="opt-bgholes" type="checkbox" checked style="width:auto;min-height:20px"/> Keep inner holes — leave enclosed background inside the subject alone (auto mode)</label>'
   +'<p style="margin:0;color:var(--muted);font-size:14.5px">Sampled background colour: <strong id="opt-bgswatch">none yet — press “Show preview”, then click the background of your photo</strong><input type="hidden" id="opt-bgcolor" value=""/></p>'
@@ -55,7 +55,7 @@ TOOL_MODULES["remove-background"]={
   run:async function(files,U){
     var M=TOOL_MODULES['remove-background'];
     var mode='click';var radios=document.querySelectorAll('#tControls input[name="bgmode"]');for(var ri=0;ri<radios.length;ri++)if(radios[ri].checked)mode=radios[ri].value;
-    var tol=parseInt(U.optVal('opt-bgtol')||'32',10);if(!(tol>0))tol=32;
+    var tolRaw=String(U.optVal('opt-bgtol')||'').trim();var tol=tolRaw===''?32:tfhParseNum(tolRaw);if(!isFinite(tol)||Math.floor(tol)!==tol||tol<8||tol>120){U.fail('Enter a tolerance whole number between 8 and 120 — blank means 32.');return}
     var smooth=!!$('opt-bgsmooth')&&$('opt-bgsmooth').checked;
     var keepHoles=!!$('opt-bgholes')&&$('opt-bgholes').checked;
     var feather=smooth?Math.max(1,Math.round(tol*0.35)):0;

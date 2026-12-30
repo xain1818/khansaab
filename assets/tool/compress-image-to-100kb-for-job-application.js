@@ -2,9 +2,9 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["compress-image"]={
-  controls:function(){return '<label>Target size (KB)<input id="opt-kb" type="number" value="100" min="10" max="2000"/></label>'},
+  controls:function(){return '<label>Target size (KB)<input id="opt-kb" type="text" inputmode="decimal" autocomplete="off" value="100"/></label>'},
   run:async function(files,U){
-    var target=(parseInt(U.optVal('opt-kb')||'100'))*1024;
+    var kbRaw=String(U.optVal('opt-kb')||'').trim();var kb=kbRaw===''?100:tfhParseNum(kbRaw);if(!isFinite(kb)||kb<10||kb>2000){U.fail('Enter a target size between 10 and 2000 KB — blank means 100 KB.');return}var target=Math.round(kb)*1024;
     var blob=await U.compressImageTo(files[0],target);
     U.done(blob,'compressed-100kb.jpg','Before: '+U.fmt(files[0].size)+' → After: '+U.fmt(blob.size)+(blob.size<files[0].size&&blob.size<=target?' · 🎉 Under the target size.':' · Could not go lower without making the photo unusable.'));
   },

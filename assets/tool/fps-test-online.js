@@ -2,12 +2,12 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["fps-test-online"]={
-  i18n:{"en": ["This test measures how many frames your browser really renders each second — nothing is sent or stored. Keep this tab in front; a covered or background window is capped by the browser.", "Start test", "Stop", "Test length", "seconds", "Measuring… keep this tab in front and do not switch apps.", "Current FPS", "Average FPS", "Slowest 1% FPS", "Frame time", "Long frames", "Test time", "Press Start first, let it run a few seconds, then press the summary button.", "FPS test finished. Your summary is ready below.", "FPS test stopped early. The summary below uses the frames measured so far.", "Very smooth — your browser is keeping up with a high-refresh display.", "Smooth — this is the classic 60 FPS feel most screens aim for.", "Usable, but motion may look less smooth. Close heavy tabs and try again.", "Low frame rate — motion will look choppy. Battery saver, a busy CPU or a background window are common causes.", "FPS test online — Miroriva", "Average {avg} FPS, slowest 1% {low} FPS, median frame time {frame} ms over {secs} seconds.", "{long} long frames (over 25 ms) were counted. A browser FPS test cannot exceed your display refresh rate, and it is not the same as FPS inside a game.", "Reset"]},
+  i18n:{"en": ["This test measures how many frames your browser really renders each second — nothing is sent or stored. Keep this tab in front; a covered or background window is capped by the browser.", "Start test", "Stop", "Test length", "seconds", "Measuring… keep this tab in front and do not switch apps.", "Current FPS", "Average FPS", "Slowest 1% FPS", "Frame time", "Long frames", "Test time", "Press Start first, let it run a few seconds, then press the summary button.", "FPS test finished. Your summary is ready below.", "FPS test stopped early. The summary below uses the frames measured so far.", "Very smooth — your browser is keeping up with a high-refresh display.", "Smooth — this is the classic 60 FPS feel most screens aim for.", "Usable, but motion may look less smooth. Close heavy tabs and try again.", "Low frame rate — motion will look choppy. Battery saver, a busy CPU or a background window are common causes.", "FPS test online — Miroriva", "Average {avg} FPS, slowest 1% {low} FPS, median frame time {frame} ms over {secs} seconds.", "{long} long frames (over 25 ms) were counted. A browser FPS test cannot exceed your display refresh rate, and it is not the same as FPS inside a game.", "Reset", "\u26a0 The tab was hidden or paused during the test, so that paused time was excluded \u2014 keep this tab in front for a clean measurement."]},
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['fps-test-online']:null;return (h&&h.strings)||this.i18n.en},
   state:null,
 controls:function(){
     var L=this.L();
-    this.state={raf:0,running:false,times:[],start:0,last:0,balls:[],result:null};
+    this.state={raf:0,running:false,times:[],start:0,last:0,balls:[],result:null,gaps:0};
     return '<input type="hidden" id="fpsxResetHook" oninput="TOOL_MODULES[\'fps-test-online\'].resetState()"/>'
     +'<p class="hwIntro">'+esc(L[0])+'</p>'
     +'<label>'+esc(L[3])+'<select id="fpsxLen" aria-label="'+esc(L[3])+'">'
@@ -29,7 +29,7 @@ stats:function(){
     for(i=0;i<slowCount;i++)slowSum+=t[t.length-1-i];
     var recent=s.times.slice(-30),rSum=0;for(i=0;i<recent.length;i++)rSum+=recent[i];
     return {avg:1000/avgMs,current:1000/(rSum/recent.length),low:1000/(slowSum/slowCount),
-      frame:median,long:long,secs:sum/1000,frames:s.times.length};
+      frame:median,long:long,secs:sum/1000,frames:s.times.length,gaps:s.gaps||0};
   },
 paint:function(){
     var L=this.L(),d=this.stats(),el=$('fpsxStats');if(!el)return;
@@ -43,7 +43,7 @@ paint:function(){
   },
 start:function(){
     var L=this.L(),s=this.state;if(!s||s.running)return;
-    s.times=[];s.result=null;s.running=true;s.start=0;s.last=0;s.balls=[];
+    s.times=[];s.result=null;s.running=true;s.start=0;s.last=0;s.balls=[];s.gaps=0;
     for(var i=0;i<24;i++)s.balls.push({x:30+Math.random()*580,y:25+Math.random()*130,
       vx:(Math.random()*2-1)*3.2||1.5,vy:(Math.random()*2-1)*2.4||1.2,r:7+Math.random()*9});
     var out=$('fpsxOut');if(out)out.innerHTML='';
@@ -53,13 +53,13 @@ start:function(){
     var step=function(ts){
       if(!s.running)return;
       if(!s.start){s.start=ts;s.last=ts}
-      else{s.times.push(ts-s.last);s.last=ts}
+      else{var dt=ts-s.last;s.last=ts;if(dt>250){s.gaps=(s.gaps||0)+1;s.start+=dt;if(s.gaps===1){var warn=L[23]||self.i18n.en[23];var wm=$('fpsxMsg');if(wm)wm.textContent=warn;tfhToast(warn,5000,'warning')}}else s.times.push(dt)}
       var c=$('fpsxCanvas');
-      if(c&&c.getContext){var g=c.getContext('2d');g.clearRect(0,0,640,180);
+      if(c&&c.getContext){var g=c.getContext('2d');if(g){g.clearRect(0,0,640,180);
         for(var j=0;j<s.balls.length;j++){var b=s.balls[j];b.x+=b.vx;b.y+=b.vy;
           if(b.x<b.r||b.x>640-b.r)b.vx=-b.vx;if(b.y<b.r||b.y>180-b.r)b.vy=-b.vy;
           g.beginPath();g.arc(b.x,b.y,b.r,0,6.2832);
-          g.fillStyle=j%3===0?'#e4572e':(j%3===1?'#2f857c':'#d97706');g.fill()}}
+          g.fillStyle=j%3===0?'#e4572e':(j%3===1?'#2f857c':'#d97706');g.fill()}}}
       if(s.times.length%15===0)self.paint();
       if(ts-s.start>=limit){self.stop(true);return}
       s.raf=requestAnimationFrame(step);
@@ -91,6 +91,7 @@ run:function(files,U){
       L[20].replace('{avg}',String(Math.round(d.avg))).replace('{low}',String(Math.round(d.low)))
         .replace('{frame}',String(Math.round(d.frame*10)/10)).replace('{secs}',String(Math.round(d.secs*10)/10)),
       verdict,L[21].replace('{long}',String(d.long))];
+    if(d.gaps)lines.push(L[23]||this.i18n.en[23]);
     var text=lines.join('\n');
     $('fpsxOut').innerHTML='<div class="note">'+esc(verdict)+'</div><pre class="medBrief">'+esc(text)+'</pre>'
       +resultActions('fps-test-online','fps-test-online',true);

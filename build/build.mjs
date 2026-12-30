@@ -1561,6 +1561,8 @@ function transformPage(html, opts) {
 
 function faqList(t) {
   const base = [UI_EN.faqFree, UI_EN.faqUpload, UI_EN.faqMobile];
+  if (t.id === 'ldl-cholesterol-calculator') base[1] = ['How do I convert LDL from mmol/L to mg/dL?', 'Multiply mmol/L by 38.67 — for example 3.90 mmol/L is about 151 mg/dL. This calculator accepts either unit, shows both, and never changes the number you typed; values stay in your browser. It estimates LDL with the Friedewald formula and does not diagnose — see a doctor about your own result.'];
+  if (t.id === 'email-header-analyzer') base[1] = ['What is the Authentication-Results line in an email header?', 'It is the receiving mail server’s own record of the SPF, DKIM and DMARC checks it ran when the message arrived. This tool reads that line plus the Received path so you can see who sent the message and whether it authenticated for the visible From domain — evidence to judge by, not proof a message is safe.'];
   if (t.id === 'unlock-pdf') base.unshift(['Should I unlock someone else’s PDF?', 'No. Use this tool only on your own files — for example a statement or certificate issued to you that has copy/print restrictions. Never use it on a file that belongs to someone else.']);
   if (t.partial) base.unshift(UI_EN.faqPartial);
   const mod = MODULES[t.id] || {};

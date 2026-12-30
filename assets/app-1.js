@@ -3578,7 +3578,7 @@ function registryById(id){for(var i=0;i<TOOL_REGISTRY.length;i++)if(TOOL_REGISTR
 /* FAQs every tool shares, assembled by the engine. A module may add
    its own extra FAQs in its `faqs` field — those stay inside the module. */
 function baseFaqs(t){
-  var base=[T('faqFree'),T('faqUpload'),T('faqMobile')];
+  var base=[T('faqFree'),T('faqUpload'),T('faqMobile')]; if(t.id==='ldl-cholesterol-calculator')base[1]=['How do I convert LDL from mmol/L to mg/dL?','Multiply mmol/L by 38.67 \u2014 for example 3.90 mmol/L is about 151 mg/dL. This calculator accepts either unit, shows both, and never changes the number you typed; values stay in your browser. It estimates LDL with the Friedewald formula and does not diagnose \u2014 see a doctor about your own result.']; if(t.id==='email-header-analyzer')base[1]=['What is the Authentication-Results line in an email header?','It is the receiving mail server\u2019s own record of the SPF, DKIM and DMARC checks it ran when the message arrived. This tool reads that line plus the Received path so you can see who sent the message and whether it authenticated for the visible From domain \u2014 evidence to judge by, not proof a message is safe.'];
   if(t.id==='unlock-pdf')base.unshift(['Should I unlock someone else’s PDF?','No. Use this tool only on your own files — for example a statement or certificate issued to you that has copy/print restrictions. Never use it on a file that belongs to someone else.']);
   if(t.partial)base.unshift(T('faqPartial'));
   return base;

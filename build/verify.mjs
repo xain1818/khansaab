@@ -1046,6 +1046,42 @@ async function runToolPage(slug) {
     .map(slug => { try { return fs.readFileSync(path.join(SITE, 'assets/tool', slug + '.js'), 'utf8'); } catch { return ''; } }).join('');
   check(!/id=\\?"(emiAmt|emiRate|fgCur|clPrice)\\?" type=\\?"number/.test(finJs), 'finance decimal-comma inputs still type=number');
   check(finJs.includes('one entry is not a number'), 'finance junk guard missing');
+  // 30 Dec 2026 extra: timed hardware tests must not record false
+  // scores when the tab is hidden mid-test. FPS excludes >250ms
+  // paused gaps (like refresh-rate); CPS x2 cancel plainly on hide.
+  const fpsJs = fs.readFileSync(path.join(SITE, 'assets/tool/fps-test-online.js'), 'utf8');
+  check(fpsJs.includes('dt>250') && fpsJs.includes('paused time was excluded'),
+    'FPS background-gap exclusion missing');
+  const cpsJs = ['clicks-per-second-test','mouse-click-test-cps']
+    .map(slug => fs.readFileSync(path.join(SITE, 'assets/tool', slug + '.js'), 'utf8')).join('');
+  check((cpsJs.match(/visibilitychange/g) || []).length >= 2 && cpsJs.includes('no score was recorded'),
+    'CPS cancel-on-hide guard missing');
+  // 30 Dec 2026 Building: last 47 type=number inputs converted
+  // site-wide (decimal-comma + junk plain-reject); SEO LDL redirect
+  // + GEO FAQ swaps; llms.txt lines unique.
+  const toolJsAll = fs.readdirSync(path.join(SITE, 'assets/tool'))
+    .filter(f => f.endsWith('.js'))
+    .map(f => fs.readFileSync(path.join(SITE, 'assets/tool', f), 'utf8')).join('');
+  check(!toolJsAll.includes('type="number"') && !toolJsAll.includes('type=\\"number'),
+    'type=number input remains in a tool module');
+  check(toolJsAll.includes('Check the APR and minimum payment in debt row'),
+    'debt-row junk guard missing');
+  check(toolJsAll.includes('Credits in course row'),
+    'GPA credits junk guard missing');
+  const redir = fs.readFileSync(path.join(SITE, '_redirects'), 'utf8');
+  check(redir.includes('/ldl-mmol-to-mgdl-converter/ /ldl-cholesterol-calculator/ 301')
+    && redir.includes('/tools/ldl-mmol-to-mgdl-converter/ /ldl-cholesterol-calculator/ 301'),
+    'LDL old-URL 301 redirect missing');
+  const ldlPage = fs.readFileSync(path.join(SITE, 'ldl-cholesterol-calculator/index.html'), 'utf8');
+  check(ldlPage.includes('How do I convert LDL from mmol/L to mg/dL?')
+    && ldlPage.includes('Multiply mmol/L by 38.67')
+    && !ldlPage.includes('Are my files uploaded to a server?'),
+    'LDL GEO FAQ swap missing or generic FAQ remains');
+  check(ehPage.includes('What is the Authentication-Results line in an email header?')
+    && !ehPage.includes('Are my files uploaded to a server?'),
+    'email-header GEO FAQ swap missing or generic FAQ remains');
+  const llmsLines = llms.split('\n').filter(l => l.startsWith('- ['));
+  check(new Set(llmsLines).size === llmsLines.length, 'llms.txt duplicate entries');
   const kbPage = fs.readFileSync(path.join(SITE, 'keyboard-test-online/index.html'), 'utf8');
   check(kbPage.includes('Your inputs stay in your browser') && !kbPage.includes('Your numbers stay'),
     'hardware static privacy line must be inputs, not numbers');

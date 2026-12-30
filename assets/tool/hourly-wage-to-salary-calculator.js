@@ -3,11 +3,11 @@
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["hourly-wage-to-salary-calculator"]={
   controls:function(){
-    return '<label>Hourly rate<input id="hwRate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"/></label>'
-    +'<label>Hours worked per week<input id="hwHours" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 40"/></label>'
-    +'<label>Weeks worked per year<input id="hwWeeks" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 52" value="52"/></label>'
+    return '<label>Hourly rate<input id="hwRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"/></label>'
+    +'<label>Hours worked per week<input id="hwHours" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40"/></label>'
+    +'<label>Weeks worked per year<input id="hwWeeks" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 52" value="52"/></label>'
     +'<label>Overtime hours per week (optional)<input id="hwOtHours" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5 — blank means none"/></label>'
-    +'<label>Overtime multiplier<input id="hwOtMult" type="number" min="1" step="any" inputmode="decimal" placeholder="e.g. 1.5 for time-and-a-half" value="1.5"/></label>'
+    +'<label>Overtime multiplier<input id="hwOtMult" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1.5 for time-and-a-half" value="1.5"/></label>'
     +'<label>Currency<select id="hwCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="hwOut"></div>'
     +'<div class="note" style="margin:0">Gross pay only — before tax, National Insurance, Social Security, pension and any other deductions. Your take-home pay is lower; use our <a href="../paycheck-calculator/">Paycheck Calculator</a> to work that out.</div>';

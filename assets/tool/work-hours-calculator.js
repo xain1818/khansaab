@@ -13,15 +13,15 @@ TOOL_MODULES["work-hours-calculator"]={
       html+='<div style="'+grid+';margin-bottom:5px"><span style="font-weight:700;font-size:13.5px;white-space:nowrap">'+d.slice(0,3)+'</span>'
         +'<input id="whStart'+i+'" type="time" aria-label="'+d+' start time" style="'+inp+'"'+(pre?' value="09:00"':'')+'/>'
         +'<input id="whEnd'+i+'" type="time" aria-label="'+d+' end time" style="'+inp+'"'+(pre?' value="17:30"':'')+'/>'
-        +'<input id="whBreak'+i+'" type="number" min="0" max="1440" placeholder="0" aria-label="'+d+' unpaid break in minutes" style="'+inp+'"'+(pre?' value="30"':'')+'/></div>';
+        +'<input id="whBreak'+i+'" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="'+d+' unpaid break in minutes" style="'+inp+'"'+(pre?' value="30"':'')+'/></div>';
     });
     html+='<div class="btnRow" style="margin-top:8px"><button type="button" class="sbtn" onclick="TOOL_MODULES[\'work-hours-calculator\'].copyMon()">Copy Monday to all days</button></div>'
       +'<p style="margin:8px 0 0;color:var(--muted);font-size:13.5px">Leave a day blank if you did not work it. An end time earlier than the start time counts as a night shift finishing after midnight.</p></div>'
-      +'<label>Days counted (from Monday)<input id="whDays" type="number" value="7" min="1" max="7" step="1"/></label>'
-      +'<label>Hourly rate<input id="whRate" type="number" min="0" step="0.01" placeholder="e.g. 20 — blank shows hours only"/></label>'
+      +'<label>Days counted (from Monday)<input id="whDays" type="text" inputmode="numeric" autocomplete="off" value="7"/></label>'
+      +'<label>Hourly rate<input id="whRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 20 — blank shows hours only"/></label>'
       +'<label>Currency symbol<input id="whCur" type="text" value="$" maxlength="3" placeholder="$"/></label>'
-      +'<label>Overtime after (hours per week)<input id="whThreshold" type="number" value="40" min="0" step="0.5"/></label>'
-      +'<label>Overtime multiplier (1.5 = time-and-a-half)<input id="whMult" type="number" value="1.5" min="1" max="5" step="0.1"/></label>'
+      +'<label>Overtime after (hours per week)<input id="whThreshold" type="text" inputmode="decimal" autocomplete="off" value="40"/></label>'
+      +'<label>Overtime multiplier (1.5 = time-and-a-half)<input id="whMult" type="text" inputmode="decimal" autocomplete="off" value="1.5"/></label>'
       +'<div id="whOut"></div>'
       +'<div class="note" style="margin:0">Overtime rules differ by country and state — the defaults shown (overtime after 40 hours a week at 1.5×) are the common US rule. Change the threshold and multiplier to match your contract or local law. Gross pay only: tax and deductions are not included.</div>';
     return html;
@@ -42,14 +42,14 @@ TOOL_MODULES["work-hours-calculator"]={
   parseT:function(v){var p=String(v||'').split(':');if(p.length!==2)return null;var h=+p[0],m=+p[1];if(!isFinite(h)||!isFinite(m)||h<0||h>23||m<0||m>59)return null;return h*60+m},
   fmtH:function(h){return (Math.round(h*100)/100).toLocaleString('en-US',{maximumFractionDigits:2})},
   run:async function(files,U){
-    var daysCount=parseInt(U.optVal('whDays'),10);
+    var daysCount=tfhParseNum(U.optVal('whDays'));if(isFinite(daysCount)&&Math.floor(daysCount)!==daysCount)daysCount=NaN;
     if(!isFinite(daysCount)||daysCount<1||daysCount>7){U.fail('Enter days counted between 1 and 7.');return}
-    var rate=tfhParseNum(U.optVal('whRate'));if(!isFinite(rate))rate=0;
+    var rateRaw=String(U.optVal('whRate')||'').trim();var rate=rateRaw===''?0:tfhParseNum(rateRaw);if(!isFinite(rate)){U.fail('Enter the hourly rate as a number — or leave it blank to see hours only.');return}
     if(rate<0){U.fail('Hourly rate cannot be negative.');return}
     var cur=(U.optVal('whCur')||'$').slice(0,3)||'$';
-    var threshold=tfhParseNum(U.optVal('whThreshold'));if(!isFinite(threshold))threshold=40;
+    var thRaw=String(U.optVal('whThreshold')||'').trim();var threshold=thRaw===''?40:tfhParseNum(thRaw);if(!isFinite(threshold)){U.fail('Enter the overtime threshold as a number of hours — blank means 40.');return}
     if(threshold<0){U.fail('Overtime threshold cannot be negative.');return}
-    var mult=tfhParseNum(U.optVal('whMult'));if(!isFinite(mult))mult=1.5;
+    var multRaw=String(U.optVal('whMult')||'').trim();var mult=multRaw===''?1.5:tfhParseNum(multRaw);if(!isFinite(mult)){U.fail('Enter the overtime multiplier as a number — blank means 1.5.');return}
     if(mult<1||mult>5){U.fail('Enter an overtime multiplier between 1 and 5 — 1.5 means time-and-a-half.');return}
     var total=0,worked=0,rows=[],lines=[];
     for(var i=0;i<daysCount;i++){
@@ -58,7 +58,7 @@ TOOL_MODULES["work-hours-calculator"]={
       if(!sRaw||!eRaw){U.fail('Enter both a start and an end time for '+this.days[i]+', or leave the day blank.');return}
       var s=this.parseT(sRaw),e=this.parseT(eRaw);
       if(s===null||e===null){U.fail('Check the times for '+this.days[i]+' — use 24-hour times like 09:00 and 17:30.');return}
-      var brk=tfhParseNum(U.optVal('whBreak'+i));if(!isFinite(brk))brk=0;
+      var brkRaw=String(U.optVal('whBreak'+i)||'').trim();var brk=brkRaw===''?0:tfhParseNum(brkRaw);if(!isFinite(brk)){U.fail('Break for '+this.days[i]+' must be a number of minutes — blank means 0.');return}
       if(brk<0||brk>1440){U.fail('Break for '+this.days[i]+' must be between 0 and 1440 minutes.');return}
       var mins=e-s;if(mins<0)mins+=1440;
       if(mins>0&&brk>=mins){U.fail('The break on '+this.days[i]+' is as long as the whole shift — check the times and break minutes.');return}

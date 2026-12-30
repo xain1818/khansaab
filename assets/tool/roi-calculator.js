@@ -3,8 +3,8 @@
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["roi-calculator"]={
   controls:function(){
-    return '<label>Amount invested<input id="roiIn" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"/></label>'
-    +'<label>Amount returned (final value)<input id="roiOutAmt" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1500"/></label>'
+    return '<label>Amount invested<input id="roiIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000"/></label>'
+    +'<label>Amount returned (final value)<input id="roiOutAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1500"/></label>'
     +'<label>Investment period in years (optional)<input id="roiYears" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 2 — blank shows total ROI only"/></label>'
     +'<label>Currency<select id="roiCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="roiOut"></div>'

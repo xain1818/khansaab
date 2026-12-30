@@ -29,9 +29,9 @@ TOOL_MODULES["debt-payoff-snowball"]={
       var p=ph[i]||['Debt '+(i+1),'','',''];
       h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'
       +'<label style="flex:2 1 150px">Debt '+(i+1)+' name<input id="dpName'+i+'" type="text" placeholder="e.g. '+p[0]+'"/></label>'
-      +'<label style="flex:1 1 100px">Balance ($)<input id="dpBal'+i+'" type="number" min="0" placeholder="'+p[1]+'"/></label>'
-      +'<label style="flex:1 1 80px">APR (%)<input id="dpApr'+i+'" type="number" min="0" step="0.01" placeholder="'+p[2]+'"/></label>'
-      +'<label style="flex:1 1 100px">Minimum ($/mo)<input id="dpMin'+i+'" type="number" min="0" placeholder="'+p[3]+'"/></label></div>';
+      +'<label style="flex:1 1 100px">Balance ($)<input id="dpBal'+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+p[1]+'"/></label>'
+      +'<label style="flex:1 1 80px">APR (%)<input id="dpApr'+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+p[2]+'"/></label>'
+      +'<label style="flex:1 1 100px">Minimum ($/mo)<input id="dpMin'+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+p[3]+'"/></label></div>';
     }
     h+='<label>Extra monthly budget ($, optional)<input id="dpExtra" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 200 — blank means 0"/></label>'
     +'<div id="dpOut"></div>'
@@ -46,9 +46,12 @@ TOOL_MODULES["debt-payoff-snowball"]={
     var self=this;
     var debts=[];
     for(var i=0;i<8;i++){
-      var bal=tfhParseNum(U.optVal('dpBal'+i));
-      if(!(bal>0))continue; /* blank-balance rows are ignored */
-      var apr=tfhParseNum(U.optVal('dpApr'+i))||0,min=tfhParseNum(U.optVal('dpMin'+i))||0;
+      var balRaw=String(U.optVal('dpBal'+i)||'').trim(),aprRaw=String(U.optVal('dpApr'+i)||'').trim(),minRaw=String(U.optVal('dpMin'+i)||'').trim();
+      if(balRaw===''&&aprRaw===''&&minRaw==='')continue; /* fully blank rows are ignored */
+      var bal=tfhParseNum(balRaw);
+      if(!isFinite(bal)||!(bal>0)){U.fail('Enter a balance above zero in debt row '+(i+1)+' — or clear the whole row.');return}
+      var apr=aprRaw===''?0:tfhParseNum(aprRaw),min=minRaw===''?0:tfhParseNum(minRaw);
+      if(!isFinite(apr)||!isFinite(min)){U.fail('Check the APR and minimum payment in debt row '+(i+1)+' — numbers only, blank means 0.');return}
       if(!isFinite(bal)||!isFinite(apr)||!isFinite(min)){U.fail('One of the numbers in debt row '+(i+1)+' is too large — enter a smaller value.');return}
       if(apr<0||min<0){U.fail('APR and minimum payments cannot be negative — check debt row '+(i+1)+'.');return}
       var nm=U.optVal('dpName'+i).trim()||('Debt '+(i+1));

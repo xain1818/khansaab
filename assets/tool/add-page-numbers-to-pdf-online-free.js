@@ -2,7 +2,7 @@
    17 Dec 2026) from the artifact source. Loaded only when this tool page
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["add-page-numbers"]={
-  controls:function(){return '<label>Position<select id="opt-pos"><option value="br">Bottom right</option><option value="bc">Bottom centre</option><option value="tr">Top right</option></select></label><label>Start numbering from<input id="opt-start" type="number" value="1" min="1"/></label><div><label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px"><input id="opt-skip" type="checkbox" style="width:auto;min-height:20px"/> Skip the cover page (numbering starts on page 2)</label></div>'},
+  controls:function(){return '<label>Position<select id="opt-pos"><option value="br">Bottom right</option><option value="bc">Bottom centre</option><option value="tr">Top right</option></select></label><label>Start numbering from<input id="opt-start" type="text" inputmode="decimal" autocomplete="off" value="1"/></label><div><label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:14.5px"><input id="opt-skip" type="checkbox" style="width:auto;min-height:20px"/> Skip the cover page (numbering starts on page 2)</label></div>'},
   guide:'<div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop your PDF in the box above — one file, under 100 MB.</dd><dt>Position</dt><dd>Where the numbers go — bottom right (the default), bottom centre or top right.</dd><dt>Start numbering from</dt><dd>The first number printed, e.g. 1. Blank means 1.</dd><dt>Skip the cover page</dt><dd>Tick this and the first page gets no number — numbering starts on page 2.</dd></dl></div>',
   howto:'<p><strong>How it works:</strong> the tool draws the page number onto each page in small, clean type and saves a new PDF. To number pdf pages bottom right is the usual choice for reports and CVs. Your original stays untouched, so you can try a different position and re-run it.</p><p><strong>Skipping the cover page:</strong> tick the box and page 2 becomes “2”, while the cover stays blank — the usual style for theses and formal reports. That is how you add page numbers to pdf skip first page correctly.</p>',
   faqs:[['How do I add page numbers to a PDF for free?','Upload the PDF, choose the position — bottom right is the usual choice — and press Process. The tool stamps a number on every page and gives you a new PDF to download. It runs in your browser, so there is no signup, no upload and no watermark on the result.'],['Can I skip the cover page when numbering a PDF?','Yes. Tick “Skip the cover page” and the first page is left blank while numbering starts on page 2. That is the standard layout for a thesis, report or application pack, where the cover is counted as page 1 but never shows a number.']],
@@ -11,7 +11,7 @@ TOOL_MODULES["add-page-numbers"]={
     var doc=await U.loadPDF(files[0]);
     var font=await doc.embedFont(PDFLib.StandardFonts.Helvetica);
     var pos=U.optVal('opt-pos')||'br';
-    var start=parseInt(U.optVal('opt-start')||'1')||1;
+    var startRaw=String(U.optVal('opt-start')||'').trim();var start=startRaw===''?1:tfhParseNum(startRaw);if(!isFinite(start)||Math.floor(start)!==start||start<1||start>100000){U.fail('Start numbering from a whole number of 1 or more — blank means 1.');return}
     var skip=$('opt-skip')&&$('opt-skip').checked;
     var pages=doc.getPages();
     pages.forEach(function(p,i){

@@ -6,7 +6,7 @@ TOOL_MODULES["solar-panel-savings-calculator"]={
   L:function(){var h=(CUR_LANG!=='en'&&typeof HOWTO_I18N!=='undefined'&&HOWTO_I18N[CUR_LANG])?HOWTO_I18N[CUR_LANG]['solar-panel-savings-calculator']:null;return (h&&h.strings)||this.i18n.en},
   controls:function(){
     var L=this.L();
-    function f(id,i,ph,step){return '<label>'+esc(L[i])+'<input id="'+id+'" type="number" min="0" step="'+(step||'any')+'" inputmode="decimal" placeholder="'+ph+'"/></label>'}
+    function f(id,i,ph,step){return '<label>'+esc(L[i])+'<input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="'+ph+'"/></label>'}
     return f('solKw',0,'e.g. 6')+f('solCost',1,'e.g. 18000')+f('solGen',2,'e.g. 8400')
     +f('solSelf',3,'e.g. 40')+f('solPrice',4,'e.g. 0.20')+f('solExport',5,'e.g. 0.05')
     +f('solInc',6,'e.g. 0')+f('solRise',7,'e.g. 3')+f('solDeg',8,'e.g. 0.5')

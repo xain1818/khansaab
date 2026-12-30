@@ -14,7 +14,7 @@ controls:function(){
     +'<label>'+esc(L[1])+' · <span id="avifQVal">90</span>'
     +'<input id="avifQ" type="range" min="1" max="100" step="1" value="90" aria-label="'+esc(L[1])+'" oninput="TOOL_MODULES[\'avif-to-jpg\'].syncQ(this)"/></label>'
     +'<label>'+esc(L[1])+' (1–100)'
-    +'<input id="avifQNum" type="number" inputmode="numeric" min="1" max="100" step="1" value="90" aria-label="'+esc(L[1])+' (1-100)" oninput="TOOL_MODULES[\'avif-to-jpg\'].syncQ(this)"/></label>'
+    +'<input id="avifQNum" type="text" inputmode="numeric" autocomplete="off" value="90" aria-label="'+esc(L[1])+' (1-100)" oninput="TOOL_MODULES[\'avif-to-jpg\'].syncQ(this)"/></label>'
     +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[2])+'</p>'
     +'<label>'+esc(L[3])
     +'<input id="avifBg" type="color" value="#ffffff" aria-label="'+esc(L[3])+'" oninput="TOOL_MODULES[\'avif-to-jpg\'].syncBg(this)"/>'
@@ -23,7 +23,7 @@ controls:function(){
     +'<div id="avifOut"></div>';
   },
 syncQ:function(el){
-    var v=parseInt(el&&el.value,10);
+    var vRaw=String(el&&el.value||'').trim();var v=/^\d+$/.test(vRaw)?+vRaw:NaN;
     if(!isFinite(v))return;
     v=Math.max(1,Math.min(100,v));
     this.st().q=v;
@@ -101,7 +101,7 @@ safeName:function(name,used){
 run:async function(files,U){
     var L=this.L(),st=this.st();
     var qEl=$('avifQNum')||$('avifQ');
-    var q=qEl?parseInt(qEl.value,10):st.q;
+    var qRaw=qEl?String(qEl.value||'').trim():'';var q=qEl?(/^\d+$/.test(qRaw)?+qRaw:NaN):st.q;
     var qNote='';
     if(!isFinite(q)||q<1||q>100){
       q=isFinite(q)?Math.max(1,Math.min(100,q)):90;

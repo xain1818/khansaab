@@ -21,12 +21,12 @@ TOOL_MODULES["high-school-gpa-calculator"]={
       h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'
       +'<label style="flex:2 1 130px">Course '+(i+1)+'<input id="'+prefix+'Name'+i+'" type="text" placeholder="e.g. '+p[0]+'"/></label>';
       if(gradeKind==='pct'){
-        h+='<label style="flex:1 1 80px">Grade (%)<input id="'+prefix+'Pct'+i+'" type="number" min="0" max="100" step="0.1" placeholder="e.g. 88"/></label>';
+        h+='<label style="flex:1 1 80px">Grade (%)<input id="'+prefix+'Pct'+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 88"/></label>';
       }else{
         h+='<label style="flex:1 1 80px">Grade<select id="'+prefix+'Grade'+i+'">'+self.gradeOpts()+'</select></label>';
       }
       h+='<label style="flex:1 1 120px">Level<select id="'+prefix+'Level'+i+'">'+self.levelOpts()+'</select></label>'
-      +'<label style="flex:1 1 70px">Credits<input id="'+prefix+'Cred'+i+'" type="number" value="1" min="0" step="0.5"/></label></div>';
+      +'<label style="flex:1 1 70px">Credits<input id="'+prefix+'Cred'+i+'" type="text" inputmode="decimal" autocomplete="off" value="1"/></label></div>';
     }
     return h;
   },
@@ -34,20 +34,20 @@ TOOL_MODULES["high-school-gpa-calculator"]={
     return '<label>What do you want to work out?<select id="gpaMode" onchange="TOOL_MODULES[\'high-school-gpa-calculator\'].showMode()"><option value="courses">My GPA from my courses (letter grades)</option><option value="pct">My GPA from my courses (percentage grades)</option><option value="cum">Cumulative GPA — add this term to my GPA so far</option><option value="target">Target GPA planner — what do I need next term?</option></select></label>'
     +'<div id="gpaCoursesBox" style="display:grid;gap:18px"><p style="margin:0;color:var(--muted);font-size:14.5px">Add each course — grade, level and credits. Leave the rows you do not need blank; blank rows are ignored.</p>'
     +this.courseRows('gpaC','letter')
-    +'<label>Honors bonus (points added to the grade)<input id="gpaHonBonus" type="number" value="0.5" min="0" max="1" step="0.1"/></label>'
-    +'<label>AP / IB / Dual Enrollment bonus (points added)<input id="gpaApBonus" type="number" value="1" min="0" max="1.5" step="0.1"/></label></div>'
+    +'<label>Honors bonus (points added to the grade)<input id="gpaHonBonus" type="text" inputmode="decimal" autocomplete="off" value="0.5"/></label>'
+    +'<label>AP / IB / Dual Enrollment bonus (points added)<input id="gpaApBonus" type="text" inputmode="decimal" autocomplete="off" value="1"/></label></div>'
     +'<div id="gpaPctBox" style="display:none;gap:18px"><p style="margin:0;color:var(--muted);font-size:14.5px">Add each course with its percentage grade — the calculator converts each % to a letter on the usual scale (93+ = A, 90+ = A−, 87+ = B+ …). Blank rows are ignored.</p>'
     +this.courseRows('gpaP','pct')
-    +'<label>Honors bonus (points added to the grade)<input id="gpaHonBonusP" type="number" value="0.5" min="0" max="1" step="0.1"/></label>'
-    +'<label>AP / IB / Dual Enrollment bonus (points added)<input id="gpaApBonusP" type="number" value="1" min="0" max="1.5" step="0.1"/></label></div>'
-    +'<div id="gpaCumBox" style="display:none;gap:18px"><label>Your GPA so far<input id="gpaPrev" type="number" placeholder="e.g. 3.4" min="0" max="5" step="0.01"/></label>'
-    +'<label>Credits earned so far<input id="gpaPrevCr" type="number" placeholder="e.g. 12" min="0" step="0.5"/></label>'
-    +'<label>This term’s GPA<input id="gpaCur" type="number" placeholder="e.g. 3.8" min="0" max="5" step="0.01"/></label>'
-    +'<label>This term’s credits<input id="gpaCurCr" type="number" placeholder="e.g. 6" min="0" step="0.5"/></label></div>'
-    +'<div id="gpaTargetBox" style="display:none;gap:18px"><label>Your cumulative GPA now<input id="gpaTcur" type="number" placeholder="e.g. 3.2" min="0" max="5" step="0.01"/></label>'
-    +'<label>Credits earned so far<input id="gpaTearned" type="number" placeholder="e.g. 18" min="0" step="0.5"/></label>'
-    +'<label>Credits you plan to take next term<input id="gpaTplanned" type="number" placeholder="e.g. 6" min="0" step="0.5"/></label>'
-    +'<label>Target cumulative GPA<input id="gpaTtarget" type="number" placeholder="e.g. 3.5" min="0" max="5" step="0.01"/></label></div>'
+    +'<label>Honors bonus (points added to the grade)<input id="gpaHonBonusP" type="text" inputmode="decimal" autocomplete="off" value="0.5"/></label>'
+    +'<label>AP / IB / Dual Enrollment bonus (points added)<input id="gpaApBonusP" type="text" inputmode="decimal" autocomplete="off" value="1"/></label></div>'
+    +'<div id="gpaCumBox" style="display:none;gap:18px"><label>Your GPA so far<input id="gpaPrev" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.4"/></label>'
+    +'<label>Credits earned so far<input id="gpaPrevCr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 12"/></label>'
+    +'<label>This term’s GPA<input id="gpaCur" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.8"/></label>'
+    +'<label>This term’s credits<input id="gpaCurCr" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"/></label></div>'
+    +'<div id="gpaTargetBox" style="display:none;gap:18px"><label>Your cumulative GPA now<input id="gpaTcur" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.2"/></label>'
+    +'<label>Credits earned so far<input id="gpaTearned" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 18"/></label>'
+    +'<label>Credits you plan to take next term<input id="gpaTplanned" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6"/></label>'
+    +'<label>Target cumulative GPA<input id="gpaTtarget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3.5"/></label></div>'
     +'<div id="gpaOut"></div>'
     +'<div class="note" style="margin:0"><strong>How the scale works:</strong> unweighted GPA is on the usual 4.0 scale (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0, with +/− steps of 0.3). Weighted GPA adds the bonuses above for Honors, AP, IB and Dual Enrollment courses, capped at 5.0 per course. Schools set their own scales and bonuses — check yours and edit the bonus boxes to match.</div>';
   },
@@ -68,8 +68,9 @@ TOOL_MODULES["high-school-gpa-calculator"]={
       for(var i=0;i<6;i++){
         var grade,pts;
         if(isPct){
+          if(String(U.optVal(pre+'Pct'+i)||'').trim()==='')continue;
           var pc=num(pre+'Pct'+i);
-          if(pc===null)continue;
+          if(pc===null){U.fail('Enter a percentage grade between 0 and 100 in course row '+(i+1)+' — or clear the row.');return}
           if(pc<0||pc>100){U.fail('Percentage grades must be between 0 and 100 — check course row '+(i+1)+'.');return}
           grade=self.letter(pc);pts=self.PTS[grade];
         }else{
@@ -78,13 +79,13 @@ TOOL_MODULES["high-school-gpa-calculator"]={
           pts=self.PTS[grade];
         }
         var lvl=U.optVal(pre+'Level'+i)||'reg';
-        var cr=num(pre+'Cred'+i);if(cr===null||cr<=0)cr=1;
+        var crRaw=String(U.optVal(pre+'Cred'+i)||'').trim();var cr=crRaw===''?1:num(pre+'Cred'+i);if(cr===null||!(cr>0)){U.fail('Credits in course row '+(i+1)+' must be above 0 — blank means 1.');return}
         var nm=U.optVal(pre+'Name'+i).trim()||('Course '+(i+1));
         rows.push({name:nm,grade:grade,pts:pts,lvl:lvl,cr:cr});
       }
       if(!rows.length){U.fail('Add at least one course — pick a grade in one of the rows.');return}
-      var hon=num(isPct?'gpaHonBonusP':'gpaHonBonus');if(hon===null)hon=0.5;
-      var ap=num(isPct?'gpaApBonusP':'gpaApBonus');if(ap===null)ap=1;
+      var honRaw=String(U.optVal(isPct?'gpaHonBonusP':'gpaHonBonus')||'').trim();var hon=honRaw===''?0.5:num(isPct?'gpaHonBonusP':'gpaHonBonus');if(hon===null){U.fail('Enter the Honors bonus as a number from 0 to 1 — blank means 0.5.');return}
+      var apRaw=String(U.optVal(isPct?'gpaApBonusP':'gpaApBonus')||'').trim();var ap=apRaw===''?1:num(isPct?'gpaApBonusP':'gpaApBonus');if(ap===null){U.fail('Enter the AP / IB bonus as a number from 0 to 1.5 — blank means 1.');return}
       if(hon<0||hon>1||ap<0||ap>1.5){U.fail('Bonus values are out of range — Honors 0 to 1, AP/IB/Dual 0 to 1.5.');return}
       function bonus(l){return l==='hon'?hon:l==='ap'?ap:0}
       function lvlName(l){return l==='hon'?'Honors':l==='ap'?'AP/IB/Dual':'Regular'}

@@ -4,9 +4,9 @@
 TOOL_MODULES["profit-margin-calculator"]={
   controls:function(){
     return '<label>What do you want to work out?<select id="pmMode" onchange="TOOL_MODULES[\'profit-margin-calculator\'].showMode()"><option value="margin" selected>Margin &amp; markup — from revenue and cost</option><option value="price">Selling price — from cost and target margin</option></select></label>'
-    +'<label id="pmRevWrap">Revenue (selling price)<input id="pmRevenue" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 1000"/></label>'
-    +'<label id="pmCostWrap">Cost<input id="pmCost" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 600"/></label>'
-    +'<label id="pmMarginWrap" style="display:none">Target profit margin (%)<input id="pmMargin" type="number" min="0" max="99.99" step="any" inputmode="decimal" placeholder="e.g. 40"/></label>'
+    +'<label id="pmRevWrap">Revenue (selling price)<input id="pmRevenue" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1000"/></label>'
+    +'<label id="pmCostWrap">Cost<input id="pmCost" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 600"/></label>'
+    +'<label id="pmMarginWrap" style="display:none">Target profit margin (%)<input id="pmMargin" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 40"/></label>'
     +'<label>Currency<select id="pmCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="pmOut"></div>'
     +'<div class="note" style="margin:0"><strong>Margin is not markup:</strong> margin is profit as a share of the selling price, markup is profit as a share of the cost. A 40% margin on a $1,000 sale is the same money as a 66.67% markup on a $600 cost — $400 of profit either way.</div>';

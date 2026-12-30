@@ -3,10 +3,10 @@
    is opened. Do not edit by hand; edit the source module and rebuild. */
 TOOL_MODULES["investment-calculator"]={
   controls:function(){
-    return '<label>Initial investment<input id="ivInitial" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10000"/></label>'
-    +'<label>Monthly contribution<input id="ivMonthly" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 200 — 0 if none"/></label>'
-    +'<label>Annual return (%)<input id="ivRate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 7"/></label>'
-    +'<label>Years invested<input id="ivYears" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10"/></label>'
+    return '<label>Initial investment<input id="ivInitial" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10000"/></label>'
+    +'<label>Monthly contribution<input id="ivMonthly" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 200 — 0 if none"/></label>'
+    +'<label>Annual return (%)<input id="ivRate" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 7"/></label>'
+    +'<label>Years invested<input id="ivYears" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10"/></label>'
     +'<label>Currency<select id="ivCur"><option value="$" selected>$ Dollar</option><option value="£">£ Pound</option><option value="€">€ Euro</option></select></label>'
     +'<div id="ivOut"></div>'
     +'<div class="note" style="margin:0"><strong>How the growth is worked out:</strong> the annual return is compounded once a year, and the monthly contributions are added through the year and start earning from the next year. That is the simple model most investment calculators use — a real fund compounds more often, so treat the result as an estimate, not a promise.</div>';

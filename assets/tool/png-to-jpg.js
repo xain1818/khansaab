@@ -14,7 +14,7 @@ controls:function(){
     +'<label>'+esc(L[1])+'</label>'
     +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
     +'<input id="pjQ" type="range" min="10" max="100" step="1" value="90" aria-label="'+esc(L[1])+'" style="flex:1;min-width:160px" oninput="TOOL_MODULES[\'png-to-jpg\'].setQ(this.value,\'range\')"/>'
-    +'<input id="pjQNum" type="number" min="10" max="100" step="1" value="90" inputmode="numeric" aria-label="'+esc(L[1])+'" style="width:84px" oninput="TOOL_MODULES[\'png-to-jpg\'].setQ(this.value,\'num\')"/></div>'
+    +'<input id="pjQNum" type="text" value="90" inputmode="numeric" autocomplete="off" aria-label="'+esc(L[1])+'" style="width:84px" oninput="TOOL_MODULES[\'png-to-jpg\'].setQ(this.value,\'num\')"/></div>'
     +'<p style="margin:0;color:var(--muted);font-size:14.5px">'+esc(L[2])+'</p>'
     +'<label>'+esc(L[3])+'</label>'
     +'<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
@@ -25,7 +25,7 @@ controls:function(){
     +'<div id="pjOut"></div>';
   },
 setQ:function(v,from){
-    var n=parseInt(v,10);
+    var n=/^\d+$/.test(String(v||'').trim())?+String(v).trim():NaN;
     if(from==='range'){var num=$('pjQNum');if(num)num.value=v}
     else if(isFinite(n)&&n>=10&&n<=100){var r=$('pjQ');if(r)r.value=n}
   },
