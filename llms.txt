@@ -1,6 +1,6 @@
 # Miroriva
 
-> Free online tools, AI & verification. 182 tools that run in your browser - no signup, and your files and inputs never leave your device.
+> Free online tools, AI & verification. 177 tools that run in your browser - no signup, and your files and inputs never leave your device.
 
 ## Key pages
 - [Homepage](https://miroriva.com/)
@@ -13,7 +13,7 @@
 - [Sitemap](https://miroriva.com/sitemap.xml)
 
 ## Tools
-- [Compress PDF Below 100KB for Email](https://miroriva.com/compress-pdf-below-100kb-for-email/)
+- [Compress PDF to 100KB Online Free](https://miroriva.com/compress-pdf-below-100kb-for-email/)
 - [Merge 2 PDF Files Online Free Without Signup](https://miroriva.com/merge-2-pdf-files-online-free-without-signup/)
 - [JPG to PDF in A4 Size for Printing](https://miroriva.com/jpg-to-pdf-in-a4-size-for-printing/)
 - [Convert Scanned PDF to Word Online Free](https://miroriva.com/convert-scanned-pdf-to-word-online-free/)
@@ -24,7 +24,7 @@
 - [Unlock PDF Without Password Online Free](https://miroriva.com/unlock-pdf-without-password-online-free/)
 - [Rotate PDF Pages and Save Online Free](https://miroriva.com/rotate-pdf-pages-and-save-online-free/)
 - [Reduce PDF Size Below 500KB Online Free](https://miroriva.com/reduce-pdf-size-below-500kb-online-free/)
-- [Word to PDF for Job Application Online Free](https://miroriva.com/word-to-pdf-for-job-application-online-free/)
+- [Word to PDF Converter Online Free](https://miroriva.com/word-to-pdf-for-job-application-online-free/)
 - [Convert PDF Table to Excel Online Free](https://miroriva.com/convert-pdf-table-to-excel-online-free/)
 - [Compress PDF to 200KB for Job Application](https://miroriva.com/compress-pdf-to-200kb-for-job-application/)
 - [Convert PDF to JPG 300 DPI Online Free](https://miroriva.com/convert-pdf-to-jpg-300-dpi-online-free/)
@@ -121,13 +121,11 @@
 - [WBC Count Normal Range Calculator](https://miroriva.com/wbc-count-normal-range-calculator/)
 - [Screen Test Online](https://miroriva.com/screen-test-online/)
 - [Platelet Count Normal Range Checker](https://miroriva.com/platelet-count-normal-range-checker/)
-- [Keyboard Tester Online Free](https://miroriva.com/keyboard-tester-online-free/)
 - [Reorder PDF Pages Online Free](https://miroriva.com/reorder-pdf-pages-online-free/)
 - [Add Watermark To PDF Online Free](https://miroriva.com/add-watermark-to-pdf-online-free/)
 - [Anemia Hemoglobin Checker](https://miroriva.com/anemia-hemoglobin-checker/)
 - [Check Keyboard Keys Online](https://miroriva.com/check-keyboard-keys-online/)
 - [HbA1c To Blood Sugar Converter](https://miroriva.com/hba1c-to-blood-sugar-converter/)
-- [Mouse Click Test CPS](https://miroriva.com/mouse-click-test-cps/)
 - [A1C Calculator Estimated Average Glucose](https://miroriva.com/a1c-calculator-estimated-average-glucose/)
 - [AI Token Counter](https://miroriva.com/ai-token-counter/)
 - [Tokens to Words Converter](https://miroriva.com/tokens-to-words-converter/)
@@ -185,11 +183,8 @@
 - [GLP-1 Weight Loss Calculator](https://miroriva.com/glp-1-weight-loss-calculator/)
 - [Protein Intake Calculator](https://miroriva.com/protein-intake-calculator/)
 - [50/30/20 Budget Calculator](https://miroriva.com/50-30-20-budget-calculator/)
-- [Microphone Test Online Free No Download](https://miroriva.com/microphone-test-online-free-no-download/)
 - [PSA Normal Range by Age](https://miroriva.com/psa-normal-range-by-age/)
-- [Webcam Test Online Free No Signup](https://miroriva.com/webcam-test-online-free-no-signup/)
 - [Calcium Normal Range Checker](https://miroriva.com/calcium-normal-range-checker/)
-- [Speaker Test Stereo Left Right Online](https://miroriva.com/speaker-test-stereo-left-right-online/)
 - [Savings Goal Calculator](https://miroriva.com/savings-goal-calculator/)
 - [Roth IRA Calculator](https://miroriva.com/roth-ira-calculator/)
 - [Email Header Analyzer](https://miroriva.com/email-header-analyzer/)
