@@ -12,3 +12,18 @@
 /ldl-mmol-to-mgdl-converter/ /ldl-cholesterol-calculator/ 301
 /tools/ldl-mmol-to-mgdl-converter /ldl-cholesterol-calculator/ 301
 /tools/ldl-mmol-to-mgdl-converter/ /ldl-cholesterol-calculator/ 301
+
+# 31 Dec 2026 (E42 merge-5, Zain approved 30 Dec): weak duplicate
+# hardware variants merged into canonical tools (unique modes ported
+# first). Old slugs 301 to canonical — never bare delete.
+# Hacker CLEAR exact + Zain Approve before this ships live.
+/keyboard-tester-online-free /keyboard-test-online/ 301
+/keyboard-tester-online-free/ /keyboard-test-online/ 301
+/microphone-test-online-free-no-download /microphone-test-online/ 301
+/microphone-test-online-free-no-download/ /microphone-test-online/ 301
+/webcam-test-online-free-no-signup /webcam-test-online/ 301
+/webcam-test-online-free-no-signup/ /webcam-test-online/ 301
+/speaker-test-stereo-left-right-online /speaker-test-online-left-right/ 301
+/speaker-test-stereo-left-right-online/ /speaker-test-online-left-right/ 301
+/mouse-click-test-cps /clicks-per-second-test/ 301
+/mouse-click-test-cps/ /clicks-per-second-test/ 301
