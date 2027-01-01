@@ -223,7 +223,7 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2026-12-28'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2027-01-01'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-26</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
@@ -1155,6 +1155,48 @@ async function runToolPage(slug) {
       'compress-100kb variant H1 or GEO FAQ missing');
     const prot = fs.readFileSync(path.join(SITE, 'protect-pdf-with-password-online-free/index.html'), 'utf8');
     check(prot.includes('<h1 id="tTitle">Protect PDF With Password Online Free</h1>'), 'protect-pdf variant H1 missing');
+  }
+  // Extra 1 Jan 2027: shell trim. Every standalone page carries exactly
+  // ONE SPA view (its own); tool pages must not contain the homepage
+  // steps or legal-page text in raw HTML (crawler shell bloat).
+  {
+    const walk = (dir, depth) => fs.readdirSync(dir, { withFileTypes: true })
+      .flatMap(e => e.isDirectory() && depth < 2 ? walk(path.join(dir, e.name), depth + 1)
+        : (e.name === 'index.html' ? [path.join(dir, e.name)] : []));
+    const allPages = walk(SITE, 0);
+    const multiView = allPages.filter(f => {
+      const h = fs.readFileSync(f, 'utf8');
+      const views = h.match(/<main id="view-[a-z-]+"/g) || [];
+      return views.length > 1;
+    });
+    check(multiView.length === 0, 'shell trim: pages with >1 view: ' + multiView.slice(0, 5).join(','));
+    const micTrim = fs.readFileSync(path.join(SITE, 'microphone-test-online/index.html'), 'utf8');
+    check(!micTrim.includes('id="homeSteps"') && !micTrim.includes('id="view-privacy"')
+      && micTrim.includes('id="view-tool"'),
+      'shell trim: mic page still carries home/legal shell');
+    const coreTrim = fs.readFileSync(path.join(SITE, 'assets/app-1.js'), 'utf8');
+    check(coreTrim.includes("var _searchEl=$('search')") && coreTrim.includes('if(drop&&fi)drop.addEventListener')
+      && coreTrim.includes('var _runBtnEl=$('),
+      'shell trim: runtime guards for absent views missing');
+  }
+  // Building 1 Jan 2027: How-to typed sweep + Protect permissions.
+  {
+    const coreAll = appPartNames.map(n => fs.readFileSync(path.join(SITE, 'assets', n), 'utf8')).join('');
+    check(!coreAll.includes('Enter or upload') && !coreAll.includes('upload a file if the tool asks'),
+      'typed How-to still mentions uploading a file (core)');
+    check(coreAll.includes('function tfhSteps(t)') && coreAll.includes('Enter your result')
+      && coreAll.includes('Paste or type your text') && coreAll.includes('Allow access'),
+      'category How-to step branches missing');
+    const langDir = path.join(SITE, 'assets/lang');
+    const langBad = fs.readdirSync(langDir).filter(f => f.endsWith('.js'))
+      .filter(f => /Enter or upload|Introduce o sube|Eingeben oder hochladen|Saisissez ou importez|Digite ou envie|Inserisci o carica|Voer in of upload/.test(fs.readFileSync(path.join(langDir, f), 'utf8')));
+    check(langBad.length === 0, 'typed How-to upload wording left in lang packs: ' + langBad.join(','));
+    const protTool = fs.readdirSync(path.join(SITE, 'assets/tool'))
+      .map(f => fs.readFileSync(path.join(SITE, 'assets/tool', f), 'utf8')).join('');
+    check(protTool.includes('opt-perm-print') && protTool.includes('opt-perm-copy') && protTool.includes('opt-perm-edit')
+      && protTool.includes("printing:permPrint?'highResolution':false")
+      && protTool.includes('Can the reader print or copy the protected PDF?'),
+      'protect-pdf permissions controls/wiring/FAQ missing');
   }
   const sec = fs.readFileSync(path.join(SITE, '.well-known/security.txt'), 'utf8');
   check(sec.includes('Contact:') && sec.includes('Expires:'), 'security.txt incomplete');

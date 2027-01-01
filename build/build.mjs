@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2026-12-28';
+const TODAY = '2027-01-01';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -1262,9 +1262,11 @@ const qPatch = `
 /* ?q= search deep link (2 Dec 2026) — used by the 404 page search form. */
 try{var __q=new URLSearchParams(location.search).get('q');if(__q){var __s=$('search');if(__s&&$('view-home')&&$('view-home').classList.contains('on')){__s.value=__q;applyFilters();}}}catch(e){}
 `;
-if (!js.includes("$('search').addEventListener('input',applyFilters);")) throw new Error('search listener not found — source changed');
-js = js.replace("$('search').addEventListener('input',applyFilters);",
-  "$('search').addEventListener('input',applyFilters);" + qPatch);
+// Shell trim (1 Jan 2027): search listener is guarded in source (search
+// box exists only in view-home); anchor the ?q= patch on the guarded form.
+const SEARCH_LISTENER = "var _searchEl=$('search');if(_searchEl)_searchEl.addEventListener('input',applyFilters);";
+if (!js.includes(SEARCH_LISTENER)) throw new Error('search listener not found — source changed');
+js = js.replace(SEARCH_LISTENER, SEARCH_LISTENER + qPatch);
 const routePatch = `function routeFromPath(){try{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');if(/\\/blog\\/?$/.test(p))return 'blog';var bm=p.match(/\\/blog\\/([a-z0-9-]+)\\/?$/);if(bm)return 'blog/'+bm[1];if(/\\/insights\\/?$/.test(p))return 'insights';var im=p.match(/\\/insights\\/([a-z0-9-]+)\\/?$/);if(im)return 'insights/'+im[1];var seg=p.split('/').filter(Boolean).pop()||'';if(!seg)return '';if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))return seg;if(['about','contact','privacy','terms','disclaimer','verify-report','categories','blog','insights'].indexOf(seg)>=0)return seg;if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))return seg;return '';}catch(e){return '';}}
 window.__goTool=function(slug){var depth=0;try{if(window.__PAGE_SLUG)depth=(window.__PAGE_SLUG.indexOf('blog/')===0||window.__PAGE_SLUG.indexOf('insights/')===0)?2:1;else{var p=location.pathname.replace(/\\/index\\.html$/,'').replace(/\\/+$/,'');var seg=p.split('/').filter(Boolean).pop()||'';if(['about','contact','privacy','terms','disclaimer','verify-report','categories','blog','insights'].indexOf(seg)>=0)depth=1;else if(typeof CAT_HUBS!=='undefined'&&CAT_HUBS.some(function(h){return h.slug===seg}))depth=1;else if(TOOL_REGISTRY.some(function(t){return t.slug===seg}))depth=1;}}catch(e){}location.href=(depth===2?'../../':depth?'../':'')+slug+'/';};
 `;
@@ -1567,6 +1569,22 @@ function transformPage(html, opts) {
   if (!out.includes('id="skipLink"')) throw new Error('skip link missing from shell — source changed');
   out = out.replace('id="skipLink" href="#view-home"', 'id="skipLink" href="#' + skipView + '"');
   out = out.replace('<main id="' + skipView + '"', '<main id="' + skipView + '" tabindex="-1"');
+  // Shell trim (1 Jan 2027, extra hardware/medical run; queue item 1):
+  // every standalone page used to carry ALL SPA views (home grid + steps,
+  // categories, hubs, blog, insights, verify, about/contact/privacy/
+  // terms/disclaimer) hidden in raw HTML — about 47% of a tool page, and
+  // crawlers read "Upload your file" / homepage / legal text on medical
+  // and hardware pages that have no file at all (hypothesis contributor
+  // to crawled-not-indexed). Keep only this page's own view; header,
+  // footer, bug modal and toast stay. Runtime guards: renderGrid() and
+  // route() tolerate the absent views; every other init path already
+  // null-checks its elements. Views contain no nested <main>.
+  let keptViews = 0;
+  out = out.replace(/<main id="(view-[a-z-]+)"[^>]*>[\s\S]*?<\/main>/g, (m, id) => {
+    if (id === skipView) { keptViews++; return m; }
+    return '';
+  });
+  if (keptViews !== 1) throw new Error('shell trim kept ' + keptViews + ' views for ' + opts.pageSlug + ' (want 1: ' + skipView + ')');
   return out;
 }
 
