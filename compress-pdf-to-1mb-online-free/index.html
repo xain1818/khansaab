@@ -94,20 +94,20 @@
 <p class="crumb"><a href="../" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span id="tCatCrumb"><a href="../free-pdf-tools-online/">PDF Tools</a> · PDF Compress</span></p>
 <div class="toolPanel">
 <div class="toolHead"><span class="badge" id="tBadge">Free tool</span><h1 id="tTitle">Compress PDF to 1MB Online Free</h1><p id="tDesc">Compress PDF to 1MB online free — shrink a large PDF under the 1MB limit that email services, job portals and application forms so often set. The tool re-saves your PDF in its most compact form in your browser and reports the real before/after size honestly: if the file still cannot reach 1MB, it says so and tells you the next step. No signup, and your file never leaves your device.</p></div>
-<div class="drop" id="drop"><strong id="dropTitle">Upload your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><label class="btn" id="uploadBtn" for="fileInput" role="button" tabindex="0">Upload file</label><input type="file" id="fileInput" class="hiddenFile"/></div>
+<div class="drop" id="drop"><strong id="dropTitle">Choose your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><label class="btn" id="uploadBtn" for="fileInput" role="button" tabindex="0">Choose file</label><input type="file" id="fileInput" class="hiddenFile"/></div>
 <p class="privacyLine" id="privacyLine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Private by design: your file is not uploaded. It is processed in your browser, on this device — close the tab and it is gone. <a href="../privacy/">Privacy</a></span></p>
 <div class="fileList" id="fileList"></div>
 <div class="controls" id="tControls"></div>
 <button class="btn" id="runBtn" style="width:100%;font-size:17px;padding:16px">Process file</button>
 <div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
-<p id="status" style="font-weight:600"></p>
+<p id="status" role="status" aria-live="polite" style="font-weight:600"></p>
 <button type="button" class="btn ghost" id="resetBtn" style="display:none;margin:0 0 14px" onclick="resetTool()">Reset</button>
-<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Upload another file</button></div>
+<div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Choose another file</button></div>
 <div class="bugRow"><button type="button" class="btn ghost" id="bugBtn" data-i18n="bugReportBtn" onclick="openBugReport()">Report a bug</button></div>
 <div class="toolTrust" id="toolTrust"><span id="trustDates"></span><button type="button" class="sbtn" id="citeBtn" data-i18n="citeBtn" aria-haspopup="dialog" onclick="tfhOpenCite(this)">Cite this tool</button></div>
 </div>
 
-<div id="tGuide"><div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop one PDF in the box above, or tap Upload file — under 100 MB. Works best on PDFs exported from Word, Google Docs, Canva or a scanner app, which often carry wasted space.</dd><dt>Target</dt><dd>Under 1 MB, fixed for this page — the limit most email attachments and application portals use. For stricter limits, use our 500KB or 100KB pages instead.</dd></dl></div></div>
+<div id="tGuide"><div class="enterGuide"><h3>What to enter</h3><dl><dt>File</dt><dd>Drop one PDF in the box above, or tap Choose file — under 100 MB. Works best on PDFs exported from Word, Google Docs, Canva or a scanner app, which often carry wasted space.</dd><dt>Target</dt><dd>Under 1 MB, fixed for this page — the limit most email attachments and application portals use. For stricter limits, use our 500KB or 100KB pages instead.</dd></dl></div></div>
 
 <div class="seoZone">
 <section class="block"><h2 id="tHowtoH">How to use this tool</h2><div class="steps" id="tSteps"></div></section>
