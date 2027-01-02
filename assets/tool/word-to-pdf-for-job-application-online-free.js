@@ -9,7 +9,7 @@ TOOL_MODULES["word-to-pdf"]={
   related:['pdf-to-word','compress-pdf-200kb','reduce-pdf-500kb'],
   run:async function(files,U){
     var f=files&&files[0];
-    if(!f){U.fail('Add a Word .docx file first — drag & drop it or tap Upload file.');return}
+    if(!f){U.fail('Add a Word .docx file first — drag & drop it or tap Choose file.');return}
     if(/\.doc$/i.test(f.name)){U.fail('This is an old .doc file, which this converter cannot read. Open it in Word or Google Docs, save/download it as .docx, then convert that file here.');return}
     if(!/\.docx$/i.test(f.name)){U.fail('Please add a Word .docx file. This tool converts Word documents to PDF; other file types will not work here.');return}
     try{await ensurePdfLib()}catch(e){U.fail(e.message||'The PDF library did not load (check your connection and try again).');return}

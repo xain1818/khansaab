@@ -18,7 +18,7 @@ const SRC = '/home/hatch/workspace/ts-spaces/toolforgehub/index.html';
 const OUT = path.join(__dirname, 'site');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.config.json'), 'utf8'));
 const BASE = CONFIG.baseUrl.replace(/\/+$/, ''); // e.g. https://miroriva.com
-const TODAY = '2027-01-01';
+const TODAY = '2027-01-02';
 const LANGS = ['en','es','hi','zh','ar','pt','bn','ru','ja','de','fr','ur','id','tr','it','nl','ko','vi','th','pl','fa','ta','te','mr','gu'];
 
 const src = fs.readFileSync(SRC, 'utf8');
@@ -1782,7 +1782,7 @@ for (const t of REGISTRY) {
     if (t.noFile || t.guideOnly) {
       out = out.replace('<div class="drop" id="drop">', '<div class="drop" id="drop" style="display:none">');
       out = out.replace('<div class="fileList" id="fileList"></div>', '<div class="fileList" id="fileList" style="display:none"></div>');
-      out = out.replace('>Upload another file</button>', '>Reset</button>');
+      out = out.replace('>Choose another file</button>', '>Reset</button>');
     }
     out = out.replace('<h1 id="tTitle"></h1>', `<h1 id="tTitle">${esc(t.title)}</h1>`);
     out = out.replace('<p id="tDesc"></p>', `<p id="tDesc">${esc(t.desc)}</p>`);
@@ -2222,8 +2222,8 @@ ${prePaint[0]}
 <meta property="og:image" content="${BASE}/assets/og-image.png"/>
 <link rel="icon" type="image/svg+xml" href="${BASE}/assets/favicon.svg"/>
 <link rel="alternate icon" href="${BASE}/assets/favicon.ico"/>
-<link rel="preload" href="${BASE}/assets/app.css" as="style"/>
-<link rel="stylesheet" href="${BASE}/assets/app.css"/>
+<link rel="preload" href="../assets/app.css" as="style"/>
+<link rel="stylesheet" href="../assets/app.css"/>
 <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -2329,7 +2329,7 @@ document.getElementById('netTestBtn').addEventListener('click',function(){
   ];
   for (const vp of VISITOR_PAGES) {
     const jsonLd = JSON.stringify({ '@context':'https://schema.org','@type':'WebPage', name: vp.title+' — Miroriva', description: vp.meta, inLanguage:'en', url: BASE+'/'+vp.slug+'/' });
-    const page = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>\n${prePaint[0]}\n<title>${vp.title} — Miroriva</title>\n<meta name="description" content="${vp.meta}"/>\n<link rel="canonical" href="${BASE}/${vp.slug}/"/>\n<meta property="og:title" content="${vp.title} — Miroriva"/>\n<meta property="og:description" content="${vp.meta}"/>\n<meta property="og:image" content="${BASE}/assets/og-image.png"/>\n<link rel="icon" type="image/svg+xml" href="${BASE}/assets/favicon.svg"/>\n<link rel="stylesheet" href="${BASE}/assets/app.css"/>\n<script type="application/ld+json">${jsonLd}</script>\n</head>\n<body>\n<a class="skipLink" href="#mainPage">Skip to main content</a>\n${absolutize(headerHtml)}\n<main id="mainPage" tabindex="-1"><div class="wrap"><section class="block prose" style="max-width:820px;margin:0 auto">\n${vp.body}\n</section></div></main>\n${absolutize(footerHtml)}\n<script>document.getElementById('langSelect').addEventListener('change',function(e){location.href='${BASE}/?lang='+e.target.value;});</script>\n<script>${themeJs}</script>\n</body>\n</html>\n`;
+    const page = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>\n${prePaint[0]}\n<title>${vp.title} — Miroriva</title>\n<meta name="description" content="${vp.meta}"/>\n<link rel="canonical" href="${BASE}/${vp.slug}/"/>\n<meta property="og:title" content="${vp.title} — Miroriva"/>\n<meta property="og:description" content="${vp.meta}"/>\n<meta property="og:image" content="${BASE}/assets/og-image.png"/>\n<link rel="icon" type="image/svg+xml" href="${BASE}/assets/favicon.svg"/>\n<link rel="stylesheet" href="../assets/app.css"/>\n<script type="application/ld+json">${jsonLd}</script>\n</head>\n<body>\n<a class="skipLink" href="#mainPage">Skip to main content</a>\n${absolutize(headerHtml)}\n<main id="mainPage" tabindex="-1"><div class="wrap"><section class="block prose" style="max-width:820px;margin:0 auto">\n${vp.body}\n</section></div></main>\n${absolutize(footerHtml)}\n<script>document.getElementById('langSelect').addEventListener('change',function(e){location.href='${BASE}/?lang='+e.target.value;});</script>\n<script>${themeJs}</script>\n</body>\n</html>\n`;
     fs.mkdirSync(path.join(OUT, vp.slug), { recursive:true });
     fs.writeFileSync(path.join(OUT, vp.slug, 'index.html'), page);
     pages.push({ path:'/'+vp.slug+'/', file: vp.slug+'/index.html', lastmod:'2026-12-20' });

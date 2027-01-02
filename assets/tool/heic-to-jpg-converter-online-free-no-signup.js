@@ -9,7 +9,7 @@ TOOL_MODULES["heic-to-jpg"]={
   related:['heic-to-png-converter','compress-image','webp-to-jpg'],
   run:async function(files,U){
     var f=files&&files[0];
-    if(!f){U.fail('Add a HEIC photo first — drag & drop it or tap Upload file.');return}
+    if(!f){U.fail('Add a HEIC photo first — drag & drop it or tap Choose file.');return}
     if(!/\.(heic|heif)$/i.test(f.name)&&!/heic|heif/.test(f.type||'')){U.fail('Please add a .heic or .heif iPhone photo. This tool converts HEIC to JPG; other file types will not work here.');return}
     var q=parseFloat(U.optVal('opt-q')||'0.92');
     var bmp=null;

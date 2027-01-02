@@ -94,13 +94,13 @@
 <p class="crumb"><a href="../" id="crumbAll">← All tools</a> &nbsp;·&nbsp; <span id="tCatCrumb"><a href="../math-education-calculators-online/">Math &amp; Education</a> · Student &amp; Education</span></p>
 <div class="toolPanel">
 <div class="toolHead"><span class="badge" id="tBadge">Free tool</span><h1 id="tTitle">ACT Score Calculator</h1><p id="tDesc">ACT score calculator for the Enhanced ACT: enter your English, Math and Reading section scores (1–36) to get your composite score, with optional Science for your STEM score, College Readiness Benchmark checks and how many more section points you need for a target composite. Legacy four-section mode included for tests before September 2025. Free, no signup.</p></div>
-<div class="drop" id="drop" style="display:none"><strong id="dropTitle">Upload your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><label class="btn" id="uploadBtn" for="fileInput" role="button" tabindex="0">Upload file</label><input type="file" id="fileInput" class="hiddenFile"/></div>
+<div class="drop" id="drop" style="display:none"><strong id="dropTitle">Choose your file</strong><span id="dropHint">or drag &amp; drop here — it stays on your device</span><label class="btn" id="uploadBtn" for="fileInput" role="button" tabindex="0">Choose file</label><input type="file" id="fileInput" class="hiddenFile"/></div>
 <p class="privacyLine" id="privacyLine"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your numbers stay in your browser. Nothing you type is sent or stored. <a href="../privacy/">Privacy</a></span></p>
 <div class="fileList" id="fileList" style="display:none"></div>
 <div class="controls" id="tControls"></div>
 <button class="btn" id="runBtn" style="width:100%;font-size:17px;padding:16px">Process file</button>
 <div class="progress" id="prog" style="margin-top:14px"><i id="progBar"></i></div>
-<p id="status" style="font-weight:600"></p>
+<p id="status" role="status" aria-live="polite" style="font-weight:600"></p>
 <button type="button" class="btn ghost" id="resetBtn" style="display:none;margin:0 0 14px" onclick="resetTool()">Reset</button>
 <div class="result" id="resultBox"><h3 style="margin:0 0 8px" id="resultH">Your file is ready</h3><p id="resultInfo" style="color:var(--muted);margin:0 0 14px"></p><a id="dlBtn" class="btn amber" style="display:inline-block" download>Download result</a> <span id="extraDl"></span> <button class="btn ghost" id="againBtn" onclick="resetTool()">Reset</button></div>
 <div class="bugRow"><button type="button" class="btn ghost" id="bugBtn" data-i18n="bugReportBtn" onclick="openBugReport()">Report a bug</button></div>

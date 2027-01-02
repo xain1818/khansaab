@@ -9,7 +9,7 @@ TOOL_MODULES["protect-pdf"]={
   related:['unlock-pdf','compress-pdf','merge-pdf'],
   run:async function(files,U){
     var f=files&&files[0];
-    if(!f){U.fail('Add a PDF file first — drag & drop it or tap Upload file.');return}
+    if(!f){U.fail('Add a PDF file first — drag & drop it or tap Choose file.');return}
     if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){U.fail('Please add a PDF file. This tool adds a password to a PDF; other file types will not work here.');return}
     var pwEl=document.getElementById('opt-pw'),pw2El=document.getElementById('opt-pw2');
     var pw=pwEl?pwEl.value:'',pw2=pw2El?pw2El.value:'';

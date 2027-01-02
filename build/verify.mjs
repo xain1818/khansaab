@@ -223,7 +223,7 @@ for (const vp of ['help','accessibility','request-a-tool','whats-new']) { check(
 {
   const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   check(lastmods.length > 0 && lastmods.length < 216, 'sitemap lastmod must be honest per-page (some, not all 216), got ' + lastmods.length);
-  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2027-01-01'), 'sitemap lastmod dates must be real past ISO dates');
+  check(lastmods.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= '2027-01-02'), 'sitemap lastmod dates must be real past ISO dates');
   check(sitemap.includes(BASE + '/crop-pdf-online-free/</loc><lastmod>2026-12-19</lastmod>'), 'sitemap crop-pdf lastmod must be its real fix date');
   check(sitemap.includes(BASE + '/privacy/</loc><lastmod>2026-12-26</lastmod>'), 'sitemap privacy lastmod must match the page date');
   check(sitemap.includes(BASE + '/terms/</loc><lastmod>2026-11-29</lastmod>'), 'sitemap terms lastmod must match the page date');
@@ -1179,6 +1179,23 @@ async function runToolPage(slug) {
       && coreTrim.includes('var _runBtnEl=$('),
       'shell trim: runtime guards for absent views missing');
   }
+  // Extra 2 Jan 2027: screen-reader announcement. #status (every error +
+  // Done message) is a polite live region on tool pages, and medical/
+  // health result containers get aria-live in openToolNow. Hardware Out
+  // meters must stay non-live (continuous updates would flood).
+  {
+    const vit = fs.readFileSync(path.join(SITE, 'vitamin-d-level-checker/index.html'), 'utf8');
+    check(vit.includes('<p id="status" role="status" aria-live="polite"'),
+      'status live region missing on medical page');
+    const micPage = fs.readFileSync(path.join(SITE, 'microphone-test-online/index.html'), 'utf8');
+    check(micPage.includes('<p id="status" role="status" aria-live="polite"'),
+      'status live region missing on hardware page');
+    const coreLive = appPartNames.map(n => fs.readFileSync(path.join(SITE, 'assets', n), 'utf8')).join('');
+    check(coreLive.includes("t.cat==='medical-tests'||t.cat==='health-fitness'")
+      && coreLive.includes("querySelectorAll('div[id$=\"Out\"]')")
+      && coreLive.includes("el.setAttribute('aria-live','polite')"),
+      'medical/health Out aria-live wiring missing');
+  }
   // Building 1 Jan 2027: How-to typed sweep + Protect permissions.
   {
     const coreAll = appPartNames.map(n => fs.readFileSync(path.join(SITE, 'assets', n), 'utf8')).join('');
@@ -1225,7 +1242,11 @@ async function runToolPage(slug) {
   const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
   const newBadges = (home.match(/class="badge new"/g) || []).length;
   notes.push('Homepage static NEW badges: ' + newBadges + ' (10-day rule; was 136 with manual flag)');
-  check(newBadges > 0 && newBadges < 100, 'homepage NEW badge count implausible: ' + newBadges);
+  // Lower bound is 0, not >0 (2 Jan 2027): cleanup-first means no new
+  // tool for 10+ days is correct, so every NEW badge legitimately
+  // expires. The isNewTool unit checks above prove the ageing logic;
+  // the <100 upper bound still catches a manual-flag regression.
+  check(newBadges >= 0 && newBadges < 100, 'homepage NEW badge count implausible: ' + newBadges);
 }
 
 // Toast redesign (Zain, 21 Dec 2026): bottom floating card with typed
@@ -1385,6 +1406,30 @@ async function runToolPage(slug) {
   notes.push('QA design guard: 44px taps, 8px gaps, tabular numbers, umbrella counts sum to tool total, all-pages archetype rollout, evaluator 6-bug guards');
 }
 
+
+// PM auto-command batch 1 Jan 2027 guards: search-suggestion canonical
+// routing, info-page same-origin CSS + overflow guard, keyboard FAQ colour,
+// Security F32/F33. Never regress.
+{
+  check(!appJs.includes("closeSuggest();location.hash='#/'+t.slug"), 'PM1: search suggestion must not hash-route (blanked shell-trimmed home)');
+  check((appJs.match(/closeSuggest\(\);(?:var pickedSlug=[^;]+;)?if\(window\.__goTool\)window\.__goTool\(pickedSlug\)/g)||[]).length===2, 'PM1: both suggestion picks (click+Enter) must use __goTool canonical /slug/');
+  check(appJs.includes("if(t&&!$('view-tool'))"), 'PM1: route() stale-hash blank guard missing');
+  check(appCss.includes('html{scroll-behavior:smooth;overflow-x:clip}') && appCss.includes('body{overflow-x:clip}'), 'PM1: overflow-x clip guard missing from app.css');
+  for (const slug of ['privacy-proof','help','accessibility','request-a-tool','whats-new']) {
+    const page = fs.readFileSync(path.join(SITE, slug, 'index.html'), 'utf8');
+    check(page.includes('href="../assets/app.css"'), 'PM1: ' + slug + ' must load same-origin ../assets/app.css');
+    check(!page.includes('miroriva.com/assets/app.css'), 'PM1: ' + slug + ' must not load absolute live app.css');
+  }
+  const kb = fs.readFileSync(path.join(SITE, 'keyboard-test-online/index.html'), 'utf8');
+  check(!kb.includes('stay blue'), 'PM1: keyboard FAQ stale blue wording returned');
+  check(kb.includes('stay coral orange'), 'PM1: keyboard FAQ coral wording missing (visible+schema)');
+  const headers = fs.readFileSync(path.join(SITE, '_headers'), 'utf8');
+  check(headers.includes('geolocation=()') && headers.includes('display-capture=()'), 'F32: Permissions-Policy geolocation/display-capture must be ()');
+  check(headers.includes('camera=(self)') && headers.includes('microphone=(self)'), 'F32: camera/microphone (self) must stay for hardware tools');
+  const priv = fs.readFileSync(path.join(SITE, 'privacy/index.html'), 'utf8');
+  check(priv.includes('Extract Text From Scanned PDF') && priv.includes('Convert Scanned PDF to Word'), 'F33: Privacy OCR wording must name scanned-PDF tools');
+  notes.push('PM 1 Jan guards: suggestion canonical routing x2 + route blank guard, 5 info pages same-origin CSS + overflow clip, keyboard coral FAQ, F32/F33');
+}
 
 console.log('NOTES:\n' + notes.join('\n'));
 if (fails.length) {
